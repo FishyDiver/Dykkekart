@@ -1922,6 +1922,51 @@ details.mdet[open]>summary{margin-bottom:6px}
 .mrow .mbtns{display:flex;gap:4px;flex:none}
 .mrow .mbtns .btn{padding:5px 8px;font-size:13px}
 
+/* v131: phones. The page buttons (Records, Stats, Dex, Season, Monthly, SeaHunt) get their own row under the header, all
+   visible at once with a small label under each icon, instead of being squeezed into one row where some had to be hidden. */
+@media (max-width:700px){
+  header.top{flex-wrap:wrap;row-gap:6px;padding-bottom:9px}
+  header.top::before{content:"";order:3;flex-basis:100%;height:0}
+  header.top .brand{order:1}
+  header.top #tabs{order:2;flex:1 1 0;min-width:0}
+  header.top #addChartBtn,header.top #actBtn,header.top #profBtn,header.top #menuBtn{order:2}
+  header.top #recHdr,header.top #statHdr,header.top #dexHdr,header.top #seaHdr,header.top #mndHdr,header.top #gameHdr{order:4;display:flex;flex:1 1 0;min-width:0;
+    flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px 4px;margin:0;height:auto;position:relative}
+  header.top #recHdr,header.top #statHdr,header.top #dexHdr,header.top #seaHdr,header.top #mndHdr{margin-right:5px}
+  header.top .hdrbtn>span{display:block!important;font-size:11px;line-height:1.1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  header.top .hdrbtn .kal,header.top .hdrbtn .mf-l{display:none!important}
+  header.top #actBtn>span{display:none!important}
+  header.top #dexHdr .dexcnt{position:absolute;top:2px;right:4px}
+  header.top #mndHdr .mnddot{position:absolute;top:4px;right:8px}
+  header.top .brand h1{display:block!important;font-size:22px}
+}
+@media (max-width:359px){header.top .hdrbtn>span{font-size:10px}header.top .brand h1{font-size:19px}}
+header.top #gameHdr{padding:5px 2px 4px!important;margin-right:0}
+@media (max-width:700px){header.top #recHdr,header.top #statHdr,header.top #dexHdr,header.top #seaHdr,header.top #mndHdr{padding:5px 2px 4px!important}}
+
+/* v131: sideways rows: a fade and a round arrow on the side where there is more */
+.hsx{position:relative;min-width:0}
+.hsx.hs-r>:first-child{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.hsx.hs-l>:first-child{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
+.hsx.hs-l.hs-r>:first-child{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+.hsx-b{position:absolute;top:50%;transform:translateY(-50%);z-index:3;display:none;place-items:center;width:32px;height:32px;padding:0;border-radius:50%;cursor:pointer;
+  background:rgba(16,42,52,.92);color:#F3D67E;border:1.5px solid rgba(243,214,126,.75);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.hsx-b.hsx-l{left:2px}.hsx-b.hsx-r{right:2px}
+.hsx.hs-l>.hsx-l,.hsx.hs-r>.hsx-r{display:grid}
+.hsx-b:hover{background:#163a46}
+.hsx>.ctimes~.hsx-b{width:26px;height:26px}
+@media (prefers-reduced-motion:no-preference){.hsx.hs-r>.hsx-r{animation:hsnudge 1.6s ease-in-out 2}}
+@keyframes hsnudge{0%,100%{transform:translateY(-50%)}50%{transform:translate(4px,-50%)}}
+/* v131: two things that stuck out on narrow phones */
+@media (max-width:560px){.dexrare .linkbtn{flex-basis:auto;width:auto;max-width:calc(100% - 58px)}}
+@media (max-width:480px){.fg-top{flex-wrap:wrap;row-gap:4px}.fg-top .fg-title{min-width:0}}
+
+/* v132: Denmark and the rest of the world */
+.drules details.dkgen{margin:8px 0 2px}
+.drules details.dkgen summary{cursor:pointer;font-weight:600}
+.drules details.dkgen ul{margin:6px 0 0}
+#gResults .gattr{margin:4px 10px 6px;opacity:.72;font-size:11px;line-height:1.35}
+
 </style>
 </head>
 <body>
@@ -2039,9 +2084,9 @@ details.mdet[open]>summary{margin-bottom:6px}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v130 (Ready for the pilot)";
+const APP_VERSION="v132 (Denmark and the rest of the world)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
-const SP_EN={"Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
+const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
 function spn(k){return SP_EN[k]||k}
 function spKey(x){const t=String(x||"").trim();return SP_NO[t.toLowerCase()]||t}
@@ -2140,12 +2185,12 @@ function authScreen(kind,msg,pre){
   const a=$("#auth"),b=$("#authBox");a.hidden=false;
   const logo=`<div class="jk-brandrow"><svg class="jk-logo" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="jkA"><circle cx="32" cy="32" r="24"/></clipPath><circle cx="32" cy="32" r="24" fill="#123a5e"/><g clip-path="url(#jkA)"><path d="M4 33 C12 29 18 37 26 33 S40 29 48 33 S58 37 62 33 V62 H4Z" fill="#4fd0d6"/><g transform="translate(16,35) scale(.27)"><path d="M9,38 C13,26 30,20 50,20 C70,20 86,26 97,33 L112,23 C110,30 109,34 109,38 C109,42 110,46 112,53 L97,43 C86,51 70,56 50,56 C30,56 13,50 9,38 Z" fill="#F1E6C8"/><circle cx="22" cy="34" r="5" fill="#1ea5ae"/></g></g><circle cx="32" cy="32" r="24" fill="none" stroke="#F1E6C8" stroke-width="3.6"/><path d="M32 2v9M32 53v9M2 32h9M53 32h9" stroke="#F1E6C8" stroke-width="3.6" stroke-linecap="round"/></svg><b>SeaHunter</b></div>`;
   if(kind==="config"){b.innerHTML=`${logo}<h1>Almost ready</h1><p>Fill in the Supabase address and key in <b>config.js</b>, and reload the page.</p>`;return}
-  if(kind==="notmember"){const opts=REGIONS.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join("");
+  if(kind==="notmember"){const opts=regionOpts(null);
     b.innerHTML=`${logo}<h1>Not in a crew yet</h1><p>You are logged in as <b>${esc(S.user.email)}</b>. If your crew already uses SeaHunter, ask the crew's admin to add this e-mail under Menu, Members.</p>
     <details class="newcrew"><summary>Start a new crew</summary><p class="small">You need a crew code from SeaHunter. You become the crew's admin and add the others afterwards.</p>
     <form class="f" id="ncf"><label for="ncName">Crew name</label><input type="text" id="ncName" required maxlength="60" placeholder="E.g. Tromsø Spearos">
     <label for="ncMe">Your name</label><input type="text" id="ncMe" required maxlength="40">
-    <label for="ncArea">Home area</label><select id="ncArea" required><option value="" disabled selected>Choose your area</option>${opts}</select>
+    <label for="ncArea">Home area</label><select id="ncArea" required><option value="" disabled selected>Choose your area</option>${opts}</select><p class="small" style="margin:4px 0 0">Norway and Denmark have their own areas with rules and seasons. Anywhere else: choose “Somewhere else in the world”.</p>
     <label for="ncCode">Crew code</label><input type="text" id="ncCode" required placeholder="SH-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false">
     <div class="err" id="ncErr"></div><div style="margin-top:14px"><button class="btn primary" id="ncGo">Start the crew</button></div></form></details>
     <button class="btn" id="aOut" style="margin-top:14px">Log out</button><p class="aprv"><button type="button" class="linkbtn" data-priv>Privacy and terms</button></p>`;
@@ -2283,7 +2328,7 @@ function tourSteps(){const admin=S.me&&S.me.role==="admin",crew=(S.crew&&S.crew.
   return [
   {t:`Welcome to SeaHunter`,b:`This is ${crew}'s own map and dive log. Only your crew sees what you put in. This short tour shows where everything is.`},
   {el:["#placeBtn"],t:"Add your dive sites",b:"Tap here, then tap the map where the site is. Fill in access, depth and species. A site marked “Only for you” stays secret, also from the crew."},
-  {el:[".leaflet-control-layers"],t:"Choose the map",b:"Switch between sea chart, satellite, topographic and grey. The satellite view shows sand, kelp and rock."},
+  {el:[".leaflet-control-layers"],t:"Choose the map",get b(){return crewCC()==="no"?"Switch between sea chart, satellite, topographic and grey. The satellite view shows sand, kelp and rock.":"Switch between the depth map and satellite. The satellite view shows sand, kelp and rock."}},
   {el:["#condSel"],t:"When do you wanna dive?",b:"Pick a time, and every dive site shows the wind and the waves for that time."},
   {el:["#drawBtn"],t:"Draw on the map",b:"Mark kelp forests, sandy bottom, hazards or protected areas as areas, lines or markers. The crew sees them too."},
   {el:["#recHdr","#statHdr","#dexHdr","#seaHdr","#mndHdr"],t:"The crew's pages",b:"Records, Stats, Dex, Season calendar and Monthly catch. Your dives fill them: the biggest fish, the species you've found, the best months, and a vote for the catch of the month."},
@@ -2316,6 +2361,22 @@ function tourShow(){const T=S.tour;if(!T)return;const s=T.steps[T.i],root=T.root
   bub.focus({preventScroll:true})}
 function endTour(silent){const T=S.tour;if(T){T.root.remove();removeEventListener("resize",tourShow);removeEventListener("keydown",tourKeys,true);S.tour=null;
   if(!silent){lsSet(tourKey(),1);try{T.prevFocus&&T.prevFocus.focus&&T.prevFocus.focus()}catch(e){}}}}
+/* v131: rows that scroll sideways (latest big catches, the times under a site's weather, photo strips) get a fade and an arrow
+   on the side where there is more, so it is clear there is more to see. The arrows scroll the row too. */
+const HS_SEL=".hlrow,.ctimes,.herostrip,.dexcard .dphotos";
+function hsUpdate(el){const w=el.parentElement;if(!w||!w.classList.contains("hsx"))return;const more=el.scrollWidth>el.clientWidth+4;
+  w.classList.toggle("hs-l",more&&el.scrollLeft>4);w.classList.toggle("hs-r",more&&el.scrollLeft+el.clientWidth<el.scrollWidth-4)}
+function hsWrap(el){if(!el.parentNode||(el.parentElement&&el.parentElement.classList.contains("hsx")))return;const w=document.createElement("div");w.className="hsx";
+  el.parentNode.insertBefore(w,el);w.appendChild(el);
+  w.insertAdjacentHTML("beforeend",`<button type="button" class="hsx-b hsx-l" aria-label="Scroll left" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="hsx-b hsx-r" aria-label="Scroll right" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`);
+  const step=d=>el.scrollBy({left:d*Math.max(120,el.clientWidth*0.75),behavior:"smooth"});
+  w.querySelector(".hsx-l").onclick=e=>{e.stopPropagation();step(-1)};w.querySelector(".hsx-r").onclick=e=>{e.stopPropagation();step(1)};
+  el.addEventListener("scroll",()=>hsUpdate(el),{passive:true});el.addEventListener("load",()=>hsUpdate(el),true)}
+function hsScan(){document.querySelectorAll(HS_SEL).forEach(el=>{hsWrap(el);hsUpdate(el)})}
+{let t=0;const run=()=>{if(!t)t=requestAnimationFrame(()=>{t=0;hsScan()})};new MutationObserver(run).observe(document.body,{childList:true,subtree:true});addEventListener("resize",run);setTimeout(run,800)}
+/* v131: on narrow phones the question under the map is shortened so it fits */
+function condLabel(){const s=$("#condSel");if(!s||!s.options.length)return;s.options[0].textContent=innerWidth<=440?"When to dive?":"When do you wanna dive?"}
+addEventListener("resize",condLabel);setTimeout(condLabel,0);
 /* v122: privacy and terms. Plain words, what is stored, who sees it, where it is. Opened by any [data-priv] button. */
 const PRIV_CONTACT="seahunter.app@gmail.com";
 function openPrivacy(){const d=$("#privDlg");if(!d)return;
@@ -2341,8 +2402,8 @@ function openPrivacy(){const d=$("#privDlg");if(!d)return;
   <p>Accounts, data and photos are stored with Supabase, on servers in Frankfurt, Germany (EU). Backups are copies kept in the same place. The app itself is served from GitHub Pages.</p>
   <h3>Other services the app talks to</h3>
   <p>To show maps, weather and tide, your browser asks these services directly. Like any website they see your IP address and which map area or position is asked about, but not your name, e-mail or logs. The positions of the dive sites are sent to the weather and tide services, without names, to get forecasts for them.</p>
-  <ul><li>Maps and place search: Kartverket, Esri (satellite), Fiskeridirektoratet, NGU, Miljødirektoratet and NASA.</li>
-  <li>Weather, waves and tide: MET Norway, Open-Meteo and Kartverket.</li>
+  <ul><li>Maps and place search: Kartverket, Esri (satellite), Fiskeridirektoratet, NGU, Miljødirektoratet and NASA. For crews outside Norway: EMODnet (depth map), OpenSeaMap (seamarks) and Photon by komoot (place search, which gets what you type and the map's position).</li>
+  <li>Weather, waves and tide: MET Norway, Open-Meteo and Kartverket. Outside Norway, waves and tide come from Open-Meteo's marine model.</li>
   <li>Species and fish data: GBIF and iNaturalist.</li>
   <li>Fonts and code: Google Fonts, jsDelivr and cdnjs.</li></ul>
   <h3>On your phone or computer</h3>
@@ -2387,7 +2448,7 @@ document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest
 function clearLocalCopy(){try{for(const k of Object.keys(localStorage))if(k.startsWith("dkc:"))localStorage.removeItem(k)}catch(e){}}
 /* v114: where the map opens: the crew's saved home view, else the middle of its home area, else all of Norway (Bodø for a map from before crews) */
 function crewView(){const c=S.crew;if(c&&c.home_lat!=null&&c.home_lon!=null)return [[c.home_lat,c.home_lon],c.home_zoom||10];
-  if(c&&c.region&&REGIONS.some(g=>g.id===c.region)){const g=REG(c.region);return [[g.lat,g.lon],9]}
+  if(c&&c.region&&REGIONS.some(g=>g.id===c.region)){const g=REG(c.region);return g.id==="world"?[[48,10],4]:[[g.lat,g.lon],g.cc==="dk"?8:9]}
   return c?[[65.2,13.5],5]:[[67.28,14.40],10]}
 async function onSession(session){
   if(!session){S.user=null;S.me=null;authScreen("login",S.authMsg||"");S.authMsg="";return}
@@ -2398,6 +2459,7 @@ async function onSession(session){
   if(!S.me){authScreen("notmember");return}
   /* v114: the crew this person belongs to (missing table = the map from before crews existed) */
   S.crew=null;try{const c=await sb.from("crews").select("*").maybeSingle();if(!c.error&&c.data)S.crew=c.data}catch(e){}
+  {const w=REGIONS.find(g=>g.id==="world");if(w&&S.crew&&S.crew.home_lat!=null){w.lat=+S.crew.home_lat;w.lon=+S.crew.home_lon}}
   if(!S.me.name){authScreen("name");return}
   $("#auth").hidden=true;renderProfBtn();start();
 }
@@ -2442,17 +2504,25 @@ function overlay(t,p,btn){const o=$("#overlay");if(!t){o.hidden=true;return}o.hi
 // A tile that fails (e.g. Kartverket busy) is retried up to 3 times instead of staying blank
 function retryTiles(layer){layer.on("tileerror",e=>{const t=e.tile,n=(t._rt||0)+1;if(n>3)return;t._rt=n;
   setTimeout(()=>{if(!t.isConnected)return;const u=t.src.replace(/[?&]rt=[\d_]+$/,"");t.src=u+(u.includes("?")?"&":"?")+"rt="+n+"_"+Date.now()},700*n*n)});return layer}
+/* v132: EMODnet's world depth map (best in European waters). The highest zoom with real tiles is found as we go:
+   a tile that fails above the last zoom that worked lowers the native zoom, and the map scales up the level below instead */
+const EMOD_URL="https://tiles.emodnet-bathymetry.eu/2020/baselayer/web_mercator/{z}/{x}/{y}.png",EMOD_ATT='Depth: <a href="https://emodnet.ec.europa.eu/en/bathymetry" target="_blank" rel="noopener">EMODnet Bathymetry</a>';
+function adaptZoom(layer,floor){let okZ=-1;layer.on("tileload",e=>{if(e.coords&&e.coords.z>okZ)okZ=e.coords.z});
+  layer.on("tileerror",e=>{const z=e.coords&&e.coords.z,mz=layer.options.maxNativeZoom;if(z!=null&&z>okZ&&z>floor&&z<=mz){layer.options.maxNativeZoom=z-1;clearTimeout(layer._azT);layer._azT=setTimeout(()=>layer.redraw(),80)}});return layer}
+function emodLayer(){return adaptZoom(retryTiles(L.tileLayer(EMOD_URL,{maxZoom:18,maxNativeZoom:13,attribution:EMOD_ATT})),9)}
 function initLeaflet(){
   if(S.lmap)return;
   const kv=l=>retryTiles(L.tileLayer(`https://cache.kartverket.no/v1/wmts/1.0.0/${l}/default/webmercator/{z}/{y}/{x}.png`,{maxZoom:18,attribution:'&copy; <a href="https://www.kartverket.no/">Kartverket</a>'}));
   const sea=kv("sjokartraster"),topo=kv("topo"),grey=kv("topograatone");
   /* v116: satellite / aerial imagery (Esri World Imagery), to see sand, rock and kelp in shallow water. Free while the app earns nothing; see GUIDE before charging */
   const sat=retryTiles(L.tileLayer("https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,maxNativeZoom:18,attribution:'Powered by <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> | Esri, Maxar, Earthstar Geographics, and the GIS User Community'}));
-  const BASES={"Sjøkart":sea,"Satellite":sat,"Topographic":topo,"Greyscale":grey};
+  /* v132: crews outside Norway get the world depth map instead of Kartverket's Norwegian maps. Norway is unchanged */
+  const CC=crewCC(),emod=CC==="no"?null:emodLayer();
+  const BASES=CC==="no"?{"Sjøkart":sea,"Satellite":sat,"Topographic":topo,"Greyscale":grey}:{"Depth map":emod,"Satellite":sat},BKEY=CC==="no"?"dk-base":"dk-base-w",B0=CC==="no"?sea:emod;
   S.lmap=L.map(lmapEl,{zoomControl:true,renderer:L.svg({padding:.5})}).setView(...crewView());S.lmap.addLayer(S.lmap.options.renderer);
   S.lmap.createPane("heatPane").style.zIndex=390;S.heatLayer=L.layerGroup().addTo(S.lmap);
-  (BASES[lsGet("dk-base")]||sea).addTo(S.lmap);
-  L.control.layers(BASES,null,{position:"topright"}).addTo(S.lmap);S.lmap.on("baselayerchange",e=>lsSet("dk-base",e.name));initLayers();
+  (BASES[lsGet(BKEY)]||B0).addTo(S.lmap);
+  L.control.layers(BASES,null,{position:"topright"}).addTo(S.lmap);S.lmap.on("baselayerchange",e=>lsSet(BKEY,e.name));initLayers();
   L.control.scale({imperial:false}).addTo(S.lmap);
   S.fLayer=L.layerGroup().addTo(S.lmap);S.aLayer=L.layerGroup().addTo(S.lmap);S.apLayer=makeAreaPointLayer().addTo(S.lmap);S.prLayer=makeAreaPointLayer();S.pkLayer=makeAreaPointLayer();S.bdLayer=L.layerGroup();S.lmap.on("zoomend",applyZoomLayers);{const zn=$("#zoomNote");if(zn)lmapEl.appendChild(zn)}S.dLayer=L.layerGroup().addTo(S.lmap);S.lLayer=makeSiteLayer().addTo(S.lmap);S.sdLayer=L.layerGroup().addTo(S.lmap);if(L.Draw)hookDrawEvents();else showErr("the drawing tool did not load");
   S.lmap.on("click",e=>liveClick(e.latlng));
@@ -2857,7 +2927,7 @@ function renderMenu(){
   <select id="mGeoKind" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)">${AREA_ORDER.map(k=>`<optgroup label="${AREA_TYPES[k].name}">${Object.entries(AREA_TYPES[k].vals).filter(([v,x])=>!x[3]).map(([v,x])=>`<option value="${k}:${v}">${x[0]}</option>`).join("")}</optgroup>`).join("")}</select>
   <input type="file" id="mGeoImp" accept=".geojson,.json,application/geo+json,application/json" style="margin-top:8px"><div id="mGeoMsg" class="small"></div></details>
   <div class="menu-sec" id="secFb"><h3>Feedback</h3><form class="f" id="mFb"><label for="mFbTx">What works, what is confusing, what is missing?</label><textarea id="mFbTx" rows="3" maxlength="4000" placeholder="Anything goes. It goes straight to the person who makes SeaHunter, who reads every message."></textarea><div style="margin-top:8px"><button class="btn primary">Send feedback</button></div><div id="mFbMsg" class="small" style="margin-top:6px" role="status"></div></form><div id="mFbList"></div><div id="mErrList"></div></div>
-  ${S.crew?`<div class="menu-sec" id="secCrew"><h3>Crew</h3>${admin?`<form class="f" id="mCrew"><label for="mCrewName">Crew name</label><input type="text" id="mCrewName" maxlength="60" value="${esc(S.crew.name||"")}"><label for="mCrewArea">Home area</label><select id="mCrewArea">${REGIONS.map(g=>`<option value="${g.id}"${g.id===S.crew.region?" selected":""}>${esc(g.name)}</option>`).join("")}</select><p class="small" style="margin:8px 0 0">The map opens ${S.crew.home_lat!=null?"at the crew's saved home view":"over the home area"}. To change it, move the map to where the crew dives, open this menu again and tap the button.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary">Save</button><button type="button" class="btn" id="mCrewHome">Use the current map view as home</button></div><div id="mCrewMsg" class="small" style="margin-top:6px"></div></form>`:`<p class="small" style="margin:0">You are in <b>${esc(S.crew.name||"")}</b>.</p>`}</div>`:""}
+  ${S.crew?`<div class="menu-sec" id="secCrew"><h3>Crew</h3>${admin?`<form class="f" id="mCrew"><label for="mCrewName">Crew name</label><input type="text" id="mCrewName" maxlength="60" value="${esc(S.crew.name||"")}"><label for="mCrewArea">Home area</label><select id="mCrewArea">${regionOpts(S.crew.region)}</select><p class="small" style="margin:8px 0 0">The map opens ${S.crew.home_lat!=null?"at the crew's saved home view":"over the home area"}. To change it, move the map to where the crew dives, open this menu again and tap the button.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary">Save</button><button type="button" class="btn" id="mCrewHome">Use the current map view as home</button></div><div id="mCrewMsg" class="small" style="margin-top:6px"></div></form>`:`<p class="small" style="margin:0">You are in <b>${esc(S.crew.name||"")}</b>.</p>`}</div>`:""}
   <p class="small mfoot">SeaHunter ${esc(String(APP_VERSION).split(" ")[0])}. Logged in as ${esc(S.user.email)}. <button type="button" class="linkbtn" data-priv>Privacy and terms</button> <button type="button" class="linkbtn" id="mTour">Take the tour</button></p><div class="err" id="mErr"></div>
   <div class="formbtns"><button class="btn" id="mOut">Log out</button><button class="btn ghost" id="mClose">Close</button></div>`;
   $("#mClose").onclick=()=>mdlg.close();
@@ -2896,9 +2966,11 @@ $("#mChart").onclick=()=>{mdlg.close();openChartDlg(null)};
       await loadMembers();syncMe();renderMenu();toast(to==="admin"?"Now an admin":"Now a member")});
     $("#menuBody").querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{if(!confirm(`Remove ${b.dataset.rm} from the map?`))return;const {error}=await sb.from("members").delete().eq("email",b.dataset.rm);if(error)$("#mErr").textContent=errMsg(error);else{await loadMembers();renderMenu()}});
     const cf=$("#mCrew");if(cf){
-      cf.onsubmit=async e=>{e.preventDefault();const row={name:$("#mCrewName").value.trim()||S.crew.name,region:$("#mCrewArea").value};
+      cf.onsubmit=async e=>{e.preventDefault();const cc0=crewCC(),row={name:$("#mCrewName").value.trim()||S.crew.name,region:$("#mCrewArea").value};
         const {error}=await sb.from("crews").update(row).eq("id",S.crew.id);if(error){$("#mCrewMsg").textContent=errMsg(error);return}
-        Object.assign(S.crew,row);$("#mCrewMsg").textContent="Saved."};
+        Object.assign(S.crew,row);$("#mCrewMsg").textContent="Saved.";
+        /* v132: a new country means other maps and layers: reload so the map is built for it */
+        if(crewCC()!==cc0){$("#mCrewMsg").textContent="Saved. Reloading with the maps for the new area…";setTimeout(()=>location.reload(),1200)}};
       $("#mCrewHome").onclick=async()=>{const c=S.lmap.getCenter(),row={home_lat:+c.lat.toFixed(5),home_lon:+c.lng.toFixed(5),home_zoom:S.lmap.getZoom()};
         const {error}=await sb.from("crews").update(row).eq("id",S.crew.id);if(error){$("#mCrewMsg").textContent=errMsg(error);return}
         Object.assign(S.crew,row);$("#mCrewMsg").textContent="Saved. The map will open here."}}
@@ -3377,6 +3449,7 @@ function windStatus(s,w){
 }
 
 async function getTide(lat,lon){
+  if(ccAt(lat,lon)!=="no")return getTideOM(lat,lon);
   const k=lat.toFixed(3)+","+lon.toFixed(3);let c=TD[k]||lsGet("td:"+k);
   if(c&&c.exp>Date.now()&&c.until>Date.now()+62*3600e3)return TD[k]=c;
   if(TDP[k])return TDP[k];
@@ -3399,6 +3472,31 @@ async function getTide(lat,lon){
   })().finally(()=>{delete TDP[k]});
   return TDP[k];
 }
+/* v132: outside Norway the tide comes from Open-Meteo's global marine model (sea level above mean sea level, hourly).
+   Same shape as Kartverket's data: points and highs/lows in cm. Highs and lows are refined between the hours */
+async function getTideOM(lat,lon){
+  const k="om:"+lat.toFixed(2)+","+lon.toFixed(2);let c=TD[k]||lsGet("td:"+k);
+  if(c&&c.exp>Date.now()&&c.until>Date.now()+62*3600e3)return TD[k]=c;
+  if(TDP[k])return TDP[k];
+  TDP[k]=(async()=>{
+    const offs=[[0,0],[.04,0],[-.04,0],[0,.07],[0,-.07],[.08,.1],[-.08,-.1]];let h=null;
+    for(const [dy,dx] of offs){let r;try{r=await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${(lat+dy).toFixed(3)}&longitude=${(lon+dx).toFixed(3)}&hourly=sea_level_height_msl&past_days=1&forecast_days=4&timeformat=unixtime`)}catch(e){throw new Error("The tide model could not be reached")}
+      if(!r.ok)continue;const j=await r.json().catch(()=>null),hh=j&&j.hourly;
+      if(hh&&Array.isArray(hh.time)&&Array.isArray(hh.sea_level_height_msl)&&hh.sea_level_height_msl.filter(v=>v!=null).length>24){h=hh;break}}
+    if(!h)throw new Error("No tide data for this position");
+    const pts=h.time.map((t,i)=>[t*1000,h.sea_level_height_msl[i]]).filter(p=>isFinite(p[0])&&p[1]!=null).map(p=>[p[0],Math.round(p[1]*1000)/10]);
+    const vs=pts.map(p=>p[1]),rng=Math.max(...vs)-Math.min(...vs);
+    if(rng<10)throw new Error("Almost no tide here: the water level changes less than 10 cm. Wind and air pressure matter more");
+    let ext=[];for(let i=1;i<pts.length-1;i++){const a=pts[i-1][1],b=pts[i][1],n=pts[i+1][1];if(!((b>a&&b>=n)||(b<a&&b<=n)))continue;
+      const den=a-2*b+n,off=den?Math.max(-.5,Math.min(.5,.5*(a-n)/den)):0;ext.push([pts[i][0]+off*3600e3,Math.round((b-.25*(a-n)*off)*10)/10,b>a?"high":"low"])}
+    /* drop wiggles smaller than 3 cm */
+    for(let guard=0;guard<50;guard++){const i=ext.findIndex((e,j)=>j>0&&Math.abs(e[1]-ext[j-1][1])<3);if(i<0)break;ext.splice(i-1,2)}
+    ext=ext.filter((e,i)=>!i||e[2]!==ext[i-1][2]);
+    const c={exp:Date.now()+6*3600e3,until:pts[pts.length-1][0],pts,ext,station:"",src:"om"};
+    TD[k]=c;lsSet("td:"+k,c);return c;
+  })().finally(()=>{delete TDP[k]});
+  return TDP[k];
+}
 function tideWindows(s,td){
   const mode=s.tideMode||"none";if(mode==="none"||!td)return[];
   const off=(s.tideOffset||0)*60e3,half=(s.tideWidth||60)*30e3;
@@ -3408,7 +3506,7 @@ function tideWindows(s,td){
 /* ---------- slack water (strømstille): minutes after high/low water in the area's reference harbour ---------- */
 const SLACK_ICON='<svg class="ic-slack" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h6M5 5l3 3-3 3"/><path d="M22 16h-6M19 13l-3 3 3 3"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>';
 function hasSlack(s){return !!s&&(s.slackHw!=null||s.slackLw!=null)&&s.lat!=null&&s.lon!=null}
-function slackRef(s){return regionOf(s.lat,s.lon)||REG("nordland")}
+function slackRef(s){const g=regionOf(s.lat,s.lon)||REG("nordland");return g.id==="world"?{id:"world",short:"this spot",lat:+s.lat,lon:+s.lon}:g}
 S.slackEv={};S.slackErr={};
 async function slackFor(s){if(!hasSlack(s))return null;const g=slackRef(s);
   const td=await getTide(g.lat,g.lon),len=Math.max(5,s.slackLen||30)*60e3,ev=[];
@@ -3512,8 +3610,8 @@ function hudDetail(k){const pt=S.hud.at,now=Date.now();if(!pt)return"";
   if(k==="wx"&&S.hud.wx){const rows=S.hud.wx.series.filter(e=>e[0]>=now-1800e3).filter((e,i)=>i%3===0).slice(0,6);
     return `<b>Weather at ${esc(pt.label)}</b>${rows.map(e=>`<div class="hd-row"><span>${hm(e[0])}</span>${wxIcon(e[5])}<span>${e[4]!=null?fnum(e[4],0)+"°":""}</span><span>${fnum(e[2],0)} m/s ${DIRS[Math.round(e[1]/45)%8]}</span></div>`).join("")}<p class="hd-src">MET Norway</p>`}
   if(k==="sea"&&S.hud.oc&&S.hud.oc.series){const rows=S.hud.oc.series.filter(e=>e[0]>=now-1800e3).filter((e,i)=>i%3===0).slice(0,6);
-    return `<b>Sea at ${esc(pt.label)}</b>${rows.map(e=>`<div class="hd-row"><span>${hm(e[0])}</span><span>${e[1]!=null?fnum(e[1],1)+" m":"–"}${e[2]!=null?" "+DIRS[Math.round(e[2]/45)%8]:""}</span><span>${e[3]!=null?fnum(e[3],1)+" °C":""}</span></div>`).join("")}<p class="hd-src">Waves and sea temperature · MET Norway</p>`}
-  if(k==="td"&&S.hud.td){const nx=S.hud.td.ext.filter(e=>e[0]>now-3600e3).slice(0,4);return `<b>Tide at ${esc(pt.label)}</b>${nx.map(e=>`<div class="hd-row"><span>${e[2]==="high"?"High":"Low"}</span><span>${esc(dayLbl(e[0])==="today"?"":dayLbl(e[0])+" ")}${hm(e[0])}</span><span>${Math.round(e[1])} cm</span></div>`).join("")}<p class="hd-src">Kartverket${S.hud.td.station?" · "+esc(S.hud.td.station):""}</p>`}
+    return `<b>Sea at ${esc(pt.label)}</b>${rows.map(e=>`<div class="hd-row"><span>${hm(e[0])}</span><span>${e[1]!=null?fnum(e[1],1)+" m":"–"}${e[2]!=null?" "+DIRS[Math.round(e[2]/45)%8]:""}</span><span>${e[3]!=null?fnum(e[3],1)+" °C":""}</span></div>`).join("")}<p class="hd-src">Waves and sea temperature · ${S.hud.oc.src==="om"?"Open-Meteo":"MET Norway"}</p>`}
+  if(k==="td"&&S.hud.td){const nx=S.hud.td.ext.filter(e=>e[0]>now-3600e3).slice(0,4);return `<b>Tide at ${esc(pt.label)}</b>${nx.map(e=>`<div class="hd-row"><span>${e[2]==="high"?"High":"Low"}</span><span>${esc(dayLbl(e[0])==="today"?"":dayLbl(e[0])+" ")}${hm(e[0])}</span><span>${Math.round(e[1])} cm</span></div>`).join("")}<p class="hd-src">${S.hud.td.src==="om"?"Model (Open-Meteo), cm above or below mean sea level. Not for navigation.":"Kartverket"+(S.hud.td.station?" · "+esc(S.hud.td.station):"")}</p>`}
   if(k==="moon"){const m=moonInfo(now),d=x=>dayLbl(x)==="today"?"today":dayLbl(x);return `<b>${m.name} · ${Math.round(m.illum*100)} %</b><p>${m.tide==="spring"?"Spring tide now: strong current and a big difference between high and low tide.":m.tide==="nipp"?"Neap tide now: weak current and a small difference between high and low tide.":m.nextSpring<m.nextNeap?`Towards spring tide (${esc(d(m.nextSpring))}).`:`Towards neap tide (${esc(d(m.nextNeap))}).`}</p>`}
   if(k==="sun"){const st=sunDay(now,pt.lat,pt.lon).sun;return `<b>Sun at ${esc(pt.label)}</b><p>${st.never==="down"?"Midnight sun today.":st.never==="up"?"Polar night: the sun doesn't rise today.":`Up ${hm(st.rise)}, down ${hm(st.set)} · ${durShort(st.set-st.rise)} daylight.`}</p>`}
   if(k==="slack"){const ss=hudSlackSite(),v=ss&&S.slackEv[ss.id];
@@ -3592,6 +3690,11 @@ const LYR=[
   desc:"A lot of plankton gives murky water. Each cell is about 1 × 1 km, so the layer shows broad patterns out in the fjords, not single bays. Near the shore the values can be too high because of the bottom and river water. Clouds leave holes, so go back a few days to find a clear image. No data in the polar night north of the Arctic Circle."},
  {id:"fog",g:"Satellite and other",name:"Exploration",src:"The crew's logs",
   desc:"The map goes dark, and lights up around places the crew has logged dives. The more dives, the bigger the clear area. Also on the telescope button on the map."}];
+/* v132: the Norwegian layers are only offered to Norwegian crews; crews elsewhere get seamarks from OpenSeaMap instead */
+LYR.splice(LYR.findIndex(d=>d.id==="chl"),0,{id:"seamark",w:true,g:"Charts",name:"Seamarks (OpenSeaMap)",src:"OpenSeaMap",minZ:9,
+  desc:"Buoys, beacons, lights, harbours and other seamarks drawn on top of the map. Made by volunteers from OpenStreetMap data, so it can be incomplete. Not for navigation."});
+const LYR_NO=new Set(["tare","strom","skjell","alegras","grunt","sed","slope","nat","kamskjell","gyte","oppvekst","vern","forbud"]);
+function lyrList(){const no=crewCC()==="no";return LYR.filter(d=>no?!d.w:!LYR_NO.has(d.id))}
 const LY={};for(const d of LYR)LY[d.id]=d;
 function lyrMake(d){if(d.layer)return d.layer;
   if(d.ags){const ls=d.ags.map(([b,ids,defs])=>agsLayer(b,ids,b===MDIR?ATT_M:d.id==="grunt"?'Kartverket, '+ATT_F:ATT_F,null,defs));d.layer=ls.length===1?ls[0]:grp(...ls)}
@@ -3600,6 +3703,7 @@ function lyrMake(d){if(d.layer)return d.layer;
   else if(d.id==="chl"){if(!S.chlDate){const x=new Date();x.setDate(x.getDate()-1);S.chlDate=isoDay(x)}
     d.layer=grp(...CHL_LAYERS.map(id=>L.tileLayer(chlUrl(id,S.chlDate),{maxNativeZoom:7,maxZoom:19,opacity:.6,attribution:'Chlorophyll: <a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noopener">NASA GIBS</a>'})))}
   else if(d.id==="fog")d.layer=makeFog();
+  else if(d.id==="seamark")d.layer=L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",{minZoom:9,maxZoom:18,zIndex:5,attribution:'Seamarks: <a href="https://www.openseamap.org" target="_blank" rel="noopener">OpenSeaMap</a> (CC BY-SA)'});
   return d.layer}
 const lyrOn=id=>!!(S.lmap&&LY[id]&&LY[id].layer&&S.lmap.hasLayer(LY[id].layer));
 function lyrSet(id,on){const d=LY[id];if(!d||!S.lmap)return;const l=lyrMake(d);if(on&&!S.lmap.hasLayer(l))l.addTo(S.lmap);if(!on&&S.lmap.hasLayer(l))S.lmap.removeLayer(l);
@@ -3688,17 +3792,17 @@ function renderLyr(){const btn=$("#lyrBtn"),n=LYR.filter(d=>lyrOn(d.id)).length;
   let el=$("#lyrPanel");if(!S.lyrOpen){if(el)el.remove();return}
   if(!el){el=document.createElement("div");el.id="lyrPanel";el.className="lyrpanel";$(".mapcol").appendChild(el);L.DomEvent.disableClickPropagation(el);L.DomEvent.disableScrollPropagation(el)}
   const st=el.scrollTop;let h=`<div class="ly-head"><b>Map layers</b><button type="button" class="ly-x" aria-label="Close">✕</button></div>`,g0=null;
-  for(const d of LYR){if(d.g!==g0){h+=`<div class="ly-g">${esc(d.g)}</div>`;g0=d.g}const on=lyrOn(d.id);
+  for(const d of lyrList()){if(d.g!==g0){h+=`<div class="ly-g">${esc(d.g)}</div>`;g0=d.g}const on=lyrOn(d.id);
     h+=`<div class="ly-row${on?" on":""}"><button type="button" class="ly-sw" role="switch" aria-checked="${on}" data-ly="${d.id}" aria-label="${esc(d.name)}"><i></i></button>
       <div class="ly-tx"><button type="button" class="ly-name" data-ly="${d.id}">${esc(d.name)}</button><small>${esc(d.src)}</small>${on?`<p>${esc(d.desc)}</p>${lyrStatus(d)}${lyrLegend(d)}`:""}</div></div>`}
-  h+=`<p class="ly-foot">${LYR.some(d=>(d.ags||d.feat)&&lyrOn(d.id))?"Tap the map to see what is registered there. ":""}Data from the Directorate of Fisheries (Yggdrasil), the Environment Agency, NGU, Kartverket and NASA. Your choices are remembered on this device.</p>`;
+  h+=`<p class="ly-foot">${LYR.some(d=>(d.ags||d.feat)&&lyrOn(d.id))?"Tap the map to see what is registered there. ":""}${crewCC()==="no"?"Data from the Directorate of Fisheries (Yggdrasil), the Environment Agency, NGU, Kartverket and NASA.":"Seamarks from OpenSeaMap, plankton from NASA. The Norwegian layers (kelp, bottom type, spawning grounds …) only cover Norway."} Your choices are remembered on this device.</p>`;
   el.innerHTML=h;el.scrollTop=st;
   el.querySelectorAll("[data-ly]").forEach(b=>b.onclick=()=>lyrSet(b.dataset.ly,!lyrOn(b.dataset.ly)));
   el.querySelectorAll("[data-chl]").forEach(b=>b.onclick=()=>chlStep(+b.dataset.chl));
   el.querySelectorAll("[data-near]").forEach(b=>b.onclick=()=>featNear(b.dataset.near));
   el.querySelector(".ly-x").onclick=()=>{S.lyrOpen=false;renderLyr()}}
 function initLayers(){
-  const Ctl=L.Control.extend({options:{position:"topright"},onAdd(){const b=L.DomUtil.create("button","lyrbtn");b.id="lyrBtn";b.type="button";b.title="Map layers: kelp, bottom type, spawning grounds, protected areas and more";b.setAttribute("aria-label","Map layers");
+  const Ctl=L.Control.extend({options:{position:"topright"},onAdd(){const b=L.DomUtil.create("button","lyrbtn");b.id="lyrBtn";b.type="button";b.title=crewCC()==="no"?"Map layers: kelp, bottom type, spawning grounds, protected areas and more":"Map layers: seamarks, plankton and exploration";b.setAttribute("aria-label","Map layers");
       b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8.5 12 14l10-5.5z"/><path d="m2 13 10 5.5L22 13"/><path d="m2 17.5 10 5.5 10-5.5" opacity=".55"/></svg><b hidden></b>';
       L.DomEvent.disableClickPropagation(b);b.onclick=()=>{S.lyrOpen=!S.lyrOpen;renderLyr()};return b}});
   new Ctl().addTo(S.lmap);
@@ -3712,7 +3816,7 @@ function initLayers(){
       L.DomEvent.disableClickPropagation(w);L.DomEvent.disableScrollPropagation(w);w.querySelector("#spMapBtn").onclick=()=>toggleSpPop();return w}});
   new SpCtl().addTo(S.lmap);
   let saved=lsGet("dk-lyr");if(!saved){const old=lsGet("dk-ovl")||[];saved=old.filter(k=>LY[k])}
-  for(const id of saved)if(LY[id])lyrMake(LY[id]).addTo(S.lmap);
+  {const ok=new Set(lyrList().map(d=>d.id));for(const id of saved)if(LY[id]&&ok.has(id))lyrMake(LY[id]).addTo(S.lmap)}
   S.lmap.on("zoomend",()=>{for(const d of LYR)if(d.feat)featZoom(d)});S.lmap.on("moveend",()=>{if(S.lyrOpen)renderLyr()});renderLyr();syncExpBtn()}
 /* tap the map: what is registered here in the active ArcGIS layers */
 const IDF_SKIP=/^(systemnr|status|kommune|objectid|fid|shape|shape[._ ]?(area|length|leng)|globalid|st_area|st_length|se_anno.*|id|lokalid|navnerom|versjonid|oppdateringsdato|datafangstdato|kartid|.*_id)$/i;
@@ -3861,8 +3965,8 @@ async function renderCond(s){
       winTxt=`<p class="cwin"><strong>${inW?(fut?`In the dive window (${hm(nw[0])}–${hm(nw[1])})`:`Dive window now, until ${hm(nw[1])}`):`${fut?"First dive window after that":"Next dive window"}: ${dayLbl(nw[0])} ${hm(nw[0])}–${hm(nw[1])}`}</strong>${ws?` <span style="color:${LV[ws.lvl][1]};font-weight:600">· ${LV[ws.lvl][0].toLowerCase()}</span>`:""}${(lt=>lt==="light"?"":` <span class="small">· ${lt}</span>`)(lightAt(mid,s.lat,s.lon))}</p>`}
     else if((s.tideMode||"none")==="none")winTxt=`<p class="small" style="margin:4px 0 0">Set a dive window under Edit to get “next good time”.</p>`;
     h+=tideCurve(td,wins,now,T,Math.max(36*3600e3,T-now+8*3600e3))+winTxt;
-  }else h+=`<p class="small" style="margin:6px 0 0">Tide: ${esc(tr.reason?.message||"could not be fetched")}. <a href="https://kartverket.no/til-sjos/se-havniva" target="_blank" rel="noopener">See sea level at Kartverket</a></p>`;
-  h+=`<p class="small" style="margin:8px 0 0">Weather and ocean forecast from MET Norway, tide from Kartverket (CC BY 4.0), rainfall for the visibility forecast from Open-Meteo. A forecast, not a guarantee: check the conditions yourself.</p>`;
+  }else h+=`<p class="small" style="margin:6px 0 0">Tide: ${esc(tr.reason?.message||"could not be fetched")}.${ccAt(s.lat,s.lon)==="no"?' <a href="https://kartverket.no/til-sjos/se-havniva" target="_blank" rel="noopener">See sea level at Kartverket</a>':""}</p>`;
+  h+=`<p class="small" style="margin:8px 0 0">${ccAt(s.lat,s.lon)==="no"?"Weather and ocean forecast from MET Norway, tide from Kartverket (CC BY 4.0), rainfall for the visibility forecast from Open-Meteo.":"Weather from MET Norway. Waves and sea temperature from MET Norway or Open-Meteo, tide from Open-Meteo's model (not for navigation), rainfall from Open-Meteo."} A forecast, not a guarantee: check the conditions yourself.</p>`;
   el.innerHTML=`<div class="cond">${chips}${h}</div>`;wire();fillVis(s,T);
 }
 function tMark(x,T,now,t0,t1,H){return T-now>20*60e3&&T>=t0&&T<=t1?`<line x1="${x(T).toFixed(1)}" x2="${x(T).toFixed(1)}" y1="-2" y2="${H+2}" stroke="var(--magenta)" stroke-width="2"/>`:""}
@@ -3893,7 +3997,7 @@ async function tideSafe(fn,row){
 
 /* ---------- catch / species log + visibility reports ---------- */
 S.catches=[];S.reports=[];S.sp="";S.catchErr=null;S.visErr=null;
-const SPECIES=["Torsk", "Sei", "Lyr", "Hyse", "Hvitting", "Sypike", "Lysing", "Lange", "Brosme", "Steinbit", "Flekksteinbit", "Breiflabb", "Kveite", "Rødspette", "Skrubbe", "Sandflyndre", "Lomre", "Piggvar", "Uer", "Lusuer", "Berggylt", "Grønngylt", "Bergnebb", "Rødnebb/blåstål", "Makrell", "Sild", "Ulke", "Rognkjeks", "Ålekvabbe", "Tangsprell", "Pigghå", "Laks", "Sjøørret", "Sanktpetersfisk", "Klumpfisk", "Brugde", "Håbrann", "Scallops", "Harpeskjell", "Blåskjell", "O-skjell", "Hestskjell", "Kuskjell", "Hjerteskjell", "Sandskjell", "Kongsnegl", "Strandsnegl", "Kongekrabbe", "Taskekrabbe", "Strandkrabbe", "Pyntekrabbe", "Hummer", "Sjøkreps", "Kråkebolle", "Rød kråkebolle", "Sjøpølse", "Sjøstjerne", "Akkar", "Sukkertare", "Fingertare", "Stortare", "Butare", "Søl", "Krusflik", "Havsalat", "Blæretang", "Grisetang", "Sel", "Havert", "Oter", "Nise", "Spekkhogger", "Vågehval", "Knølhval", "Kvitnos"];
+const SPECIES=["Hornfisk", "Multe", "Havabbor", "Slettvar", "Tunge", "Knurr", "Fjesing", "Ål", "Torsk", "Sei", "Lyr", "Hyse", "Hvitting", "Sypike", "Lysing", "Lange", "Brosme", "Steinbit", "Flekksteinbit", "Breiflabb", "Kveite", "Rødspette", "Skrubbe", "Sandflyndre", "Lomre", "Piggvar", "Uer", "Lusuer", "Berggylt", "Grønngylt", "Bergnebb", "Rødnebb/blåstål", "Makrell", "Sild", "Ulke", "Rognkjeks", "Ålekvabbe", "Tangsprell", "Pigghå", "Laks", "Sjøørret", "Sanktpetersfisk", "Klumpfisk", "Brugde", "Håbrann", "Scallops", "Harpeskjell", "Blåskjell", "O-skjell", "Hestskjell", "Kuskjell", "Hjerteskjell", "Sandskjell", "Kongsnegl", "Strandsnegl", "Kongekrabbe", "Taskekrabbe", "Strandkrabbe", "Pyntekrabbe", "Hummer", "Sjøkreps", "Kråkebolle", "Rød kråkebolle", "Sjøpølse", "Sjøstjerne", "Akkar", "Sukkertare", "Fingertare", "Stortare", "Butare", "Søl", "Krusflik", "Havsalat", "Blæretang", "Grisetang", "Sel", "Havert", "Oter", "Nise", "Spekkhogger", "Vågehval", "Knølhval", "Kvitnos"];
 function tableErr(e,file){const m=errMsg(e);return (e&&(e.code==="42P01"||e.code==="PGRST205"))||/(does not exist|could not find the table)/i.test(m)?`The table does not exist yet. Run ${file} in Supabase.`:m}
 function normSp(x){x=String(x||"").trim().replace(/\s+/g," ");return x?spKey(x[0].toLocaleUpperCase("nb")+x.slice(1)):""}
 function ago(t){const ms=typeof t==="number"?t:Date.parse(t),d=(Date.now()-ms)/60e3;if(d<2)return"just now";if(d<60)return`${Math.round(d)} min ago`;
@@ -4057,6 +4161,7 @@ function measureTxt(c){return [c.weight_kg!=null?`${fnum(c.weight_kg,2)} kg`:"",
 /* ---------- conditions snapshot when logging ---------- */
 const TDA={};
 async function tideAround(lat,lon,ts){
+  if(ccAt(lat,lon)!=="no"){if(Math.abs(ts-Date.now())>20*3600e3)return null;try{return await getTideOM(lat,lon)}catch(e){return null}}
   const k=gk(lat,lon);const c=TD[lat.toFixed(3)+","+lon.toFixed(3)];
   if(c&&c.ext.some(e=>e[0]<ts-5*3600e3)&&c.ext.some(e=>e[0]>ts+5*3600e3))return c;
   const kk=k+":"+Math.floor(ts/(6*3600e3));if(TDA[kk])return TDA[kk];
@@ -4338,13 +4443,24 @@ async function getOcean(lat,lon){
       const jj=await r.json().catch(()=>null);if(jj&&jj.properties&&Array.isArray(jj.properties.timeseries)&&jj.properties.timeseries.length){j=jj;used=[lat+dy,lon+dx];break}
     }
     const exp=Date.now()+(j?90*60e3:6*3600e3);
-    if(!j){const c={exp,series:null};OC[k]=c;lsSet("oc:"+k,c);return c}
+    if(!j){if(ccAt(lat,lon)!=="no"){const om=await oceanOM(lat,lon).catch(()=>null);if(om){const c={exp:Date.now()+90*60e3,series:om.series,at:om.at,src:"om"};OC[k]=c;lsSet("oc:"+k,c);return c}}
+      const c={exp,series:null};OC[k]=c;lsSet("oc:"+k,c);return c}
     const series=j.properties.timeseries.slice(0,72).map(t=>{const d=t.data.instant.details||{};
       return[Date.parse(t.time),d.sea_surface_wave_height??null,d.sea_surface_wave_from_direction??null,d.sea_water_temperature??null,d.sea_water_speed??null,d.sea_water_to_direction??null]});
     const c={exp,series,at:used};OC[k]=c;lsSet("oc:"+k,c);return c;
   })().finally(()=>{delete OCP[k]});
   return OCP[k];
 }
+/* v132: outside MET's ocean model (and only outside Norway): waves, sea temperature and current from Open-Meteo's global marine model.
+   Same columns as MET's: time, wave height (m), wave from-direction, sea temperature, current (m/s) and its to-direction */
+async function oceanOM(lat,lon){const offs=[[0,0],[.04,0],[-.04,0],[0,.07],[0,-.07]];
+  for(const [dy,dx] of offs){const la=lat+dy,lo=lon+dx;let r;try{r=await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${la.toFixed(3)}&longitude=${lo.toFixed(3)}&hourly=wave_height,wave_direction,sea_surface_temperature,ocean_current_velocity,ocean_current_direction&forecast_days=4&timeformat=unixtime`)}catch(e){return null}
+    if(!r.ok)continue;const j=await r.json().catch(()=>null),h=j&&j.hourly;if(!h||!Array.isArray(h.time))continue;
+    const col=n=>Array.isArray(h[n])?h[n]:[],wh=col("wave_height"),wd=col("wave_direction"),st=col("sea_surface_temperature"),cv=col("ocean_current_velocity"),cd=col("ocean_current_direction");
+    if(wh.filter(v=>v!=null).length<12)continue;const t0=Date.now()-3600e3;
+    const series=h.time.map((t,i)=>[t*1000,wh[i]??null,wd[i]??null,st[i]??null,cv[i]!=null?Math.round(cv[i]/3.6*100)/100:null,cd[i]??null]).filter(e=>e[0]>=t0).slice(0,72);
+    if(series.length)return {series,at:[la,lo]}}
+  return null}
 function oceanAt(oc,t){if(!oc||!oc.series)return null;let best=null,bd=Infinity;for(const e of oc.series){const d=Math.abs(e[0]-t);if(d<bd){bd=d;best=e}}return bd<=3.5*3600e3?best:null}
 function waveStatus(s,o){
   if(!o||o[1]==null)return null;const wh=o[1],dir=o[2];
@@ -4535,7 +4651,7 @@ function renderBestDive(){const el=$("#bestDive");if(!el)return;const B=S.bd,cm=
     if(B.res.some(r=>r.closed))notes.push(`${spn(B.sp)} is protected for part of the period`);
     if(err.length)notes.push(`forecast missing for ${err.length} ${err.length===1?"site":"sites"}`);
     if(B.m&&!B.m.ok)notes.push(`the visibility forecast comes when you have ${VIS_MIN} visibility measurements (have ${B.m.n})`);
-    body+=`<p class="bd-foot">${notes.length?esc(notes.join(" · "))+". ":""}Wind and waves from MET, tide from Kartverket, daylight, visibility forecast and season. A suggestion, not a guarantee.</p>`}
+    body+=`<p class="bd-foot">${notes.length?esc(notes.join(" · "))+". ":""}${crewCC()==="no"?"Wind and waves from MET, tide from Kartverket":"Wind from MET, waves from MET or Open-Meteo, tide from Open-Meteo's model"}, daylight, visibility forecast and season. A suggestion, not a guarantee.</p>`}
   el.innerHTML=`<section class="bd"><div class="bd-h"><div><h3>Where do we dive?</h3><p>Best time at each site</p></div><button type="button" class="bd-re" id="bdRe" title="Recalculate" aria-label="Recalculate"${B.busy?" disabled":""}>↻</button></div>
     <div class="bd-f"><span class="chips">${chips}</span><select id="bdSp" aria-label="Species you want to hunt"><option value="">All species</option>${sps.map(x=>`<option value="${esc(x)}"${x===B.sp?" selected":""}>${esc(spn(x))}</option>`).join("")}</select></div>${body}</section>`;
   el.querySelectorAll("[data-bw]").forEach(b=>b.onclick=()=>{if(B.when===b.dataset.bw)return;B.when=b.dataset.bw;lsSet("dk-bdw",B.when);B.all=false;renderBestDive();bdCompute()});
@@ -5386,6 +5502,11 @@ function mapSearchInit(){
   document.addEventListener("click",e=>{if(!e.target.closest("#gWrap"))close()});
   ["mousedown","dblclick","wheel","touchstart","pointerdown"].forEach(ev=>$("#gWrap").addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
 }
+/* v132: outside Norway place names come from Photon (komoot), built on OpenStreetMap data. It is only asked after 3 letters, near the map's centre */
+async function photonSearch(q,c){const r=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=12&lat=${c.lat.toFixed(3)}&lon=${c.lng.toFixed(3)}`);if(!r.ok)throw 0;const j=await r.json();
+  const seen=new Set();return (j.features||[]).filter(f=>f.geometry&&Array.isArray(f.geometry.coordinates)).map(f=>{const p=f.properties||{},lon=+f.geometry.coordinates[0],lat=+f.geometry.coordinates[1];
+    return{k:"place",name:p.name||[p.street,p.housenumber].filter(Boolean).join(" "),sub:[p.osm_value&&p.osm_value!=="yes"?String(p.osm_value).replace(/_/g," "):"",p.city||p.county||p.state,p.country].filter(Boolean).join(", "),lat,lon}})
+    .filter(p=>p.name&&isFinite(p.lat)&&isFinite(p.lon)).filter(p=>{const key=p.name+"|"+p.sub;if(seen.has(key))return false;seen.add(key);return true}).slice(0,7)}
 async function runSearch(q){
   const box=$("#gResults"),seq=++geoSeq,ql=q.toLowerCase();
   const own=S.sites.filter(s=>(s.name||"").toLowerCase().includes(ql)).slice(0,5).map(s=>({k:"site",id:s.id,name:s.name,sub:"Dive site"}));
@@ -5396,6 +5517,7 @@ async function runSearch(q){
   draw([],own.length||ar.length?"":"Searching…");
   if(!isLive()||q.length<3)return draw([]);
   try{const c=S.lmap.getCenter();
+    if(crewCC()!=="no"){const pl=await photonSearch(q,c);draw(pl,"No results");if(seq===geoSeq&&pl.length)box.insertAdjacentHTML("beforeend",'<p class="small gattr">Place names © OpenStreetMap contributors · search by Photon (komoot)</p>');return}
     const r=await fetch(`https://ws.geonorge.no/stedsnavn/v1/navn?sok=${encodeURIComponent(q)}&fuzzy=true&utkoordsys=4258&treffPerSide=25`);
     if(!r.ok)throw 0;const j=await r.json();
     const seen=new Set(),pl=(j.navn||[]).filter(n=>n.representasjonspunkt).map(n=>{const lat=n.representasjonspunkt.nord,lon=n.representasjonspunkt["øst"];
@@ -5507,7 +5629,7 @@ function renderSiteHero(){
 
 
 /* ---------- reference photos of species (Wikipedia / Wikimedia Commons) ---------- */
-const SCI={"Torsk":"Gadus morhua","Sei":"Pollachius virens","Lyr":"Pollachius pollachius","Hyse":"Melanogrammus aeglefinus","Hvitting":"Merlangius merlangus","Kolmule":"Micromesistius poutassou",
+const SCI={"Hornfisk":"Belone belone","Multe":"Chelon labrosus","Havabbor":"Dicentrarchus labrax","Slettvar":"Scophthalmus rhombus","Tunge":"Solea solea","Knurr":"Eutrigla gurnardus","Fjesing":"Trachinus draco","Ål":"Anguilla anguilla","Torsk":"Gadus morhua","Sei":"Pollachius virens","Lyr":"Pollachius pollachius","Hyse":"Melanogrammus aeglefinus","Hvitting":"Merlangius merlangus","Kolmule":"Micromesistius poutassou",
  "Lange":"Molva molva","Brosme":"Brosme brosme","Steinbit":"Anarhichas lupus","Breiflabb":"Lophius piscatorius","Kveite":"Hippoglossus hippoglossus","Rødspette":"Pleuronectes platessa",
  "Skrubbe":"Platichthys flesus","Sandflyndre":"Limanda limanda","Piggvar":"Scophthalmus maximus","Lomre":"Microstomus kitt","Uer":"Sebastes norvegicus","Berggylt":"Labrus bergylta",
  "Grønngylt":"Symphodus melops","Bergnebb":"Ctenolabrus rupestris","Rødnebb/blåstål":"Labrus mixtus","Makrell":"Scomber scombrus","Ulke":"Myoxocephalus scorpius","Rognkjeks":"Cyclopterus lumpus",
@@ -5580,6 +5702,17 @@ const RULES={
  "Sjøkreps":{min:13,text:["Minimum size 13 cm."]}
 };
 const RULE_SRC=[["Directorate of Fisheries: minimum sizes","https://www.fiskeridir.no/Fritidsfiske/Minstemaal"],["Directorate of Fisheries: recreational fishing","https://www.fiskeridir.no/Fritidsfiske"]];
+/* v132: Danish rules. Checked 1 Dec 2026 against Fiskeristyrelsen's tables (BEK 791/2018 minimum sizes, BEK 1473/2016 closed seasons),
+   Fiskeristyrelsen's sheet on spearfishing (UV-jagt), the 2026 rules for cod and salmon in the Baltic, the bans on lumpsucker and eel,
+   the 2026 sea bass rules and the RecFishing reporting duty from 10 Jan 2026. Always shown with links to Fiskeristyrelsen. */
+const DK_RULES_CHECKED="1 December 2026";
+const DK_SRC=[["Fiskeristyrelsen: rules for recreational fishing","https://fiskeristyrelsen.dk/lyst-og-fritidsfiskeri/regler-for-lyst-og-fritidsfiskeri/"],["Fiskeristyrelsen: protection belts and local rules","https://fiskeristyrelsen.dk/lyst-og-fritidsfiskeri/fredningsbaelter-og-saerlige-lokale-regler/"]];
+const DK_GENERAL=["You need a Danish fishing licence (lystfisketegn) from 18 years up to state pension age. Buy it at fisketegn.dk.",
+ "With a speargun or spear you may only snorkel or freedive, never use scuba (a regulator). Spearfishing with a speargun at night is not allowed.",
+ "Spears with two or more points are not allowed.",
+ "All fishing is forbidden in the protection belts (fredningsbælter), usually 500 m around stream outlets. Some apply all year, others 16 September–15 March. See them on Fiskeristyrelsen's map.",
+ "Since 2026, catches of some species (among them cod, sea bass, salmon and eel) must be reported in the EU app RecFishing, also fish you release.",
+ "A recreational catch may never be sold."];
 /* ---------- regions: season calendar, rules and GBIF numbers follow the chosen area ---------- */
 const REGIONS=[
  {id:"finnmark",name:"Finnmark",short:"Finnmark",lat:70.66,lon:23.68,box:[69.8,71.3,20.5,31.0],n62:true},
@@ -5591,11 +5724,35 @@ const REGIONS=[
  {id:"vestland",name:"Bergen and Vestland",short:"Bergen",lat:60.39,lon:5.32,box:[59.6,61.6,4.5,6.4],n62:false},
  {id:"rogaland",name:"Stavanger and Rogaland",short:"Stavanger",lat:58.97,lon:5.73,box:[58.4,59.7,5.0,6.6],n62:false,smallCrab:true},
  {id:"agder",name:"Kristiansand and Agder",short:"Kristiansand",lat:58.15,lon:8.0,box:[57.9,58.8,6.5,9.2],n62:false,smallCrab:true,spawnBan:true},
- {id:"oslofjord",name:"The Oslofjord and Telemark",short:"The Oslofjord",lat:59.4,lon:10.5,box:[58.8,59.95,9.3,11.2],n62:false,smallCrab:true,codBan:true}];
+ {id:"oslofjord",name:"The Oslofjord and Telemark",short:"The Oslofjord",lat:59.4,lon:10.5,box:[58.8,59.95,9.3,11.2],n62:false,smallCrab:true,codBan:true},
+ /* v132: Danish areas follow the rule zones (North Sea incl. the Limfjord / Skagerrak-Kattegat / the Belts, the Sound and the Baltic).
+    hit() decides which area a position belongs to; box is only the rough frame used for GBIF numbers and zooming */
+ {id:"dk_vadehav",cc:"dk",zone:"ns",vadehav:true,south:true,name:"Esbjerg and the Wadden Sea",short:"Esbjerg",lat:55.45,lon:8.32,box:[54.85,55.62,7.9,8.95],hit:(a,o)=>a>=54.85&&a<=55.62&&o>=7.9&&o<=8.95},
+ {id:"dk_limfjord",cc:"dk",zone:"ns",name:"The Limfjord",short:"the Limfjord",lat:56.88,lon:9.05,box:[56.45,57.12,8.15,10.28],hit:(a,o)=>a>=56.45&&a<=57.12&&o<=10.28&&o>8.2+(a-56.6)*0.96},
+ {id:"dk_vest",cc:"dk",zone:"ns",south:true,name:"The west coast (North Sea)",short:"the west coast",lat:56.0,lon:8.05,box:[55.62,57.16,7.9,8.75],hit:(a,o)=>a>=55.62&&a<=57.16&&o>=7.9&&o<=8.75},
+ {id:"dk_kattegat",cc:"dk",zone:"kat",name:"Kattegat, Skagerrak, N. Zealand",short:"the Kattegat",lat:57.44,lon:10.62,box:[56.0,57.8,8.75,12.3],hit:(a,o)=>(a>=56.3&&a<=57.85&&o>=8.75&&o<=12.0)||(a>=55.96&&a<=56.2&&o>=11.84&&o<12.28)||(a>=55.975&&a<=56.06&&o>=11.25&&o<11.84)},
+ {id:"dk_oresund",cc:"dk",zone:"ore",name:"Copenhagen and Øresund",short:"Copenhagen",lat:55.7,lon:12.68,box:[55.3,56.2,12.1,12.75],hit:(a,o)=>(a>=55.75&&a<=56.2&&o>=12.28&&o<=12.75)||(a>=55.3&&a<55.75&&o>=12.1&&o<=12.75)},
+ {id:"dk_bornholm",cc:"dk",zone:"bh",name:"Bornholm",short:"Bornholm",lat:55.1,lon:14.62,box:[54.9,55.4,14.5,15.3],hit:(a,o)=>a>=54.9&&a<=55.4&&o>=14.5&&o<=15.3},
+ {id:"dk_belt",cc:"dk",zone:"belt",name:"Funen, the Belts, S. Zealand",short:"the Belts",lat:55.3,lon:10.9,box:[54.53,56.3,9.3,12.75],hit:(a,o)=>a>=54.53&&a<=56.3&&o>=9.3&&o<=12.75},
+ /* everywhere else: no rules or seasons from the app. lat/lon is moved to the crew's home view when it has one */
+ {id:"world",cc:"xx",name:"Somewhere else in the world",short:"your area",lat:48,lon:10,box:null}];
 const REG=id=>REGIONS.find(g=>g.id===id)||REGIONS[2];
 function regionOf(lat,lon){if(lat==null||lon==null)return null;lat=+lat;lon=+lon;
-  const inBox=REGIONS.find(g=>lat>=g.box[0]&&lat<=g.box[1]&&lon>=g.box[2]&&lon<=g.box[3]);if(inBox)return inBox;
-  let best=null,bd=1e9;for(const g of REGIONS){const dy=lat-g.lat,dx=(lon-g.lon)*Math.cos(lat*Math.PI/180),d=dx*dx+dy*dy;if(d<bd){bd=d;best=g}}return best}
+  const inBox=REGIONS.find(g=>g.hit?g.hit(lat,lon):g.box&&lat>=g.box[0]&&lat<=g.box[1]&&lon>=g.box[2]&&lon<=g.box[3]);if(inBox)return inBox;
+  /* v132: outside the boxes, Norwegian waters work as before (nearest Norwegian area), Danish waters get the nearest Danish area, and the rest of the world its own entry */
+  const near=cc=>{let best=null,bd=1e9;for(const g of REGIONS){if((g.cc||"no")!==cc)continue;const dy=lat-g.lat,dx=(lon-g.lon)*Math.cos(lat*Math.PI/180),d=dx*dx+dy*dy;if(d<bd){bd=d;best=g}}return best};
+  if(lat>=54.4&&lat<=57.85&&lon>=7.8&&lon<=15.4)return near("dk");
+  if(lat>=57.6&&lat<=81.5&&lon>=2.5&&lon<=33)return near("no");
+  return REG("world")}
+/* v132: country of an area / the crew / a position: "no" Norway (also every crew from before), "dk" Denmark, "xx" elsewhere */
+const ccOf=rid=>REG(rid).cc||"no";
+function crewCC(){return S.crew&&S.crew.region?ccOf(S.crew.region):"no"}
+function ccAt(lat,lon){const g=regionOf(lat,lon);return g?(g.cc||"no"):"no"}
+const CC_NAME={no:"Norway",dk:"Denmark",xx:"Elsewhere"};
+/* area pickers: the crew's own country first, the other countries in groups */
+function regionOpts(sel,own){const o=g=>`<option value="${g.id}"${g.id===sel?" selected":""}>${esc(g.name)}</option>`;let h="";
+  if(own)h+=REGIONS.filter(g=>(g.cc||"no")===own).map(o).join("");
+  for(const cc of ["no","dk","xx"]){if(cc===own)continue;const L=REGIONS.filter(g=>(g.cc||"no")===cc);if(L.length)h+=`<optgroup label="${CC_NAME[cc]}">${L.map(o).join("")}</optgroup>`}return h}
 function autoRegion(){const n={};for(const st of (typeof allSites==="function"?allSites():[])){const g=regionOf(st.lat,st.lon);if(g)n[g.id]=(n[g.id]||0)+1}
   const top=Object.entries(n).sort((a,b)=>b[1]-a[1])[0];return top?top[0]:(S.crew&&S.crew.region)||"nordland"}
 function curRegion(){if(!S.region)S.region=lsGet("dk-region")||autoRegion();return S.region}
@@ -5610,20 +5767,58 @@ function regionRules(rid){const g=REG(rid),o={};
   if(g.spawnBan)o.Torsk={min:40,text:["Minimum size 40 cm within 4 nautical miles of the baselines south of 62°N.","In 14 spawning grounds between the Swedish border and Lindesnes all fishing is forbidden from January to April."]};
   if(g.codBan)o.Torsk={closed:[1,1,12,31],text:["Forbidden to fish cod from the Swedish border up to and including Telemark, also when spearfishing. The ban applies indefinitely."]};
   return o}
-function rulesFor(sp,rid){const o=regionRules(rid||curRegion());return o[sp]||RULES[sp]}
+function rulesFor(sp,rid){rid=rid||curRegion();const cc=ccOf(rid);if(cc!=="no")return cc==="dk"?dkRules(rid)[sp]:undefined;const o=regionRules(rid);return o[sp]||RULES[sp]}
+function ruleSrc(rid){return ccOf(rid||curRegion())==="dk"?DK_SRC:RULE_SRC}
+/* v132: Danish rules per area. warn = text for the closed season (e.g. only fish in spawning colours), always = shown on every logged catch */
+function dkRules(rid){if(dkRules.c[rid])return dkRules.c[rid];const g=REG(rid),z=g.zone,o={},bal=z==="belt"||z==="ore"||z==="bh",ns=z==="ns";
+  const where=ns?"in the North Sea and the Limfjord":z==="kat"?"in the Skagerrak and Kattegat":"in the Belts, the Sound and the Baltic";
+  const RF="Catches must be reported in the RecFishing app (from 2026).";
+  const mn=(sp,cm,extra)=>{o[sp]={min:cm,text:[`Minimum size ${cm} cm ${where}.`,...(extra||[])]}};
+  if(bal)o.Torsk={closed:[1,1,12,31],text:["Recreational fishing for cod is banned in the Belts, the Sound (Øresund) and the Baltic Sea in 2026, also spearfishing.",RF]};
+  else mn("Torsk",ns?35:30,[RF]);
+  const st={min:40,text:["Minimum size 40 cm."]};
+  if(g.vadehav){st.closed=[9,16,2,29];st.text.push("In the Wadden Sea all sea trout and salmon are protected 16 September–end of February.")}
+  else if(z==="bh"){st.closed=[9,16,2,29];st.warn="Around Bornholm, sea trout in spawning colours is protected 16 September–end of February. Only bright, silvery fish may be kept.";st.text.push(st.warn)}
+  else{st.closed=[11,16,1,15];st.warn="Sea trout in spawning colours is protected 16 November–15 January. Only bright, silvery fish may be kept.";st.text.push(st.warn)}
+  if(rid==="dk_vest")st.text.push("Protected all year in Ringkøbing, Nissum and Stadil fjords.");
+  if(rid==="dk_belt")st.text.push("Odense Fjord has its own minimum size of 45 cm.");
+  st.text.push("All fishing is forbidden in the protection belts at stream outlets, where sea trout gather.");o["Sjøørret"]=st;
+  const la={min:60,text:["Minimum size 60 cm."]};
+  if(g.vadehav){la.closed=[9,16,2,29];la.text.push("In the Wadden Sea salmon is protected 16 September–end of February.")}
+  else{la.closed=[11,16,1,15];la.warn="Salmon in spawning colours is protected 16 November–15 January.";la.text.push(la.warn)}
+  if(bal){la.always="In the Belts, the Sound and the Baltic only salmon with a clipped adipose fin may be kept, one per person per day. All other salmon must be released at once.";la.text.push(la.always)}
+  la.text.push(RF);o.Laks=la;
+  mn("Rødspette",bal?25:27);
+  if(bal){mn("Skrubbe",23);mn("Piggvar",30);mn("Slettvar",30)}
+  else{mn("Makrell",ns?30:20);mn("Sild",ns?20:18);mn("Sei",ns?35:30);mn("Hyse",ns?30:27);mn("Hvitting",ns?27:23);mn("Lysing",ns?27:30);mn("Tunge",24)}
+  if(bal)o.Havabbor={text:["No minimum size, bag limit or closed season for sea bass in the Belts, the Sound and the Baltic.",RF]};
+  else if(g.south)o.Havabbor={min:42,closed:[2,1,3,31],text:["Minimum size 42 cm.","On the North Sea coast south of Hanstholm: at most 3 sea bass per person per day, and protected in February and March.",RF]};
+  else if(rid==="dk_limfjord")o.Havabbor={min:42,text:["Minimum size 42 cm.","On the North Sea coast south of Hanstholm there is a bag limit of 3 a day and a closed season in February and March. Check what applies in the Limfjord.",RF]};
+  else o.Havabbor={min:42,text:["Minimum size 42 cm. No closed season and no bag limit north of Hanstholm, in the Skagerrak and the Kattegat.",RF]};
+  o.Rognkjeks={ban:"Lumpsucker (stenbider) may not be fished recreationally in Denmark. Release it at once.",text:["Recreational fishing for lumpsucker is banned in all Danish waters. If you catch one, release it at once."]};
+  o["Ål"]={ban:"Recreational fishing for eel is banned in Danish salt water.",text:["Recreational fishing for eel is banned in salt water all year.","Report any eel you catch in the RecFishing app."]};
+  o.Hummer={text:["Lobsters carrying eggs may never be taken.","The minimum size depends on the area, and the lobster rules were revised in 2025. Check Fiskeristyrelsen before you take lobster."]};
+  if(rid==="dk_limfjord")o.Hummer.text.push("The Limfjord has had its own closed season for lobster in July–August. Check the current dates.");
+  return dkRules.c[rid]=o}
+dkRules.c={};
 const MNAME=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function closedFull(r){return !!(r&&r.closed&&r.closed[0]===1&&r.closed[1]===1&&r.closed[2]===12&&r.closed[3]===31)}
-function closedTxt(r){if(!r||!r.closed)return "";if(closedFull(r))return "all year";const [m1,d1,m2,d2]=r.closed;return `${d1} ${MNAME[m1-1]}–${d2} ${MNAME[m2-1]}`}
+function closedTxt(r){if(!r||!r.closed)return "";if(closedFull(r))return "all year";const [m1,d1,m2,d2]=r.closed;return `${d1} ${MNAME[m1-1]}–${m2===2&&d2===29?"end of February":d2+" "+MNAME[m2-1]}`}
 function inClosed(r,dateStr){if(!r||!r.closed||!dateStr)return false;const d=new Date(dateStr+"T12:00:00");if(isNaN(d))return false;const [m1,d1,m2,d2]=r.closed,v=(d.getMonth()+1)*100+d.getDate(),a=m1*100+d1,b=m2*100+d2;return a<=b?(v>=a&&v<=b):(v>=a||v<=b)}
 function ruleWarnings(c,dateStr,rid){const r=rulesFor(c.species,rid);if(!r||c.kind!=="fanget")return[];const w=[];
-  if(r.ban)w.push(r.ban);
-  if(inClosed(r,dateStr))w.push(closedFull(r)?`${spn(c.species)} is protected all year in this area.`:`${spn(c.species)} is protected in this period (${closedTxt(r)}).`);
+  if(r.ban)w.push(r.ban);if(r.always)w.push(r.always);
+  if(inClosed(r,dateStr))w.push(r.warn?r.warn:closedFull(r)?`${spn(c.species)} is protected all year in this area.`:`${spn(c.species)} is protected in this period (${closedTxt(r)}).`);
   if(r.min&&c.size_cm!=null&&c.size_cm<r.min)w.push(`Below the minimum size of ${r.min} cm.`);
   if(r.maxKeep&&c.size_cm!=null&&c.size_cm>r.maxKeep)w.push(`${spn(c.species)} over ${r.maxKeep} cm must be released.`);
   return w}
 function checkCatchRow(row){const box=row.querySelector(".cwarn");if(!box)return;const c={species:normSp(row.querySelector(".cSp").value),kind:row.querySelector(".cKind").value,size_cm:num(row.querySelector(".cSize").value)};
-  const w=ruleWarnings(c,($("#lDate")||{}).value,siteRegionId(S.sel));box.innerHTML=w.length?w.map(x=>`<span>⚠ ${esc(x)}</span>`).join("")+` <a href="${RULE_SRC[0][1]}" target="_blank" rel="noopener">Rules</a>`:"";box.hidden=!w.length}
-function rulesHTML(sp){const r=rulesFor(sp);return `<div class="drules"><b>Rules: ${esc(REG(curRegion()).name)}</b>${r?`<ul>${r.text.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p>No special minimum sizes or closed seasons registered for ${esc(spn(sp).toLocaleLowerCase("nb"))} in the app.</p>`}
+  const w=ruleWarnings(c,($("#lDate")||{}).value,siteRegionId(S.sel));box.innerHTML=w.length?w.map(x=>`<span>⚠ ${esc(x)}</span>`).join("")+` <a href="${ruleSrc(siteRegionId(S.sel))[0][1]}" target="_blank" rel="noopener">Rules</a>`:"";box.hidden=!w.length}
+function rulesHTML(sp){const rid0=curRegion(),cc0=ccOf(rid0);
+  if(cc0==="xx")return `<div class="drules"><b>Rules</b><p>SeaHunter only knows the rules in Norway and Denmark. Check the local rules for ${esc(spn(sp).toLocaleLowerCase("en"))} with the fisheries authority where you dive before you hunt.</p></div>`;
+  if(cc0==="dk"){const r=rulesFor(sp,rid0);return `<div class="drules"><b>Rules: ${esc(REG(rid0).name)}</b>${r?`<ul>${r.text.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p>No minimum size or closed season registered for ${esc(spn(sp).toLocaleLowerCase("en"))} here in the app.</p>`}
+  <details class="dkgen"><summary>Spearfishing in Denmark: the general rules</summary><ul>${DK_GENERAL.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>
+  <p class="dcred">Checked ${DK_RULES_CHECKED}. Many fjords have their own local rules. The rules can change, so always check ${DK_SRC.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(" or ")}.</p></div>`}
+  const r=rulesFor(sp);return `<div class="drules"><b>Rules: ${esc(REG(curRegion()).name)}</b>${r?`<ul>${r.text.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p>No special minimum sizes or closed seasons registered for ${esc(spn(sp).toLocaleLowerCase("nb"))} in the app.</p>`}
   <p class="dcred">Checked ${RULES_CHECKED}. The rules can change, so always check ${RULE_SRC.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(" or ")} or the app “Fritidsfiske”.</p></div>`}
 
 
@@ -5643,8 +5838,8 @@ function toggleSpPop(force){const p=$("#spPop"),b=$("#spMapBtn");if(!p)return;co
   if(open){renderSpPop();try{const mc=S.lmap.getContainer().getBoundingClientRect(),pr=p.getBoundingClientRect();p.style.maxHeight=Math.max(220,Math.min(560,Math.round(mc.bottom-pr.top-10)))+"px"}catch(e){}setTimeout(()=>{const i=$("#spPopQ");if(i&&matchMedia("(pointer:fine)").matches)i.focus()},30)}}
 function renderSpPop(){const p=$("#spPop");if(!p)return;
   const sites={};for(const c of S.catches){if(c.species)(sites[c.species]||(sites[c.species]=new Set())).add(c.site_id)}
-  const known=new Set(SPGROUPS.flatMap(g=>g[1])),extra=Object.keys(sites).filter(x=>!known.has(x)).sort((a,b)=>spn(a).localeCompare(spn(b),"en-GB"));
-  const groups=[...SPGROUPS,...(extra.length?[["Other species",extra]]:[])];
+  const known=new Set(spGroups().flatMap(g=>g[1])),extra=Object.keys(sites).filter(x=>!known.has(x)).sort((a,b)=>spn(a).localeCompare(spn(b),"en-GB"));
+  const groups=[...spGroups(),...(extra.length?[["Other species",extra]]:[])];
   const row=sp=>{const n=sites[sp]?sites[sp].size:0;return `<button type="button" class="sprow${sp===S.sp?" on":""}${n?"":" none"}" data-sp="${esc(sp)}" data-q="${esc((spn(sp)+" "+sp+" "+(SCI[sp]||"")).toLowerCase())}"><span>${esc(spn(sp))}</span><small>${n?`${n} ${n===1?"site":"sites"}`:"not found by the crew"}</small></button>`};
   p.innerHTML=`<div class="sphead"><b>Show a species on the map</b><button type="button" class="spx" id="spPopX" aria-label="Close">✕</button></div>
     <input type="search" id="spPopQ" placeholder="Search species" autocomplete="off" aria-label="Search species">
@@ -5679,11 +5874,16 @@ function renderHeat(){syncSpBtn();const bar=$("#heatBar");
   if(S.heatGbif&&!S.heatGbifLayer){const sp=S.sp;gbifInfo(sp).then(g=>{if(!g||S.sp!==sp||!S.heatGbif||S.heatGbifLayer)return;
     S.heatGbifLayer=gbifHexLayer(g.key,{opacity:.75,pane:"heatPane"});S.heatGbifLayer._sp=sp;S.heatGbifLayer.addTo(S.lmap)})}
   if(bar){const n=Object.keys(by).length;bar.hidden=false;
-    bar.innerHTML=`<div class="hrow"><span class="hbt"><i class="hdot"></i><b>${esc(spn(S.sp))}</b> <span>${n?`${n} ${n===1?"site":"sites"}`:"not found by the crew yet"}</span></span><label class="hbg" title="Hexagons: all reported records in Norway (GBIF, which includes Artskart)"><input type="checkbox" id="heatG" ${S.heatGbif?"checked":""}> All reported records</label><button type="button" id="heatX" aria-label="Remove heat map" title="Remove species filter">✕</button></div>${S.heatGbif?hexKeyHTML():""}`;bar.classList.toggle("withkey",!!S.heatGbif);
+    bar.innerHTML=`<div class="hrow"><span class="hbt"><i class="hdot"></i><b>${esc(spn(S.sp))}</b> <span>${n?`${n} ${n===1?"site":"sites"}`:"not found by the crew yet"}</span></span><label class="hbg" title="${crewCC()==="no"?"Hexagons: all reported records in Norway (GBIF, which includes Artskart)":"Hexagons: all reported records (GBIF)"}"><input type="checkbox" id="heatG" ${S.heatGbif?"checked":""}> All reported records</label><button type="button" id="heatX" aria-label="Remove heat map" title="Remove species filter">✕</button></div>${S.heatGbif?hexKeyHTML():""}`;bar.classList.toggle("withkey",!!S.heatGbif);
     $("#heatG").onchange=e=>{S.heatGbif=e.target.checked;renderHeat()};
     $("#heatX").onclick=()=>{S.sp="";const sel=$("#spSel");if(sel)sel.value="";if(S.view==="list")renderList();renderPins()}}}
 
 /* ---------- species collection (artssamling) ---------- */
+/* v132: crews outside Norway get the European coastal species too (sea bass, mullet, garfish …), and Danish crews lose the Arctic ones.
+   Norwegian crews keep the list exactly as before */
+const SP_EU=["Havabbor","Multe","Hornfisk","Slettvar","Tunge","Knurr","Fjesing","Ål"],SP_ARCTIC=["Kongekrabbe","Flekksteinbit","Lusuer"];
+function spGroups(){const cc=crewCC();if(cc==="no")return SPGROUPS;if(spGroups.c&&spGroups.cc===cc)return spGroups.c;spGroups.cc=cc;
+  return spGroups.c=SPGROUPS.map(([g,L])=>{let l=cc==="dk"?L.filter(x=>!SP_ARCTIC.includes(x)):L.slice();if(g==="Fish")l=[...l,...SP_EU.filter(x=>!l.includes(x))];return [g,l]})}
 const SPGROUPS=[["Fish", ["Torsk", "Sei", "Lyr", "Hyse", "Hvitting", "Sypike", "Lysing", "Lange", "Brosme", "Steinbit", "Flekksteinbit", "Breiflabb", "Kveite", "Rødspette", "Skrubbe", "Sandflyndre", "Lomre", "Piggvar", "Uer", "Lusuer", "Berggylt", "Grønngylt", "Bergnebb", "Rødnebb/blåstål", "Makrell", "Sild", "Ulke", "Rognkjeks", "Ålekvabbe", "Tangsprell", "Pigghå", "Laks", "Sjøørret", "Sanktpetersfisk", "Klumpfisk", "Brugde", "Håbrann"]], ["Shellfish and snails", ["Scallops", "Harpeskjell", "Blåskjell", "O-skjell", "Hestskjell", "Kuskjell", "Hjerteskjell", "Sandskjell", "Kongsnegl", "Strandsnegl"]], ["Crustaceans", ["Kongekrabbe", "Taskekrabbe", "Strandkrabbe", "Pyntekrabbe", "Hummer", "Sjøkreps"]], ["Echinoderms", ["Kråkebolle", "Rød kråkebolle", "Sjøpølse", "Sjøstjerne"]], ["Squid", ["Akkar"]], ["Seaweed and kelp", ["Sukkertare", "Fingertare", "Stortare", "Butare", "Søl", "Krusflik", "Havsalat", "Blæretang", "Grisetang"]], ["Mammals", ["Sel", "Havert", "Oter", "Nise", "Spekkhogger", "Vågehval", "Knølhval", "Kvitnos"]]];
 S.dexSel=null;S.dexMiss=true;
 function catchSort(a,b){return String(a.date||"9").localeCompare(String(b.date||"9"))||String(a.created_at||"").localeCompare(String(b.created_at||""))}
@@ -5692,7 +5892,7 @@ S.dexMode=lsGet("dk-dexmode")==="caught"?"caught":"seen";
 const TROPHY='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a4 4 0 0 1-4 4M7 5H4v2a4 4 0 0 0 4 4"/></svg>';
 /* the rarest find: the fish (and, for sightings, marine mammal) with the fewest records in the crew's log.
    Ties go to the species on the rare list, then to the one that is hardest to meet here by the season calendar, then to the earliest */
-function dexRarest(mode,d){const grp=n=>(SPGROUPS.find(g=>g[0]===n)||[0,[]])[1],ok=new Set([...grp("Fish"),...(mode==="caught"?[]:grp("Mammals"))]);
+function dexRarest(mode,d){const grp=n=>(spGroups().find(g=>g[0]===n)||[0,[]])[1],ok=new Set([...grp("Fish"),...(mode==="caught"?[]:grp("Mammals"))]);
   const L=Object.values(d.by).filter(o=>ok.has(o.sp)&&o.first);if(!L.length)return null;
   const hard=sp=>{try{const v=seaLevels(sp);return v&&v.lv?v.lv.reduce((a,b)=>a+b,0)/12:2}catch(e){return 2}};
   const rl=sp=>{try{return MF_NOTABLE.has(sp)?0:1}catch(e){return 1}};
@@ -5707,7 +5907,7 @@ function dexData(mode){
     if(c.kind==="fanget"){o.caught+=c.count||1;if((c.weight_kg!=null||c.size_cm!=null)&&(!o.best||bigger(c,o.best)))o.best=c}
     if(c.photo_path)o.photo=c}
   for(const o of Object.values(by))if(o.best&&o.best.photo_path)o.photo=o.best;
-  const known=new Set(SPGROUPS.flatMap(g=>g[1])),groups=SPGROUPS.map(([g,L])=>[g,L.map(sp=>by[sp]||{sp,miss:true})]);
+  const SG=spGroups(),known=new Set(SG.flatMap(g=>g[1])),groups=SG.map(([g,L])=>[g,L.map(sp=>by[sp]||{sp,miss:true})]);
   const extra=Object.keys(by).filter(sp=>!known.has(sp)).sort((a,b)=>a.localeCompare(b,"nb")).map(sp=>by[sp]);
   if(extra.length)groups.push(["Other species",extra]);
   return {by,groups,found:Object.keys(by).length,total:known.size+extra.length};
@@ -5817,7 +6017,7 @@ function showDexCard(sp){S.dexCard=sp;
       <div class="ddleg"><span><i class="lg-bar sbx l4"></i>Top</span><span><i class="lg-bar sbx l3"></i>Good</span><span><i class="lg-bar sbx l2"></i>Possible</span><span><i class="lg-bar sbx l1"></i>Hard</span><span><i class="lg-bar" style="background:rgba(214,190,140,.5)"></i>Reported around ${esc(REG(curRegion()).short)}</span><span><i class="dotl"></i>Crew finds</span>${rulesFor(sp)&&rulesFor(sp).closed?`<span><i class="lg-bar sbx fr"></i>Protected</span>`:""}</div></div>
     ${miss?"":`<div class="dpat"><div class="ddhead"><b>When do you get it?</b></div><div id="ddPat">${patHTML(sp)}</div></div>`}
     ${rulesHTML(sp)}
-    <div class="dexdist"><div class="ddhead"><b>Distribution</b><span class="chips" id="ddChips"><button class="chip on" data-v="lokal">${miss?"Around "+esc(REG(curRegion()).short):"Our finds"}</button><button class="chip" data-v="norge">All of Norway</button></span></div>
+    <div class="dexdist"><div class="ddhead"><b>Distribution</b><span class="chips" id="ddChips"><button class="chip on" data-v="lokal">${miss?"Around "+esc(REG(curRegion()).short):"Our finds"}</button>${crewCC()==="xx"?"":`<button class="chip" data-v="norge">All of ${crewCC()==="dk"?"Denmark":"Norway"}</button>`}</span></div>
       <div class="dexminimap" id="dexMini"></div>
       <p class="ddstats" id="ddStats">${miss?"Not recorded by the crew yet.":(()=>{const tot=S.catches.length||1,pct=o.n/tot*100;return `The crew: ${o.n} of ${S.catches.length} records (${fnum(pct,pct<1?1:0)} %) at ${o.sites.size} ${o.sites.size===1?"site":"sites"}.`})()} <span id="ddGbif"></span></p>
       <div class="ddleg"><span><i class="lg-ring"></i>Crew finds</span><span><i class="lg-hex"></i>Reported records (GBIF, incl. the Norwegian Biodiversity Information Centre): deep purple = few, pale yellow = many</span></div>
@@ -5839,15 +6039,15 @@ S.gbif=lsGet("gbif:v2")||{};
 /* returns {key, no (all of Norway), local (chosen area), months (chosen area)}; cached per species and area for 14 days */
 async function gbifInfo(sp,rid){rid=rid||curRegion();const fresh=c=>c&&Date.now()-(c.t||0)<14*864e5;let c=S.gbif[sp];
   if(c&&c.bodo!==undefined&&!c.reg){c.reg={nordland:{n:c.bodo,months:c.months,t:c.t}}}
-  const out=v=>{const r=v.reg&&v.reg[rid];return {key:v.key,no:v.no,local:r?r.n:null,months:r?r.months:null}};
+  const out=v=>{const r=v.reg&&v.reg[rid];return {key:v.key,no:v.no,dk:v.dk,local:r?r.n:null,months:r?r.months:null}};
   if(fresh(c)&&c.reg&&fresh(c.reg[rid]))return out(c);
   const sci=SCI[sp];if(!sci)return null;
   try{let key=c&&c.key;if(!key){const m=await (await fetch(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(sci)}`)).json();if(!m||!m.usageKey||m.matchType==="NONE")return null;key=m.usageKey}
     const q=a=>fetch(`https://api.gbif.org/v1/occurrence/search?taxonKey=${key}&limit=0${a}`).then(r=>r.json()).then(j=>j.count).catch(()=>null);
-    const b=REG(rid).box,BOX=`&decimalLatitude=${b[0]},${b[1]}&decimalLongitude=${b[2]},${b[3]}`;
-    const months=fetch(`https://api.gbif.org/v1/occurrence/search?taxonKey=${key}&limit=0&facet=month&facetLimit=12${BOX}`).then(r=>r.json()).then(j=>{const a=Array(12).fill(0);const f=(j.facets||[])[0];if(f)for(const c2 of f.counts)a[(+c2.name)-1]=c2.count;return a}).catch(()=>null);
-    const [no,loc,mon]=await Promise.all([fresh(c)&&c.no!=null?Promise.resolve(c.no):q("&country=NO"),q(BOX),months]);
-    const v=Object.assign({},c||{},{key,no,t:fresh(c)?c.t:Date.now()});delete v.bodo;delete v.months;v.reg=Object.assign({},(c&&c.reg)||{});v.reg[rid]={n:loc,months:mon,t:Date.now()};
+    const b=REG(rid).box,cc=ccOf(rid),BOX=b?`&decimalLatitude=${b[0]},${b[1]}&decimalLongitude=${b[2]},${b[3]}`:"";
+    const months=!b?Promise.resolve(null):fetch(`https://api.gbif.org/v1/occurrence/search?taxonKey=${key}&limit=0&facet=month&facetLimit=12${BOX}`).then(r=>r.json()).then(j=>{const a=Array(12).fill(0);const f=(j.facets||[])[0];if(f)for(const c2 of f.counts)a[(+c2.name)-1]=c2.count;return a}).catch(()=>null);
+    const [no,loc,mon,dk]=await Promise.all([fresh(c)&&c.no!=null?Promise.resolve(c.no):q("&country=NO"),b?q(BOX):Promise.resolve(null),months,cc!=="dk"?Promise.resolve(c&&c.dk):fresh(c)&&c.dk!=null?Promise.resolve(c.dk):q("&country=DK")]);
+    const v=Object.assign({},c||{},{key,no,t:fresh(c)?c.t:Date.now()});if(dk!=null)v.dk=dk;delete v.bodo;delete v.months;v.reg=Object.assign({},(c&&c.reg)||{});v.reg[rid]={n:loc,months:mon,t:Date.now()};
     S.gbif[sp]=v;lsSet("gbif:v2",S.gbif);return out(v)}catch(e){return null}}
 /* conditions per month as curves: daylight (area), water temperature and visibility (lines with values) */
 function envCurvesHTML(dl,tv,vv,tn,vn,cm){const H=100,X=m=>50+100*m,cl=v=>Math.max(0,Math.min(1,v)),y=(v,mx)=>H-6-cl(v/mx)*(H-12),yV=v=>15+(1-cl(v/20))*30,yT=v=>60+(1-cl(v/15))*30;
@@ -5877,18 +6077,18 @@ function seasonSVG(sp,gm){const v=seaLevels(sp),mx=gm?Math.max(1,...gm):1;
   return `<div class="sc sc-card">${scBoxes(v.lv,sp,{own:true})}${gm&&gm.some(x=>x>0)?`<div class="sc-gbif">${gm.map((x,m)=>`<span title="${MNS[m]}: ${x} reported records around ${esc(REG(curRegion()).short)}"><i style="height:${x?Math.max(8,x/mx*100):0}%"></i></span>`).join("")}</div>`:""}<div class="sc-months sc-cm">${scMonthsHTML(true)}</div></div>`}
 function initDexMini(sp,o){const el=$("#dexMini");if(!el||typeof L==="undefined")return null;
   const map=L.map(el,{zoomControl:true,attributionControl:true,scrollWheelZoom:false});S.dexMini=map;
-  retryTiles(L.tileLayer("https://cache.kartverket.no/v1/wmts/1.0.0/topograatone/default/webmercator/{z}/{y}/{x}.png",{maxZoom:16,attribution:'&copy; Kartverket'})).addTo(map);
+  (crewCC()==="no"?retryTiles(L.tileLayer("https://cache.kartverket.no/v1/wmts/1.0.0/topograatone/default/webmercator/{z}/{y}/{x}.png",{maxZoom:16,attribution:'&copy; Kartverket'})):emodLayer()).addTo(map);
   const pts=[];const bySite={};for(const c of S.catches)if(c.species===sp)(bySite[c.site_id]=bySite[c.site_id]||[]).push(c);
   for(const [id,L2] of Object.entries(bySite)){const s=getSite(id);if(!s||s.lat==null)continue;pts.push([s.lat,s.lon]);const caught=L2.filter(c=>c.kind==="fanget").reduce((n,c)=>n+(c.count||1),0);
     L.circleMarker([s.lat,s.lon],{radius:6+Math.min(10,Math.sqrt(L2.length)*2.4),color:"#FFE08A",weight:3,fillColor:"#E3B341",fillOpacity:.3,className:"ddring"}).addTo(map)
      .bindPopup(`<b>${esc(s.name)}</b><br>${L2.length} ${L2.length===1?"record":"records"}${caught?`, ${caught} caught`:""}`)}
   const local=()=>{if(pts.length>1)map.fitBounds(pts,{padding:[26,26],maxZoom:12});else if(pts.length)map.setView(pts[0],11);else{const g=REG(curRegion());map.setView([g.lat,g.lon],8)}};
   local();setTimeout(()=>{try{map.invalidateSize();local()}catch(e){}},60);
-  $("#ddChips").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;$("#ddChips").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));if(b.dataset.v==="norge")map.fitBounds([[57.9,4.6],[71.2,31.2]],{padding:[4,4]});else local()};
+  $("#ddChips").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;$("#ddChips").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));if(b.dataset.v==="norge")map.fitBounds(crewCC()==="dk"?[[54.55,8.0],[57.75,15.2]]:[[57.9,4.6],[71.2,31.2]],{padding:[4,4]});else local()};
   gbifInfo(sp).then(g=>{if(!g||S.dexMini!==map)return;const ss=$("#ddSeason");if(ss&&g.months)ss.innerHTML=seasonSVG(sp,g.months);
     // GBIF answers "204 No Content" for empty tiles; that is not an error
     gbifHexLayer(g.key,{maxZoom:16}).addTo(map);
-    const gs=$("#ddGbif");if(gs){const parts=[];if(g.local!=null)parts.push(`${g.local.toLocaleString("en-GB")} around ${REG(curRegion()).short}`);if(g.no!=null)parts.push(`${g.no.toLocaleString("en-GB")} in all of Norway`);
+    const gs=$("#ddGbif");if(gs){const parts=[];if(g.local!=null)parts.push(`${g.local.toLocaleString("en-GB")} around ${REG(curRegion()).short}`);{const cc=crewCC();if(cc==="dk"){if(g.dk!=null)parts.push(`${g.dk.toLocaleString("en-GB")} in all of Denmark`)}else if(cc==="no"&&g.no!=null)parts.push(`${g.no.toLocaleString("en-GB")} in all of Norway`)}
       gs.innerHTML=parts.length?`<br>Reported records in GBIF: ${esc(parts.join(", "))}.`:""}});
   return map}
 function credHTML(v){if(!v)return"";const src=v.kind==="inat"?"iNaturalist":v.kind==="egen"?"":"Wikipedia";
@@ -6352,7 +6552,7 @@ const SEA_MORE={
 function seaNoteVal(sp){const e=S.seaEdit&&S.seaEdit[sp];if(e&&e.note!=null)return e.note;const v=seaLevels(sp),def=seaDefaults()[sp];return v.custom&&v.note&&!(def&&def[12]===v.note)?v.note:""}
 function seaTextHTML(sp,d,rid){rid=rid||curRegion();let h="";const def=seaDefaults(rid)[sp];
   if(d.custom&&d.note&&!(def&&def[12]===d.note))h+=`<p class="sc-cust">${esc(d.note)}<span class="who">Note from ${esc(d.who||"the crew")}</span></p>`;
-  const more=SEA_MORE[sp];
+  const more=(ccOf(rid)==="dk"&&SEA_MORE_DK[sp])||SEA_MORE[sp];
   if(more)h+=more.map(x=>`<p>${esc(x)}</p>`).join("");
   else if(!d.custom&&d.note)h+=`<p>${esc(d.note)}</p>`;
   h+=seaLocal(sp,rid).map(x=>`<p class="sc-local">${esc(x)}</p>`).join("");
@@ -6363,7 +6563,7 @@ function bestMonths(lv){const mx=Math.max(...lv);if(mx<3)return "";if(lv.every(x
   if(runs.length>1&&runs[0][0]===0&&runs[runs.length-1][1]===11){const last=runs.pop();runs[0]=[last[0],runs[0][1]]}
   return runs.map(([a,b])=>a===b?MNS[a]:MNS[a]+"–"+MNS[b]).join(" and ")}
 function rulesShort(sp){const r=rulesFor(sp);if(!r)return "";if(r.ban)return "Not allowed with a speargun";if(closedFull(r))return "Protected all year here";const a=[];
-  if(r.min)a.push(`Minimum size ${r.min} cm`);if(r.closed){const [m1,d1,m2,d2]=r.closed;a.push(`Protected ${d1}.${String(m1).padStart(2,"0")}–${d2}.${String(m2).padStart(2,"0")}`)}if(r.maxKeep)a.push(`Over ${r.maxKeep} cm released`);return a.join(" · ")}
+  if(r.min)a.push(`Minimum size ${r.min} cm`);if(r.closed){const [m1,d1,m2,d2]=r.closed;a.push(`Protected ${d1}.${String(m1).padStart(2,"0")}–${m2===2&&d2===29?"end of Feb":d2+"."+String(m2).padStart(2,"0")}`)}if(r.maxKeep)a.push(`Over ${r.maxKeep} cm released`);return a.join(" · ")}
 function scDetailHTML(sp,d,cm,Mname){const l=d.lv[cm],r0=rulesFor(sp),full=closedFull(r0),shut=!full&&inClosed(r0,new Date().toISOString().slice(0,10)),best=full?"":bestMonths(d.lv),rs=full?"":rulesShort(sp),ow=ownByMonth(sp),tot=ow.reduce((a,b)=>a+b,0),top=tot?ow.indexOf(Math.max(...ow)):-1,txt=seaTextHTML(sp,d);
   return `<div class="sc-det" role="region" aria-label="About ${esc(spn(sp))}">
     <div class="sc-dmeta">${full?`<span class="sc-dnow fr">Protected all year here</span>`:shut?`<span class="sc-dnow fr">${esc(Mname)}: protected</span>`:`<span class="sc-dnow l${l}">${esc(Mname)}: ${LVL[l].toLocaleLowerCase("nb")}</span>`}${best?`<span>Best: <b>${esc(best)}</b></span>`:""}${rs?`<span class="sc-drule">${esc(rs)}</span>`:""}${tot?`<span>The crew: ${tot} rec., most in ${MNS[top]}</span>`:""}</div>
@@ -6397,12 +6597,43 @@ const REGION_SEASON={
    "Steinbit":[1,1,1,1,1,1,1,1,1,1,1,1],"Breiflabb":[1,1,1,1,1,2,2,2,2,1,1,1],"Rognkjeks":[2,3,4,3,2,1,0,0,0,0,1,1],"Rødspette":[1,1,2,3,3,4,4,4,3,3,2,1],"Hyse":[1,1,1,1,1,1,1,1,1,1,1,1],
    "Kamskjell":[1,1,1,1,1,1,1,1,1,1,1,1],"Taskekrabbe":[1,1,1,2,3,4,4,4,4,3,2,1]}
 };
+/* v132: rough starting suggestions for the Danish areas (0 not relevant … 4 top). The crew adjusts them in the app */
+{const S1=(o,k)=>Object.fromEntries(k.map(x=>[x,o[x]])),B={
+  "Sjøørret":[2,2,3,4,4,3,2,2,3,4,3,2],"Hornfisk":[0,0,0,1,4,3,1,1,2,1,0,0],"Multe":[0,0,0,0,1,2,4,4,3,1,0,0],"Makrell":[0,0,0,0,1,2,3,4,4,2,0,0],
+  "Torsk":[3,3,3,2,2,2,2,2,3,3,3,3],"Rødspette":[1,1,2,2,3,4,4,4,3,2,1,1],"Piggvar":[0,0,0,1,3,4,4,3,2,1,0,0],"Skrubbe":[2,2,2,3,3,3,3,3,3,3,2,2],
+  "Havabbor":[0,0,0,1,2,3,4,4,4,3,1,0],"Lyr":[1,1,1,2,3,3,3,3,3,2,2,1],"Taskekrabbe":[0,0,1,2,3,3,4,4,3,2,1,0],"Hummer":[1,1,1,1,2,3,3,3,3,2,1,1]};
+ Object.assign(REGION_SEASON,{
+  dk_vadehav:Object.assign(S1(B,["Havabbor","Multe","Hornfisk","Rødspette","Skrubbe"]),{"Sjøørret":[0,0,2,3,3,2,2,2,1,0,0,0]}),
+  dk_vest:S1(B,["Havabbor","Torsk","Lyr","Makrell","Sjøørret","Rødspette","Piggvar","Taskekrabbe","Multe"]),
+  dk_limfjord:Object.assign(S1(B,["Sjøørret","Hornfisk","Multe","Rødspette","Skrubbe","Piggvar","Hummer","Taskekrabbe"]),{"Havabbor":[0,0,0,0,1,2,3,3,3,2,0,0]}),
+  dk_kattegat:Object.assign(S1(B,["Sjøørret","Torsk","Lyr","Makrell","Hornfisk","Multe","Rødspette","Piggvar","Skrubbe","Hummer","Taskekrabbe"]),{"Havabbor":[0,0,0,0,1,2,3,3,3,2,0,0]}),
+  dk_oresund:Object.assign(S1(B,["Sjøørret","Hornfisk","Multe","Rødspette","Skrubbe","Piggvar"]),{"Makrell":[0,0,0,0,0,1,2,3,3,1,0,0]}),
+  dk_belt:Object.assign(S1(B,["Sjøørret","Hornfisk","Multe","Rødspette","Skrubbe","Piggvar"]),{"Makrell":[0,0,0,0,0,1,2,2,2,1,0,0]}),
+  dk_bornholm:Object.assign(S1(B,["Hornfisk","Skrubbe","Piggvar"]),{"Sjøørret":[1,1,3,4,4,3,2,2,2,1,1,1]})})}
+/* season texts for Danish waters, used instead of the Norwegian ones for these species */
+const SEA_MORE_DK={
+ "Sjøørret":["Sea trout is the classic target for spearfishing in Denmark. It hunts along the coast all year, often near stones, eelgrass and kelp on points and reefs.","In spring the fish are hungry after the winter. In autumn the big ones come close to land before they run up the streams to spawn.","Fish in spawning colours are protected in the closed season, so don't shoot them. All fishing is forbidden in the protection belts at stream outlets."],
+ "Hornfisk":["Garfish come into Danish waters in late April and May to spawn in the eelgrass and kelp, often in big schools close to the surface.","They are fast and shy. The best time is usually May and early June. The green bones are harmless."],
+ "Multe":["Grey mullet come to Danish waters in summer and stay in harbours, fjords and shallow bays, often in schools near the surface.","They are very wary and hard to get close to. Calm, slow movements and lying still give the best chance."],
+ "Havabbor":["Sea bass is most common along the west coast and in the northern Kattegat: in the surf, around groynes, stones and reefs, mostly from summer to autumn.","The rules differ a lot between areas, so read them below."],
+ "Torsk":["Cod lives on stone reefs, wrecks and along steep edges in the Kattegat, the Skagerrak and the North Sea.","In the Belts, the Sound and the Baltic recreational cod fishing is banned (2026), so there it can only be seen, not taken."],
+ "Lyr":["Pollack lives on stone reefs and wrecks in the Kattegat, the Skagerrak and the North Sea, often above the kelp.","It is shy. Lie still at the edge of the reef and let it come to you."],
+ "Piggvar":["Turbot lies camouflaged on sand and gravel, often close to stones and eelgrass, and comes into shallow water in summer.","Look for the outline and the eyes in the sand."],
+ "Rødspette":["Plaice lies on sandy bottoms and in eelgrass, shallower in summer."],
+ "Skrubbe":["Flounder lies on sand and mud and tolerates brackish water, so it is common in fjords and the Baltic, all year."],
+ "Makrell":["Mackerel comes into Danish waters when the water gets warm, mostly July–September, most of them in the Skagerrak, the Kattegat and the North Sea.","It swims fast in schools near the surface and is a hard target with a speargun."]};
+function seaLocalX(sp,g){const o=[],bal=g.zone==="belt"||g.zone==="ore"||g.zone==="bh";if(g.cc!=="dk")return o;
+  if(sp==="Torsk"&&bal)o.push("Cod is protected here in 2026, so it can only be seen, not taken.");
+  if(sp==="Sjøørret"&&g.vadehav)o.push("In the Wadden Sea all sea trout are protected 16 September–end of February.");
+  if(sp==="Sjøørret"&&g.zone==="bh")o.push("Around Bornholm, sea trout in spawning colours is protected 16 September–end of February.");
+  if(sp==="Havabbor"&&g.south)o.push("South of Hanstholm sea bass is protected in February and March.");
+  return o}
 const seaDefaults=rid=>(rid||curRegion())==="nordland"?DEFAULT_SEASON:(REGION_SEASON[rid||curRegion()]||{});
 /* database key: plain species name for Bodø/Nordland (as before), "Art@område" for the other areas */
 const seaKey=(sp,rid)=>{rid=rid||curRegion();return rid==="nordland"?sp:sp+"@"+rid};
 const keyRegion=k=>k.includes("@")?k.split("@")[1]:"nordland",keySp=k=>k.split("@")[0];
 /* area-specific lines added to the general season texts */
-function seaLocal(sp,rid){const g=REG(rid),o=[];
+function seaLocal(sp,rid){const g=REG(rid),o=[];if(g.cc)return seaLocalX(sp,g);
   if(sp==="Torsk"){if(rid==="nordland")o.push("In Vestfjorden and Lofoten the skrei spawns from February to April. Then there can be big cod shallower than usual.");
     else if(rid==="troms"||rid==="finnmark")o.push("In winter and spring the skrei and capelin cod come in towards the coast, and then there can be big cod shallow.");
     else if(rid==="nordmore"||rid==="sunnmore")o.push("The skrei also spawns on the banks off Møre in February–March.");
@@ -6422,9 +6653,10 @@ function seaLevels(sp,rid){rid=rid||curRegion();const r=S.seaDB&&S.seaDB[seaKey(
 const HARVEST=new Set(["Torsk","Sei","Lyr","Hyse","Hvitting","Lysing","Lange","Brosme","Steinbit","Flekksteinbit","Breiflabb","Kveite","Rødspette","Skrubbe","Sandflyndre","Lomre","Piggvar","Uer","Makrell","Sild","Rognkjeks",
   "Scallops","Harpeskjell","Blåskjell","O-skjell","Hjerteskjell","Kuskjell","Sandskjell","Kongsnegl","Kongekrabbe","Taskekrabbe","Sjøkreps","Kråkebolle","Rød kråkebolle","Sjøpølse","Akkar",
   "Sukkertare","Fingertare","Butare","Søl","Krusflik","Havsalat"]);
-function seaSpecies(rid){rid=rid||curRegion();const known=new Set(SPGROUPS.flatMap(g=>g[1]));
+function seaSpecies(rid){rid=rid||curRegion();const known=new Set(spGroups().flatMap(g=>g[1]));
   const s=new Set([...Object.keys(seaDefaults(rid)),...Object.keys(S.seaDB||{}).filter(k=>keyRegion(k)===rid).map(keySp),...S.catches.filter(c=>siteRegionId(c.site_id)===rid).map(c=>c.species).filter(sp=>sp&&(HARVEST.has(sp)||!known.has(sp)))]);
-  for(const sp of Object.keys(RULES))if(RULES[sp].ban)s.delete(sp);return [...s]}
+  const cc=ccOf(rid);if(cc==="no"){for(const sp of Object.keys(RULES))if(RULES[sp].ban)s.delete(sp)}
+  else if(cc==="dk"){const R=dkRules(rid);for(const sp of Object.keys(R))if(R[sp].ban)s.delete(sp)}return [...s]}
 function ownByMonth(sp,rid){rid=rid||curRegion();const a=Array(12).fill(0);for(const c of S.catches)if(c.species===sp&&c.date&&siteRegionId(c.site_id)===rid){const m=+String(c.date).slice(5,7)-1;if(m>=0)a[m]++}return a}
 function closedSpan(r,m){// fraction [start,width] of month m (0-11) covered by a closed season
   if(!r||!r.closed)return null;const [m1,d1,m2,d2]=r.closed,days=new Date(2026,m+1,0).getDate(),mm=m+1;
@@ -6458,7 +6690,7 @@ function scRibbonSVG(lv,r,{H=50,gbif=null}={}){const id="scg"+(++S.scN),cy=H/2,k
   return `<svg viewBox="0 0 1200 ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">${stops}</linearGradient></defs>${bars}
     ${lv.includes(3)?`<path d="${d}" fill="url(#${id})" filter="url(#scGlow)" opacity=".22"/>`:""}<path d="${d}" fill="url(#${id})" stroke="rgba(255,255,255,.14)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>`}
 function scMarks(){const now=new Date(),cm=now.getMonth();return [`<span class="sc-cur" style="left:${(cm/12*100).toFixed(3)}%;width:${(100/12).toFixed(3)}%"></span>`,`<span class="sc-today" style="left:${(yearFrac(now)*100).toFixed(2)}%"></span>`]}
-function scTrackInner(lv,sp,{H=50,gbif=null,edit=false,showOwn=true,today:showToday=false,dots=false}={}){const r=RULES[sp],own=ownByMonth(sp),[cur,today]=scMarks();
+function scTrackInner(lv,sp,{H=50,gbif=null,edit=false,showOwn=true,today:showToday=false,dots=false}={}){const r=ccOf(curRegion())==="no"?RULES[sp]:rulesFor(sp),own=ownByMonth(sp),[cur,today]=scMarks();
   let h=cur+scRibbonSVG(lv,r,{H,gbif})+(showToday?today:"");
   if(showOwn){const mo=Math.max(1,...own);own.forEach((v,m)=>{if(!v)return;const left=((m+.5)/12*100).toFixed(2);
     h+=dots?`<span class="sc-dot" style="left:${left}%;width:${(5+5*Math.sqrt(v/mo)).toFixed(1)}px;height:${(5+5*Math.sqrt(v/mo)).toFixed(1)}px" title="The crew: ${v} records in ${MNS[m]}"></span>`:`<span class="sc-own" style="left:${left}%" title="The crew: ${v} records in ${MNS[m]}">${v}</span>`})}
@@ -6484,10 +6716,10 @@ S.scOpt=Object.assign({own:false,env:true},lsGet("dk-sc")||{});if(!S.scOpt.envv)
 function renderSeason(){const wrap=$("#seaWrap");if(!wrap)return;const stTop=wrap.scrollTop;
   const now=new Date(),cm=now.getMonth(),ed=S.seaEdit,O=S.scOpt;
   const sps=seaSpecies(),data={};for(const sp of sps){const v=seaLevels(sp);data[sp]=ed&&ed[sp]?Object.assign({},v,ed[sp]):v}
-  const grp=sp=>{for(const [g,L] of SPGROUPS)if(L.includes(sp))return g;return "Other species"};
+  const grp=sp=>{for(const [g,L] of spGroups())if(L.includes(sp))return g;return "Other species"};
   let list=sps.slice();if(S.seaFilter==="naa")list=list.filter(sp=>data[sp].lv[cm]>=3);
   if(S.seaSort==="naa")list.sort((a,b)=>data[b].lv[cm]-data[a].lv[cm]||a.localeCompare(b,"nb"));
-  else{const order=SPGROUPS.flatMap(g=>g[1]);list.sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return (ia<0?999:ia)-(ib<0?999:ib)||a.localeCompare(b,"nb")})}
+  else{const order=spGroups().flatMap(g=>g[1]);list.sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return (ia<0?999:ia)-(ib<0?999:ib)||a.localeCompare(b,"nb")})}
   const top=sps.filter(sp=>data[sp].lv[cm]===4),good=sps.filter(sp=>data[sp].lv[cm]===3);
   const rid=curRegion(),RG=REG(rid);
   const kv=rulesFor("Kveite",rid);let kvTxt="";if(closedFull(kv))kvTxt=RG.codBan?"Halibut and cod are protected all year in this area.":"Halibut is protected all year south of 62°N.";else if(kv&&kv.closed){const inC=inClosed(kv,now.toISOString().slice(0,10));
@@ -6514,7 +6746,7 @@ function renderSeason(){const wrap=$("#seaWrap");if(!wrap)return;const stTop=wra
   wrap.innerHTML=`<div class="dexin sc${ed?" sc-editing":""}">
     <div class="dextop"><h2>Season calendar</h2><button class="dexclose" id="seaX" aria-label="Close">✕</button></div>
     <div class="sc-now"><div class="sc-nowm"><b>${esc(Mname)}</b><span>week ${isoWeek(now)} · ${Math.round(dl[cm])} h daylight</span>
-      <label class="sc-reg" title="${ed?"Save or cancel the editing before you change area":"Choose area"}"><span>Area</span><select id="seaReg"${ed?" disabled":""}>${REGIONS.map(g=>`<option value="${g.id}"${g.id===rid?" selected":""}>${esc(g.name)}</option>`).join("")}</select></label></div>
+      <label class="sc-reg" title="${ed?"Save or cancel the editing before you change area":"Choose area"}"><span>Area</span><select id="seaReg"${ed?" disabled":""}>${regionOpts(rid,crewCC())}</select></label></div>
       <div class="sc-nowl">${top.length?`<div><span class="k t">Top</span>${nm(top)}</div>`:""}${good.length?`<div><span class="k g">Good</span>${nm(good)}</div>`:""}${!top.length&&!good.length?`<div class="sc-quiet">No species in top season now.</div>`:""}${kvTxt?`<div class="sc-warn">⚠ ${esc(kvTxt)}</div>`:""}</div></div>
     <div class="sc-tools"><div class="chips" id="seaF"><button class="chip ${S.seaFilter==="alle"?"on":""}" data-f="alle">All</button><button class="chip ${S.seaFilter==="naa"?"on":""}" data-f="naa">In season now</button><button class="chip ${S.seaSort==="naa"?"on":""}" data-s="naa">Best now first</button></div>
       <div class="chips" id="seaO"><button class="chip ${O.own?"on":""}" data-o="own" title="Switch to curves of when the crew has recorded each species">Our finds</button><button class="chip ${O.env?"on":""}" data-o="env" title="Show daylight, water temperature and visibility">Conditions</button>${ed?`<button class="chip" id="seaCancel">Cancel</button><button class="chip on" id="seaSave">Save</button>`:`<button class="chip" id="seaEditB">Edit</button>`}</div></div>
@@ -6525,7 +6757,7 @@ function renderSeason(){const wrap=$("#seaWrap");if(!wrap)return;const stTop=wra
     <div class="sc-head"><div></div><div class="sc-months">${scMonthsHTML(false)}</div></div>
     ${env}
     <div id="scRows">${rows||`<p class="emptytxt" style="color:var(--lb-t3)">No species are in season this month.</p>`}</div>
-    <p class="sc-foot">${rid==="nordland"?"Starting suggestions for spearfishing around Bodø.":`Rough starting suggestions for ${esc(RG.name)}. Feel free to adjust with “Edit” when you know the area.`} Adjustments are saved per area. Tap a species to read more.</p>
+    <p class="sc-foot">${rid==="nordland"?"Starting suggestions for spearfishing around Bodø.":rid==="world"?"The app has no suggestions for your area. Species the crew logs show up here, and you can set their months with “Edit”.":`Rough starting suggestions for ${esc(RG.name)}. Feel free to adjust with “Edit” when you know the area.`} Adjustments are saved per area. Tap a species to read more.</p>
   </div>`;
   wrap.scrollTop=stTop;
   $("#seaX").onclick=closeSeason;
