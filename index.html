@@ -2084,7 +2084,7 @@ header.top #gameHdr{padding:5px 2px 4px!important;margin-right:0}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v132 (Denmark and the rest of the world)";
+const APP_VERSION="v133 (Denmark: DMI water level, tested live)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -2328,7 +2328,7 @@ function tourSteps(){const admin=S.me&&S.me.role==="admin",crew=(S.crew&&S.crew.
   return [
   {t:`Welcome to SeaHunter`,b:`This is ${crew}'s own map and dive log. Only your crew sees what you put in. This short tour shows where everything is.`},
   {el:["#placeBtn"],t:"Add your dive sites",b:"Tap here, then tap the map where the site is. Fill in access, depth and species. A site marked “Only for you” stays secret, also from the crew."},
-  {el:[".leaflet-control-layers"],t:"Choose the map",get b(){return crewCC()==="no"?"Switch between sea chart, satellite, topographic and grey. The satellite view shows sand, kelp and rock.":"Switch between the depth map and satellite. The satellite view shows sand, kelp and rock."}},
+  {el:[".leaflet-control-layers"],t:"Choose the map",get b(){return crewCC()==="no"?"Switch between sea chart, satellite, topographic and grey. The satellite view shows sand, kelp and rock.":"Switch between satellite and a rough depth map. The satellite view shows sand, eelgrass, kelp and stone."}},
   {el:["#condSel"],t:"When do you wanna dive?",b:"Pick a time, and every dive site shows the wind and the waves for that time."},
   {el:["#drawBtn"],t:"Draw on the map",b:"Mark kelp forests, sandy bottom, hazards or protected areas as areas, lines or markers. The crew sees them too."},
   {el:["#recHdr","#statHdr","#dexHdr","#seaHdr","#mndHdr"],t:"The crew's pages",b:"Records, Stats, Dex, Season calendar and Monthly catch. Your dives fill them: the biggest fish, the species you've found, the best months, and a vote for the catch of the month."},
@@ -2403,7 +2403,7 @@ function openPrivacy(){const d=$("#privDlg");if(!d)return;
   <h3>Other services the app talks to</h3>
   <p>To show maps, weather and tide, your browser asks these services directly. Like any website they see your IP address and which map area or position is asked about, but not your name, e-mail or logs. The positions of the dive sites are sent to the weather and tide services, without names, to get forecasts for them.</p>
   <ul><li>Maps and place search: Kartverket, Esri (satellite), Fiskeridirektoratet, NGU, Miljødirektoratet and NASA. For crews outside Norway: EMODnet (depth map), OpenSeaMap (seamarks) and Photon by komoot (place search, which gets what you type and the map's position).</li>
-  <li>Weather, waves and tide: MET Norway, Open-Meteo and Kartverket. Outside Norway, waves and tide come from Open-Meteo's marine model.</li>
+  <li>Weather, waves and tide: MET Norway, Open-Meteo and Kartverket. Outside Norway, waves come from MET Norway or Open-Meteo's marine model, and water level and tide from DMI (in Denmark) or Open-Meteo.</li>
   <li>Species and fish data: GBIF and iNaturalist.</li>
   <li>Fonts and code: Google Fonts, jsDelivr and cdnjs.</li></ul>
   <h3>On your phone or computer</h3>
@@ -2504,21 +2504,19 @@ function overlay(t,p,btn){const o=$("#overlay");if(!t){o.hidden=true;return}o.hi
 // A tile that fails (e.g. Kartverket busy) is retried up to 3 times instead of staying blank
 function retryTiles(layer){layer.on("tileerror",e=>{const t=e.tile,n=(t._rt||0)+1;if(n>3)return;t._rt=n;
   setTimeout(()=>{if(!t.isConnected)return;const u=t.src.replace(/[?&]rt=[\d_]+$/,"");t.src=u+(u.includes("?")?"&":"?")+"rt="+n+"_"+Date.now()},700*n*n)});return layer}
-/* v132: EMODnet's world depth map (best in European waters). The highest zoom with real tiles is found as we go:
-   a tile that fails above the last zoom that worked lowers the native zoom, and the map scales up the level below instead */
+/* v132/v133: EMODnet's world depth map (best in European waters, about 115 m per cell). Above zoom 10 its tiles are empty
+   (transparent) in many places, so a zoom-10 copy lies underneath and fills the holes */
 const EMOD_URL="https://tiles.emodnet-bathymetry.eu/2020/baselayer/web_mercator/{z}/{x}/{y}.png",EMOD_ATT='Depth: <a href="https://emodnet.ec.europa.eu/en/bathymetry" target="_blank" rel="noopener">EMODnet Bathymetry</a>';
-function adaptZoom(layer,floor){let okZ=-1;layer.on("tileload",e=>{if(e.coords&&e.coords.z>okZ)okZ=e.coords.z});
-  layer.on("tileerror",e=>{const z=e.coords&&e.coords.z,mz=layer.options.maxNativeZoom;if(z!=null&&z>okZ&&z>floor&&z<=mz){layer.options.maxNativeZoom=z-1;clearTimeout(layer._azT);layer._azT=setTimeout(()=>layer.redraw(),80)}});return layer}
-function emodLayer(){return adaptZoom(retryTiles(L.tileLayer(EMOD_URL,{maxZoom:18,maxNativeZoom:13,attribution:EMOD_ATT})),9)}
+function emodLayer(){return L.layerGroup([retryTiles(L.tileLayer(EMOD_URL,{maxZoom:18,maxNativeZoom:10,attribution:EMOD_ATT})),retryTiles(L.tileLayer(EMOD_URL,{minZoom:11,maxZoom:18,maxNativeZoom:15}))])}
 function initLeaflet(){
   if(S.lmap)return;
   const kv=l=>retryTiles(L.tileLayer(`https://cache.kartverket.no/v1/wmts/1.0.0/${l}/default/webmercator/{z}/{y}/{x}.png`,{maxZoom:18,attribution:'&copy; <a href="https://www.kartverket.no/">Kartverket</a>'}));
   const sea=kv("sjokartraster"),topo=kv("topo"),grey=kv("topograatone");
   /* v116: satellite / aerial imagery (Esri World Imagery), to see sand, rock and kelp in shallow water. Free while the app earns nothing; see GUIDE before charging */
   const sat=retryTiles(L.tileLayer("https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,maxNativeZoom:18,attribution:'Powered by <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> | Esri, Maxar, Earthstar Geographics, and the GIS User Community'}));
-  /* v132: crews outside Norway get the world depth map instead of Kartverket's Norwegian maps. Norway is unchanged */
+  /* v132/v133: crews outside Norway get satellite (default) and the world depth map instead of Kartverket's Norwegian maps. Norway is unchanged */
   const CC=crewCC(),emod=CC==="no"?null:emodLayer();
-  const BASES=CC==="no"?{"Sjøkart":sea,"Satellite":sat,"Topographic":topo,"Greyscale":grey}:{"Depth map":emod,"Satellite":sat},BKEY=CC==="no"?"dk-base":"dk-base-w",B0=CC==="no"?sea:emod;
+  const BASES=CC==="no"?{"Sjøkart":sea,"Satellite":sat,"Topographic":topo,"Greyscale":grey}:{"Satellite":sat,"Depth map":emod},BKEY=CC==="no"?"dk-base":"dk-base-w",B0=CC==="no"?sea:sat;
   S.lmap=L.map(lmapEl,{zoomControl:true,renderer:L.svg({padding:.5})}).setView(...crewView());S.lmap.addLayer(S.lmap.options.renderer);
   S.lmap.createPane("heatPane").style.zIndex=390;S.heatLayer=L.layerGroup().addTo(S.lmap);
   (BASES[lsGet(BKEY)]||B0).addTo(S.lmap);
@@ -3472,28 +3470,59 @@ async function getTide(lat,lon){
   })().finally(()=>{delete TDP[k]});
   return TDP[k];
 }
-/* v132: outside Norway the tide comes from Open-Meteo's global marine model (sea level above mean sea level, hourly).
-   Same shape as Kartverket's data: points and highs/lows in cm. Highs and lows are refined between the hours */
+/* v133: water level and tide outside Norway.
+   Denmark: DMI's storm surge model (DKSS, the one DMI uses for its water level warnings; free, no key since Dec 2025), with the finest
+   model that covers the spot (Limfjord, Wadden Sea, Isefjord, Little Belt, inner Danish waters, North Sea/Baltic). Elsewhere, or if DMI
+   has nothing: Open-Meteo's global marine model. Both are water level above or below mean sea level, so they include wind and air pressure.
+   Highs and lows are found on the tide part only (the level minus its 25-hour average), so a storm surge doesn't create fake tides,
+   and where the tide part is under 10 cm the app says so instead of showing highs and lows. */
+const DMI_WL=[["dkss_lf",56.45,57.15,8.15,10.35],["dkss_ws",54.85,55.65,7.95,8.95],["dkss_if",55.6,56.0,11.65,12.15],["dkss_lb",55.1,55.65,9.45,10.05],["dkss_idw",54.4,57.9,9.3,15.4],["dkss_nsbs",53,60,3,16]];
+async function dmiLevel(lat,lon){const cand=DMI_WL.filter(c=>lat>=c[1]&&lat<=c[2]&&lon>=c[3]&&lon<=c[4]).map(c=>c[0]).slice(0,2);
+  for(const coll of cand){let r=null;
+    for(let a=0;a<2;a++){r=await withTimeout(fetch(`https://opendataapi.dmi.dk/v1/forecastedr/collections/${coll}/position?coords=POINT(${lon.toFixed(4)}%20${lat.toFixed(4)})&crs=crs84&parameter-name=sea-mean-deviation&f=GeoJSON`).catch(()=>null),10000);
+      if(!r||r.status!==429)break;await new Promise(z=>setTimeout(z,1500))}
+    if(!r||!r.ok)continue;const j=await r.json().catch(()=>null),f=(j&&j.features)||[];
+    const pts=f.map(x=>[Date.parse((x.properties||{}).step),(x.properties||{})["sea-mean-deviation"]]).filter(p=>isFinite(p[0])&&p[1]!=null).map(p=>[p[0],Math.round(p[1]*1000)/10]).sort((a,b)=>a[0]-b[0]);
+    if(pts.length>=24)return {pts,coll}}
+  return null}
+async function omLevel(lat,lon){const offs=[[0,0],[.04,0],[-.04,0],[0,.07],[0,-.07],[.08,.1],[-.08,-.1]];
+  for(const [dy,dx] of offs){let r;try{r=await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${(lat+dy).toFixed(3)}&longitude=${(lon+dx).toFixed(3)}&hourly=sea_level_height_msl&past_days=1&forecast_days=4&timeformat=unixtime`)}catch(e){throw new Error("The tide model could not be reached")}
+    if(!r.ok)continue;const j=await r.json().catch(()=>null),hh=j&&j.hourly;
+    if(hh&&Array.isArray(hh.time)&&Array.isArray(hh.sea_level_height_msl)&&hh.sea_level_height_msl.filter(v=>v!=null).length>24)
+      return hh.time.map((t,i)=>[t*1000,hh.sea_level_height_msl[i]]).filter(p=>isFinite(p[0])&&p[1]!=null).map(p=>[p[0],Math.round(p[1]*1000)/10])}
+  return null}
+function levelTide(pts){const H=12.5*3600e3;
+  const R=pts.map(p=>{let s=0,n=0;for(const q of pts)if(Math.abs(q[0]-p[0])<=H){s+=q[1];n++}return n>=18?p[1]-s/n:null});
+  let ext=[];for(let i=1;i<pts.length-1;i++){const a=R[i-1],b=R[i],n=R[i+1];if(a==null||b==null||n==null||!((b>a&&b>=n)||(b<a&&b<=n)))continue;
+    const den=a-2*b+n,off=den?Math.max(-.5,Math.min(.5,.5*(a-n)/den)):0,dt=(pts[i+1][0]-pts[i-1][0])/2,t=pts[i][0]+off*dt;
+    const j=off<0?i-1:i,f=off<0?1+off:off,lv=pts[j][1]+(pts[j+1][1]-pts[j][1])*f;ext.push([t,Math.round(lv*10)/10,b>a?"high":"low",b-.25*(a-n)*off])}
+  const amp=()=>{const d=ext.slice(1).map((e,i)=>Math.abs(e[3]-ext[i][3])).sort((x,y)=>x-y);return d.length?d[Math.floor(d.length/2)]:0};
+  for(let g=0;g<80;g++){const i=ext.findIndex((e,k)=>k>0&&Math.abs(e[3]-ext[k-1][3])<1);if(i<0)break;ext.splice(i-1,2)}
+  const med=amp();if(med<10)throw new Error("Almost no tide here (under 10 cm). The water level follows wind and air pressure more than the tide");
+  const lim=Math.max(3,med*.3);for(let g=0;g<80;g++){const i=ext.findIndex((e,k)=>k>0&&Math.abs(e[3]-ext[k-1][3])<lim);if(i<0)break;ext.splice(i-1,2)}
+  ext=ext.filter((e,i)=>!i||e[2]!==ext[i-1][2]);
+  /* a real tide turns about every 6 hours: drop turns less than 2.5 h apart, and if the turns come much slower than that, it is wind and air pressure, not tide */
+  for(let g=0;g<80;g++){const i=ext.findIndex((e,k)=>k>0&&e[0]-ext[k-1][0]<2.5*3600e3);if(i<0)break;ext.splice(i-1,2)}
+  ext=ext.filter((e,i)=>!i||e[2]!==ext[i-1][2]);
+  const gaps=ext.slice(1).map((e,i)=>e[0]-ext[i][0]).sort((x,y)=>x-y),mg=gaps.length?gaps[Math.floor(gaps.length/2)]:0;
+  if(ext.length<3||mg>8.5*3600e3)throw new Error("Almost no tide here. The water level follows wind and air pressure more than the tide");
+  return ext.map(e=>e.slice(0,3))}
 async function getTideOM(lat,lon){
-  const k="om:"+lat.toFixed(2)+","+lon.toFixed(2);let c=TD[k]||lsGet("td:"+k);
-  if(c&&c.exp>Date.now()&&c.until>Date.now()+62*3600e3)return TD[k]=c;
+  const k="wl:"+lat.toFixed(2)+","+lon.toFixed(2);let c=TD[k]||lsGet("td:"+k);
+  if(c&&c.exp>Date.now()&&c.until>Date.now()+60*3600e3)return TD[k]=c;
   if(TDP[k])return TDP[k];
-  TDP[k]=(async()=>{
-    const offs=[[0,0],[.04,0],[-.04,0],[0,.07],[0,-.07],[.08,.1],[-.08,-.1]];let h=null;
-    for(const [dy,dx] of offs){let r;try{r=await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${(lat+dy).toFixed(3)}&longitude=${(lon+dx).toFixed(3)}&hourly=sea_level_height_msl&past_days=1&forecast_days=4&timeformat=unixtime`)}catch(e){throw new Error("The tide model could not be reached")}
-      if(!r.ok)continue;const j=await r.json().catch(()=>null),hh=j&&j.hourly;
-      if(hh&&Array.isArray(hh.time)&&Array.isArray(hh.sea_level_height_msl)&&hh.sea_level_height_msl.filter(v=>v!=null).length>24){h=hh;break}}
-    if(!h)throw new Error("No tide data for this position");
-    const pts=h.time.map((t,i)=>[t*1000,h.sea_level_height_msl[i]]).filter(p=>isFinite(p[0])&&p[1]!=null).map(p=>[p[0],Math.round(p[1]*1000)/10]);
-    const vs=pts.map(p=>p[1]),rng=Math.max(...vs)-Math.min(...vs);
-    if(rng<10)throw new Error("Almost no tide here: the water level changes less than 10 cm. Wind and air pressure matter more");
-    let ext=[];for(let i=1;i<pts.length-1;i++){const a=pts[i-1][1],b=pts[i][1],n=pts[i+1][1];if(!((b>a&&b>=n)||(b<a&&b<=n)))continue;
-      const den=a-2*b+n,off=den?Math.max(-.5,Math.min(.5,.5*(a-n)/den)):0;ext.push([pts[i][0]+off*3600e3,Math.round((b-.25*(a-n)*off)*10)/10,b>a?"high":"low"])}
-    /* drop wiggles smaller than 3 cm */
-    for(let guard=0;guard<50;guard++){const i=ext.findIndex((e,j)=>j>0&&Math.abs(e[1]-ext[j-1][1])<3);if(i<0)break;ext.splice(i-1,2)}
-    ext=ext.filter((e,i)=>!i||e[2]!==ext[i-1][2]);
-    const c={exp:Date.now()+6*3600e3,until:pts[pts.length-1][0],pts,ext,station:"",src:"om"};
-    TD[k]=c;lsSet("td:"+k,c);return c;
+  const keep=(pts,src,station)=>{const c={exp:Date.now()+6*3600e3,until:pts[pts.length-1][0],pts,ext:levelTide(pts),station,src};TD[k]=c;lsSet("td:"+k,c);return c};
+  TDP[k]=(async()=>{let pts=null,src="om",station="";
+    if(ccAt(lat,lon)==="dk"){
+      /* DMI can take several seconds. Wait up to 12 s; if it is slower, use Open-Meteo now and save DMI's answer for next time.
+         In the Limfjord Open-Meteo has no real data (it borrows the North Sea), so there we wait for DMI */
+      const dmiP=dmiLevel(lat,lon).catch(()=>null),d=await withTimeout(dmiP,12000);
+      if(d){pts=d.pts;src="dmi";station=d.coll}
+      else if((regionOf(lat,lon)||{}).id==="dk_limfjord"){const d2=await dmiP;if(d2){pts=d2.pts;src="dmi";station=d2.coll}}
+      else dmiP.then(d2=>{if(d2)try{keep(d2.pts,"dmi",d2.coll)}catch(e){}})}
+    if(!pts&&(regionOf(lat,lon)||{}).id!=="dk_limfjord")pts=await omLevel(lat,lon);
+    if(!pts||pts.length<24)throw new Error("No tide data for this position right now");
+    return keep(pts,src,station);
   })().finally(()=>{delete TDP[k]});
   return TDP[k];
 }
@@ -3611,7 +3640,7 @@ function hudDetail(k){const pt=S.hud.at,now=Date.now();if(!pt)return"";
     return `<b>Weather at ${esc(pt.label)}</b>${rows.map(e=>`<div class="hd-row"><span>${hm(e[0])}</span>${wxIcon(e[5])}<span>${e[4]!=null?fnum(e[4],0)+"°":""}</span><span>${fnum(e[2],0)} m/s ${DIRS[Math.round(e[1]/45)%8]}</span></div>`).join("")}<p class="hd-src">MET Norway</p>`}
   if(k==="sea"&&S.hud.oc&&S.hud.oc.series){const rows=S.hud.oc.series.filter(e=>e[0]>=now-1800e3).filter((e,i)=>i%3===0).slice(0,6);
     return `<b>Sea at ${esc(pt.label)}</b>${rows.map(e=>`<div class="hd-row"><span>${hm(e[0])}</span><span>${e[1]!=null?fnum(e[1],1)+" m":"–"}${e[2]!=null?" "+DIRS[Math.round(e[2]/45)%8]:""}</span><span>${e[3]!=null?fnum(e[3],1)+" °C":""}</span></div>`).join("")}<p class="hd-src">Waves and sea temperature · ${S.hud.oc.src==="om"?"Open-Meteo":"MET Norway"}</p>`}
-  if(k==="td"&&S.hud.td){const nx=S.hud.td.ext.filter(e=>e[0]>now-3600e3).slice(0,4);return `<b>Tide at ${esc(pt.label)}</b>${nx.map(e=>`<div class="hd-row"><span>${e[2]==="high"?"High":"Low"}</span><span>${esc(dayLbl(e[0])==="today"?"":dayLbl(e[0])+" ")}${hm(e[0])}</span><span>${Math.round(e[1])} cm</span></div>`).join("")}<p class="hd-src">${S.hud.td.src==="om"?"Model (Open-Meteo), cm above or below mean sea level. Not for navigation.":"Kartverket"+(S.hud.td.station?" · "+esc(S.hud.td.station):"")}</p>`}
+  if(k==="td"&&S.hud.td){const nx=S.hud.td.ext.filter(e=>e[0]>now-3600e3).slice(0,4);return `<b>Tide at ${esc(pt.label)}</b>${nx.map(e=>`<div class="hd-row"><span>${e[2]==="high"?"High":"Low"}</span><span>${esc(dayLbl(e[0])==="today"?"":dayLbl(e[0])+" ")}${hm(e[0])}</span><span>${Math.round(e[1])} cm</span></div>`).join("")}<p class="hd-src">${S.hud.td.src==="dmi"?"DMI water level forecast, cm above or below mean sea level. Not for navigation.":S.hud.td.src==="om"?"Model (Open-Meteo), cm above or below mean sea level. Not for navigation.":"Kartverket"+(S.hud.td.station?" · "+esc(S.hud.td.station):"")}</p>`}
   if(k==="moon"){const m=moonInfo(now),d=x=>dayLbl(x)==="today"?"today":dayLbl(x);return `<b>${m.name} · ${Math.round(m.illum*100)} %</b><p>${m.tide==="spring"?"Spring tide now: strong current and a big difference between high and low tide.":m.tide==="nipp"?"Neap tide now: weak current and a small difference between high and low tide.":m.nextSpring<m.nextNeap?`Towards spring tide (${esc(d(m.nextSpring))}).`:`Towards neap tide (${esc(d(m.nextNeap))}).`}</p>`}
   if(k==="sun"){const st=sunDay(now,pt.lat,pt.lon).sun;return `<b>Sun at ${esc(pt.label)}</b><p>${st.never==="down"?"Midnight sun today.":st.never==="up"?"Polar night: the sun doesn't rise today.":`Up ${hm(st.rise)}, down ${hm(st.set)} · ${durShort(st.set-st.rise)} daylight.`}</p>`}
   if(k==="slack"){const ss=hudSlackSite(),v=ss&&S.slackEv[ss.id];
@@ -3966,7 +3995,7 @@ async function renderCond(s){
     else if((s.tideMode||"none")==="none")winTxt=`<p class="small" style="margin:4px 0 0">Set a dive window under Edit to get “next good time”.</p>`;
     h+=tideCurve(td,wins,now,T,Math.max(36*3600e3,T-now+8*3600e3))+winTxt;
   }else h+=`<p class="small" style="margin:6px 0 0">Tide: ${esc(tr.reason?.message||"could not be fetched")}.${ccAt(s.lat,s.lon)==="no"?' <a href="https://kartverket.no/til-sjos/se-havniva" target="_blank" rel="noopener">See sea level at Kartverket</a>':""}</p>`;
-  h+=`<p class="small" style="margin:8px 0 0">${ccAt(s.lat,s.lon)==="no"?"Weather and ocean forecast from MET Norway, tide from Kartverket (CC BY 4.0), rainfall for the visibility forecast from Open-Meteo.":"Weather from MET Norway. Waves and sea temperature from MET Norway or Open-Meteo, tide from Open-Meteo's model (not for navigation), rainfall from Open-Meteo."} A forecast, not a guarantee: check the conditions yourself.</p>`;
+  h+=`<p class="small" style="margin:8px 0 0">${ccAt(s.lat,s.lon)==="no"?"Weather and ocean forecast from MET Norway, tide from Kartverket (CC BY 4.0), rainfall for the visibility forecast from Open-Meteo.":"Weather from MET Norway. Waves and sea temperature from MET Norway or Open-Meteo, water level and tide from "+(ccAt(s.lat,s.lon)==="dk"?"DMI (or Open-Meteo where DMI has nothing)":"Open-Meteo's model")+", not for navigation. Rainfall from Open-Meteo."} A forecast, not a guarantee: check the conditions yourself.</p>`;
   el.innerHTML=`<div class="cond">${chips}${h}</div>`;wire();fillVis(s,T);
 }
 function tMark(x,T,now,t0,t1,H){return T-now>20*60e3&&T>=t0&&T<=t1?`<line x1="${x(T).toFixed(1)}" x2="${x(T).toFixed(1)}" y1="-2" y2="${H+2}" stroke="var(--magenta)" stroke-width="2"/>`:""}
@@ -4437,7 +4466,7 @@ async function getOcean(lat,lon){
   OCP[k]=(async()=>{
     const offs=[[0,0],[.015,0],[-.015,0],[0,.03],[0,-.03]];let j=null,used=null;
     for(const [dy,dx] of offs){
-      let r;try{r=await fetch(`https://api.met.no/weatherapi/oceanforecast/2.0/complete?lat=${(lat+dy).toFixed(3)}&lon=${(lon+dx).toFixed(3)}`)}catch(e){throw new Error("The ocean forecast could not be fetched")}
+      let r;try{r=await fetch(`https://api.met.no/weatherapi/oceanforecast/2.0/complete?lat=${(lat+dy).toFixed(3)}&lon=${(lon+dx).toFixed(3)}`)}catch(e){if(ccAt(lat,lon)!=="no")break;throw new Error("The ocean forecast could not be fetched")}
       if(r.status===422){break}
       if(!r.ok)continue;
       const jj=await r.json().catch(()=>null);if(jj&&jj.properties&&Array.isArray(jj.properties.timeseries)&&jj.properties.timeseries.length){j=jj;used=[lat+dy,lon+dx];break}
@@ -4651,7 +4680,7 @@ function renderBestDive(){const el=$("#bestDive");if(!el)return;const B=S.bd,cm=
     if(B.res.some(r=>r.closed))notes.push(`${spn(B.sp)} is protected for part of the period`);
     if(err.length)notes.push(`forecast missing for ${err.length} ${err.length===1?"site":"sites"}`);
     if(B.m&&!B.m.ok)notes.push(`the visibility forecast comes when you have ${VIS_MIN} visibility measurements (have ${B.m.n})`);
-    body+=`<p class="bd-foot">${notes.length?esc(notes.join(" · "))+". ":""}${crewCC()==="no"?"Wind and waves from MET, tide from Kartverket":"Wind from MET, waves from MET or Open-Meteo, tide from Open-Meteo's model"}, daylight, visibility forecast and season. A suggestion, not a guarantee.</p>`}
+    body+=`<p class="bd-foot">${notes.length?esc(notes.join(" · "))+". ":""}${crewCC()==="no"?"Wind and waves from MET, tide from Kartverket":"Wind from MET, waves from MET or Open-Meteo, tide from "+(crewCC()==="dk"?"DMI":"Open-Meteo's model")}, daylight, visibility forecast and season. A suggestion, not a guarantee.</p>`}
   el.innerHTML=`<section class="bd"><div class="bd-h"><div><h3>Where do we dive?</h3><p>Best time at each site</p></div><button type="button" class="bd-re" id="bdRe" title="Recalculate" aria-label="Recalculate"${B.busy?" disabled":""}>↻</button></div>
     <div class="bd-f"><span class="chips">${chips}</span><select id="bdSp" aria-label="Species you want to hunt"><option value="">All species</option>${sps.map(x=>`<option value="${esc(x)}"${x===B.sp?" selected":""}>${esc(spn(x))}</option>`).join("")}</select></div>${body}</section>`;
   el.querySelectorAll("[data-bw]").forEach(b=>b.onclick=()=>{if(B.when===b.dataset.bw)return;B.when=b.dataset.bw;lsSet("dk-bdw",B.when);B.all=false;renderBestDive();bdCompute()});
@@ -5506,7 +5535,7 @@ function mapSearchInit(){
 async function photonSearch(q,c){const r=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=12&lat=${c.lat.toFixed(3)}&lon=${c.lng.toFixed(3)}`);if(!r.ok)throw 0;const j=await r.json();
   const seen=new Set();return (j.features||[]).filter(f=>f.geometry&&Array.isArray(f.geometry.coordinates)).map(f=>{const p=f.properties||{},lon=+f.geometry.coordinates[0],lat=+f.geometry.coordinates[1];
     return{k:"place",name:p.name||[p.street,p.housenumber].filter(Boolean).join(" "),sub:[p.osm_value&&p.osm_value!=="yes"?String(p.osm_value).replace(/_/g," "):"",p.city||p.county||p.state,p.country].filter(Boolean).join(", "),lat,lon}})
-    .filter(p=>p.name&&isFinite(p.lat)&&isFinite(p.lon)).filter(p=>{const key=p.name+"|"+p.sub;if(seen.has(key))return false;seen.add(key);return true}).slice(0,7)}
+    .filter(p=>p.name&&isFinite(p.lat)&&isFinite(p.lon)&&!/^(bus stop|stop|platform|stop position|station|halt|tram stop)/.test(p.sub)).filter(p=>{const key=p.name+"|"+p.sub;if(seen.has(key))return false;seen.add(key);return true}).slice(0,7)}
 async function runSearch(q){
   const box=$("#gResults"),seq=++geoSeq,ql=q.toLowerCase();
   const own=S.sites.filter(s=>(s.name||"").toLowerCase().includes(ql)).slice(0,5).map(s=>({k:"site",id:s.id,name:s.name,sub:"Dive site"}));
