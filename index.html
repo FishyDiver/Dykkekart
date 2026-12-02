@@ -2023,6 +2023,75 @@ header.top #gameHdr{padding:5px 2px 4px!important;margin-right:0}
 .mf-card{display:block;margin:4px 0 0;padding:0;font-size:13px}
 @media (prefers-reduced-motion:no-preference){.fw-crown{animation:fwPop .6s cubic-bezier(.2,1.4,.4,1) both}@keyframes fwPop{from{transform:translateY(10px) scale(.6) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}}
 
+/* v135: the game is "One Breath Hunting"; its phone button gets a little more room for "One Breath" */
+@media (max-width:700px){header.top #gameHdr{flex-grow:1.4}}
+
+/* v136: satellite timeline */
+.stctl[hidden]{display:none}
+.lyrbtn.stbtn.on{background:#DDB866;color:#10262E;border-color:rgba(0,0,0,.25)}
+.stbar{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:900;width:min(680px,calc(100% - 24px));box-sizing:border-box;background:rgba(8,26,46,.95);color:#E3EDF4;border:1px solid rgba(241,230,200,.22);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.45);padding:9px 10px 8px;font:14px/1.35 Barlow,sans-serif;cursor:default}
+.stbar[hidden]{display:none}
+.st-top{display:flex;align-items:baseline;gap:10px;padding:0 2px 7px}
+.st-h{font:600 15px/1.2 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.02em;color:#F1E6C8;white-space:nowrap}
+.st-n{flex:1;min-width:0;color:#9fc3e0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-x{flex:none;width:28px;height:28px;margin:-4px -2px 0 0;border:0;border-radius:8px;background:transparent;color:#cfe0ee;font-size:15px;cursor:pointer}
+.st-x:hover{background:rgba(255,255,255,.08)}
+.st-row{display:flex;align-items:center;gap:6px}
+.st-step{flex:none;width:30px;height:64px;border:1px solid rgba(241,230,200,.25);border-radius:9px;background:rgba(255,255,255,.04);color:#F1E6C8;font:500 26px/1 Barlow,sans-serif;cursor:pointer;padding:0}
+.st-step:hover:not(:disabled){background:rgba(241,230,200,.12)}.st-step:disabled{opacity:.3;cursor:default}
+.st-strip{flex:1;min-width:0;display:flex;gap:7px;overflow-x:auto;scroll-behavior:smooth;padding:3px 2px 4px;scrollbar-width:thin;scrollbar-color:rgba(241,230,200,.3) transparent}
+.st-t{position:relative;flex:none;width:70px;padding:0;border:0;background:none;color:#E3EDF4;cursor:pointer;text-align:center;font:inherit}
+.st-t img{display:block;width:70px;height:52px;object-fit:cover;border-radius:8px;border:2px solid rgba(255,255,255,.14);background:#163a55;box-sizing:border-box}
+.st-t b{display:block;margin-top:3px;font:600 15px/1.1 "Barlow Condensed",Barlow,sans-serif;color:#F1E6C8}
+.st-t small{display:block;font-size:11.5px;line-height:1.2;color:#9fc3e0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-t i{position:absolute;top:4px;left:4px;padding:1px 5px;border-radius:6px;background:#DDB866;color:#10262E;font:600 10px/1.4 Barlow,sans-serif;font-style:normal;pointer-events:none}
+.st-t i.dk{background:#1ea5ae;color:#fff}
+.st-t:hover img{border-color:rgba(241,230,200,.5)}
+.st-t.on img{border-color:#DDB866;box-shadow:0 0 0 2px rgba(221,184,102,.35)}
+.st-t.on b{color:#DDB866}
+.st-t:focus-visible{outline:none}.st-t:focus-visible img{outline:2px solid #fff;outline-offset:2px}
+.st-info{margin:6px 2px 0;font-size:13px;color:#cfe0ee}
+.st-info b{color:#F1E6C8;font-weight:600}
+.st-tip{display:block;color:#8fb1cc;font-size:12px;margin-top:1px}
+.stbar.mini{width:auto;max-width:calc(100% - 24px);display:flex;align-items:center;gap:6px;padding:5px 6px 5px 12px;border-radius:22px}
+.st-mini{border:0;background:none;color:#E3EDF4;font:14px/1.3 Barlow,sans-serif;cursor:pointer;padding:4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-mini b{color:#DDB866;font-weight:600}
+.st-now{flex:none;border:1px solid rgba(241,230,200,.35);background:transparent;color:#F1E6C8;border-radius:16px;padding:5px 11px;font:500 13px/1.2 Barlow,sans-serif;cursor:pointer}
+.st-now:hover{background:rgba(241,230,200,.12)}
+@media (max-width:700px){.stbar{left:8px;right:54px;width:auto;transform:none;padding:7px 7px 6px;z-index:1001}.stbar.mini{right:auto}.st-top{padding-bottom:5px;gap:8px}.st-n{font-size:12px}.st-step{display:none}.st-strip{gap:5px}.st-t{width:54px}.st-t img{width:54px;height:40px}.st-t i{font-size:9px;top:3px;left:3px;padding:0 4px}.st-t b{font-size:14px}.st-t small{font-size:10.5px}.st-info{font-size:12px;margin-top:4px}.st-tip{display:none}}
+@media (prefers-reduced-motion:reduce){.st-strip{scroll-behavior:auto}}
+
+/* v137: Hunter of the month (silver) and Hunter of the year (gold trident) on pictures, new reward frames */
+.avf-silver::before{background:conic-gradient(from 200deg,#5D6878,#E9EDF2,#FFFFFF,#B9C2CE,#6E7A8A,#DDE3EA,#9AA5B3,#5D6878);box-shadow:0 0 calc(var(--avs)*.2) rgba(220,227,236,.55)}
+.avf-both::before{background:conic-gradient(from 200deg,#7A4A0E,#F7D774,#FFF3C2,#E3B341 25%,#B9C2CE 50%,#FFFFFF,#DDE3EA 75%,#F3D67E,#7A4A0E);box-shadow:0 0 calc(var(--avs)*.22) rgba(243,214,126,.6)}
+.avf-sand::before{background:conic-gradient(from 40deg,#8C6B3F,#E8D2A6,#F7EBCF,#C9A66B,#8C6B3F,#DDBF8A,#8C6B3F)}
+.avf-storm::before{background:conic-gradient(from 70deg,#1E2A38,#5B6B7F,#A9B7C6,#33475C,#1E2A38,#7D8FA3,#1E2A38)}
+.avf-aurora::before{background:conic-gradient(from 0deg,#0E5C4A,#38D39F,#7FE7FF,#7A5CFF,#38D39F,#0E5C4A);box-shadow:0 0 calc(var(--avs)*.2) rgba(56,211,159,.45)}
+.av.avr-silver{box-shadow:0 0 0 1.5px #DCE3EC,0 0 6px rgba(220,227,236,.7)!important}
+.av.avr-both{box-shadow:0 0 0 1.5px #F3D67E,0 0 0 3px #DCE3EC!important}
+.av.avr-sand{box-shadow:0 0 0 1.5px #DDBF8A!important}.av.avr-storm{box-shadow:0 0 0 1.5px #7D8FA3!important}.av.avr-aurora{box-shadow:0 0 0 1.5px #38D39F!important}
+.av-trident{position:absolute;z-index:3;left:calc(var(--avs)*-.14);bottom:calc(var(--avs)*-.1);width:calc(var(--avs)*.46);height:calc(var(--avs)*.46);min-width:15px;min-height:15px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45));pointer-events:none}
+.tro-h2{margin-top:14px!important}
+.tro .tro-ph.tro-h{background:linear-gradient(160deg,#5D6878,#1B2A3C);box-shadow:0 0 0 2px #DCE3EC}
+.tro .tro-ph.tro-y{background:linear-gradient(160deg,#123D5E,#0A1F36);box-shadow:0 0 0 2px #E3B341}
+/* Monthly page: Big fish list, the month's and the year's winner */
+.mf-big{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 14px}
+.mf-big li{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(var(--lb-hi),.08);font-size:13.5px;color:var(--lb-t2)}
+.mf-bp{font:700 20px/1 Barlow,sans-serif;color:var(--lb-t1);text-align:right}
+.mf-bp small{font-size:12px;font-weight:500;color:var(--lb-t3);margin-left:1px}
+.mf-bw{min-width:0}.mf-bw b{color:var(--lb-t1)}
+.mf-bw small{display:block;color:var(--lb-t3);font-size:12px;line-height:1.3}
+.mf-why{color:var(--lb-t4)}
+.hm-win{display:grid;gap:8px;margin:0 0 10px}
+.hm-w{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid rgba(var(--lb-blue3),.6);background:linear-gradient(120deg,rgba(var(--lb-blue3),.16),rgba(var(--lb-lo),calc(.2*var(--lb-lok))))}
+.hm-win.hy .hm-w{border-color:var(--lb-gold);background:linear-gradient(120deg,rgba(var(--lb-gold3),.2),rgba(var(--lb-lo),calc(.2*var(--lb-lok))))}
+.hm-w>span{display:flex;flex-direction:column;min-width:0;color:var(--lb-t2);font-size:13.5px}
+.hm-w small{font:500 13.5px Barlow,sans-serif;color:var(--lb-blue)}.hm-win.hy .hm-w small{color:var(--lb-gold)}
+.hm-w b{font:600 20px var(--lb-fell);color:var(--lb-t1)}
+.hm-w .avx.has-crown{margin-top:14px}
+.mf-yearsec{margin-top:14px}
+.hm-w .mf-card{align-self:flex-start}
+
 </style>
 </head>
 <body>
@@ -2038,7 +2107,7 @@ header.top #gameHdr{padding:5px 2px 4px!important;margin-right:0}
   <button id="dexHdr" class="hdrbtn dexbtn" type="button" title="Species dex – species bingo for the crew"><svg width="20" height="14" viewBox="0 0 120 72" aria-hidden="true"><path d="M9,38 C13,26 30,20 50,20 C70,20 86,26 97,33 L112,23 C110,30 109,34 109,38 C109,42 110,46 112,53 L97,43 C86,51 70,56 50,56 C30,56 13,50 9,38 Z" fill="currentColor"/><circle cx="21" cy="34" r="4.5" fill="var(--dexbtn-bg,#0b2440)"/></svg><span>Dex</span><b class="dexcnt" id="dexHdrCnt"></b></button>
   <button id="seaHdr" class="hdrbtn seabtn" type="button" title="Season calendar: when are the species here?"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg><span>Season<span class="kal"> calendar</span></span></button>
   <button id="mndHdr" class="hdrbtn mndbtn" type="button" title="Catch of the month: vote and disciplines"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-2 6h-4z"/><circle cx="12" cy="15" r="6"/><path d="M12 12.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z" fill="currentColor" stroke="none"/></svg><span>Monthly<span class="mf-l"> catch</span></span><b class="mnddot" id="mndDot" hidden></b></button>
-  <button id="gameHdr" class="hdrbtn gamebtn" type="button" title="SeaHunt – the SeaHunter freediving game"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><path d="M12 1.2v3.4M12 19.4v3.4M1.2 12h3.4M19.4 12h3.4"/><path d="M8.1 12.1c1.8-2.6 6.2-2.9 8.7-.1-2.5 2.8-6.9 2.6-8.7.1z" fill="currentColor" stroke="none"/><path d="M8.4 12.1L6.2 10.2v3.8z" fill="currentColor" stroke="none"/></svg><span>SeaHunt</span></button>
+  <button id="gameHdr" class="hdrbtn gamebtn" type="button" title="One Breath Hunting – the SeaHunter freediving game"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><path d="M12 1.2v3.4M12 19.4v3.4M1.2 12h3.4M19.4 12h3.4"/><path d="M8.1 12.1c1.8-2.6 6.2-2.9 8.7-.1-2.5 2.8-6.9 2.6-8.7.1z" fill="currentColor" stroke="none"/><path d="M8.4 12.1L6.2 10.2v3.8z" fill="currentColor" stroke="none"/></svg><span>One Breath</span></button>
   <nav id="tabs" aria-label="Kartblad"></nav>
   <button id="addChartBtn" class="btn">New chart</button>
   <button id="actBtn" class="hdrbtn actbtn" type="button" aria-haspopup="true" aria-expanded="false" title="Latest activity in the crew"><svg class="act-bell" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="act-l">Activity</span><b class="actcnt" id="actCnt" hidden></b></button>
@@ -2131,7 +2200,7 @@ header.top #gameHdr{padding:5px 2px 4px!important;margin-right:0}
 <dialog id="menuDlg"><div id="menuBody"></div></dialog>
 <dialog id="privDlg" class="privdlg" aria-labelledby="privH"></dialog>
 <dialog id="profDlg" class="profdlg" aria-label="Profile"></dialog>
-<dialog id="gameDlg" class="gamedlg" aria-label="SeaHunt"><canvas id="fgCv"></canvas><div id="fgOv" class="fg-ov"></div><button type="button" class="fg-x fg-snd" id="fgSnd" aria-label="Sound on/off"></button><button type="button" class="fg-x fg-fs" id="fgFs" aria-label="Fullskjerm" title="Fullskjerm">⛶</button><button type="button" class="fg-x" id="fgX" aria-label="Close the game">✕</button></dialog>
+<dialog id="gameDlg" class="gamedlg" aria-label="One Breath Hunting"><canvas id="fgCv"></canvas><div id="fgOv" class="fg-ov"></div><button type="button" class="fg-x fg-snd" id="fgSnd" aria-label="Sound on/off"></button><button type="button" class="fg-x fg-fs" id="fgFs" aria-label="Fullskjerm" title="Fullskjerm">⛶</button><button type="button" class="fg-x" id="fgX" aria-label="Close the game">✕</button></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
@@ -2140,7 +2209,7 @@ header.top #gameHdr{padding:5px 2px 4px!important;margin-right:0}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v134 (Fish of the month prizes)";
+const APP_VERSION="v137 (Hunter of the month and of the year)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -2337,7 +2406,7 @@ async function openProfile(name,keep){const d=$("#profDlg");if(!d||!name)return;
   const last=logs.map(l=>l.date).filter(Boolean).sort().pop(),self=m===S.me;
   const since=m&&m.added_at?new Date(m.added_at).toLocaleDateString("en-GB",{month:"long",year:"numeric"}):"";
   d.innerHTML=`<div class="prof"><button type="button" class="dlgx" aria-label="Close">✕</button>
-    <div class="prof-hd">${avatarHTML(m||nm,96,"big")}<div><h2>${esc(nm)}</h2>${isChamp(nm)?`<p class="prof-champ">👑 Reigning Fish of the month</p>`:""}<p class="small">${m?`${m.role==="admin"?"Crew admin":"In the crew"}${since?" since "+esc(since):""}`:"Dive buddy without an account"}</p></div></div>
+    <div class="prof-hd">${avatarHTML(m||nm,96,"big")}<div><h2>${esc(nm)}</h2>${champLine(nm)}<p class="small">${m?`${m.role==="admin"?"Crew admin":"In the crew"}${since?" since "+esc(since):""}`:"Dive buddy without an account"}</p></div></div>
     ${m&&m.bio?`<p class="prof-bio">${esc(m.bio)}</p>`:self?`<p class="small">Add a few lines about yourself, so the crew knows who they dive with.</p>`:""}
     ${m&&m.fav_species?`<p class="prof-fav">Favourite fish: <b>${esc(spn(m.fav_species))}</b></p>`:""}
     <div class="prof-stats"><div><b>${logs.length}</b><span>${logs.length===1?"dive":"dives"}</span></div><div><b>${nFish}</b><span>fish caught</span></div><div><b>${nSp}</b><span>${nSp===1?"species":"species"}</span></div></div>
@@ -2438,12 +2507,12 @@ addEventListener("resize",condLabel);setTimeout(condLabel,0);
    trophy shelf in the profile, anyone can make a winner card to share, and each win lets the winner pick one reward to keep
    (a frame or a badge). Winners and rewards come from fotm.sql; without it the crown and trophies still work from the votes. */
 S.fw=null;S.rewards=null;S.fwKey="";S.fwCache=[];
-const FRAMES={brass:"Brass",kelp:"Kelp",ice:"Ice",coral:"Coral",abyss:"Abyss"};
-const BADGES={shark:["🦈","Shark"],octopus:["🐙","Octopus"],lobster:["🦞","Lobster"],trident:["🔱","Trident"],whale:["🐳","Whale"],anchor:["⚓","Anchor"],hook:["🎣","Rod"],puffer:["🐡","Pufferfish"],crab:["🦀","Crab"],wave:["🌊","Wave"]};
+const FRAMES={brass:"Brass",kelp:"Kelp",ice:"Ice",coral:"Coral",abyss:"Abyss",sand:"Sand",storm:"Storm",aurora:"Aurora"};
+const BADGES={shark:["🦈","Shark"],octopus:["🐙","Octopus"],lobster:["🦞","Lobster"],trident:["🔱","Trident"],whale:["🐳","Whale"],anchor:["⚓","Anchor"],hook:["🎣","Rod"],puffer:["🐡","Pufferfish"],crab:["🦀","Crab"],wave:["🌊","Wave"],seal:["🦭","Seal"],squid:["🦑","Squid"],dolphin:["🐬","Dolphin"],shell:["🐚","Shell"],shrimp:["🦐","Shrimp"]};
 const CROWN_SVG='<svg class="av-crown" viewBox="0 0 64 50" aria-hidden="true"><path d="M7 41 3.5 15l14.5 11L32 6l14 20 14.5-11L57 41z" fill="#F2C14E" stroke="#6B430C" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 35h40" stroke="#FFF1B8" stroke-width="2" stroke-linecap="round" opacity=".8"/><rect x="6.5" y="40" width="51" height="7.5" rx="2.2" fill="#E3A93A" stroke="#6B430C" stroke-width="2.6"/><circle cx="3.6" cy="14" r="3.4" fill="#FFF1B8" stroke="#6B430C" stroke-width="2"/><circle cx="32" cy="5" r="3.6" fill="#FFF1B8" stroke="#6B430C" stroke-width="2"/><circle cx="60.4" cy="14" r="3.4" fill="#FFF1B8" stroke="#6B430C" stroke-width="2"/><circle cx="32" cy="31" r="3.4" fill="#C0392B" stroke="#6B430C" stroke-width="1.6"/><circle cx="19" cy="34" r="2.2" fill="#2E86AB" stroke="#6B430C" stroke-width="1.3"/><circle cx="45" cy="34" r="2.2" fill="#2E86AB" stroke="#6B430C" stroke-width="1.3"/></svg>';
 const nameEq=(a,b)=>String(a||"").trim().toLowerCase()===String(b||"").trim().toLowerCase();
-async function loadFotm(){try{const [a,b]=await Promise.all([sb.from("fotm_winners").select("*"),sb.from("member_rewards").select("*")]);
-  S.fw=a.error?null:(a.data||[]);S.rewards=b.error?null:(b.data||[])}catch(e){S.fw=null;S.rewards=null}S.fwKey=""}
+async function loadFotm(){try{const [a,b,h]=await Promise.all([sb.from("fotm_winners").select("*"),sb.from("member_rewards").select("*"),sb.from("hunter_results").select("*")]);
+  S.fw=a.error?null:(a.data||[]);S.rewards=b.error?null:(b.data||[]);S.hr=h.error?null:(h.data||[])}catch(e){S.fw=null;S.rewards=null;S.hr=null}S.fwKey="";S.hwKey=""}
 /* every decided month: what fotm.sql saved, and for closed months it hasn't saved yet the live count (same rule as the Monthly page) */
 function fotmWins(){const key=[(S.fw||[]).length,(S.mf.votes||[]).length,(S.catches||[]).length,(S.fw||[]).map(w=>w.month).join()].join("|");if(key===S.fwKey)return S.fwCache;
   const out=[],saved=new Set();
@@ -2456,22 +2525,28 @@ function champNames(){const W=fotmWins();if(!W.length)return [];const last=W[W.l
 function isChamp(name){return !!name&&champNames().some(n=>nameEq(n,name))}
 function winsOf(name){return fotmWins().filter(w=>nameEq(w.name,name))}
 function myRewards(){return (S.rewards||[]).filter(r=>S.me&&nameEq(r.email,S.me.email))}
-function unclaimedWins(){if(S.rewards==null||!S.me)return [];const got=new Set(myRewards().map(r=>r.month));return [...new Set(winsOf(S.me.name).map(w=>w.month))].filter(m=>!got.has(m))}
+function unclaimedWins(){if(S.rewards==null||!S.me)return [];const got=new Set(myRewards().map(r=>r.month));
+  return [...new Set([...winsOf(S.me.name).map(w=>w.month),...(S.hr!=null?huntWinsOf(S.me.name).filter(w=>w.saved).map(huntKey):[])])].filter(m=>!got.has(m))}
+const rewardFor=k=>k.startsWith("H:")?"Hunter of the month, "+mfLabel(k.slice(2)):k.startsWith("Y:")?"Hunter of the year "+k.slice(2):"Fish of the month, "+mfLabel(k);
 const wMeasure=w=>[w.weight_kg!=null?fnum(w.weight_kg,1)+" kg":"",w.size_cm!=null?fnum(w.size_cm)+" cm":""].filter(Boolean).join(" · ");
 /* the picture with its prizes: crown and gold for the reigning winner, otherwise the frame and badge the person wears */
 function avatarHTML(x,size=32,cls=""){const core=avatarCore(x,size,cls),m=memberOf(x),name=String((m&&m.name)||(typeof x==="string"?x:"")||"");
-  const champ=isChamp(name),fr=champ?"gold":(m&&m.wear_frame&&FRAMES[m.wear_frame.slice(6)]?m.wear_frame.slice(6):""),bd=m&&m.wear_badge&&BADGES[m.wear_badge.slice(6)]?m.wear_badge.slice(6):"";
-  if(!fr&&!bd)return core;
-  if(size<24)return fr?core.replace('class="av ','class="av avr-'+fr+' '):core;
-  return `<span class="avx avf-${fr||"none"}${champ?" has-crown":""}" style="width:${size}px;height:${size}px;--avs:${size}px"${champ?' title="Reigning Fish of the month"':""}>${core}${champ?CROWN_SVG:""}${bd?`<i class="av-badge" aria-hidden="true">${BADGES[bd][0]}</i>`:""}</span>`}
+  const champ=isChamp(name),hc=isHuntChamp(name),yc=isYearChamp(name),fr=champ&&hc?"both":champ?"gold":hc?"silver":(m&&m.wear_frame&&FRAMES[m.wear_frame.slice(6)]?m.wear_frame.slice(6):""),bd=m&&m.wear_badge&&BADGES[m.wear_badge.slice(6)]?m.wear_badge.slice(6):"";
+  if(!fr&&!bd&&!yc)return core;
+  if(size<24){const r=fr||(yc?"gold":"");return r?core.replace('class="av ','class="av avr-'+r+' '):core}
+  const crown=champ?CROWN_SVG:hc?CROWN_SILVER:"",tip=[champ?"Reigning Fish of the month":"",hc?"Reigning Hunter of the month":"",yc?"Hunter of the year":""].filter(Boolean).join(" · ");
+  return `<span class="avx avf-${fr||"none"}${crown?" has-crown":""}" style="width:${size}px;height:${size}px;--avs:${size}px"${tip?` title="${tip}"`:""}>${core}${crown}${yc?TRIDENT_SVG:""}${bd?`<i class="av-badge" aria-hidden="true">${BADGES[bd][0]}</i>`:""}</span>`}
 /* trophy shelf in the profile */
-function trophyHTML(nm,self){const W=winsOf(nm);if(!W.length)return "";const un=self?unclaimedWins():[];
-  return `<div class="prof-troph"><h3>Fish of the month <span class="tro-n">🏆 × ${W.length}</span></h3><div class="tro-row">${W.slice().reverse().map(w=>{const img=w.photo_path?`<img src="${esc(photoURL(w.photo_path))}" alt="" loading="lazy">`:`<span class="tro-ph">🐟</span>`;
-    return `<div class="tro">${img}<div><b>${esc(mfLabel(w.month))}</b><span>${esc(spn(w.species))}${wMeasure(w)?" · "+esc(wMeasure(w)):""}</span><small>${w.votes} ${w.votes===1?"vote":"votes"}${w.site?" · "+esc(w.site):""}</small><button type="button" class="linkbtn" data-wcard="${esc(w.month)}|${esc(w.catch_id||"")}|${esc(w.name)}">Winner card</button></div></div>`}).join("")}</div>
+function trophyHTML(nm,self){const W=winsOf(nm),H=huntWinsOf(nm),hm=H.filter(w=>w.kind==="month"),hy=H.filter(w=>w.kind==="year");if(!W.length&&!H.length)return "";const un=self?unclaimedWins():[];
+  const hrow=w=>`<div class="tro"><span class="tro-ph tro-${w.kind==="year"?"y":"h"}">${w.kind==="year"?"🔱":"🏆"}</span><div><b>${esc(w.kind==="year"?w.period:mfLabel(w.period))}</b><span>${w.p} points</span><small>${esc((w.why||[]).slice(0,2).join(" · "))}</small><button type="button" class="linkbtn" data-hcard="${w.kind}|${esc(w.period)}|${esc(w.name)}">Winner card</button></div></div>`;
+  return `<div class="prof-troph">${hy.length?`<h3>Hunter of the year <span class="tro-n">🔱 × ${hy.length}</span></h3><div class="tro-row">${hy.slice().reverse().map(hrow).join("")}</div>`:""}
+    ${hm.length?`<h3${hy.length?' class="tro-h2"':""}>Hunter of the month <span class="tro-n">🏆 × ${hm.length}</span></h3><div class="tro-row">${hm.slice().reverse().map(hrow).join("")}</div>`:""}
+    ${W.length?`<h3${H.length?' class="tro-h2"':""}>Fish of the month <span class="tro-n">🐟 × ${W.length}</span></h3><div class="tro-row">${W.slice().reverse().map(w=>{const img=w.photo_path?`<img src="${esc(photoURL(w.photo_path))}" alt="" loading="lazy">`:`<span class="tro-ph">🐟</span>`;
+    return `<div class="tro">${img}<div><b>${esc(mfLabel(w.month))}</b><span>${esc(spn(w.species))}${wMeasure(w)?" · "+esc(wMeasure(w)):""}</span><small>${w.votes} ${w.votes===1?"vote":"votes"}${w.site?" · "+esc(w.site):""}</small><button type="button" class="linkbtn" data-wcard="${esc(w.month)}|${esc(w.catch_id||"")}|${esc(w.name)}">Winner card</button></div></div>`}).join("")}</div>`:""}
     ${un.length?`<button type="button" class="btn primary tro-pick" id="pfReward">Pick your reward${un.length>1?` (${un.length})`:""}</button>`:""}</div>`}
 /* in "Edit your profile": e-mail choice and what to wear */
 function prizeSettingsHTML(){const own=myRewards().map(r=>r.item),fr=own.filter(i=>i.startsWith("frame:")),bd=own.filter(i=>i.startsWith("badge:"));
-  return `<div class="prof-prize"><label class="chk"><input type="checkbox" id="mMailF"${S.me.mail_fotm!==false?" checked":""}> E-mail me when Fish of the month is decided</label>
+  return `<div class="prof-prize"><label class="chk"><input type="checkbox" id="mMailF"${S.me.mail_fotm!==false?" checked":""}> E-mail me the month's results: Fish of the month and Hunter of the month</label>
   ${fr.length||bd.length?`<div class="prize-wear">${fr.length?`<label>Frame <select id="mWearF"><option value="">None</option>${fr.map(i=>`<option value="${i}"${S.me.wear_frame===i?" selected":""}>${esc(FRAMES[i.slice(6)]||i)}</option>`).join("")}</select></label>`:""}
   ${bd.length?`<label>Badge <select id="mWearB"><option value="">None</option>${bd.map(i=>`<option value="${i}"${S.me.wear_badge===i?" selected":""}>${(BADGES[i.slice(6)]||["",""])[0]} ${esc((BADGES[i.slice(6)]||["",i])[1])}</option>`).join("")}</select></label>`:""}</div>`:""}
   <p class="small" id="mPrizeMsg" role="status"></p></div>`}
@@ -2480,7 +2555,7 @@ async function saveMe(row,msg){const {error}=await sb.from("members").update(row
   Object.assign(S.me,row);await loadMembers();syncMe();renderProfBtn();if(el)el.textContent=msg;return true}
 function wireTrophies(d,nm,self){d.querySelectorAll("[data-wcard]").forEach(b=>b.onclick=()=>openWinnerCard(...b.dataset.wcard.split("|")));
   const pr=d.querySelector("#pfReward");if(pr)pr.onclick=()=>openRewards();
-  if(!self)return;const mf=$("#mMailF");if(mf)mf.onchange=()=>saveMe({mail_fotm:mf.checked},mf.checked?"You'll get an e-mail when the month is decided.":"No more Fish of the month e-mails.");
+  if(!self)return;const mf=$("#mMailF");if(mf)mf.onchange=()=>saveMe({mail_fotm:mf.checked},mf.checked?"You'll get an e-mail when the month is decided.":"No more monthly result e-mails.");
   const wf=$("#mWearF");if(wf)wf.onchange=()=>saveMe({wear_frame:wf.value},"Saved.").then(()=>refreshProfile());
   const wb=$("#mWearB");if(wb)wb.onchange=()=>saveMe({wear_badge:wb.value},"Saved.").then(()=>refreshProfile())}
 function prizeDlg(id){let d=$("#"+id);if(!d){d=document.createElement("dialog");d.id=id;d.className="profdlg prizedlg";document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}return d}
@@ -2491,7 +2566,7 @@ function openRewards(){const un=unclaimedWins();if(!un.length)return;const M=un[
   const prevF=k=>`<span class="avx avf-${k}" style="width:56px;height:56px;--avs:56px">${avatarCore(me,56)}</span>`;
   const prevB=k=>`<span class="avx avf-none" style="width:56px;height:56px;--avs:56px">${avatarCore(me,56)}<i class="av-badge">${BADGES[k][0]}</i></span>`;
   const draw=()=>{d.innerHTML=`<button type="button" class="dlgx" aria-label="Close">✕</button><h2>Pick your reward</h2>
-    <p class="small">For Fish of the month, ${esc(mfLabel(M))}. You keep it for good and can wear it or take it off in your profile.</p>
+    <p class="small">For ${esc(rewardFor(M))}. You keep it for good and can wear it or take it off in your profile.</p>
     <h3 class="rw-h">A frame for your picture</h3><div class="rw-grid">${Object.entries(FRAMES).map(([k,l])=>tile("frame:"+k,l,prevF(k))).join("")}</div>
     <h3 class="rw-h">A badge on your picture</h3><div class="rw-grid">${Object.entries(BADGES).map(([k,[e,l]])=>tile("badge:"+k,l,prevB(k))).join("")}</div>
     <div class="err" id="rwErr"></div><div class="formbtns"><button type="button" class="btn primary" id="rwGo"${pick?"":" disabled"}>${pick?"Take the "+esc(pick.startsWith("frame:")?FRAMES[pick.slice(6)]+" frame":BADGES[pick.slice(6)][1]+" badge"):"Choose one"}</button><button type="button" class="btn ghost" id="rwNo">Later</button></div>`;
@@ -2499,7 +2574,7 @@ function openRewards(){const un=unclaimedWins();if(!un.length)return;const M=un[
     d.querySelector(".dlgx").onclick=d.querySelector("#rwNo").onclick=()=>d.close();
     d.querySelector("#rwGo").onclick=async()=>{const go=d.querySelector("#rwGo");go.disabled=true;
       const {error}=await sb.rpc("claim_reward",{win_month:M,item:pick});
-      if(error){go.disabled=false;d.querySelector("#rwErr").textContent=/claim_reward|schema cache/i.test(errMsg(error))||error.code==="PGRST202"?"Rewards need fotm.sql to be run in Supabase.":errMsg(error);return}
+      if(error){go.disabled=false;d.querySelector("#rwErr").textContent=/claim_reward|schema cache/i.test(errMsg(error))||error.code==="PGRST202"?"Rewards need hunter.sql to be run in Supabase.":errMsg(error);return}
       await Promise.all([loadFotm(),loadMembers()]);syncMe();renderProfBtn();d.close();toast(pick.startsWith("frame:")?`The ${FRAMES[pick.slice(6)]} frame is yours. You're wearing it now.`:`The ${BADGES[pick.slice(6)][1].toLowerCase()} badge is yours. You're wearing it now.`);
       const pd=$("#profDlg");if(pd&&pd.open)openProfile(S.me.name,true)}};
   draw();if(!d.open)d.showModal()}
@@ -2543,18 +2618,160 @@ async function openWinnerCard(M,cid,name){const w=fotmWins().find(v=>v.month===M
   d.querySelector(".dlgx").onclick=()=>d.close();const sh=d.querySelector("#wcShare");if(sh)sh.onclick=()=>navigator.share({files:[file],title:"Fish of the month"}).catch(()=>{})}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wcard]");if(!b||b.closest("#profDlg"))return;e.preventDefault();openWinnerCard(...b.dataset.wcard.split("|"))});
 /* when a month is decided: a celebration for the winner, a short note for everyone else (once per month on this device) */
-function fotmAfterLoad(){S.fwKey="";renderProfBtn();try{renderFeed()}catch(e){}
-  const W=fotmWins();if(!W.length||!S.me)return;const last=W[W.length-1].month;if(Date.now()-mfClose(last).getTime()>40*864e5)return;
-  const mine=W.filter(w=>w.month===last&&nameEq(w.name,S.me.name));
-  if(mine.length&&!lsGet("dk-fw-seen-"+last)){lsSet("dk-fw-seen-"+last,1);const w=mine[0],d=prizeDlg("fwDlg"),un=unclaimedWins().includes(last);
-    d.innerHTML=`<button type="button" class="dlgx" aria-label="Close">✕</button><div class="fw-hero">${CROWN_SVG.replace('class="av-crown"','class="fw-crown"')}<h2>You won Fish of the month!</h2>
-      <p>The crew voted your ${esc(spn(w.species).toLowerCase())}${wMeasure(w)?" ("+esc(wMeasure(w))+")":""} Fish of the month for ${esc(mfLabel(last))}, with ${w.votes} ${w.votes===1?"vote":"votes"}.</p></div>
-      <ul class="fw-list"><li>A gold frame and a crown on your picture until the next winner is chosen</li><li>The win on your trophy shelf</li><li>A winner card you can share</li>${S.rewards!=null?"<li>One reward you pick yourself</li>":""}</ul>
-      <div class="formbtns">${un?`<button type="button" class="btn primary" id="fwPick">Pick your reward</button>`:""}<button type="button" class="btn${un?"":" primary"}" id="fwCard">Winner card</button></div>`;
-    d.querySelector(".dlgx").onclick=()=>d.close();const fp=d.querySelector("#fwPick");if(fp)fp.onclick=()=>{d.close();openRewards()};d.querySelector("#fwCard").onclick=()=>{d.close();openWinnerCard(last,w.catch_id||"",w.name)};
-    if(!d.open)d.showModal();return}
-  if(!mine.length&&!lsGet("dk-fw-note-"+last)){lsSet("dk-fw-note-"+last,1);const ws=W.filter(w=>w.month===last);
-    toast(`🏆 Fish of the month, ${mfLabel(last)}: ${ws.map(w=>`${w.name}'s ${spn(w.species).toLowerCase()}`).join(" and ")}`)}}
+/* when a month (or a year) is decided: a celebration for the winner, a short note for everyone else (once each on this device) */
+function fotmAfterLoad(){S.fwKey="";S.hwKey="";renderProfBtn();try{renderFeed()}catch(e){}
+  if(!S.me)return;const fresh=[],notes=[],recent=t=>Date.now()-t<=40*864e5;
+  const W=fotmWins();if(W.length){const last=W[W.length-1].month;if(recent(mfClose(last).getTime())){const mine=W.filter(w=>w.month===last&&nameEq(w.name,S.me.name));
+    if(mine.length){if(!lsGet("dk-fw-seen-"+last)){lsSet("dk-fw-seen-"+last,1);fresh.push({kind:"fotm",w:mine[0],key:last})}}
+    else if(!lsGet("dk-fw-note-"+last)){lsSet("dk-fw-note-"+last,1);const ws=W.filter(w=>w.month===last);notes.push(`🐟 Fish of the month, ${mfLabel(last)}: ${ws.map(w=>`${w.name}'s ${spn(w.species).toLowerCase()}`).join(" and ")}`)}}}
+  for(const kind of ["month","year"]){const R=huntReign(kind);if(!R.length)continue;const per=R[0].period;if(!recent(mfClose(kind==="year"?per+"-12":per).getTime()))continue;
+    const k=(kind==="year"?"Y:":"H:")+per,mine=R.find(w=>nameEq(w.name,S.me.name));
+    if(mine){if(!lsGet("dk-hw-seen-"+k)){lsSet("dk-hw-seen-"+k,1);fresh.push({kind,w:mine,key:k})}}
+    else if(!lsGet("dk-hw-note-"+k)){lsSet("dk-hw-note-"+k,1);notes.push(`${kind==="year"?"🔱":"🏆"} ${huntLabel(R[0])}: ${R.map(w=>w.name).join(" and ")}, ${R[0].p} points`)}}
+  if(fresh.length){winDlg(fresh);return}
+  if(notes.length)toast(notes.join(" · "))}
+function winDlg(list){const d=prizeDlg("fwDlg"),un=unclaimedWins(),names=list.map(x=>x.kind==="fotm"?"Fish of the month":x.kind==="year"?"Hunter of the year":"Hunter of the month");
+  const head=names.length>1?`You won ${names.slice(0,-1).join(", ")} and ${names[names.length-1]}!`:`You won ${names[0]}!`;
+  const lines=list.map(x=>x.kind==="fotm"?`<p>The crew voted your ${esc(spn(x.w.species).toLowerCase())}${wMeasure(x.w)?" ("+esc(wMeasure(x.w))+")":""} Fish of the month for ${esc(mfLabel(x.key))}, with ${x.w.votes} ${x.w.votes===1?"vote":"votes"}.</p>`
+    :`<p>${esc(huntLabel(x.w))}, with ${x.w.p} points${x.w.why&&x.w.why.length?`: ${esc(x.w.why.slice(0,3).join(", "))}`:""}.</p>`).join("");
+  const has=k=>list.some(x=>x.kind===k);
+  const prizes=[has("fotm")?"A gold frame and a crown on your picture until the next Fish of the month":"",has("month")?"A silver frame and crown on your picture until the next Hunter of the month":"",has("year")?"A gold trident on your picture until the next Hunter of the year":"",
+    "The win on your trophy shelf","A winner card you can share",S.rewards!=null?(list.length>1?"One reward you pick yourself for each win":"One reward you pick yourself"):""].filter(Boolean);
+  const icon=(has("fotm")?CROWN_SVG:has("month")?CROWN_SILVER:TRIDENT_SVG).replace(/class="av-[a-z]+(?: av-crown-s)?"/,'class="fw-crown"');
+  d.innerHTML=`<button type="button" class="dlgx" aria-label="Close">✕</button><div class="fw-hero">${icon}<h2>${esc(head)}</h2>${lines}</div>
+    <ul class="fw-list">${prizes.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+    <div class="formbtns">${un.length?`<button type="button" class="btn primary" id="fwPick">Pick your reward</button>`:""}${list.map((x,i)=>`<button type="button" class="btn${un.length||i?"":" primary"}" data-fwc="${i}">${list.length>1?esc(names[i])+" card":"Winner card"}</button>`).join("")}</div>`;
+  d.querySelector(".dlgx").onclick=()=>d.close();const fp=d.querySelector("#fwPick");if(fp)fp.onclick=()=>{d.close();openRewards()};
+  d.querySelectorAll("[data-fwc]").forEach(b=>b.onclick=()=>{const x=list[+b.dataset.fwc];d.close();if(x.kind==="fotm")openWinnerCard(x.key,x.w.catch_id||"",x.w.name);else openHunterCard(x.kind,x.w.period,x.w.name)});
+  if(!d.open)d.showModal()}
+/* the points need every dive (Most active), so fetch them before results are shown or saved */
+async function huntPrep(){if(S.allLogs!=null||!S.user)return;try{const a=await sb.from("logs").select("*");if(!a.error)S.allLogs=a.data}catch(e){}S.hwKey=""}
+/* ---------- v137: Hunter of the month and Hunter of the year ----------
+   Hunter of the month is whoever has the most points on the Monthly page when the vote closes (the 5th of the next month).
+   Hunter of the year has the most points over the year's twelve months. Winners are saved in Supabase (hunter.sql) the
+   first time someone in the crew opens the app after the month closes, so everyone sees the same result and the monthly
+   e-mail can tell it. Without hunter.sql the results are worked out live on each device. */
+S.hr=null;S.hwKey="";S.hwCache=[];
+const HUNT_FOTM=8,HUNT_VER=137;
+/* Big fish: every fish counts. Each person's biggest catch of each species in the month gives
+   the species' value (1 common, 2 less common, 3 rare) × its size for the species (normal ×1, big ×2, very big ×3, trophy ×4).
+   Size is the weight (or the length turned into weight) compared with a normal catch of the species: the same log-normal
+   model as One Breath Hunting. Small fish (the smallest quarter), protected species and fish taken against the fishing
+   rules give nothing. [value, median kg, spread, kg at 100 cm] */
+const BIG_REF={Torsk:[1,2.5,.74,9.5],Sei:[1,2,.78,10],Lyr:[1,1.5,.77,10.5],Makrell:[1,.45,.5,9.5],Sild:[1,.25,.35,7],Berggylt:[1,.6,.55,15],Grønngylt:[1,.1,.35,15],Bergnebb:[1,.05,.35,15],
+  Rødspette:[1,.7,.6,13],Skrubbe:[1,.5,.5,12],Sandflyndre:[1,.3,.4,11],Ulke:[1,.3,.5,12],Ålekvabbe:[1,.2,.45,5],Tangsprell:[1,.03,.4,3],Sypike:[1,.1,.4,8],Fjesing:[1,.2,.4,8],Rognkjeks:[1,1.5,.5,30],
+  Hyse:[2,1,.6,9],Steinbit:[2,3,.6,7.5],Havabbor:[2,1.5,.55,11.5],Multe:[2,1.5,.5,12],Sjøørret:[2,1.5,.6,10.5],Knurr:[2,.5,.45,9.5],Tunge:[2,.4,.45,9.3],Lomre:[2,.5,.45,12],
+  Hornfisk:[2,.4,.4,1.5],Hvitting:[2,.5,.45,7.8],Lusuer:[2,.2,.4,16],"Rødnebb/blåstål":[2,.3,.4,14],
+  Lange:[3,4,.6,4.5],Kveite:[3,15,.8,11.8],Breiflabb:[3,6,.7,13],Piggvar:[3,2.5,.65,19.5],Slettvar:[3,1.2,.5,16],Uer:[3,.8,.55,16],Sanktpetersfisk:[3,1,.5,16],
+  Brosme:[3,2.5,.5,9],Flekksteinbit:[3,5,.55,8],Lysing:[3,2,.6,6.4],
+  Ål:[0],Laks:[0],Pigghå:[0],Brugde:[0],Håbrann:[0],Klumpfisk:[0]};
+const BIG_CLS=[[2.0537,4,"trophy"],[1.2816,3,"very big"],[.6745,2,"big"],[-.6745,1,"normal size"]],BIG_VAL={1:"common",2:"less common",3:"rare"},
+  BIG_WHY={small:"small for the species",rules:"against the fishing rules",protected:"protected species",nosize:"no weight or length"};
+function huntIllegal(c){try{const r=rulesFor(c.species,siteRegionId(c.site_id));if(!r)return false;if(r.ban)return true;
+  if(inClosed(r,c.date)&&!r.warn&&!r.always)return true;if(r.min&&c.size_cm!=null&&+c.size_cm<r.min)return true;if(r.maxKeep&&c.size_cm!=null&&+c.size_cm>r.maxKeep)return true}catch(e){}return false}
+function bigScore(c){const r=BIG_REF[c.species];if(!r)return null;if(!r[0])return {p:0,why:"protected"};
+  const kg=c.weight_kg!=null&&+c.weight_kg>0?+c.weight_kg:c.size_cm!=null&&+c.size_cm>0?r[3]*Math.pow(+c.size_cm/100,3):null;if(kg==null)return {p:0,why:"nosize"};
+  if(huntIllegal(c))return {p:0,why:"rules",kg};const z=(Math.log(kg)-Math.log(r[1]))/r[2],k=BIG_CLS.find(x=>z>=x[0]);if(!k)return {p:0,why:"small",kg,z};
+  return {p:r[0]*k[1],v:r[0],f:k[1],cls:k[2],kg,z}}
+/* ---------- saved results ---------- */
+function huntSnap(period,kind){return (S.hr||[]).find(r=>r.period===period&&r.kind===kind)}
+function huntTop(rows){if(!rows||!rows.length||!(rows[0].p>0))return [];const t=rows[0].p;return rows.filter(r=>r.p===t).map(r=>r.who)}
+/* a month: the saved result, or the live points */
+function huntMonth(M){const s=huntSnap(M,"month");if(s)return {rows:s.rows||[],winners:(s.winners&&s.winners.length?s.winners:huntTop(s.rows||[])),saved:true};const rows=mfPoints(M);return {rows,winners:huntTop(rows),saved:false}}
+const huntDecided=M=>!mfOpenVote(M);
+/* a year: the saved result once decided, otherwise the sum of its months (saved months as saved, the rest live) */
+function huntYear(Y){const s=huntSnap(String(Y),"year");if(s)return {rows:s.rows||[],winners:(s.winners&&s.winners.length?s.winners:huntTop(s.rows||[])),saved:true,months:12};
+  const ms=mfMonths().filter(m=>m.startsWith(Y+"-")),tot={},titles={};
+  for(const M of ms){const h=huntMonth(M);for(const r of h.rows){const k=Object.keys(tot).find(n=>nameEq(n,r.who))||r.who;tot[k]=(tot[k]||0)+r.p}
+    if(huntDecided(M))for(const w of h.winners){const k=Object.keys(titles).find(n=>nameEq(n,w))||w;titles[k]=(titles[k]||0)+1}}
+  const rows=Object.entries(tot).map(([who,p])=>{const t=Object.keys(titles).find(n=>nameEq(n,who));return {who,p,why:t?[`Hunter of the month × ${titles[t]}`]:[]}}).sort((a,b)=>b.p-a.p||a.who.localeCompare(b.who,"nb"));
+  return {rows,winners:huntTop(rows),saved:false,months:ms.length}}
+const huntYearDecided=Y=>huntDecided(Y+"-12");
+/* every decided win, oldest first: {kind:"month"|"year",period,name,p,why,saved} */
+function hunterWins(){const key=[(S.hr||[]).length,(S.mf.votes||[]).length,(S.catches||[]).length,S.allLogs?S.allLogs.length:-1,(S.hr||[]).map(r=>r.period).join()].join("|");if(key===S.hwKey)return S.hwCache;
+  const out=[],years=new Set();
+  for(const M of mfMonths()){years.add(M.slice(0,4));if(!huntDecided(M))continue;const h=huntMonth(M);
+    for(const n of h.winners){const r=h.rows.find(x=>nameEq(x.who,n))||{p:0,why:[]};out.push({kind:"month",period:M,name:n,p:r.p,why:r.why||[],saved:h.saved})}}
+  for(const s of S.hr||[])if(s.kind==="year")years.add(s.period);
+  for(const Y of [...years].sort()){if(!huntYearDecided(Y))continue;const h=huntYear(Y);
+    for(const n of h.winners){const r=h.rows.find(x=>nameEq(x.who,n))||{p:0,why:[]};out.push({kind:"year",period:Y,name:n,p:r.p,why:r.why||[],saved:h.saved})}}
+  out.sort((a,b)=>(a.kind==="year"?a.period+"-13":a.period).localeCompare(b.kind==="year"?b.period+"-13":b.period));S.hwKey=key;S.hwCache=out;return out}
+function huntReign(kind){const W=hunterWins().filter(w=>w.kind===kind);if(!W.length)return [];const last=W[W.length-1].period;return W.filter(w=>w.period===last)}
+const isHuntChamp=name=>!!name&&huntReign("month").some(w=>nameEq(w.name,name)),isYearChamp=name=>!!name&&huntReign("year").some(w=>nameEq(w.name,name));
+const huntWinsOf=name=>hunterWins().filter(w=>nameEq(w.name,name));
+const huntKey=w=>(w.kind==="year"?"Y:":"H:")+w.period;
+const huntLabel=w=>w.kind==="year"?`Hunter of the year ${w.period}`:`Hunter of the month, ${mfLabel(w.period)}`;
+/* the first person to open the app after a month closes saves its result (and the year's, after December) */
+async function huntSaveAll(){if(S.hr==null||S.huntSaving||!S.user)return;if(S.mf.votes==null||S.mf.vErr)return;
+  const todo=mfMonths().filter(M=>huntDecided(M)&&!huntSnap(M,"month")).slice(-24),years=[...new Set(mfMonths().map(m=>m.slice(0,4)))].filter(Y=>huntYearDecided(Y)&&!huntSnap(Y,"year"));
+  if(!todo.length&&!years.length)return;S.huntSaving=true;
+  try{if(S.allLogs==null){const a=await sb.from("logs").select("*");if(a.error)return;S.allLogs=a.data}
+    let n=0;for(const M of todo){const rows=mfPoints(M).slice(0,40).map(r=>({who:r.who,p:r.p,why:(r.why||[]).slice(0,12)}));if(!rows.length)continue;
+      const {error}=await sb.rpc("hunter_save",{period:M,kind:"month",rows,ver:HUNT_VER});if(error)return;n++}
+    if(n)await loadHunt();
+    for(const Y of years){const rows=huntYear(Y).rows.slice(0,40);if(!rows.length)continue;const {error}=await sb.rpc("hunter_save",{period:Y,kind:"year",rows,ver:HUNT_VER});if(error)return;n++}
+    if(n){await loadHunt();fotmAfterLoad()}}
+  catch(e){}finally{S.huntSaving=false}}
+async function loadHunt(){try{const r=await sb.from("hunter_results").select("*");S.hr=r.error?null:(r.data||[])}catch(e){S.hr=null}S.hwKey=""}
+/* ---------- on pictures: silver for the reigning Hunter of the month, a gold trident for the Hunter of the year ---------- */
+const CROWN_SILVER=CROWN_SVG.replace('class="av-crown"','class="av-crown av-crown-s"').replace(/#F2C14E/g,"#D9DEE6").replace(/#E3A93A/g,"#B5BDC9").replace(/#6B430C/g,"#4A5566").replace(/#FFF1B8/g,"#FFFFFF");
+const TRIDENT_SVG='<svg class="av-trident" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0A1F36" stroke="#F3D67E" stroke-width="2"/><path d="M16 7v19M10 9v5a6 6 0 0 0 12 0V9M10 9l-1.6 2.2M10 9l1.6 2.2M22 9l-1.6 2.2M22 9l1.6 2.2M16 7l-1.7 2.4M16 7l1.7 2.4M13 25h6" fill="none" stroke="#F3D67E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function champLine(nm){const a=[];if(isChamp(nm))a.push("👑 Reigning Fish of the month");if(isHuntChamp(nm))a.push("🏆 Reigning Hunter of the month");const y=huntReign("year").find(w=>nameEq(w.name,nm));if(y)a.push(`🔱 Hunter of the year ${y.period}`);
+  return a.length?`<p class="prof-champ">${a.map(esc).join("<br>")}</p>`:""}
+/* ---------- the hunter winner card ---------- */
+async function hunterCanvas(w){const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d"),yr=w.kind==="year",gold=yr;
+  try{await Promise.all(['64px "Young Serif"','600 48px Barlow','400 36px Barlow'].map(f=>document.fonts.load(f)))}catch(e){}
+  const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,yr?"#123D5E":"#1B4B66");g.addColorStop(.5,"#0A2440");g.addColorStop(1,"#06121F");x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  const acc=gold?"#F3D67E":"#DCE3EC",acc2=gold?"#E3B341":"#AEB8C6";
+  const rg=x.createRadialGradient(540,330,60,540,330,640);rg.addColorStop(0,gold?"rgba(243,214,126,.26)":"rgba(220,227,236,.22)");rg.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=rg;x.fillRect(0,0,1080,900);
+  x.strokeStyle=acc2;x.lineWidth=8;wcRound(x,28,28,1024,1294,34);x.stroke();x.strokeStyle=gold?"rgba(243,214,126,.5)":"rgba(220,227,236,.45)";x.lineWidth=2;wcRound(x,46,46,988,1258,24);x.stroke();
+  x.textAlign="center";x.fillStyle=acc;x.font='64px "Young Serif",Georgia,serif';x.fillText(yr?"Hunter of the year":"Hunter of the month",540,150);
+  x.fillStyle="#BFD3E4";x.font='400 40px Barlow,sans-serif';x.fillText(yr?String(w.period):mfLabel(w.period),540,206);
+  /* the winner's picture, or a big trident */
+  const m=memberOf(w.name),R=180,CX=540,CY=505;let drawn=false;
+  if(m&&m.avatar_path){try{const img=await new Promise((res,rej)=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>res(i);i.onerror=rej;i.src=photoURL(m.avatar_path)+"?wc=1"});
+    x.save();x.beginPath();x.arc(CX,CY,R,0,7);x.clip();const s=Math.max(2*R/img.naturalWidth,2*R/img.naturalHeight);x.drawImage(img,CX-img.naturalWidth*s/2,CY-img.naturalHeight*s/2,img.naturalWidth*s,img.naturalHeight*s);x.restore();drawn=true}catch(e){}}
+  if(!drawn){x.beginPath();x.arc(CX,CY,R,0,7);x.fillStyle="rgba(255,255,255,.07)";x.fill();x.save();x.translate(CX,CY);x.strokeStyle=acc;x.lineWidth=14;x.lineCap="round";x.lineJoin="round";x.beginPath();
+    x.moveTo(0,-120);x.lineTo(0,130);x.moveTo(-70,-95);x.lineTo(-70,-20);x.arc(0,-20,70,Math.PI,0,true);x.lineTo(70,-95);x.moveTo(-40,125);x.lineTo(40,125);x.stroke();
+    x.fillStyle=acc;for(const [px,py] of [[-70,-110],[0,-135],[70,-110]]){x.beginPath();x.moveTo(px,py-18);x.lineTo(px-14,py+8);x.lineTo(px+14,py+8);x.closePath();x.fill()}x.restore()}
+  x.beginPath();x.arc(CX,CY,R+8,0,7);x.strokeStyle=acc2;x.lineWidth=10;x.stroke();
+  if(!yr)huntCrown(x,CX,CY-R-28,1.45);
+  x.fillStyle="#F1E6C8";wcFit(x,w.name,900,'$px "Young Serif",Georgia,serif',88);x.fillText(w.name,540,820);
+  x.fillStyle=acc;x.font='600 54px Barlow,sans-serif';x.fillText(`${w.p} points`,540,890);
+  const why=(w.why||[]).slice(0,4);x.fillStyle="#D5E3EE";let y=966;for(const t of why){wcFit(x,t,880,'400 $px Barlow,sans-serif',36);x.fillText(t,540,y);y+=52}
+  x.fillStyle="#9FC3E0";x.font='400 32px Barlow,sans-serif';x.fillText((S.crew&&S.crew.name)||"",540,1206);
+  x.fillStyle=gold?"rgba(243,214,126,.9)":"rgba(220,227,236,.9)";x.font='34px "Young Serif",Georgia,serif';x.fillText("SeaHunter",540,1272);
+  return c}
+/* the crown from the Fish of the month card, in silver */
+function huntCrown(x,cx,cy,s){x.save();x.translate(cx,cy);x.scale(s,s);x.translate(-32,-26);x.lineJoin="round";x.lineWidth=2.6;x.strokeStyle="#4A5566";
+  x.beginPath();x.moveTo(7,41);x.lineTo(3.5,15);x.lineTo(18,26);x.lineTo(32,6);x.lineTo(46,26);x.lineTo(60.5,15);x.lineTo(57,41);x.closePath();x.fillStyle="#D9DEE6";x.fill();x.stroke();
+  wcRound(x,6.5,40,51,7.5,2.2);x.fillStyle="#B5BDC9";x.fill();x.stroke();
+  for(const [a,b,r,c] of [[3.6,14,3.4,"#FFFFFF"],[32,5,3.6,"#FFFFFF"],[60.4,14,3.4,"#FFFFFF"],[32,31,3.4,"#2E86AB"],[19,34,2.2,"#7FB3D5"],[45,34,2.2,"#7FB3D5"]]){x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=c;x.fill();x.lineWidth=1.8;x.stroke()}x.restore()}
+async function openHunterCard(kind,period,name){const w=hunterWins().find(v=>v.kind===kind&&v.period===period&&(!name||nameEq(v.name,name)))||hunterWins().find(v=>v.kind===kind&&v.period===period);if(!w)return;
+  const d=prizeDlg("wcDlg");d.innerHTML=`<button type="button" class="dlgx" aria-label="Close">✕</button><h2>Winner card</h2><p class="small">Making the card…</p>`;d.querySelector(".dlgx").onclick=()=>d.close();if(!d.open)d.showModal();
+  let blob=null;try{const c=await hunterCanvas(w);blob=await new Promise(r=>c.toBlob(r,"image/png"))}catch(e){}
+  if(!blob){d.innerHTML=`<button type="button" class="dlgx" aria-label="Close">✕</button><h2>Winner card</h2><p class="small">The card could not be made on this device.</p>`;d.querySelector(".dlgx").onclick=()=>d.close();return}
+  const url=URL.createObjectURL(blob),fn=`${kind==="year"?"hunter-of-the-year":"hunter-of-the-month"}-${period}-${String(w.name).toLowerCase().replace(/[^a-z0-9æøå]+/gi,"-")}.png`,file=new File([blob],fn,{type:"image/png"});
+  const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  d.innerHTML=`<button type="button" class="dlgx" aria-label="Close">✕</button><h2>Winner card</h2><img class="wc-img" src="${url}" alt="Winner card: ${esc(w.name)}, ${esc(huntLabel(w))}">
+    <div class="formbtns">${canShare?`<button type="button" class="btn primary" id="wcShare">Share</button>`:""}<a class="btn${canShare?"":" primary"}" id="wcSave" href="${url}" download="${esc(fn)}">Save the picture</a></div>`;
+  d.querySelector(".dlgx").onclick=()=>d.close();const sh=d.querySelector("#wcShare");if(sh)sh.onclick=()=>navigator.share({files:[file],title:huntLabel(w)}).catch(()=>{})}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hcard]");if(!b)return;e.preventDefault();openHunterCard(...b.dataset.hcard.split("|"))});
+/* ---------- the Monthly page: Big fish card, the month's winner and the year table ---------- */
+function bigCard(d){const ok=d.big.filter(x=>x.s.p>0),no=d.big.filter(x=>!(x.s.p>0)&&x.s.why!=="nosize"),ns=d.big.filter(x=>x.s.why==="nosize").length;
+  return `<div class="mf-d mf-wide"><div class="mf-dh"><span class="mf-di">${d.icon}</span><div><b>${esc(d.name)}</b><small>${esc(d.what)}</small></div></div>
+  ${ok.length?`<ol class="mf-big">${ok.map(x=>`<li><span class="mf-bp">${x.s.p}<small>p</small></span><span class="mf-bw"><b>${esc(spn(x.c.species))}</b> ${esc(measureTxt(x.c))}<small>${esc(x.who)} · ${esc(BIG_VAL[x.s.v])} ×${x.s.v} · ${esc(x.s.cls)} ×${x.s.f}</small></span><button type="button" class="linkbtn mf-site" data-site="${esc(x.c.site_id)}" title="Show the site">›</button></li>`).join("")}</ol>`:`<p class="mf-empty">No fish with weight or length yet this month.</p>`}
+  ${no.length?`<p class="mf-solo"><b>No points:</b> ${no.map(x=>`${esc(spn(x.c.species))} ${esc(measureTxt(x.c))} <span class="mf-why">(${esc(x.who)}, ${esc(BIG_WHY[x.s.why])})</span>`).join(", ")}</p>`:""}
+  ${ns?`<p class="mf-solo">${ns} ${ns===1?"catch has":"catches have"} no weight or length, so ${ns===1?"it doesn't":"they don't"} count here. Add one to the catch to get points.</p>`:""}</div>`}
+function huntBanner(M){if(!huntDecided(M))return `<p class="mf-note">Decided when the vote closes, ${esc(mfClose(M).toLocaleDateString("en-GB",{day:"numeric",month:"long"}))}. Until then the table can change.</p>`;
+  const h=huntMonth(M);if(!h.winners.length)return "";const p=(h.rows.find(r=>nameEq(r.who,h.winners[0]))||{p:0}).p;
+  return `<div class="hm-win">${h.winners.map(n=>`<div class="hm-w">${avatarHTML(n,44)}<span><small>${h.winners.length>1?"Shared win":"Hunter of the month"} · ${p} points</small><b>${esc(n)}</b><button type="button" class="linkbtn mf-card" data-hcard="month|${esc(M)}|${esc(n)}">Winner card</button></span></div>`).join("")}</div>`}
+function huntYearHTML(M){const Y=M.slice(0,4),h=huntYear(Y),dec=huntYearDecided(Y),rows=h.rows.filter(r=>r.p>0);
+  const titles=who=>huntWinsOf(who).filter(w=>w.kind==="month"&&w.period.startsWith(Y+"-")).length;
+  return `<section class="mf-sec mf-yearsec"><h3>🔱 Hunter of the year ${esc(Y)}</h3>
+    ${dec&&h.winners.length?`<div class="hm-win hy">${h.winners.map(n=>`<div class="hm-w">${avatarHTML(n,44)}<span><small>${h.winners.length>1?"Shared win":"Hunter of the year"} · ${(rows.find(r=>nameEq(r.who,n))||{p:0}).p} points</small><b>${esc(n)}</b><button type="button" class="linkbtn mf-card" data-hcard="year|${esc(Y)}|${esc(n)}">Winner card</button></span></div>`).join("")}</div>`:""}
+    ${rows.length?`<ol class="mf-tot">${rows.slice(0,6).map(r=>[r,rows.findIndex(x=>x.p===r.p)]).map(([r,i])=>{const t=titles(r.who);return `<li${i<3?` class="p${i+1}"`:""}><span class="mf-m">${["🥇","🥈","🥉"][i]||i+1+"."}</span><b>${esc(r.who)}</b><span class="mf-p">${r.p} p</span>${t?`<small>Hunter of the month × ${t}</small>`:""}</li>`}).join("")}</ol>`:`<p class="mf-empty">No points yet in ${esc(Y)}.</p>`}
+    <p class="mf-rule">${dec?`All the points from ${esc(Y)}'s twelve months added up.`:`All the points from ${esc(Y)}'s months added up, so far. Decided when December's vote closes, 5 January ${+Y+1}.`}</p></section>`}
 /* v122: privacy and terms. Plain words, what is stored, who sees it, where it is. Opened by any [data-priv] button. */
 const PRIV_CONTACT="seahunter.app@gmail.com";
 function openPrivacy(){const d=$("#privDlg");if(!d)return;
@@ -2567,7 +2784,7 @@ function openPrivacy(){const d=$("#privDlg");if(!d)return;
   <p>SeaHunter is run by Anders Dannesboe Larsen in Bodø, as a private person during the test. Questions, or a request to see or delete your data: ${mail}.</p>
   <h3>What is stored</h3>
   <ul><li>Your account: e-mail, name, your crew, and whether you are admin. If you fill in your profile, also your profile picture, the few lines about you and your favourite fish. The password is stored scrambled by Supabase, so nobody can read it, me included.</li>
-  <li>What you and your crew add: dive sites with their position, notes and photos; dive logs (date, time, depth, visibility, temperature, buddies, notes); catches (species, size, weight, who caught it, photo); drawn areas and lines; visibility reports, votes, season notes and SeaHunt scores.</li>
+  <li>What you and your crew add: dive sites with their position, notes and photos; dive logs (date, time, depth, visibility, temperature, buddies, notes); catches (species, size, weight, who caught it, photo); drawn areas and lines; visibility reports, votes, season notes and One Breath Hunting scores.</li>
   <li>Feedback you send from the menu, with your name and crew.</li></ul>
   <p>Photos are drawn again in your browser before they are uploaded. That removes the hidden camera data, such as the GPS position.</p>
   <h3>Who can see it</h3>
@@ -2580,7 +2797,7 @@ function openPrivacy(){const d=$("#privDlg");if(!d)return;
   <p>Accounts, data and photos are stored with Supabase, on servers in Frankfurt, Germany (EU). Backups are copies kept in the same place. The app itself is served from GitHub Pages.</p>
   <h3>Other services the app talks to</h3>
   <p>To show maps, weather and tide, your browser asks these services directly. Like any website they see your IP address and which map area or position is asked about, but not your name, e-mail or logs. The positions of the dive sites are sent to the weather and tide services, without names, to get forecasts for them.</p>
-  <ul><li>Maps and place search: Kartverket, Esri (satellite), Fiskeridirektoratet, NGU, Miljødirektoratet and NASA. For crews outside Norway: EMODnet (depth map), OpenSeaMap (seamarks) and Photon by komoot (place search, which gets what you type and the map's position).</li>
+  <ul><li>Maps and place search: Kartverket, Esri (satellite, and its archive of older satellite pictures for the timeline), Datafordeleren (Danish aerial photos in the timeline), Fiskeridirektoratet, NGU, Miljødirektoratet and NASA. For crews outside Norway: EMODnet (depth map), OpenSeaMap (seamarks) and Photon by komoot (place search, which gets what you type and the map's position).</li>
   <li>Weather, waves and tide: MET Norway, Open-Meteo and Kartverket. Outside Norway, waves come from MET Norway or Open-Meteo's marine model, and water level and tide from DMI (in Denmark) or Open-Meteo.</li>
   <li>Species and fish data: GBIF and iNaturalist.</li>
   <li>Fonts and code: Google Fonts, jsDelivr and cdnjs.</li></ul>
@@ -2592,7 +2809,7 @@ function openPrivacy(){const d=$("#privDlg");if(!d)return;
   <p>Your data is kept as long as you or your crew use SeaHunter. Ask your crew's admin to remove you from the crew, or e-mail ${mail} to have your account and what you added deleted. If a whole crew is deleted, all its data is deleted. Deleted data can stay in a backup copy for a while, until that backup is cleared.</p>
   <p>You can ask to see, correct, download or delete your data at any time. If you think your data is handled wrongly, you can complain to <a href="https://www.datatilsynet.no" target="_blank" rel="noopener">Datatilsynet</a>, the Norwegian Data Protection Authority.</p>
   <h3>Pictures in the app</h3>
-  <p>The sea-creature silhouettes in the wooden bands come from <a href="https://www.phylopic.org" target="_blank" rel="noopener">PhyloPic</a> and are in the public domain. The plaice is by Birgit Lang, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>. The speargun is drawn for SeaHunter. Satellite pictures: Esri, Maxar, Earthstar Geographics and the GIS User Community.</p>
+  <p>The sea-creature silhouettes in the wooden bands come from <a href="https://www.phylopic.org" target="_blank" rel="noopener">PhyloPic</a> and are in the public domain. The plaice is by Birgit Lang, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>. The speargun is drawn for SeaHunter. Satellite pictures: Esri, Maxar, Vantor, Earthstar Geographics and the GIS User Community; older pictures from Esri World Imagery Wayback. Danish aerial photos: GeoDanmark (Klimadatastyrelsen) via Datafordeleren.</p>
   <div class="formbtns"><button type="button" class="btn primary" id="privClose">Close</button></div></div>`;
   $("#privClose").onclick=()=>d.close();d.showModal();d.scrollTop=0;$("#privClose").blur();d.focus()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-priv]");if(b){e.preventDefault();openPrivacy()}});
@@ -2644,7 +2861,7 @@ async function onSession(session){
   $("#auth").hidden=true;renderProfBtn();start();
 }
 async function start(){
-  if(S.started)return;S.started=true;setTimeout(maybeTour,1800);setTimeout(()=>{loadVotes().then(()=>{syncMfDot();renderFeed();return loadFotm()}).then(()=>fotmAfterLoad()).catch(()=>{})},2500);
+  if(S.started)return;S.started=true;setTimeout(maybeTour,1800);setTimeout(()=>{loadVotes().then(()=>{syncMfDot();renderFeed();return loadFotm()}).then(()=>huntPrep()).then(()=>huntSaveAll()).then(()=>fotmAfterLoad()).catch(()=>{})},2500);
   initLeaflet();
   await Promise.all([loadCharts(),loadSites(),loadAreas().catch(e=>showErr("areas: "+errMsg(e))),loadCatches().catch(()=>{}),loadReports().catch(()=>{})]);
   renderTabs();renderChart();renderPanel();
@@ -2688,6 +2905,117 @@ function retryTiles(layer){layer.on("tileerror",e=>{const t=e.tile,n=(t._rt||0)+
    (transparent) in many places, so a zoom-10 copy lies underneath and fills the holes */
 const EMOD_URL="https://tiles.emodnet-bathymetry.eu/2020/baselayer/web_mercator/{z}/{x}/{y}.png",EMOD_ATT='Depth: <a href="https://emodnet.ec.europa.eu/en/bathymetry" target="_blank" rel="noopener">EMODnet Bathymetry</a>';
 function emodLayer(){return L.layerGroup([retryTiles(L.tileLayer(EMOD_URL,{maxZoom:18,maxNativeZoom:10,attribution:EMOD_ATT})),retryTiles(L.tileLayer(EMOD_URL,{minZoom:11,maxZoom:18,maxNativeZoom:15}))])}
+/* v136: satellite timeline. Esri keeps every earlier version of its satellite map (World Imagery Wayback, back to 2014).
+   For the middle of the map we look up the versions where the picture of this spot actually changed, and the date each
+   picture was taken, so you can pick one taken on a calm, clear day. In Denmark the timeline also has the national spring
+   aerial photos (GeoDanmark, one per year since 2016, 12.5 cm) from Datafordeleren. Only the Satellite map is affected,
+   and only while a picture is picked; otherwise it shows the newest Esri picture as before */
+const WB_CFG="https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/waybackconfig.json",
+  WB_BASE="https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/",
+  WB_TILE=r=>WB_BASE+"WMTS/1.0.0/default028mm/MapServer/tile/"+r+"/{z}/{y}/{x}",
+  SAT_NOW="https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  ST_MINZ=11,
+  /* Datafordeler API key (free, made by the owner of SeaHunter; valid two years, so renew it before December 2028; see GUIDE).
+     It only opens free, public map data */
+  DFD_KEY="JLs8PY9tMbRYKPeVuY4gckIWD3jG40BdMVAI55EZ7F5b9APRxSplodTt9yTBLbjcaoTLrKaSitpthXkaJtsbrCsDsWRpfx7CG",
+  DFD_WMS="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS",DK_ORTO_FIRST=2016,
+  DK_ORTO_ATT='Aerial photos: <a href="https://datafordeler.dk/" target="_blank" rel="noopener">GeoDanmark, Klimadatastyrelsen</a>';
+S.st={open:false,list:null,busy:false,sel:null,selIt:null,at:null,err:null,note:null,cache:{},run:0,t:0,bad:new Set()};
+let WBC=null;
+async function wbCfg(){if(WBC)return WBC;const r=await fetch(WB_CFG);if(!r.ok)throw new Error("wayback config "+r.status);const j=await r.json();
+  const rd=k=>((j[k]&&j[k].itemTitle||"").match(/\d{4}-\d{2}-\d{2}/)||[""])[0];
+  const ids=Object.keys(j).map(Number).filter(k=>rd(k)).sort((a,b)=>rd(b).localeCompare(rd(a))||b-a);
+  WBC={j,ids,rd};return WBC}
+function tileXY(lat,lon,z){const n=2**z,r=lat*Math.PI/180;return [Math.floor((lon+180)/360*n),Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n)]}
+/* walk back through the versions: each answer names the version whose picture is used here, so the next question starts just before it */
+async function wbChain(z,x,y,run,onHit){const {ids}=await wbCfg();const out=[];let i=0,n=0;
+  while(i<ids.length&&n<30){if(run!==S.st.run)return null;n++;
+    const res=await fetch(`${WB_BASE}MapServer/tilemap/${ids[i]}/${z}/${y}/${x}/1/1`);if(!res.ok)throw new Error("tilemap "+res.status);const j=await res.json();
+    if(!j||!j.data||!j.data[0])break;const sel=(j.select&&j.select[0])||ids[i],k=ids.indexOf(sel);
+    if(!out.includes(sel)){out.push(sel);onHit&&onHit(sel)}i=Math.max(i+1,k+1)}
+  return out}
+async function wbMeta(rel,lat,lon,z){const c=WBC&&WBC.j[rel];if(!c||!c.metadataLayerUrl)return null;const layer=Math.max(0,Math.min(13,23-z));
+  try{const r=await fetch(`${c.metadataLayerUrl}/${layer}/query?geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=SRC_DATE,NICE_DESC,SRC_RES&returnGeometry=false&f=json`);
+    const j=await r.json(),a=j&&j.features&&j.features[0]&&j.features[0].attributes;if(!a)return null;const d=String(a.SRC_DATE||"");
+    return {date:/^\d{8}$/.test(d)?d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6,8):null,src:a.NICE_DESC&&!/^null$/i.test(a.NICE_DESC)?a.NICE_DESC:null,res:+a.SRC_RES>0?+a.SRC_RES:null}}catch(e){return null}}
+function dkOrtoUrl(year,z,x,y,size){const R=20037508.342789244,s=2*R/2**z,bb=[-R+x*s,R-(y+1)*s,-R+(x+1)*s,R-y*s].map(v=>v.toFixed(2));
+  return `${DFD_WMS}?apikey=${DFD_KEY}&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=geodanmark_${year}_12_5cm&STYLES=&CRS=EPSG:3857&BBOX=${bb.join(",")}&WIDTH=${size}&HEIGHT=${size}&FORMAT=image/jpeg`}
+/* the list, newest first: Esri pictures (two versions can hold the same picture, keep the newest version of each picture date)
+   and, in Denmark, one spring aerial photo per year (a year whose photo fails to load is dropped) */
+const stDate=it=>it.kind==="dk"?it.year+"-04-15":(it.meta&&it.meta.date)||it.rd;
+function stMerge(items,dk){const seen=new Set(),es=items.filter(it=>{const d=it.meta&&it.meta.date;if(!d)return true;if(seen.has(d))return false;seen.add(d);return true});
+  if(es[0])es[0].std=true;return [...es,...(dk||[]).filter(it=>!S.st.bad.has(it.id))].sort((a,b)=>stDate(b).localeCompare(stDate(a)))}
+const stD=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+function stWhen(it,long){if(!it)return "";if(it.kind==="dk")return "spring "+it.year;const d=it.meta&&it.meta.date;
+  if(d)return stD(d).toLocaleDateString("en-GB",long?{day:"numeric",month:"long",year:"numeric"}:{day:"numeric",month:"short",year:"numeric"});
+  return "the "+stD(it.rd).toLocaleDateString("en-GB",{month:"short",year:"numeric"})+" map"}
+const stRes=r=>r==null?"":r<1?(Math.round(r*1000)/10).toLocaleString("en-GB")+" cm per pixel":(Math.round(r*10)/10)+" m per pixel";
+function stThumb(it){return it.kind==="dk"?dkOrtoUrl(it.year,it.z,it.x,it.y,128):WB_TILE(it.rel).replace("{z}",it.z).replace("{y}",it.y).replace("{x}",it.x)}
+async function stLoad(force){const m=S.lmap,st=S.st;if(!m||!st.open)return;const zr=Math.round(m.getZoom());
+  if(zr<ST_MINZ){st.run++;st.list=null;st.busy=false;st.err=null;st.note="zoom";st.at=null;stRender();return}
+  const c=m.getCenter(),lat=c.lat,lon=c.lng,z=Math.min(18,zr),[x0,y0]=tileXY(lat,lon,z),key=z+"/"+x0+"/"+y0;
+  if(!force&&st.at===key&&st.list&&!st.err)return;
+  const run=++st.run;st.at=key;st.note=null;st.err=null;
+  if(st.cache[key]){st.list=stMerge(st.cache[key].items,st.cache[key].dk);st.busy=false;stRender();return}
+  const dz=Math.min(z,17),[dx,dy]=tileXY(lat,lon,dz),dk=DFD_KEY&&ccAt(lat,lon)==="dk"?Array.from({length:new Date().getFullYear()-DK_ORTO_FIRST+1},(_,i)=>{const year=DK_ORTO_FIRST+i;return {kind:"dk",id:"dk"+year,year,z:dz,x:dx,y:dy}}):[];
+  const items=[];st.busy=true;st.list=stMerge(items,dk);stRender();
+  try{for(let zz=z;zz>=ST_MINZ&&!items.length;zz--){const [x,y]=tileXY(lat,lon,zz);
+      const rels=await wbChain(zz,x,y,run,rel=>{const it={kind:"esri",id:"e"+rel,rel,z:zz,x,y,rd:WBC.rd(rel),meta:undefined};
+        it.p=wbMeta(rel,lat,lon,zz).then(mt=>{it.meta=mt;if(run===st.run){st.list=stMerge(items,dk);stRender()}});items.push(it);
+        if(run===st.run){st.list=stMerge(items,dk);stRender()}});
+      if(rels===null)return}
+    await Promise.all(items.map(i=>i.p));if(run!==st.run)return;
+    st.list=stMerge(items,dk);if(!st.list.length)st.note="none";else st.cache[key]={items,dk}}
+  catch(e){if(run!==st.run)return;st.list=stMerge(items,dk);st.err="Couldn't fetch the older satellite pictures right now. Try again in a moment."}
+  st.busy=false;stRender()}
+function stSoon(){clearTimeout(S.st.t);S.st.t=setTimeout(()=>stLoad(false),650)}
+/* pick a picture; none (or the newest Esri picture) is what the Satellite map shows anyway */
+function stPick(it){const L1=S.satLayer,m=S.lmap;if(!L1||!m)return;const st=S.st,std=!it||it.std;
+  const wasDk=st.selIt&&st.selIt.kind==="dk";st.sel=std?null:it.id;st.selIt=std?null:it;st.dk=it&&!std&&it.kind==="dk"?it.year:null;
+  const ac=m.attributionControl,ea=L1.getAttribution&&L1.getAttribution();if(ac){if(wasDk&&!st.dk){ac.removeAttribution(DK_ORTO_ATT);if(ea)ac.addAttribution(ea)}if(st.dk&&!wasDk){if(ea)ac.removeAttribution(ea);ac.addAttribution(DK_ORTO_ATT)}}
+  L1.setUrl(std||it.kind==="dk"?SAT_NOW:WB_TILE(it.rel),true);L1.redraw();stRender()}
+function stToggle(on){const st=S.st;st.open=on==null?!st.open:!!on;if(st.open)stLoad(false);stRender()}
+function stBase(layer){if(layer!==S.satLayer&&(S.st.open||S.st.sel)){S.st.open=false;stPick(null)}stRender()}
+function stInit(){const m=S.lmap,L1=S.satLayer;if(!m||!L1)return;
+  const own=L1.getTileUrl;L1.getTileUrl=function(c){return S.st.dk?dkOrtoUrl(S.st.dk,c.z,c.x,c.y,256):own.call(this,c)};
+  const Ctl=L.Control.extend({options:{position:"topright"},onAdd(){const w=L.DomUtil.create("div","stctl"),b=L.DomUtil.create("button","lyrbtn stbtn",w);b.id="stBtn";b.type="button";b.title="Satellite timeline: older pictures of this spot";b.setAttribute("aria-label","Satellite timeline");b.setAttribute("aria-expanded","false");
+      b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4.4h4.4"/><path d="M12 7.5V12l3 2"/></svg>';
+      L.DomEvent.disableClickPropagation(w);b.onclick=()=>stToggle();return w}});
+  new Ctl().addTo(m);
+  const bar=document.createElement("div");bar.id="stBar";bar.className="stbar";bar.hidden=true;bar.setAttribute("role","region");bar.setAttribute("aria-label","Satellite timeline");
+  m.getContainer().appendChild(bar);L.DomEvent.disableClickPropagation(bar);L.DomEvent.disableScrollPropagation(bar);
+  bar.addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;const l=S.st.list||[];if(!l.length)return;const i=stSelI(l);
+    const j=e.key==="ArrowLeft"?Math.min(l.length-1,i+1):Math.max(0,i-1);if(j!==i){e.preventDefault();stPick(l[j]);const t=bar.querySelector(`[data-sti="${j}"]`);t&&t.focus()}});
+  bar.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.dataset.dk)return;S.st.bad.add(im.dataset.dk);if(S.st.sel===im.dataset.dk)stPick(null);
+    if(S.st.list){S.st.list=S.st.list.filter(x=>x.id!==im.dataset.dk);stRender()}},true);
+  m.on("moveend",()=>{if(S.st.open)stSoon()});m.on("resize",stPlace);stRender()}
+function stSelI(list){const st=S.st;if(st.sel)return list.findIndex(x=>x.id===st.sel);return list.findIndex(x=>x.std)}
+function stRender(){const bar=$("#stBar"),btn=$("#stBtn"),st=S.st,m=S.lmap;if(!bar||!m)return;
+  const satOn=m.hasLayer(S.satLayer);if(btn){btn.parentNode.hidden=!satOn;btn.classList.toggle("on",st.open||!!st.sel);btn.setAttribute("aria-expanded",String(st.open))}
+  if(!satOn||(!st.open&&!st.sel)){bar.hidden=true;bar.innerHTML="";return}
+  bar.hidden=false;
+  if(!st.open){bar.className="stbar mini";
+    bar.innerHTML=`<button type="button" class="st-mini" id="stOpen">${st.selIt&&st.selIt.kind==="dk"?"Aerial photo":"Older picture"}: <b>${esc(stWhen(st.selIt))}</b></button><button type="button" class="st-now" id="stNow">Back to newest</button>`;
+    $("#stOpen").onclick=()=>stToggle(true);$("#stNow").onclick=()=>stPick(null);stPlace();return}
+  bar.className="stbar";const hadFocus=bar.contains(document.activeElement);
+  const list=st.list||[],selI=stSelI(list),cur=selI>=0?list[selI]:st.selIt,yrs=list.map(x=>stDate(x).slice(0,4));
+  const head=st.note==="zoom"?"Zoom in on a spot to see its older pictures.":st.note==="none"?"No older pictures of this spot.":
+    !list.length?(st.err?esc(st.err):"Finding older pictures of this spot…"):`${list.length} ${list.length===1?"picture":"pictures"} of this spot${list.length>1?`, ${esc(yrs[yrs.length-1])}–${esc(yrs[0])}`:""}${st.busy?" · looking for more…":st.err?" · the satellite archive didn't answer":""}`;
+  const strip=list.map((it,i)=>[it,i]).reverse().map(([it,i])=>{const on=i===selI,d=it.meta&&it.meta.date;
+    const lab=it.kind==="dk"?"Spring":d?stD(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):it.meta===undefined?"…":"date unknown";
+    return `<button type="button" class="st-t${on?" on":""}${it.kind==="dk"?" dk":""}" data-sti="${i}" aria-pressed="${on}" aria-label="${esc((it.kind==="dk"?"Aerial photo, ":it.std?"Standard satellite picture, ":"Satellite picture, ")+"taken "+stWhen(it,true)+(it.meta&&it.meta.src?", "+it.meta.src:""))}" tabindex="${on?0:-1}"><img src="${esc(stThumb(it))}" alt="" loading="lazy" draggable="false"${it.kind==="dk"?` data-dk="${esc(it.id)}"`:""}><b>${esc(stDate(it).slice(0,4))}</b><small>${esc(lab)}</small>${it.std?`<i>${i===0?"Newest":"Standard"}</i>`:it.kind==="dk"?`<i class="dk">Aerial</i>`:""}</button>`}).join("");
+  const info=!cur?"The Satellite map shows Esri's newest picture.":cur.kind==="dk"?`<b>Aerial photo, spring ${esc(String(cur.year))}</b> · GeoDanmark · 12.5 cm per pixel`:
+    `Satellite picture taken <b>${esc(stWhen(cur,true))}</b>${cur.meta&&cur.meta.src?` · ${esc(cur.meta.src)}`:""}${cur.meta&&cur.meta.res?` · ${esc(stRes(cur.meta.res))}`:""}`;
+  bar.innerHTML=`<div class="st-top"><b class="st-h">Satellite timeline</b><span class="st-n" aria-live="polite">${head}</span><button type="button" class="st-x" id="stX" aria-label="Close the timeline">✕</button></div>
+    ${list.length?`<div class="st-row"><button type="button" class="st-step" id="stOlder" aria-label="Older picture"${selI>=list.length-1?" disabled":""}>‹</button><div class="st-strip" id="stStrip">${strip}</div><button type="button" class="st-step" id="stNewer" aria-label="Newer picture"${selI<=0?" disabled":""}>›</button></div>
+    <p class="st-info">${info}${st.sel&&selI<0?" (picked further away)":""}<span class="st-tip">Satellite dates are for the middle of the map. Pick the one with the calmest, clearest water.</span></p>`:""}`;
+  $("#stX").onclick=()=>stToggle(false);
+  bar.querySelectorAll("[data-sti]").forEach(b=>b.onclick=()=>stPick(list[+b.dataset.sti]));stPlace();
+  const step=d=>{const i=selI<0?0:selI,j=Math.min(list.length-1,Math.max(0,i+d));if(j!==i)stPick(list[j])};
+  const o=$("#stOlder"),n=$("#stNewer");if(o)o.onclick=()=>step(1);if(n)n.onclick=()=>step(-1);
+  const s=$("#stStrip"),t=s&&s.querySelector(".st-t.on");if(s&&t){s.scrollLeft=t.offsetLeft-(s.clientWidth-t.offsetWidth)/2;if(hadFocus)t.focus({preventScroll:true})}else if(s)s.scrollLeft=s.scrollWidth}
+/* the bar sits just above the map's credits line, which wraps to two lines on a phone */
+function stPlace(){const bar=$("#stBar"),m=S.lmap;if(!bar||!m||bar.hidden)return;const at=m.getContainer().querySelector(".leaflet-control-attribution");bar.style.bottom=((at&&at.offsetHeight)||16)+10+"px"}
 function initLeaflet(){
   if(S.lmap)return;
   const kv=l=>retryTiles(L.tileLayer(`https://cache.kartverket.no/v1/wmts/1.0.0/${l}/default/webmercator/{z}/{y}/{x}.png`,{maxZoom:18,attribution:'&copy; <a href="https://www.kartverket.no/">Kartverket</a>'}));
@@ -2700,7 +3028,7 @@ function initLeaflet(){
   S.lmap=L.map(lmapEl,{zoomControl:true,renderer:L.svg({padding:.5})}).setView(...crewView());S.lmap.addLayer(S.lmap.options.renderer);
   S.lmap.createPane("heatPane").style.zIndex=390;S.heatLayer=L.layerGroup().addTo(S.lmap);
   (BASES[lsGet(BKEY)]||B0).addTo(S.lmap);
-  L.control.layers(BASES,null,{position:"topright"}).addTo(S.lmap);S.lmap.on("baselayerchange",e=>lsSet(BKEY,e.name));initLayers();
+  L.control.layers(BASES,null,{position:"topright"}).addTo(S.lmap);S.lmap.on("baselayerchange",e=>{lsSet(BKEY,e.name);stBase(e.layer)});initLayers();S.satLayer=sat;stInit();
   L.control.scale({imperial:false}).addTo(S.lmap);
   S.fLayer=L.layerGroup().addTo(S.lmap);S.aLayer=L.layerGroup().addTo(S.lmap);S.apLayer=makeAreaPointLayer().addTo(S.lmap);S.prLayer=makeAreaPointLayer();S.pkLayer=makeAreaPointLayer();S.bdLayer=L.layerGroup();S.lmap.on("zoomend",applyZoomLayers);{const zn=$("#zoomNote");if(zn)lmapEl.appendChild(zn)}S.dLayer=L.layerGroup().addTo(S.lmap);S.lLayer=makeSiteLayer().addTo(S.lmap);S.sdLayer=L.layerGroup().addTo(S.lmap);if(L.Draw)hookDrawEvents();else showErr("the drawing tool did not load");
   S.lmap.on("click",e=>liveClick(e.latlng));
@@ -3093,7 +3421,7 @@ $("#menuBtn").onclick=async()=>{await loadMembers();renderMenu();mdlg.showModal(
 function renderMenu(){
   const admin=S.me.role==="admin";
   $("#menuBody").innerHTML=`<button type="button" class="dlgx" aria-label="Close the menu">✕</button><h2>Menu</h2>
-  <div class="menu-sec fg-menu mobonly" id="secGame"><h3>SeaHunt</h3><p class="small" style="margin:0 0 8px">A small freediving game: swim from the kelp forest to the sandy bottom and look for fish. Four levels.${typeof fgBestTxt==="function"&&fgBestTxt()?` Records: <b>${esc(fgBestTxt())}</b>.`:""}</p><button class="btn primary" id="mGame">Play</button></div>
+  <div class="menu-sec fg-menu mobonly" id="secGame"><h3>One Breath Hunting</h3><p class="small" style="margin:0 0 8px">A small freediving game: swim from the kelp forest to the sandy bottom and look for fish. Four levels.${typeof fgBestTxt==="function"&&fgBestTxt()?` Records: <b>${esc(fgBestTxt())}</b>.`:""}</p><button class="btn primary" id="mGame">Play</button></div>
   <div class="menu-sec" id="secMembers"><h3>Members</h3>${S.members.map(m=>`<div class="mrow"><button type="button" class="mwho" data-prof="${esc(m.name||"")}"${m.name?"":" disabled"}>${avatarHTML(m,36)}<span>${esc(m.name||"Invited, hasn't signed up yet")}<small>${esc(m.email)}${m.role==="admin"?", admin":""}</small></span></button>${admin&&m.email.toLowerCase()!==S.user.email.toLowerCase()?`<span class="mbtns"><button class="btn ghost" data-role="${esc(m.email)}" data-to="${m.role==="admin"?"member":"admin"}">${m.role==="admin"?"Remove admin":"Make admin"}</button><button class="btn ghost danger" data-rm="${esc(m.email)}">Remove</button></span>`:""}</div>`).join("")}
   ${admin?`<form class="f" id="mAdd"><label for="mEmail">Invite a dive buddy (e-mail)</label><div style="display:flex;gap:8px"><input type="text" id="mEmail" inputmode="email" required placeholder="buddy@email.com"><button class="btn primary">Add</button></div></form>
   <p class="small">Then send them the link to this page: <b>${esc(location.origin+location.pathname)}</b>. They tap “First time? Create an account” and use the e-mail you added.</p><details class="mdet"><summary>Admin tools: merge two names</summary><form class="f" id="mMerge" style="margin-top:8px"><label for="mMgOld">Merge two names</label><p class="small" style="margin:0 0 6px">For a name typed in two ways, or the old name of someone who changed it. Everything under the old name moves to the new name. A name that a member uses now can't be merged, and what one person has logged can never be moved to someone else. Every merge is listed for the whole crew below.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="mMgOld" list="mMgList" required placeholder="Old name" style="flex:1;min-width:130px"><input type="text" id="mMgNew" list="mMgList" required placeholder="New name" style="flex:1;min-width:130px"><button class="btn">Merge</button></div><datalist id="mMgList">${allNamesSeen().map(x=>`<option value="${esc(x)}">`).join("")}</datalist></form></details>`:""}<div id="mNameLog" class="namelog"></div></div>
@@ -5251,13 +5579,13 @@ function fjFeedItems(){const out=[],me=S.user&&S.user.id,cut=Date.now()-45*864e5
   const rows=[...(S.gameRows||[])].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)),best={},days={};
   for(const r of rows){if(r.mode==="day"){if(r.day&&r.day<today&&(!days[r.day]||r.score>days[r.day].score))days[r.day]=r;continue}
     const k=r.level+"|"+r.dives,prev=best[k];if(!prev||r.score>prev.score){const t=Date.parse(r.created_at);
-      if(prev&&t>cut){const mine=r.player===me,beatMe=prev.player===me&&!mine;out.push({kind:"game",mine,ct:t,t,when:ago(r.created_at),who:mine?"You":(r.player_name||"Someone"),verb:beatMe?"beat your SeaHunt record":"set a new SeaHunt record",
+      if(prev&&t>cut){const mine=r.player===me,beatMe=prev.player===me&&!mine;out.push({kind:"game",mine,ct:t,t,when:ago(r.created_at),who:mine?"You":(r.player_name||"Someone"),verb:beatMe?"beat your One Breath Hunting record":"set a new One Breath Hunting record",
         text:`${FJ_LV[r.level]?FJ_LV[r.level].name:r.level}, ${r.dives} dive${r.dives===1?"":"s"}: ${r.score} points${prev.player!==r.player?` (previous: ${prev.player===me?"you":(prev.player_name||"?")} with ${prev.score})`:""}`,lv:r.level,nd:r.dives,mode:"fri"})}
       best[k]=r}}
   for(const [day,r] of Object.entries(days)){const t=Date.parse(day+"T23:59:00");if(!(t>cut))continue;const mine=r.player===me;
-    out.push({kind:"game",mine,ct:t,t,when:fjDayTxt(day),who:mine?"You":(r.player_name||"Someone"),verb:"won the SeaHunt daily dive",text:`${r.score} points${r.best_species?` · biggest ${spn(String(r.best_species)).toLowerCase()} ${String(r.best_kg)} kg`:""}`,mode:"dag"})}
+    out.push({kind:"game",mine,ct:t,t,when:fjDayTxt(day),who:mine?"You":(r.player_name||"Someone"),verb:"won the One Breath Hunting daily dive",text:`${r.score} points${r.best_species?` · biggest ${spn(String(r.best_species)).toLowerCase()} ${String(r.best_kg)} kg`:""}`,mode:"dag"})}
   for(const p of S.gameProfiles||[])for(const [id,iso] of Object.entries(p.badges||{})){const t=Date.parse(iso),b=fjBadgeDef(id);if(!b||!(t>cut)||id==="blackout")continue;const mine=p.player===me;
-    out.push({kind:"game",mine,ct:t,t,when:ago(iso),who:mine?"You":(p.player_name||"Someone"),verb:"got the SeaHunt badge",text:`${b[1]}: ${b[2].toLocaleLowerCase("nb")}`,badge:true})}
+    out.push({kind:"game",mine,ct:t,t,when:ago(iso),who:mine?"You":(p.player_name||"Someone"),verb:"got a One Breath Hunting badge",text:`${b[1]}: ${b[2].toLocaleLowerCase("nb")}`,badge:true})}
   return out}
 async function fjFeedLoad(){if(typeof sb==="undefined"||!fjMe())return;
   try{const [a,b]=await Promise.all([sb.from("game_scores").select("*").order("created_at",{ascending:false}).limit(600),sb.from("game_profile").select("*")]);
@@ -5493,7 +5821,7 @@ function fjOverlay(){const ov=$("#fgOv");if(!ov)return;
   const wireLv=()=>ov.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{FJ.lvl=b.dataset.lv;lsSet("dk-fj-lvl",FJ.lvl);fjOverlay()});
   const ctl=FJ.touch||(window.matchMedia&&matchMedia("(pointer:coarse)").matches)?"<b>Left thumb</b> swims (drag far to swim fast, drag down at the surface to duck-dive). <b>Tap</b> where you want to shoot.":"<b>WASD</b> swims, <b>Shift</b> swims fast, <b>S</b> at the surface does a duck-dive. Aim with the <b>mouse</b> or the <b>arrow keys</b>, shoot with <b>click</b> or <b>space</b>.";
   if(FJ.st==="title"){const day=fjDay(),dl=fjBoardList("normal",5,"today","dag"),lead=dl[0],mb=fjDayBest(),nb=Object.keys(FJP.badges).length,nd=Object.keys(FJP.dex).length,ns=Object.keys(FJ_SP).length;
-    ov.innerHTML=`<div class="fg-card fg-wide"><div class="fg-top"><h2 class="fg-title"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#38c6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><path d="M12 1.2v3.4M12 19.4v3.4M1.2 12h3.4M19.4 12h3.4"/><path d="M8.1 12.1c1.8-2.6 6.2-2.9 8.7-.1-2.5 2.8-6.9 2.6-8.7.1z" fill="#38c6d4" stroke="none"/><path d="M8.4 12.1L6.2 10.2v3.8z" fill="#38c6d4" stroke="none"/></svg> SeaHunt <small class="fg-tagline">The SeaHunter game</small></h2><span class="fg-shells" title="Shells: earned from points and badges, spent on gear"><svg class="fg-shell" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-5 0-9 4.2-9 9.5 0 2.6 1.2 4.6 3 5.8L8 21h8l2-2.7c1.8-1.2 3-3.2 3-5.8C21 7.2 17 3 12 3z"/><path d="M12 3v15M7.5 5.5L10 18M16.5 5.5L14 18M4 10.5l5.5 7.5M20 10.5l-5.5 7.5"/></svg> ${FJP.coins}</span></div><p class="fg-ctl">${ctl}</p>
+    ov.innerHTML=`<div class="fg-card fg-wide"><div class="fg-top"><h2 class="fg-title"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#38c6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><path d="M12 1.2v3.4M12 19.4v3.4M1.2 12h3.4M19.4 12h3.4"/><path d="M8.1 12.1c1.8-2.6 6.2-2.9 8.7-.1-2.5 2.8-6.9 2.6-8.7.1z" fill="#38c6d4" stroke="none"/><path d="M8.4 12.1L6.2 10.2v3.8z" fill="#38c6d4" stroke="none"/></svg> One Breath Hunting <small class="fg-tagline">The SeaHunter game</small></h2><span class="fg-shells" title="Shells: earned from points and badges, spent on gear"><svg class="fg-shell" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-5 0-9 4.2-9 9.5 0 2.6 1.2 4.6 3 5.8L8 21h8l2-2.7c1.8-1.2 3-3.2 3-5.8C21 7.2 17 3 12 3z"/><path d="M12 3v15M7.5 5.5L10 18M16.5 5.5L14 18M4 10.5l5.5 7.5M20 10.5l-5.5 7.5"/></svg> ${FJP.coins}</span></div><p class="fg-ctl">${ctl}</p>
     <div class="fg-day"><div><b>Daily dive</b> <span>· ${esc(fjDayTxt(day))}</span><small>Same seabed and fish for everyone today · normal · 5 dives · standard gear</small>
       <small>${lead?`Leader: <b>${esc(lead.player_name||"?")}</b> with ${lead.score}`:"Nobody has done the daily dive yet"}${mb?` · your best today: <b>${mb}</b>`:""}</small></div>
       <button type="button" class="btn primary" id="fgDay">Play the daily dive</button></div>
@@ -5536,7 +5864,7 @@ function fjOverlay(){const ov=$("#fgOv");if(!ov)return;
       ${md==="dag"?chips("q","Day",[["today","Today"],["yday","Yesterday"]],per):chips("n","Level",Object.entries(FJ_LV).map(([k,v])=>[k,v.name]),lv)+chips("d","Dives",[[3,3],[5,5],[10,10]],nd)+chips("p","Period",[["all","All time"],["month","This month"]],per)}
       ${FJB.err&&!/updated/.test(FJB.err)?`<p class="fg-warn">${esc(FJB.err)}</p>`:!fjMe()?`<p class="fg-best">Log in to see the leaderboard.</p>`:FJB.rows==null||FJB.loading&&!FJB.rows.length?`<p class="fg-best">Fetching the leaderboard …</p>`:fjBoardRows(list,10)}
       ${FJB.err&&/updated/.test(FJB.err)?`<p class="fg-warn">${esc(FJB.err)}</p>`:""}
-      ${big.length?`<h3 class="fg-h3">Biggest fish in SeaHunt</h3><ol class="fg-board fg-big">${big.map((r,i)=>`<li><b class="r${i<3?i+1:""}">${i+1}</b><span>${esc(spn(r.best_species))} ${String(r.best_kg)} kg</span><em>${esc(r.player_name||"?")}</em><small>${r.mode==="dag"?"Daily dive":esc(FJ_LV[r.level]?FJ_LV[r.level].name:r.level)+", "+r.dives+" dives"} · ${new Date(r.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</small></li>`).join("")}</ol>`:""}
+      ${big.length?`<h3 class="fg-h3">Biggest fish in One Breath Hunting</h3><ol class="fg-board fg-big">${big.map((r,i)=>`<li><b class="r${i<3?i+1:""}">${i+1}</b><span>${esc(spn(r.best_species))} ${String(r.best_kg)} kg</span><em>${esc(r.player_name||"?")}</em><small>${r.mode==="dag"?"Daily dive":esc(FJ_LV[r.level]?FJ_LV[r.level].name:r.level)+", "+r.dives+" dives"} · ${new Date(r.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</small></li>`).join("")}</ol>`:""}
       <div class="fg-btns"><button type="button" class="btn primary" id="fgBack">Back</button></div></div>`;
     ov.querySelectorAll("[data-bm]").forEach(b=>b.onclick=()=>{FJB.mode=b.dataset.bm;fjOverlay()});ov.querySelectorAll("[data-bq]").forEach(b=>b.onclick=()=>{FJB.dper=b.dataset.bq;fjOverlay()});
     ov.querySelectorAll("[data-bn]").forEach(b=>b.onclick=()=>{FJB.lv=b.dataset.bn;fjOverlay()});ov.querySelectorAll("[data-bd]").forEach(b=>b.onclick=()=>{FJB.nd=+b.dataset.bd;fjOverlay()});ov.querySelectorAll("[data-bp]").forEach(b=>b.onclick=()=>{FJB.per=b.dataset.bp;fjOverlay()});
@@ -5646,6 +5974,8 @@ function mfFeedItems(cutoff){const out=[];if(!S.mf||!S.mf.votes||S.mf.vErr)retur
     out.push({kind:"vote",month:v.month,mine:me,ct:t,t,when:ago(t),who:me?"You":(v.voter_name||"Someone"),verb:"voted for",obj:what(c),text:[`Fish of the month, ${mfLabel(v.month)}`,c?measureTxt(c):""].filter(Boolean).join(" · "),photo:c&&c.photo_path?c:null})}
   for(const M of new Set(S.mf.votes.map(v=>v.month))){const t=mfClose(M).getTime();if(!(t>cutoff)||t>Date.now())continue;const w=mfVoteWinners(M);if(!w.length)continue;
     out.push({kind:"mfres",month:M,mine:false,ct:t,t,when:ago(t),who:"",verb:`Fish of the month, ${mfLabel(M)}:`,obj:w.map(x=>what(x.c)).join(" and "),text:`${w.length>1?"Shared win · ":""}${w[0].n} ${w[0].n===1?"vote":"votes"}${w.length>1?" each":""}`,photo:w[0].c.photo_path?w[0].c:null})}
+  {const done=new Set();for(const w of hunterWins()){const k=w.kind+w.period;if(done.has(k))continue;done.add(k);const t=mfClose(w.kind==="year"?w.period+"-12":w.period).getTime();if(!(t>cutoff)||t>Date.now())continue;
+    const ws=hunterWins().filter(x=>x.kind===w.kind&&x.period===w.period);out.push({kind:"mfres",month:w.kind==="year"?w.period+"-12":w.period,mine:false,ct:t+1,t:t+1,when:ago(t),who:"",verb:`${w.kind==="year"?"🔱":"🏆"} ${huntLabel(w)}:`,obj:ws.map(x=>x.name).join(" and "),text:`${w.p} points${ws.length>1?" each":""}`,photo:null})}}
   return out}
 function diveWhen(l){
   const d=new Date(l.date+"T12:00:00"),n=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();
@@ -6392,7 +6722,7 @@ function mfDisciplines(M){const inM=x=>(x.date||"").startsWith(M),cs=S.catches.f
   const per=(f)=>{const m={};f(m);return Object.entries(m).map(([k,v])=>({who:k,v})).sort((a,b)=>b.v-a.v)};
   const logs=(S.allLogs||[]).filter(inM);
   /* v96: the disciplines count caught fish only; a sighting counts only for rare species and marine mammals (MF_NOTABLE) */
-  const counts=c=>c.kind==="fanget"||MF_NOTABLE.has(c.species);
+  const counts=c=>c.kind==="fanget"?!huntIllegal(c):MF_NOTABLE.has(c.species);
   const firstEver={};for(const c of S.catches.filter(counts).sort(catchSort))if(c.species&&!firstEver[c.species])firstEver[c.species]=c;
   const newSp=Object.values(firstEver).filter(inM);
   /* biggest per species: weight when both have it, otherwise length; each person counts with their best catch of the species */
@@ -6404,20 +6734,23 @@ function mfDisciplines(M){const inM=x=>(x.date||"").startsWith(M),cs=S.catches.f
     const rows=Object.entries(best).map(([w,c])=>({who:w,c})).sort((x,y)=>big(x.c,y.c));
     rows.forEach((r,i)=>{r.place=i>0&&big(rows[i-1].c,r.c)===0?rows[i-1].place:i});
     return {sp,rows,n:rows.length}}).sort((a,b)=>(b.n>1)-(a.n>1)||b.n-a.n||a.sp.localeCompare(b.sp,"nb"));
+  /* v137: Big fish: each person's biggest catch of each species, with its points */
+  const bigBest={};for(const c of caught){const s=bigScore(c);if(!s)continue;const k=who(c)+"|"+c.species,o=bigBest[k];if(!o||s.p>o.s.p||(s.p===o.s.p&&(s.kg||0)>(o.s.kg||0)))bigBest[k]={who:who(c),c,s}}
+  const bigList=Object.values(bigBest).sort((a,b)=>b.s.p-a.s.p||(b.s.kg||0)-(a.s.kg||0)||a.who.localeCompare(b.who,"nb"));
   const D=[
-   {k:"art",icon:"⚖️",name:"Biggest per species",what:"Biggest catch of each species this month (weight, otherwise length). Gives points when at least two people have caught the species.",sp:perSp},
-   {k:"rek",icon:"🎯",name:"Record hunter",what:"This month's catch closest to the crew's record for the species (record from before this month)",rows:bestPer(caught,rel),fmt:r=>`${Math.round(r.v*100)} % of the record · ${spn(r.c.species).toLocaleLowerCase("nb")} ${measureTxt(r.c)}${r.v>1?" · new record!":""}`},
+   {k:"big",icon:"🐟",name:"Big fish",what:"Every fish counts. Your biggest of each species gives points: the species' value (common 1, less common 2, rare 3) × its size for the species (normal ×1, big ×2, very big ×3, trophy ×4).",big:bigList},
+   {k:"rek",icon:"🎯",name:"Record hunter",what:"This month's catch closest to the crew's record for the species (record from before this month)",rows:bestPer(caught.filter(c=>!huntIllegal(c)),rel),fmt:r=>`${Math.round(r.v*100)} % of the record · ${spn(r.c.species).toLocaleLowerCase("nb")} ${measureTxt(r.c)}${r.v>1?" · new record!":""}`},
    {k:"species",icon:"🧭",name:"All-rounder",what:"Most different species caught this month. Sightings count only for rare species (John Dory, haddock, sharks, sunfish) and marine mammals",rows:(()=>{const s={};for(const c of cs.filter(counts)){const k=who(c);(s[k]=s[k]||new Set()).add(c.species)}return Object.entries(s).map(([k,v])=>({who:k,v:v.size,list:[...v].map(x=>spn(x)).sort()})).sort((a,b)=>b.v-a.v)})(),fmt:r=>`${r.v} species: ${r.list.join(", ")}`},
    {k:"dives",icon:"🤿",name:"Most active",what:"Most dives this month",rows:S.allLogs==null?null:per(m=>{for(const l of logs)for(const n of new Set([l.author_name,...(l.buddies||[])].filter(Boolean)))m[n]=(m[n]||0)+1}),fmt:r=>`${r.v} dive${r.v===1?"":"s"}`},
-   {k:"skjell",icon:"🐚",name:"Harvest king",what:"Most shellfish, crabs and sea urchins harvested this month",rows:per(m=>{for(const c of caught)if(MF_SHELL.has(c.species)){const k=who(c);m[k]=(m[k]||0)+(+c.count||1)}}),fmt:r=>`${r.v} pcs`}];
+   {k:"skjell",icon:"🐚",name:"Harvest king",what:"Most shellfish, crabs and sea urchins harvested this month",rows:per(m=>{for(const c of caught)if(MF_SHELL.has(c.species)&&!huntIllegal(c)){const k=who(c);m[k]=(m[k]||0)+(+c.count||1)}}),fmt:r=>`${r.v} pcs`}];
   return {D,newSp,cs,caught,logs}}
 /* v90: equal values share a place (same medal and same points), like in the points table */
 function mfPlaced(rows){const out=[];let place=0,last=null;rows.slice(0,8).forEach((r,i)=>{if(last==null||r.v!==last){place=i;last=r.v}if(place<3)out.push({r,place})});return out}
-function mfPoints(M){const {D,newSp}=mfDisciplines(M),pts={},why={};const add=(n,p,w)=>{if(!n)return;pts[n]=(pts[n]||0)+p;(why[n]=why[n]||[]).push(w)};
-  for(const d of D){if(d.sp){for(const x of d.sp){if(x.n<2)continue;for(const r of x.rows)if(r.place<2)add(r.who,2-r.place,`Biggest ${spn(x.sp).toLocaleLowerCase("nb")} (${r.place+1}.)`)}continue}
+function mfPoints(M){const {D,newSp}=mfDisciplines(M),pts={},why={};const add=(n,p,w)=>{if(!n||!(p>0))return;pts[n]=(pts[n]||0)+p;(why[n]=why[n]||[]).push(w)};
+  for(const d of D){if(d.big){for(const x of d.big)if(x.s.p>0)add(x.who,x.s.p,`Big fish: ${spn(x.c.species).toLocaleLowerCase("nb")} ${measureTxt(x.c)} (${x.s.p})`);continue}
     if(!d.rows)continue;let place=0,last=null;d.rows.slice(0,6).forEach((r,i)=>{if(last==null||r.v!==last){place=i;last=r.v}if(place<3)add(r.who,3-place,`${d.name} (${place+1}.)`)})}
   for(const c of newSp)add(catcherName(c)||"Unknown",2,`New species: ${spn(c.species)}`);
-  for(const w of mfVoteWinners(M))add(catcherName(w.c)||"Unknown",5,"Fish of the month (vote)");
+  for(const w of mfVoteWinners(M))add(catcherName(w.c)||"Unknown",HUNT_FOTM,"Fish of the month (vote)");
   return Object.entries(pts).map(([who,p])=>({who,p,why:why[who]})).sort((a,b)=>b.p-a.p||a.who.localeCompare(b.who,"nb"))}
 function mfPic(c){const own=c.photo_path,st=spImg(c.species),cap=[spn(c.species),measureTxt(c),catcherName(c),getSite(c.site_id)?.name].filter(Boolean).join(" · ");
   if(own)return `<button type="button" class="mf-pic" style="--bg:url(&quot;${esc(photoURL(own))}&quot;)" data-img="${esc(own)}" data-cap="${esc(cap)}" aria-label="Show photo"><img src="${esc(photoURL(own))}" alt="" loading="lazy"></button>`;
@@ -6427,7 +6760,7 @@ function renderMf(){const wrap=$("#mndWrap");if(!wrap)return;const st=wrap.scrol
   const open=mfOpenVote(M),cands=mfCands(M),{t,mine,list}=mfTally(M),winners=open?[]:mfVoteWinners(M),closeD=mfClose(M);
   const lead=Object.keys(t).length?Math.max(...Object.values(t).map(a=>a.length)):0;
   const now=new Date(),isCur=M===mfKey(now),daysLeft=Math.ceil((closeD-now)/864e5);
-  const pts=mfPoints(M),{D,newSp,cs,caught,logs}=mfDisciplines(M);
+  const pts=huntMonth(M).rows,{D,newSp,cs,caught,logs}=mfDisciplines(M);
   const voteHTML=S.mf.votes==null?`<p class="mf-note">Fetching votes…</p>`:S.mf.vErr?`<p class="mf-note err">${esc(S.mf.vErr)} Until then only the disciplines are shown.</p>`:
     !cands.length?`<p class="mf-note">No candidates yet. Log a catch with a photo, weight or length in ${esc(mfLabel(M).toLocaleLowerCase("nb"))}, and the crew can vote on it.</p>`:
     `${winners.length?`<div class="mf-winner">${winners.map(w=>`<div>${mfPic(w.c)}<span><small>${winners.length>1?"Shared win":"Fish of the month"} · ${w.n} ${w.n===1?"vote":"votes"}</small><b>${esc(spn(w.c.species))} ${esc(measureTxt(w.c))}</b>${esc(catcherName(w.c)||"")}${getSite(w.c.site_id)?" · "+esc(getSite(w.c.site_id).name):""}<button type="button" class="linkbtn mf-card" data-wcard="${esc(M)}|${esc(w.c.id)}|${esc(catcherName(w.c)||"")}">Winner card</button></span></div>`).join("")}</div>`:""}
@@ -6440,10 +6773,11 @@ function renderMf(){const wrap=$("#mndWrap");if(!wrap)return;const st=wrap.scrol
         return `${con.length?`<div class="mf-sps">${con.map(x=>`<div class="mf-spr"><div class="mf-spn"><b>${esc(spn(x.sp))}</b><small>${x.n} have caught it</small></div>
         <ol class="mf-pod">${x.rows.slice(0,3).map(r=>`<li class="p${r.place+1}"><span class="mf-m">${["🥇","🥈","🥉"][r.place]||""}</span><b>${esc(r.who)}</b><span>${esc(measureTxt(r.c))}</span><button type="button" class="linkbtn mf-site" data-site="${esc(r.c.site_id)}" title="Show the site">›</button></li>`).join("")}</ol></div>`).join("")}</div>`:`<p class="mf-empty">No species has been caught by more than one person yet this month.</p>`}
         ${solo.length?`<p class="mf-solo"><b>Without competition (no points):</b> ${solo.map(x=>`<button type="button" class="linkbtn mf-solob" data-site="${esc(x.rows[0].c.site_id)}" title="Show the site"><b>${esc(spn(x.sp))}</b> ${esc(x.rows[0].who)} ${esc(measureTxt(x.rows[0].c))}</button>`).join(", ")}</p>`:""}`})():`<p class="mf-empty">No catches with weight or length yet</p>`}</div>`;
-  const dHTML=D.map(d=>{if(d.sp)return spCard(d);const rows=d.rows;
+    /* v137: Big fish has its own card (bigCard) */
+  const dHTML=D.map(d=>{if(d.big)return bigCard(d);if(d.sp)return spCard(d);const rows=d.rows;
     return `<div class="mf-d"><div class="mf-dh"><span class="mf-di">${d.icon}</span><div><b>${esc(d.name)}</b><small>${esc(d.what)}</small></div></div>
       ${rows==null?`<p class="mf-note">Fetching dives…</p>`:rows.length?`<ol class="mf-pod">${mfPlaced(rows).map(({r,place:i})=>`<li class="p${i+1}"><span class="mf-m">${["🥇","🥈","🥉"][i]}</span><b>${esc(r.who)}</b><span>${esc(d.fmt(r))}</span>${r.c?`<button type="button" class="linkbtn mf-site" data-site="${esc(r.c.site_id)}" title="Show the site">›</button>`:""}</li>`).join("")}</ol>`:`<p class="mf-empty">None yet</p>`}</div>`}).join("");
-  const hist=months.slice().reverse().filter(m=>m!==M&&!mfOpenVote(m)).slice(0,12).map(m=>{const w=mfVoteWinners(m),p=mfPoints(m)[0];return `<button type="button" class="mf-h" data-m="${m}"><b>${esc(mfLabel(m))}</b><span>${w.length?`🐟 ${esc(w.map(x=>`${spn(x.c.species)} (${catcherName(x.c)||"?"})`).join(", "))}`:"No vote"}</span><span>${p?`🏆 ${esc(p.who)} · ${p.p} points`:""}</span></button>`}).join("");
+  const hist=months.slice().reverse().filter(m=>m!==M&&!mfOpenVote(m)).slice(0,12).map(m=>{const w=mfVoteWinners(m),hw=huntMonth(m);return `<button type="button" class="mf-h" data-m="${m}"><b>${esc(mfLabel(m))}</b><span>${w.length?`🐟 ${esc(w.map(x=>`${spn(x.c.species)} (${catcherName(x.c)||"?"})`).join(", "))}`:"No vote"}</span><span>${hw.winners.length?`🏆 ${esc(hw.winners.join(" and "))} · ${hw.rows[0].p} points`:""}</span></button>`}).join("");
   wrap.innerHTML=`<div class="dexin mf">
     <div class="dextop"><h2>Catch of the month</h2><button class="dexclose" id="mndX" aria-label="Close">✕</button></div>
     <div class="mf-nav"><button type="button" id="mfPrev" aria-label="Previous month"${mi<=0?" disabled":""}>◀</button><div><b>${esc(mfLabel(M))}</b><small>${isCur?`${Math.max(0,new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate())} days left of the month`:open?"The vote is still open":"Finished"}</small></div><button type="button" id="mfNext" aria-label="Next month"${mi>=months.length-1?" disabled":""}>▶</button></div>
@@ -6451,8 +6785,9 @@ function renderMf(){const wrap=$("#mndWrap");if(!wrap)return;const st=wrap.scrol
     <section class="mf-sec mf-votesec"><h3>🐟 Vote: fish of the month</h3>${voteHTML}</section>
     <aside class="mf-side">
     <div class="mf-kpis"><div><b>${S.allLogs==null?"…":logs.length}</b><span>dives</span></div><div><b>${new Set(cs.map(c=>c.species)).size}</b><span>species</span></div><div><b>${caught.reduce((n,c)=>n+(+c.count||1),0)}</b><span>caught</span></div><div><b>${newSp.length}</b><span>new species</span></div></div>
-    <section class="mf-sec mf-ranksec"><h3>🏆 Overall</h3>${pts.length?`<ol class="mf-tot">${pts.slice(0,6).map(r=>[r,pts.findIndex(x=>x.p===r.p)]).map(([r,i])=>`<li${i<3?` class="p${i+1}"`:""}><span class="mf-m">${["🥇","🥈","🥉"][i]||i+1+"."}</span><b>${esc(r.who)}</b><span class="mf-p">${r.p} p</span><small>${esc(r.why.join(" · "))}</small></li>`).join("")}</ol>`:`<p class="mf-empty">No points yet this month.</p>`}
-      <p class="mf-rule">3, 2 and 1 points for places 1–3 in each discipline. In “Biggest per species” each species gives 2 points to the biggest and 1 to the second biggest, but only when at least two people have caught the species. 2 points per new species for the crew and 5 points for winning the vote.</p></section>
+    <section class="mf-sec mf-ranksec"><h3>🏆 Hunter of the month</h3>${huntBanner(M)}${pts.length?`<ol class="mf-tot">${pts.slice(0,6).map(r=>[r,pts.findIndex(x=>x.p===r.p)]).map(([r,i])=>`<li${i<3?` class="p${i+1}"`:""}><span class="mf-m">${["🥇","🥈","🥉"][i]||i+1+"."}</span><b>${esc(r.who)}</b><span class="mf-p">${r.p} p</span><small>${esc(r.why.join(" · "))}</small></li>`).join("")}</ol>`:`<p class="mf-empty">No points yet this month.</p>`}
+      <p class="mf-rule">The most points when the vote closes wins. <b>Big fish:</b> every fish counts; your biggest of each species gives its value × its size (see the card below). 3, 2 and 1 points for places 1–3 in Record hunter, All-rounder, Most active and Harvest king. 2 points per new species for the crew and ${HUNT_FOTM} points for Fish of the month. Fish taken against the fishing rules give no points.</p></section>
+    ${huntYearHTML(M)}
     </aside>
     <section class="mf-sec mf-discsec"><h3>Disciplines</h3><p class="mf-note">Counted only for ${esc(mfLabel(M))}. The all-time numbers per person are under Stats → People.</p><div class="mf-ds">${dHTML}</div>
       ${newSp.length?`<div class="mf-new"><b>✨ New species for the crew:</b> ${newSp.map(c=>`${esc(spn(c.species))} <small>(${esc(catcherName(c)||"unknown")})</small>`).join(", ")}</div>`:""}</section>
