@@ -1967,6 +1967,62 @@ header.top #gameHdr{padding:5px 2px 4px!important;margin-right:0}
 .drules details.dkgen ul{margin:6px 0 0}
 #gResults .gattr{margin:4px 10px 6px;opacity:.72;font-size:11px;line-height:1.35}
 
+/* v134: Fish of the month prizes: frames, crown and badges on pictures */
+.avx{position:relative;display:inline-block;flex:none;vertical-align:middle;line-height:0;isolation:isolate}
+.avx>.av{position:relative;z-index:1;width:100%!important;height:100%!important;box-shadow:none!important}
+.avx::before{content:"";position:absolute;inset:calc(var(--avs)*-.085);border-radius:50%;z-index:0}
+.avf-none::before{display:none}
+.avf-gold::before{background:conic-gradient(from 200deg,#7A4A0E,#F7D774,#FFF3C2,#E3B341,#8A5A12,#F3D67E,#C99A2E,#7A4A0E);box-shadow:0 0 calc(var(--avs)*.22) rgba(243,214,126,.6)}
+.avf-brass::before{background:conic-gradient(from 30deg,#5B3A12,#C8963E,#F0CF86,#9A6A28,#5B3A12,#C8963E,#5B3A12)}
+.avf-kelp::before{background:conic-gradient(from 10deg,#173D1C,#4F8A35,#9CC95A,#2E6B2A,#173D1C,#6AA043,#173D1C)}
+.avf-ice::before{background:conic-gradient(from 60deg,#CDEFFF,#7FC8EE,#FFFFFF,#9AD9F5,#4EA6D8,#E6F7FF,#CDEFFF);box-shadow:0 0 calc(var(--avs)*.14) rgba(160,220,255,.55)}
+.avf-coral::before{background:conic-gradient(from 90deg,#9E3324,#FF8A65,#FFC1A6,#E0533A,#FF9E7A,#9E3324)}
+.avf-abyss::before{background:conic-gradient(from 120deg,#06121F,#0F4C75,#27BCC2,#06121F,#1B7A8C,#6FD9DE,#06121F);box-shadow:0 0 calc(var(--avs)*.24) rgba(79,208,214,.5)}
+.av-crown{position:absolute;z-index:2;left:50%;top:calc(var(--avs)*-.46);width:calc(var(--avs)*.66);height:auto;transform:translateX(-50%) rotate(-10deg);filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5));pointer-events:none}
+.av-badge{position:absolute;z-index:3;right:calc(var(--avs)*-.14);bottom:calc(var(--avs)*-.1);width:calc(var(--avs)*.48);height:calc(var(--avs)*.48);min-width:15px;min-height:15px;border-radius:50%;background:#0A1F36;box-shadow:0 0 0 1.5px rgba(243,214,126,.85);display:grid;place-items:center;font-style:normal;font-size:max(9px,calc(var(--avs)*.27));line-height:1}
+.profbtn .avx{width:26px!important;height:26px!important;--avs:26px}
+.profbtn .avx .av{width:26px!important;height:26px!important}
+.prof-hd .avx.has-crown{margin-top:calc(var(--avs)*.32)}
+/* small pictures in lists: only the ring */
+.av.avr-gold{box-shadow:0 0 0 1.5px #F3D67E,0 0 6px rgba(243,214,126,.7)!important}
+.av.avr-brass{box-shadow:0 0 0 1.5px #C8963E!important}.av.avr-kelp{box-shadow:0 0 0 1.5px #6AA043!important}
+.av.avr-ice{box-shadow:0 0 0 1.5px #9AD9F5!important}.av.avr-coral{box-shadow:0 0 0 1.5px #FF8A65!important}.av.avr-abyss{box-shadow:0 0 0 1.5px #27BCC2!important}
+/* profile: champion line and trophy shelf */
+.prof-champ{margin:2px 0 0;font-weight:600;color:#9A6A12}
+.prof-troph{margin:4px 0 12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:linear-gradient(180deg,rgba(243,214,126,.16),rgba(243,214,126,.04))}
+.prof-troph h3{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tro-n{font-family:Barlow,sans-serif;font-size:14px;font-weight:600;color:#9A6A12}
+.tro-row{display:grid;gap:8px}
+.tro{display:flex;gap:10px;align-items:center}
+.tro img,.tro .tro-ph{width:56px;height:56px;border-radius:9px;object-fit:cover;flex:none;box-shadow:0 0 0 2px #E3B341;background:#0A2440;display:grid;place-items:center;font-size:26px}
+.tro div{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.tro b{font-size:14px}.tro span{font-size:13.5px;color:var(--ink)}.tro small{font-size:12px;color:var(--muted)}
+.tro .linkbtn{align-self:flex-start;margin:2px 0 0;font-size:13px;padding:0}
+.tro-pick{margin-top:10px;width:100%}
+.prof-prize{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.prof-prize .chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.35;cursor:pointer}
+.prof-prize .chk input{margin-top:2px;width:18px;height:18px;flex:none;accent-color:#1B7A8C}
+.prize-wear{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.prize-wear label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.prize-wear select{min-width:140px}
+/* reward picker, winner card and the winner's celebration */
+.prizedlg h2{margin:0 0 4px}
+.rw-h{font-size:15px;margin:14px 0 8px}
+.rw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.rw-t{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px 9px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;font:inherit;font-size:13px}
+.rw-t:hover{border-color:#E3B341}
+.rw-t.on{border-color:#E3B341;box-shadow:0 0 0 2px #E3B341 inset;background:rgba(243,214,126,.14)}
+.rw-t.owned{opacity:.5;cursor:default}
+.rw-t small{font-size:11px;color:var(--muted);margin-top:-5px}
+.rw-t:focus-visible{outline:2px solid #1B7A8C;outline-offset:2px}
+.wc-img{display:block;width:100%;height:auto;border-radius:10px;margin:8px 0 12px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.fw-hero{text-align:center;padding:6px 4px 2px}
+.fw-crown{width:84px;height:auto;display:block;margin:4px auto 6px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.fw-hero h2{margin:0 0 6px}
+.fw-list{margin:10px 0 14px;padding-left:20px;line-height:1.5}
+.mf-card{display:block;margin:4px 0 0;padding:0;font-size:13px}
+@media (prefers-reduced-motion:no-preference){.fw-crown{animation:fwPop .6s cubic-bezier(.2,1.4,.4,1) both}@keyframes fwPop{from{transform:translateY(10px) scale(.6) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}}
+
 </style>
 </head>
 <body>
@@ -2084,7 +2140,7 @@ header.top #gameHdr{padding:5px 2px 4px!important;margin-right:0}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v133 (Denmark: DMI water level, tested live)";
+const APP_VERSION="v134 (Fish of the month prizes)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -2263,7 +2319,7 @@ function profOff(){return !(S.me&&("bio" in S.me))}
 function syncMe(){const m=(S.members||[]).find(x=>String(x.email).toLowerCase()===String(S.me.email).toLowerCase());if(m)Object.assign(S.me,m)}
 function memberOf(x){if(!x)return null;if(typeof x==="object")return x;const k=String(x).trim().toLowerCase();if(!k)return null;if(k==="you"||k===String(S.me&&S.me.name||"").trim().toLowerCase())return S.me;
   return (S.members||[]).find(m=>String(m.name||"").trim().toLowerCase()===k)||null}
-function avatarHTML(x,size=32,cls=""){const m=memberOf(x);const name=String((m&&m.name)||(typeof x==="string"?x:"")||"?");
+function avatarCore(x,size=32,cls=""){const m=memberOf(x);const name=String((m&&m.name)||(typeof x==="string"?x:"")||"?");
   const ini=name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?";
   let h=0;for(const ch of name.toLowerCase())h=(h*31+ch.charCodeAt(0))>>>0;const hue=[18,32,168,192,205,350,140,45][h%8];
   const st=`width:${size}px;height:${size}px;font-size:${Math.max(9,Math.round(size*0.4))}px`;
@@ -2281,14 +2337,14 @@ async function openProfile(name,keep){const d=$("#profDlg");if(!d||!name)return;
   const last=logs.map(l=>l.date).filter(Boolean).sort().pop(),self=m===S.me;
   const since=m&&m.added_at?new Date(m.added_at).toLocaleDateString("en-GB",{month:"long",year:"numeric"}):"";
   d.innerHTML=`<div class="prof"><button type="button" class="dlgx" aria-label="Close">✕</button>
-    <div class="prof-hd">${avatarHTML(m||nm,96,"big")}<div><h2>${esc(nm)}</h2><p class="small">${m?`${m.role==="admin"?"Crew admin":"In the crew"}${since?" since "+esc(since):""}`:"Dive buddy without an account"}</p></div></div>
+    <div class="prof-hd">${avatarHTML(m||nm,96,"big")}<div><h2>${esc(nm)}</h2>${isChamp(nm)?`<p class="prof-champ">👑 Reigning Fish of the month</p>`:""}<p class="small">${m?`${m.role==="admin"?"Crew admin":"In the crew"}${since?" since "+esc(since):""}`:"Dive buddy without an account"}</p></div></div>
     ${m&&m.bio?`<p class="prof-bio">${esc(m.bio)}</p>`:self?`<p class="small">Add a few lines about yourself, so the crew knows who they dive with.</p>`:""}
     ${m&&m.fav_species?`<p class="prof-fav">Favourite fish: <b>${esc(spn(m.fav_species))}</b></p>`:""}
     <div class="prof-stats"><div><b>${logs.length}</b><span>${logs.length===1?"dive":"dives"}</span></div><div><b>${nFish}</b><span>fish caught</span></div><div><b>${nSp}</b><span>${nSp===1?"species":"species"}</span></div></div>
     ${big?`<p class="small">Biggest catch: <b>${esc(spn(big.species))}, ${esc(fnum(big.weight_kg,1))} kg</b>${big.date?", "+esc(fdate(big.date)):""}.</p>`:""}
     ${ts?`<p class="small">Dives most at <b>${esc(ts.name)}</b>${last?`. Last dive ${esc(fdate(last))}`:""}.</p>`:""}
-    ${self?`<details class="mdet prof-edit"${!S.me.bio&&!S.me.avatar_path?" open":""}><summary>Edit your profile</summary>${profileFormHTML()}</details>`:""}</div>`;
-  d.dataset.self=self?"1":"";if(self)wireProfileForm();if(!d.open)d.showModal()}
+    ${trophyHTML(nm,self)}${self?`<details class="mdet prof-edit"${!S.me.bio&&!S.me.avatar_path?" open":""}><summary>Edit your profile</summary>${profileFormHTML()}${prizeSettingsHTML()}</details>`:""}</div>`;
+  d.dataset.self=self?"1":"";if(self)wireProfileForm();wireTrophies(d,nm,self);if(!d.open)d.showModal()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-prof]");if(!b||!b.dataset.prof)return;e.preventDefault();e.stopPropagation();openProfile(b.dataset.prof)},true);
 /* v128: your own profile lives behind your picture in the header, not in the menu */
 function profileFormHTML(){return `  <div class="prof-top"><div class="prof-avb"><label class="btn" for="mAvFile" id="mAvLab">${S.me.avatar_path?"Change photo":"Add a photo"}</label><input type="file" id="mAvFile" accept="image/*" class="sr-only">${S.me.avatar_path?`<button type="button" class="linkbtn" id="mAvDel">Remove photo</button>`:""}</div></div>
@@ -2377,6 +2433,128 @@ function hsScan(){document.querySelectorAll(HS_SEL).forEach(el=>{hsWrap(el);hsUp
 /* v131: on narrow phones the question under the map is shortened so it fits */
 function condLabel(){const s=$("#condSel");if(!s||!s.options.length)return;s.options[0].textContent=innerWidth<=440?"When to dive?":"When do you wanna dive?"}
 addEventListener("resize",condLabel);setTimeout(condLabel,0);
+/* ---------- v134: Fish of the month prizes ----------
+   The reigning winner gets a gold frame and a crown on their picture until the next winner is chosen, every win lands on the
+   trophy shelf in the profile, anyone can make a winner card to share, and each win lets the winner pick one reward to keep
+   (a frame or a badge). Winners and rewards come from fotm.sql; without it the crown and trophies still work from the votes. */
+S.fw=null;S.rewards=null;S.fwKey="";S.fwCache=[];
+const FRAMES={brass:"Brass",kelp:"Kelp",ice:"Ice",coral:"Coral",abyss:"Abyss"};
+const BADGES={shark:["🦈","Shark"],octopus:["🐙","Octopus"],lobster:["🦞","Lobster"],trident:["🔱","Trident"],whale:["🐳","Whale"],anchor:["⚓","Anchor"],hook:["🎣","Rod"],puffer:["🐡","Pufferfish"],crab:["🦀","Crab"],wave:["🌊","Wave"]};
+const CROWN_SVG='<svg class="av-crown" viewBox="0 0 64 50" aria-hidden="true"><path d="M7 41 3.5 15l14.5 11L32 6l14 20 14.5-11L57 41z" fill="#F2C14E" stroke="#6B430C" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 35h40" stroke="#FFF1B8" stroke-width="2" stroke-linecap="round" opacity=".8"/><rect x="6.5" y="40" width="51" height="7.5" rx="2.2" fill="#E3A93A" stroke="#6B430C" stroke-width="2.6"/><circle cx="3.6" cy="14" r="3.4" fill="#FFF1B8" stroke="#6B430C" stroke-width="2"/><circle cx="32" cy="5" r="3.6" fill="#FFF1B8" stroke="#6B430C" stroke-width="2"/><circle cx="60.4" cy="14" r="3.4" fill="#FFF1B8" stroke="#6B430C" stroke-width="2"/><circle cx="32" cy="31" r="3.4" fill="#C0392B" stroke="#6B430C" stroke-width="1.6"/><circle cx="19" cy="34" r="2.2" fill="#2E86AB" stroke="#6B430C" stroke-width="1.3"/><circle cx="45" cy="34" r="2.2" fill="#2E86AB" stroke="#6B430C" stroke-width="1.3"/></svg>';
+const nameEq=(a,b)=>String(a||"").trim().toLowerCase()===String(b||"").trim().toLowerCase();
+async function loadFotm(){try{const [a,b]=await Promise.all([sb.from("fotm_winners").select("*"),sb.from("member_rewards").select("*")]);
+  S.fw=a.error?null:(a.data||[]);S.rewards=b.error?null:(b.data||[])}catch(e){S.fw=null;S.rewards=null}S.fwKey=""}
+/* every decided month: what fotm.sql saved, and for closed months it hasn't saved yet the live count (same rule as the Monthly page) */
+function fotmWins(){const key=[(S.fw||[]).length,(S.mf.votes||[]).length,(S.catches||[]).length,(S.fw||[]).map(w=>w.month).join()].join("|");if(key===S.fwKey)return S.fwCache;
+  const out=[],saved=new Set();
+  for(const w of S.fw||[]){saved.add(w.month);const c=w.catch_id?(S.catches||[]).find(x=>x.id===w.catch_id):null;
+    out.push({month:w.month,name:w.winner_name,c,species:w.species||(c&&c.species)||"",size_cm:w.size_cm,weight_kg:w.weight_kg,photo_path:w.photo_path||(c&&c.photo_path)||null,site:w.site_name||(c&&getSite(c.site_id)?getSite(c.site_id).name:""),votes:w.votes,catch_id:w.catch_id})}
+  for(const M of new Set((S.mf.votes||[]).map(v=>v.month))){if(saved.has(M)||mfOpenVote(M))continue;
+    for(const x of mfVoteWinners(M))out.push({month:M,name:catcherName(x.c),c:x.c,species:x.c.species,size_cm:x.c.size_cm,weight_kg:x.c.weight_kg,photo_path:x.c.photo_path||null,site:getSite(x.c.site_id)?getSite(x.c.site_id).name:"",votes:x.n,catch_id:x.c.id})}
+  out.sort((a,b)=>a.month<b.month?-1:a.month>b.month?1:0);S.fwKey=key;S.fwCache=out;return out}
+function champNames(){const W=fotmWins();if(!W.length)return [];const last=W[W.length-1].month;return W.filter(w=>w.month===last).map(w=>w.name)}
+function isChamp(name){return !!name&&champNames().some(n=>nameEq(n,name))}
+function winsOf(name){return fotmWins().filter(w=>nameEq(w.name,name))}
+function myRewards(){return (S.rewards||[]).filter(r=>S.me&&nameEq(r.email,S.me.email))}
+function unclaimedWins(){if(S.rewards==null||!S.me)return [];const got=new Set(myRewards().map(r=>r.month));return [...new Set(winsOf(S.me.name).map(w=>w.month))].filter(m=>!got.has(m))}
+const wMeasure=w=>[w.weight_kg!=null?fnum(w.weight_kg,1)+" kg":"",w.size_cm!=null?fnum(w.size_cm)+" cm":""].filter(Boolean).join(" · ");
+/* the picture with its prizes: crown and gold for the reigning winner, otherwise the frame and badge the person wears */
+function avatarHTML(x,size=32,cls=""){const core=avatarCore(x,size,cls),m=memberOf(x),name=String((m&&m.name)||(typeof x==="string"?x:"")||"");
+  const champ=isChamp(name),fr=champ?"gold":(m&&m.wear_frame&&FRAMES[m.wear_frame.slice(6)]?m.wear_frame.slice(6):""),bd=m&&m.wear_badge&&BADGES[m.wear_badge.slice(6)]?m.wear_badge.slice(6):"";
+  if(!fr&&!bd)return core;
+  if(size<24)return fr?core.replace('class="av ','class="av avr-'+fr+' '):core;
+  return `<span class="avx avf-${fr||"none"}${champ?" has-crown":""}" style="width:${size}px;height:${size}px;--avs:${size}px"${champ?' title="Reigning Fish of the month"':""}>${core}${champ?CROWN_SVG:""}${bd?`<i class="av-badge" aria-hidden="true">${BADGES[bd][0]}</i>`:""}</span>`}
+/* trophy shelf in the profile */
+function trophyHTML(nm,self){const W=winsOf(nm);if(!W.length)return "";const un=self?unclaimedWins():[];
+  return `<div class="prof-troph"><h3>Fish of the month <span class="tro-n">🏆 × ${W.length}</span></h3><div class="tro-row">${W.slice().reverse().map(w=>{const img=w.photo_path?`<img src="${esc(photoURL(w.photo_path))}" alt="" loading="lazy">`:`<span class="tro-ph">🐟</span>`;
+    return `<div class="tro">${img}<div><b>${esc(mfLabel(w.month))}</b><span>${esc(spn(w.species))}${wMeasure(w)?" · "+esc(wMeasure(w)):""}</span><small>${w.votes} ${w.votes===1?"vote":"votes"}${w.site?" · "+esc(w.site):""}</small><button type="button" class="linkbtn" data-wcard="${esc(w.month)}|${esc(w.catch_id||"")}|${esc(w.name)}">Winner card</button></div></div>`}).join("")}</div>
+    ${un.length?`<button type="button" class="btn primary tro-pick" id="pfReward">Pick your reward${un.length>1?` (${un.length})`:""}</button>`:""}</div>`}
+/* in "Edit your profile": e-mail choice and what to wear */
+function prizeSettingsHTML(){const own=myRewards().map(r=>r.item),fr=own.filter(i=>i.startsWith("frame:")),bd=own.filter(i=>i.startsWith("badge:"));
+  return `<div class="prof-prize"><label class="chk"><input type="checkbox" id="mMailF"${S.me.mail_fotm!==false?" checked":""}> E-mail me when Fish of the month is decided</label>
+  ${fr.length||bd.length?`<div class="prize-wear">${fr.length?`<label>Frame <select id="mWearF"><option value="">None</option>${fr.map(i=>`<option value="${i}"${S.me.wear_frame===i?" selected":""}>${esc(FRAMES[i.slice(6)]||i)}</option>`).join("")}</select></label>`:""}
+  ${bd.length?`<label>Badge <select id="mWearB"><option value="">None</option>${bd.map(i=>`<option value="${i}"${S.me.wear_badge===i?" selected":""}>${(BADGES[i.slice(6)]||["",""])[0]} ${esc((BADGES[i.slice(6)]||["",i])[1])}</option>`).join("")}</select></label>`:""}</div>`:""}
+  <p class="small" id="mPrizeMsg" role="status"></p></div>`}
+async function saveMe(row,msg){const {error}=await sb.from("members").update(row).eq("email",S.me.email);const el=$("#mPrizeMsg");
+  if(error){if(el)el.textContent=/column|schema cache/i.test(errMsg(error))?"This needs fotm.sql to be run in Supabase.":errMsg(error);return false}
+  Object.assign(S.me,row);await loadMembers();syncMe();renderProfBtn();if(el)el.textContent=msg;return true}
+function wireTrophies(d,nm,self){d.querySelectorAll("[data-wcard]").forEach(b=>b.onclick=()=>openWinnerCard(...b.dataset.wcard.split("|")));
+  const pr=d.querySelector("#pfReward");if(pr)pr.onclick=()=>openRewards();
+  if(!self)return;const mf=$("#mMailF");if(mf)mf.onchange=()=>saveMe({mail_fotm:mf.checked},mf.checked?"You'll get an e-mail when the month is decided.":"No more Fish of the month e-mails.");
+  const wf=$("#mWearF");if(wf)wf.onchange=()=>saveMe({wear_frame:wf.value},"Saved.").then(()=>refreshProfile());
+  const wb=$("#mWearB");if(wb)wb.onchange=()=>saveMe({wear_badge:wb.value},"Saved.").then(()=>refreshProfile())}
+function prizeDlg(id){let d=$("#"+id);if(!d){d=document.createElement("dialog");d.id=id;d.className="profdlg prizedlg";document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}return d}
+/* pick a reward: one per win, kept for good */
+function openRewards(){const un=unclaimedWins();if(!un.length)return;const M=un[0],own=new Set(myRewards().map(r=>r.item)),d=prizeDlg("rwDlg");let pick="";
+  const me=Object.assign({},S.me);
+  const tile=(id,label,prev)=>`<button type="button" class="rw-t${own.has(id)?" owned":""}" data-rw="${id}"${own.has(id)?" disabled":""}>${prev}<span>${esc(label)}</span>${own.has(id)?"<small>You have it</small>":""}</button>`;
+  const prevF=k=>`<span class="avx avf-${k}" style="width:56px;height:56px;--avs:56px">${avatarCore(me,56)}</span>`;
+  const prevB=k=>`<span class="avx avf-none" style="width:56px;height:56px;--avs:56px">${avatarCore(me,56)}<i class="av-badge">${BADGES[k][0]}</i></span>`;
+  const draw=()=>{d.innerHTML=`<button type="button" class="dlgx" aria-label="Close">✕</button><h2>Pick your reward</h2>
+    <p class="small">For Fish of the month, ${esc(mfLabel(M))}. You keep it for good and can wear it or take it off in your profile.</p>
+    <h3 class="rw-h">A frame for your picture</h3><div class="rw-grid">${Object.entries(FRAMES).map(([k,l])=>tile("frame:"+k,l,prevF(k))).join("")}</div>
+    <h3 class="rw-h">A badge on your picture</h3><div class="rw-grid">${Object.entries(BADGES).map(([k,[e,l]])=>tile("badge:"+k,l,prevB(k))).join("")}</div>
+    <div class="err" id="rwErr"></div><div class="formbtns"><button type="button" class="btn primary" id="rwGo"${pick?"":" disabled"}>${pick?"Take the "+esc(pick.startsWith("frame:")?FRAMES[pick.slice(6)]+" frame":BADGES[pick.slice(6)][1]+" badge"):"Choose one"}</button><button type="button" class="btn ghost" id="rwNo">Later</button></div>`;
+    d.querySelectorAll("[data-rw]").forEach(b=>{b.classList.toggle("on",b.dataset.rw===pick);b.onclick=()=>{pick=b.dataset.rw;draw()}});
+    d.querySelector(".dlgx").onclick=d.querySelector("#rwNo").onclick=()=>d.close();
+    d.querySelector("#rwGo").onclick=async()=>{const go=d.querySelector("#rwGo");go.disabled=true;
+      const {error}=await sb.rpc("claim_reward",{win_month:M,item:pick});
+      if(error){go.disabled=false;d.querySelector("#rwErr").textContent=/claim_reward|schema cache/i.test(errMsg(error))||error.code==="PGRST202"?"Rewards need fotm.sql to be run in Supabase.":errMsg(error);return}
+      await Promise.all([loadFotm(),loadMembers()]);syncMe();renderProfBtn();d.close();toast(pick.startsWith("frame:")?`The ${FRAMES[pick.slice(6)]} frame is yours. You're wearing it now.`:`The ${BADGES[pick.slice(6)][1].toLowerCase()} badge is yours. You're wearing it now.`);
+      const pd=$("#profDlg");if(pd&&pd.open)openProfile(S.me.name,true)}};
+  draw();if(!d.open)d.showModal()}
+/* winner card: a picture of the winning fish, ready to share */
+function wcRound(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+function wcCrown(x,cx,cy,s){x.save();x.translate(cx,cy);x.scale(s,s);x.translate(-32,-26);x.lineJoin="round";x.lineWidth=2.6;x.strokeStyle="#6B430C";
+  x.beginPath();x.moveTo(7,41);x.lineTo(3.5,15);x.lineTo(18,26);x.lineTo(32,6);x.lineTo(46,26);x.lineTo(60.5,15);x.lineTo(57,41);x.closePath();x.fillStyle="#F2C14E";x.fill();x.stroke();
+  wcRound(x,6.5,40,51,7.5,2.2);x.fillStyle="#E3A93A";x.fill();x.stroke();
+  for(const [a,b,r,c] of [[3.6,14,3.4,"#FFF1B8"],[32,5,3.6,"#FFF1B8"],[60.4,14,3.4,"#FFF1B8"],[32,31,3.4,"#C0392B"],[19,34,2.2,"#2E86AB"],[45,34,2.2,"#2E86AB"]]){x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=c;x.fill();x.lineWidth=1.8;x.stroke()}x.restore()}
+function wcFit(x,t,max,font,px){let s=px;do{x.font=font.replace("$",s);if(x.measureText(t).width<=max)break;s-=2}while(s>18);return s}
+async function winnerCanvas(w,withPhoto){const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
+  try{await Promise.all(['64px "Young Serif"','600 48px Barlow','400 36px Barlow'].map(f=>document.fonts.load(f)))}catch(e){}
+  const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,"#0F4C75");g.addColorStop(.45,"#0A2440");g.addColorStop(1,"#06121F");x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  const rg=x.createRadialGradient(540,110,40,540,110,620);rg.addColorStop(0,"rgba(243,214,126,.28)");rg.addColorStop(1,"rgba(243,214,126,0)");x.fillStyle=rg;x.fillRect(0,0,1080,700);
+  x.strokeStyle="#E3B341";x.lineWidth=8;wcRound(x,28,28,1024,1294,34);x.stroke();x.strokeStyle="rgba(243,214,126,.55)";x.lineWidth=2;wcRound(x,46,46,988,1258,24);x.stroke();
+  wcCrown(x,540,112,2.05);
+  x.textAlign="center";x.textBaseline="alphabetic";x.fillStyle="#F3D67E";x.font='64px "Young Serif",Georgia,serif';x.fillText("Fish of the month",540,238);
+  x.fillStyle="#BFD3E4";x.font='400 40px Barlow,sans-serif';x.fillText(mfLabel(w.month),540,292);
+  const PX=96,PY=330,PW=888,PH=620;let drawn=false;
+  const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>res(i);i.onerror=rej;i.src=src});
+  /* the crew's own photo; without one, the species' reference photo */
+  const srcs=withPhoto?[w.photo_path?photoURL(w.photo_path):null,(spImg(w.species)||{}).src].filter(Boolean):[];
+  for(const src of srcs){try{const img=await load(src+(src.includes("?")?"&":"?")+"wc=1");const s=Math.max(PW/img.naturalWidth,PH/img.naturalHeight),sw=PW/s,sh=PH/s;
+    x.save();wcRound(x,PX,PY,PW,PH,30);x.clip();x.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,PX,PY,PW,PH);x.restore();drawn=true;break}catch(e){}}
+  if(!drawn){x.fillStyle="rgba(255,255,255,.07)";wcRound(x,PX,PY,PW,PH,30);x.fill();x.save();x.globalAlpha=.5;x.fillStyle="#F3D67E";x.font="230px serif";x.fillText("🐟",540,PY+PH/2+80);x.restore()}
+  x.strokeStyle="rgba(243,214,126,.85)";x.lineWidth=4;wcRound(x,PX,PY,PW,PH,30);x.stroke();
+  const sp=spn(w.species)||"A fish";x.fillStyle="#F1E6C8";wcFit(x,sp,900,'$px "Young Serif",Georgia,serif',84);x.fillText(sp,540,1046);
+  const ms=wMeasure(w);let y=1046;if(ms){y+=66;x.fillStyle="#F3D67E";x.font='600 50px Barlow,sans-serif';x.fillText(ms,540,y)}
+  const who=[w.name,w.site].filter(Boolean).join(" · ");y+=58;x.fillStyle="#D5E3EE";wcFit(x,who,900,'400 $px Barlow,sans-serif',40);x.fillText(who,540,y);
+  y+=48;x.fillStyle="#9FC3E0";x.font='400 32px Barlow,sans-serif';x.fillText(`${w.votes} ${w.votes===1?"vote":"votes"} from ${(S.crew&&S.crew.name)||"the crew"}`,540,y);
+  x.fillStyle="rgba(243,214,126,.9)";x.font='34px "Young Serif",Georgia,serif';x.fillText("SeaHunter",540,1272);
+  return c}
+async function openWinnerCard(M,cid,name){const w=fotmWins().find(v=>v.month===M&&(cid?v.catch_id===cid:nameEq(v.name,name)))||fotmWins().find(v=>v.month===M);if(!w)return;
+  const d=prizeDlg("wcDlg");d.innerHTML=`<button type="button" class="dlgx" aria-label="Close">✕</button><h2>Winner card</h2><p class="small">Making the card…</p>`;d.querySelector(".dlgx").onclick=()=>d.close();if(!d.open)d.showModal();
+  let c=await winnerCanvas(w,true),blob=null;try{blob=await new Promise((r,j)=>{try{c.toBlob(r,"image/png")}catch(e){j(e)}})}catch(e){blob=null}
+  if(!blob){c=await winnerCanvas(w,false);blob=await new Promise(r=>c.toBlob(r,"image/png"))}
+  const url=URL.createObjectURL(blob),fn=`fish-of-the-month-${M}-${String(w.name).toLowerCase().replace(/[^a-z0-9æøå]+/gi,"-")}.png`,file=new File([blob],fn,{type:"image/png"});
+  const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  d.innerHTML=`<button type="button" class="dlgx" aria-label="Close">✕</button><h2>Winner card</h2><img class="wc-img" src="${url}" alt="Winner card: ${esc(spn(w.species))}, Fish of the month ${esc(mfLabel(M))}">
+    <div class="formbtns">${canShare?`<button type="button" class="btn primary" id="wcShare">Share</button>`:""}<a class="btn${canShare?"":" primary"}" id="wcSave" href="${url}" download="${esc(fn)}">Save the picture</a></div>`;
+  d.querySelector(".dlgx").onclick=()=>d.close();const sh=d.querySelector("#wcShare");if(sh)sh.onclick=()=>navigator.share({files:[file],title:"Fish of the month"}).catch(()=>{})}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wcard]");if(!b||b.closest("#profDlg"))return;e.preventDefault();openWinnerCard(...b.dataset.wcard.split("|"))});
+/* when a month is decided: a celebration for the winner, a short note for everyone else (once per month on this device) */
+function fotmAfterLoad(){S.fwKey="";renderProfBtn();try{renderFeed()}catch(e){}
+  const W=fotmWins();if(!W.length||!S.me)return;const last=W[W.length-1].month;if(Date.now()-mfClose(last).getTime()>40*864e5)return;
+  const mine=W.filter(w=>w.month===last&&nameEq(w.name,S.me.name));
+  if(mine.length&&!lsGet("dk-fw-seen-"+last)){lsSet("dk-fw-seen-"+last,1);const w=mine[0],d=prizeDlg("fwDlg"),un=unclaimedWins().includes(last);
+    d.innerHTML=`<button type="button" class="dlgx" aria-label="Close">✕</button><div class="fw-hero">${CROWN_SVG.replace('class="av-crown"','class="fw-crown"')}<h2>You won Fish of the month!</h2>
+      <p>The crew voted your ${esc(spn(w.species).toLowerCase())}${wMeasure(w)?" ("+esc(wMeasure(w))+")":""} Fish of the month for ${esc(mfLabel(last))}, with ${w.votes} ${w.votes===1?"vote":"votes"}.</p></div>
+      <ul class="fw-list"><li>A gold frame and a crown on your picture until the next winner is chosen</li><li>The win on your trophy shelf</li><li>A winner card you can share</li>${S.rewards!=null?"<li>One reward you pick yourself</li>":""}</ul>
+      <div class="formbtns">${un?`<button type="button" class="btn primary" id="fwPick">Pick your reward</button>`:""}<button type="button" class="btn${un?"":" primary"}" id="fwCard">Winner card</button></div>`;
+    d.querySelector(".dlgx").onclick=()=>d.close();const fp=d.querySelector("#fwPick");if(fp)fp.onclick=()=>{d.close();openRewards()};d.querySelector("#fwCard").onclick=()=>{d.close();openWinnerCard(last,w.catch_id||"",w.name)};
+    if(!d.open)d.showModal();return}
+  if(!mine.length&&!lsGet("dk-fw-note-"+last)){lsSet("dk-fw-note-"+last,1);const ws=W.filter(w=>w.month===last);
+    toast(`🏆 Fish of the month, ${mfLabel(last)}: ${ws.map(w=>`${w.name}'s ${spn(w.species).toLowerCase()}`).join(" and ")}`)}}
 /* v122: privacy and terms. Plain words, what is stored, who sees it, where it is. Opened by any [data-priv] button. */
 const PRIV_CONTACT="seahunter.app@gmail.com";
 function openPrivacy(){const d=$("#privDlg");if(!d)return;
@@ -2406,6 +2584,8 @@ function openPrivacy(){const d=$("#privDlg");if(!d)return;
   <li>Weather, waves and tide: MET Norway, Open-Meteo and Kartverket. Outside Norway, waves come from MET Norway or Open-Meteo's marine model, and water level and tide from DMI (in Denmark) or Open-Meteo.</li>
   <li>Species and fish data: GBIF and iNaturalist.</li>
   <li>Fonts and code: Google Fonts, jsDelivr and cdnjs.</li></ul>
+  <h3>E-mails</h3>
+  <p>When Fish of the month is decided, SeaHunter e-mails the winner and the rest of the crew the result, sent through Brevo. You can turn this off in your profile.</p>
   <h3>On your phone or computer</h3>
   <p>The app keeps your settings, the map pictures you have looked at, and a copy of your crew's data in the browser, so it opens fast and works with poor coverage. Logging out removes the copy of the crew's data. No tracking cookies are used.</p>
   <h3>How long, and deleting</h3>
@@ -2464,7 +2644,7 @@ async function onSession(session){
   $("#auth").hidden=true;renderProfBtn();start();
 }
 async function start(){
-  if(S.started)return;S.started=true;setTimeout(maybeTour,1800);setTimeout(()=>{loadVotes().then(()=>{syncMfDot();renderFeed()}).catch(()=>{})},2500);
+  if(S.started)return;S.started=true;setTimeout(maybeTour,1800);setTimeout(()=>{loadVotes().then(()=>{syncMfDot();renderFeed();return loadFotm()}).then(()=>fotmAfterLoad()).catch(()=>{})},2500);
   initLeaflet();
   await Promise.all([loadCharts(),loadSites(),loadAreas().catch(e=>showErr("areas: "+errMsg(e))),loadCatches().catch(()=>{}),loadReports().catch(()=>{})]);
   renderTabs();renderChart();renderPanel();
@@ -6250,7 +6430,7 @@ function renderMf(){const wrap=$("#mndWrap");if(!wrap)return;const st=wrap.scrol
   const pts=mfPoints(M),{D,newSp,cs,caught,logs}=mfDisciplines(M);
   const voteHTML=S.mf.votes==null?`<p class="mf-note">Fetching votes…</p>`:S.mf.vErr?`<p class="mf-note err">${esc(S.mf.vErr)} Until then only the disciplines are shown.</p>`:
     !cands.length?`<p class="mf-note">No candidates yet. Log a catch with a photo, weight or length in ${esc(mfLabel(M).toLocaleLowerCase("nb"))}, and the crew can vote on it.</p>`:
-    `${winners.length?`<div class="mf-winner">${winners.map(w=>`<div>${mfPic(w.c)}<span><small>${winners.length>1?"Shared win":"Fish of the month"} · ${w.n} ${w.n===1?"vote":"votes"}</small><b>${esc(spn(w.c.species))} ${esc(measureTxt(w.c))}</b>${esc(catcherName(w.c)||"")}${getSite(w.c.site_id)?" · "+esc(getSite(w.c.site_id).name):""}</span></div>`).join("")}</div>`:""}
+    `${winners.length?`<div class="mf-winner">${winners.map(w=>`<div>${mfPic(w.c)}<span><small>${winners.length>1?"Shared win":"Fish of the month"} · ${w.n} ${w.n===1?"vote":"votes"}</small><b>${esc(spn(w.c.species))} ${esc(measureTxt(w.c))}</b>${esc(catcherName(w.c)||"")}${getSite(w.c.site_id)?" · "+esc(getSite(w.c.site_id).name):""}<button type="button" class="linkbtn mf-card" data-wcard="${esc(M)}|${esc(w.c.id)}|${esc(catcherName(w.c)||"")}">Winner card</button></span></div>`).join("")}</div>`:""}
      <p class="mf-note">${open?`One vote each. You can't vote for your own catch, but you can change your vote until the vote closes ${esc(closeD.toLocaleDateString("en-GB",{day:"numeric",month:"long"}))}${daysLeft<=7?` (in ${daysLeft} ${daysLeft===1?"day":"days"})`:""}.`:`The vote is closed. ${list.length} ${list.length===1?"vote":"votes"} in total.`}</p>
      ${[cands.filter(c=>c.photo_path),cands.filter(c=>!c.photo_path)].filter(g=>g.length).map(grp=>`<div class="mf-cands${grp[0].photo_path?"":" mf-nopic"}">${grp.map(c=>{const n=(t[c.id]||[]).length,mineC=mine&&mine.catch_id===c.id,own=catcherName(c)===S.me.name||(!caughtBy(c)&&c.author===S.user.id),s2=getSite(c.site_id);
        return `<div class="mf-cand${mineC?" voted":""}${n&&n===lead?" lead":""}">${mfPic(c)}<div class="mf-ci"><b>${n&&n===lead?"👑 ":""}${esc(spn(c.species))}</b><span>${esc(measureTxt(c)||(c.kind==="sett"?"seen":""))}</span><small>${esc(catcherName(c)||"unknown")}${s2?" · "+esc(s2.name):""}${c.date?" · "+esc(fdate(c.date,true)):""}</small></div>
