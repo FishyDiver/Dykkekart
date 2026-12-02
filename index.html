@@ -2119,6 +2119,24 @@ img.av-spark{position:absolute;z-index:3;right:calc(var(--avs)*-.18);top:calc(va
 /* v139: the game is now "Harpooned"; its name hides first when the header is short of room */
 .top.hkg .gamebtn>span{display:none}
 
+/* v140: a small gold trident (no disc) for Hunter of the year, and "Your frame and badge" in the profile */
+.av-trident{left:calc(var(--avs)*-.05);bottom:calc(var(--avs)*-.02);width:calc(var(--avs)*.34);height:calc(var(--avs)*.34);min-width:13px;min-height:13px;background:none!important;box-shadow:none!important;border-radius:0;filter:drop-shadow(0 0 1px rgba(0,0,0,.95)) drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.av-trident img{width:100%;height:100%}
+.prof-look{margin:4px 0 12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.prof-look h3{margin:0 0 2px;font-size:16px}
+.prof-look h4{margin:10px 0 6px;font-size:13.5px;font-weight:600}
+.prof-look>.small{margin:0}
+.lk-row{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:thin}
+.lk-t{flex:none;display:flex;flex-direction:column;align-items:center;gap:7px;width:84px;padding:10px 4px 8px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;font:inherit;font-size:12.5px;line-height:1.2;text-align:center}
+.lk-t:hover{border-color:#E3B341}
+.lk-t.on{border-color:#E3B341;box-shadow:0 0 0 2px #E3B341 inset;background:rgba(243,214,126,.14);font-weight:600}
+.lk-t:disabled{opacity:.6;cursor:wait}
+.lk-t:focus-visible{outline:2px solid #1B7A8C;outline-offset:2px}
+.lk-note{margin:6px 0 0!important}
+.lk-msg{min-height:1.2em;margin:6px 0 0!important}
+/* v140: the timeline button is always there, with a dot until it has been opened once */
+.lyrbtn.stbtn.new::after{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:#1ea5ae;box-shadow:0 0 0 2px #fff}
+
 </style>
 </head>
 <body>
@@ -2236,7 +2254,7 @@ img.av-spark{position:absolute;z-index:3;right:calc(var(--avs)*-.18);top:calc(va
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v139 (The game is now Harpooned)";
+const APP_VERSION="v140 (Pick your frame and badge in the profile)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -2439,8 +2457,8 @@ async function openProfile(name,keep){const d=$("#profDlg");if(!d||!name)return;
     <div class="prof-stats"><div><b>${logs.length}</b><span>${logs.length===1?"dive":"dives"}</span></div><div><b>${nFish}</b><span>fish caught</span></div><div><b>${nSp}</b><span>${nSp===1?"species":"species"}</span></div></div>
     ${big?`<p class="small">Biggest catch: <b>${esc(spn(big.species))}, ${esc(fnum(big.weight_kg,1))} kg</b>${big.date?", "+esc(fdate(big.date)):""}.</p>`:""}
     ${ts?`<p class="small">Dives most at <b>${esc(ts.name)}</b>${last?`. Last dive ${esc(fdate(last))}`:""}.</p>`:""}
-    ${trophyHTML(nm,self)}${self?`<details class="mdet prof-edit"${!S.me.bio&&!S.me.avatar_path?" open":""}><summary>Edit your profile</summary>${profileFormHTML()}${prizeSettingsHTML()}</details>`:""}</div>`;
-  d.dataset.self=self?"1":"";if(self)wireProfileForm();wireTrophies(d,nm,self);if(!d.open)d.showModal()}
+    ${trophyHTML(nm,self)}${self?lookHTML():""}${self?`<details class="mdet prof-edit"${!S.me.bio&&!S.me.avatar_path?" open":""}><summary>Edit your profile</summary>${profileFormHTML()}${prizeSettingsHTML()}</details>`:""}</div>`;
+  d.dataset.self=self?"1":"";if(self)wireProfileForm();wireTrophies(d,nm,self);if(self)wireLook(d);if(!d.open)d.showModal()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-prof]");if(!b||!b.dataset.prof)return;e.preventDefault();e.stopPropagation();openProfile(b.dataset.prof)},true);
 /* v128: your own profile lives behind your picture in the header, not in the menu */
 function profileFormHTML(){return `  <div class="prof-top"><div class="prof-avb"><label class="btn" for="mAvFile" id="mAvLab">${S.me.avatar_path?"Change photo":"Add a photo"}</label><input type="file" id="mAvFile" accept="image/*" class="sr-only">${S.me.avatar_path?`<button type="button" class="linkbtn" id="mAvDel">Remove photo</button>`:""}</div></div>
@@ -2562,7 +2580,7 @@ const rewardFor=k=>k.startsWith("H:")?"Hunter of the month, "+mfLabel(k.slice(2)
 const wMeasure=w=>[w.weight_kg!=null?fnum(w.weight_kg,1)+" kg":"",w.size_cm!=null?fnum(w.size_cm)+" cm":""].filter(Boolean).join(" · ");
 /* the picture with its prizes: crown and gold for the reigning winner, otherwise the frame and badge the person wears */
 function avatarHTML(x,size=32,cls=""){const core=avatarCore(x,size,cls),m=memberOf(x),name=String((m&&m.name)||(typeof x==="string"?x:"")||"");
-  const champ=isChamp(name),hc=isHuntChamp(name),yc=isYearChamp(name),fr=champ&&hc?"both":champ?"gold":hc?"hunt":yc?"year":(m&&m.wear_frame&&FRAMES[m.wear_frame.slice(6)]?m.wear_frame.slice(6):""),bd=m&&m.wear_badge&&BADGES[m.wear_badge.slice(6)]?m.wear_badge.slice(6):"";
+  const champ=isChamp(name),hc=isHuntChamp(name),yc=isYearChamp(name),fr=(m&&m.wear_frame&&FRAMES[m.wear_frame.slice(6)]?m.wear_frame.slice(6):"")||(champ&&hc?"both":champ?"gold":hc?"hunt":yc?"year":""),bd=m&&m.wear_badge&&BADGES[m.wear_badge.slice(6)]?m.wear_badge.slice(6):"";
   if(!fr&&!bd&&!yc)return core;
   if(size<24){const r=fr;return r?core.replace('class="av ','class="av avr-'+r+' '):core}
   const crown=champ?CROWN_SVG:hc?CROWN_SILVER:"",tip=[champ?"Reigning Fish of the month":"",hc?"Reigning Hunter of the month":"",yc?"Hunter of the year":""].filter(Boolean).join(" · ");
@@ -2578,8 +2596,6 @@ function trophyHTML(nm,self){const W=winsOf(nm),H=huntWinsOf(nm),hm=H.filter(w=>
 /* in "Edit your profile": e-mail choice and what to wear */
 function prizeSettingsHTML(){const own=myRewards().map(r=>r.item),fr=own.filter(i=>i.startsWith("frame:")),bd=own.filter(i=>i.startsWith("badge:"));
   return `<div class="prof-prize"><label class="chk"><input type="checkbox" id="mMailF"${S.me.mail_fotm!==false?" checked":""}> E-mail me the month's results: Fish of the month and Hunter of the month</label>
-  ${fr.length||bd.length?`<div class="prize-wear">${fr.length?`<label>Frame <select id="mWearF"><option value="">None</option>${fr.map(i=>`<option value="${i}"${S.me.wear_frame===i?" selected":""}>${esc(FRAMES[i.slice(6)]||i)}</option>`).join("")}</select></label>`:""}
-  ${bd.length?`<label>Badge <select id="mWearB"><option value="">None</option>${bd.map(i=>`<option value="${i}"${S.me.wear_badge===i?" selected":""}>${(BADGES[i.slice(6)]||["",""])[0]} ${esc((BADGES[i.slice(6)]||["",i])[1])}</option>`).join("")}</select></label>`:""}</div>`:""}
   <p class="small" id="mPrizeMsg" role="status"></p></div>`}
 async function saveMe(row,msg){const {error}=await sb.from("members").update(row).eq("email",S.me.email);const el=$("#mPrizeMsg");
   if(error){if(el)el.textContent=/column|schema cache/i.test(errMsg(error))?"This needs fotm.sql to be run in Supabase.":errMsg(error);return false}
@@ -2589,6 +2605,30 @@ function wireTrophies(d,nm,self){d.querySelectorAll("[data-wcard]").forEach(b=>b
   if(!self)return;const mf=$("#mMailF");if(mf)mf.onchange=()=>saveMe({mail_fotm:mf.checked},mf.checked?"You'll get an e-mail when the month is decided.":"No more monthly result e-mails.");
   const wf=$("#mWearF");if(wf)wf.onchange=()=>saveMe({wear_frame:wf.value},"Saved.").then(()=>refreshProfile());
   const wb=$("#mWearB");if(wb)wb.onchange=()=>saveMe({wear_badge:wb.value},"Saved.").then(()=>refreshProfile())}
+/* v140: "Your frame and badge" in your own profile: tap a picture to wear it. A frame you pick is shown instead of the
+   title frame (gold, emerald or glowing gold) while you hold a title; the crown and the trident still show the title.
+   "Title frame" (or "No frame" without a title) is the automatic choice */
+function lookTitle(nm){const champ=isChamp(nm),hc=isHuntChamp(nm),yc=isYearChamp(nm);return champ&&hc?"both":champ?"gold":hc?"hunt":yc?"year":""}
+function lookMarks(nm){const c=isChamp(nm)||isHuntChamp(nm),t=isYearChamp(nm);return c&&t?"Your crown and trident stay either way.":c?"Your crown stays either way.":t?"Your trident stays either way.":""}
+function lookHTML(){if(!S.me||S.rewards==null)return "";const own=myRewards().map(r=>r.item),fr=own.filter(i=>i.startsWith("frame:")&&FRAMES[i.slice(6)]),bd=own.filter(i=>i.startsWith("badge:")&&BADGES[i.slice(6)]);
+  if(!fr.length&&!bd.length)return "";const me=Object.assign({},S.me),title=lookTitle(S.me.name),curF=S.me.wear_frame||"",curB=S.me.wear_badge||"";
+  const pv=(f,b)=>`<span class="avx avf-${f||"none"}" style="width:52px;height:52px;--avs:52px">${avatarCore(me,52)}${b?`<i class="av-badge" aria-hidden="true">${BADGES[b][0]}</i>`:""}</span>`;
+  const tile=(k,v,on,prev,label)=>`<button type="button" class="lk-t${on?" on":""}" data-${k}="${esc(v)}" aria-pressed="${on}">${prev}<span>${esc(label)}</span></button>`;
+  const tname={both:"Gold and emerald",gold:"Gold",hunt:"Emerald and gold",year:"Glowing gold"}[title];
+  return `<section class="prof-look" id="pfLook"><h3>Your frame and badge</h3><p class="small">Tap one to wear it. The crew sees it on your picture right away.</p>
+    ${fr.length?`<h4>Frame</h4><div class="lk-row" role="group" aria-label="Frame">${tile("lkf","",!curF,pv(title,""),title?"Title frame":"No frame")}${fr.map(i=>tile("lkf",i,curF===i,pv(i.slice(6),""),FRAMES[i.slice(6)])).join("")}</div>
+      ${title?`<p class="small lk-note">Title frame: ${esc(tname)}, for the title you hold now. Pick another frame if you would rather show that. ${esc(lookMarks(S.me.name))}</p>`:""}`:""}
+    ${bd.length?`<h4>Badge</h4><div class="lk-row" role="group" aria-label="Badge">${tile("lkb","",!curB,pv(curF?curF.slice(6):title,""),"No badge")}${bd.map(i=>tile("lkb",i,curB===i,pv(curF?curF.slice(6):title,i.slice(6)),BADGES[i.slice(6)][1])).join("")}</div>`:""}
+    <p class="small lk-msg" id="lkMsg" role="status"></p></section>`}
+function wireLook(d){const L=d.querySelector("#pfLook");if(!L)return;L.onclick=async e=>{const b=e.target.closest("[data-lkf],[data-lkb]");if(!b||b.classList.contains("on"))return;
+  const row=b.dataset.lkf!=null?{wear_frame:b.dataset.lkf}:{wear_badge:b.dataset.lkb};L.querySelectorAll(".lk-t").forEach(x=>x.disabled=true);
+  const msg=$("#lkMsg");if(msg)msg.textContent="Saving…";let err=null;
+  try{const r=await sb.from("members").update(row).eq("email",S.me.email);err=r.error}catch(x){err=x}
+  if(err){L.querySelectorAll(".lk-t").forEach(x=>x.disabled=false);if(msg)msg.textContent=/column|schema cache/i.test(errMsg(err))?"This needs hunter.sql to be run in Supabase.":errMsg(err);return}
+  Object.assign(S.me,row);try{await loadMembers();syncMe()}catch(x){}renderProfBtn();try{renderFeed()}catch(x){}
+  /* update the picture at the top and this section in place, so the profile stays open where you are */
+  const hd=d.querySelector(".prof-hd");if(hd&&hd.firstElementChild)hd.firstElementChild.outerHTML=avatarHTML(S.me,96,"big");
+  const sc=d.scrollTop;L.outerHTML=lookHTML();wireLook(d);d.scrollTop=sc;const m2=$("#lkMsg");if(m2)m2.textContent="Saved. The crew sees it now."}}
 function prizeDlg(id){let d=$("#"+id);if(!d){d=document.createElement("dialog");d.id=id;d.className="profdlg prizedlg";document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}return d}
 /* pick a reward: one per win, kept for good */
 function openRewards(){const un=unclaimedWins();if(!un.length)return;const M=un[0],own=new Set(myRewards().map(r=>r.item)),d=prizeDlg("rwDlg");let pick="";
@@ -3039,7 +3079,10 @@ function stPick(it){const L1=S.satLayer,m=S.lmap;if(!L1||!m)return;const st=S.st
   const wasDk=st.selIt&&st.selIt.kind==="dk";st.sel=std?null:it.id;st.selIt=std?null:it;st.dk=it&&!std&&it.kind==="dk"?it.year:null;
   const ac=m.attributionControl,ea=L1.getAttribution&&L1.getAttribution();if(ac){if(wasDk&&!st.dk){ac.removeAttribution(DK_ORTO_ATT);if(ea)ac.addAttribution(ea)}if(st.dk&&!wasDk){if(ea)ac.removeAttribution(ea);ac.addAttribution(DK_ORTO_ATT)}}
   L1.setUrl(std||it.kind==="dk"?SAT_NOW:WB_TILE(it.rel),true);L1.redraw();stRender()}
-function stToggle(on){const st=S.st;st.open=on==null?!st.open:!!on;if(st.open)stLoad(false);stRender()}
+function stToggle(on){const st=S.st,m=S.lmap;st.open=on==null?!st.open:!!on;
+  if(st.open){lsSet("dk-st-seen",1);if(m&&S.satLayer&&!m.hasLayer(S.satLayer)){for(const l of Object.values(S.bases||{}))if(l&&l!==S.satLayer&&m.hasLayer(l))m.removeLayer(l);
+    S.satLayer.addTo(m);S.satLayer.bringToBack();m.fire("baselayerchange",{layer:S.satLayer,name:"Satellite"});toast("Switched to the Satellite map for the timeline. Pick another map in the layer list (top right) when you're done.")}stLoad(false)}
+  stRender()}
 function stBase(layer){if(layer!==S.satLayer&&(S.st.open||S.st.sel)){S.st.open=false;stPick(null)}stRender()}
 function stInit(){const m=S.lmap,L1=S.satLayer;if(!m||!L1)return;
   const own=L1.getTileUrl;L1.getTileUrl=function(c){return S.st.dk?dkOrtoUrl(S.st.dk,c.z,c.x,c.y,256):own.call(this,c)};
@@ -3056,7 +3099,7 @@ function stInit(){const m=S.lmap,L1=S.satLayer;if(!m||!L1)return;
   m.on("moveend",()=>{if(S.st.open)stSoon()});m.on("resize",stPlace);stRender()}
 function stSelI(list){const st=S.st;if(st.sel)return list.findIndex(x=>x.id===st.sel);return list.findIndex(x=>x.std)}
 function stRender(){const bar=$("#stBar"),btn=$("#stBtn"),st=S.st,m=S.lmap;if(!bar||!m)return;
-  const satOn=m.hasLayer(S.satLayer);if(btn){btn.parentNode.hidden=!satOn;btn.classList.toggle("on",st.open||!!st.sel);btn.setAttribute("aria-expanded",String(st.open))}
+  const satOn=m.hasLayer(S.satLayer);if(btn){btn.parentNode.hidden=false;btn.classList.toggle("new",!lsGet("dk-st-seen"));btn.classList.toggle("on",st.open||!!st.sel);btn.setAttribute("aria-expanded",String(st.open))}
   if(!satOn||(!st.open&&!st.sel)){bar.hidden=true;bar.innerHTML="";return}
   bar.hidden=false;
   if(!st.open){bar.className="stbar mini";
@@ -3093,7 +3136,7 @@ function initLeaflet(){
   S.lmap=L.map(lmapEl,{zoomControl:true,renderer:L.svg({padding:.5})}).setView(...crewView());S.lmap.addLayer(S.lmap.options.renderer);
   S.lmap.createPane("heatPane").style.zIndex=390;S.heatLayer=L.layerGroup().addTo(S.lmap);
   (BASES[lsGet(BKEY)]||B0).addTo(S.lmap);
-  L.control.layers(BASES,null,{position:"topright"}).addTo(S.lmap);S.lmap.on("baselayerchange",e=>{lsSet(BKEY,e.name);stBase(e.layer)});initLayers();S.satLayer=sat;stInit();
+  L.control.layers(BASES,null,{position:"topright"}).addTo(S.lmap);S.lmap.on("baselayerchange",e=>{lsSet(BKEY,e.name);stBase(e.layer)});initLayers();S.satLayer=sat;S.bases=BASES;stInit();
   L.control.scale({imperial:false}).addTo(S.lmap);
   S.fLayer=L.layerGroup().addTo(S.lmap);S.aLayer=L.layerGroup().addTo(S.lmap);S.apLayer=makeAreaPointLayer().addTo(S.lmap);S.prLayer=makeAreaPointLayer();S.pkLayer=makeAreaPointLayer();S.bdLayer=L.layerGroup();S.lmap.on("zoomend",applyZoomLayers);{const zn=$("#zoomNote");if(zn)lmapEl.appendChild(zn)}S.dLayer=L.layerGroup().addTo(S.lmap);S.lLayer=makeSiteLayer().addTo(S.lmap);S.sdLayer=L.layerGroup().addTo(S.lmap);if(L.Draw)hookDrawEvents();else showErr("the drawing tool did not load");
   S.lmap.on("click",e=>liveClick(e.latlng));
