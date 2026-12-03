@@ -2348,6 +2348,8 @@ body.mapmax #gameBar{display:inline-flex;align-items:center;gap:6px}
 @media (max-width:600px){.qbtn{margin-left:4px;padding-left:8px;padding-right:8px}.qbtn span{font-size:13px}}
 
 
+.wk-pin i{display:block;width:14px;height:14px;margin:0 2px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#2E9E62;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+
 </style>
 </head>
 <body>
@@ -2465,7 +2467,7 @@ body.mapmax #gameBar{display:inline-flex;align-items:center;gap:6px}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v153 (Gallery, quick buttons)";
+const APP_VERSION="v156 (Closing lines, editing right away, GPX for areas)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -2947,13 +2949,17 @@ const BIG_REF={Torsk:[1,2.5,.74,9.5],Sei:[1,2,.78,10],Lyr:[1,1.5,.77,10.5],Makre
   Lange:[3,4,.6,4.5],Kveite:[3,15,.8,11.8],Breiflabb:[3,6,.7,13],Piggvar:[3,2.5,.65,19.5],Slettvar:[3,1.2,.5,16],Uer:[3,.8,.55,16],Sanktpetersfisk:[3,1,.5,16],
   Brosme:[3,2.5,.5,9],Flekksteinbit:[3,5,.55,8],Lysing:[3,2,.6,6.4],
   Ål:[0],Laks:[0],Pigghå:[0],Brugde:[0],Håbrann:[0],Klumpfisk:[0]};
+const BIG_KG={Torsk:[5,10,15],Lyr:[4,8,11],Kveite:[30,60,100],Breiflabb:[10,15,25]};
 const BIG_CLS=[[2.0537,4,"trophy"],[1.2816,3,"very big"],[.6745,2,"big"],[-.6745,1,"normal size"]],BIG_VAL={1:"common",2:"less common",3:"rare"},
   BIG_WHY={small:"small for the species",rules:"against the fishing rules",protected:"protected species",nosize:"no weight or length"};
 function huntIllegal(c){try{const r=rulesFor(c.species,siteRegionId(c.site_id));if(!r)return false;if(r.ban)return true;
   if(inClosed(r,c.date)&&!r.warn&&!r.always)return true;if(r.min&&c.size_cm!=null&&+c.size_cm<r.min)return true;if(r.maxKeep&&c.size_cm!=null&&+c.size_cm>r.maxKeep)return true}catch(e){}return false}
 function bigScore(c){const r=BIG_REF[c.species];if(!r)return null;if(!r[0])return {p:0,why:"protected"};
   const kg=c.weight_kg!=null&&+c.weight_kg>0?+c.weight_kg:c.size_cm!=null&&+c.size_cm>0?r[3]*Math.pow(+c.size_cm/100,3):null;if(kg==null)return {p:0,why:"nosize"};
-  if(huntIllegal(c))return {p:0,why:"rules",kg};const z=(Math.log(kg)-Math.log(r[1]))/r[2],k=BIG_CLS.find(x=>z>=x[0]);if(!k)return {p:0,why:"small",kg,z};
+  if(huntIllegal(c))return {p:0,why:"rules",kg};const z=(Math.log(kg)-Math.log(r[1]))/r[2];let k=BIG_CLS.find(x=>z>=x[0]);
+  /* v154: hunters' own limits (kg) for big, very big and trophy where they are set; normal size still from the model */
+  const t=BIG_KG[c.species];if(t){const f=kg>=t[2]?4:kg>=t[1]?3:kg>=t[0]?2:(z>=-.6745?1:0);k=BIG_CLS.find(x=>x[1]===f)}
+  if(!k)return {p:0,why:"small",kg,z};
   return {p:r[0]*k[1],v:r[0],f:k[1],cls:k[2],kg,z}}
 /* ---------- saved results ---------- */
 function huntSnap(period,kind){return (S.hr||[]).find(r=>r.period===period&&r.kind===kind)}
@@ -3457,9 +3463,9 @@ function initLeaflet(){
   S.lmap.createPane("heatPane").style.zIndex=390;S.heatLayer=L.layerGroup().addTo(S.lmap);
   (BASES[lsGet(BKEY)]||B0).addTo(S.lmap);
   L.control.layers(BASES,null,{position:"topright"}).addTo(S.lmap);S.lmap.on("baselayerchange",e=>{lsSet(BKEY,e.name);stBase(e.layer)});initLayers();S.satLayer=sat;S.bases=BASES;stInit();
-  L.control.scale({imperial:false}).addTo(S.lmap);{const TC=L.Control.extend({options:{position:"bottomleft"},onAdd(){const w=L.DomUtil.create("div","tapcoord");w.id="tapCoord";w.hidden=true;w.innerHTML=`<button type="button" class="tc-c" title="Copy the coordinates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="tc-t"></span></button><button type="button" class="tc-x" aria-label="Hide the coordinates">✕</button>`;L.DomEvent.disableClickPropagation(w);w.querySelector(".tc-c").onclick=tapCoordCopy;w.querySelector(".tc-x").onclick=tapCoordOff;return w}});new TC().addTo(S.lmap)}
+  L.control.scale({imperial:false}).addTo(S.lmap);{const TC=L.Control.extend({options:{position:"bottomleft"},onAdd(){const w=L.DomUtil.create("div","tapcoord");w.id="tapCoord";w.hidden=true;w.innerHTML=`<button type="button" class="tc-c" title="Copy the coordinates" data-x="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="tc-t"></span></button><button type="button" class="tc-x" aria-label="Hide the coordinates">✕</button>`;L.DomEvent.disableClickPropagation(w);w.querySelector(".tc-c").onclick=tapCoordCopy;w.querySelector(".tc-x").onclick=tapCoordOff;return w}});new TC().addTo(S.lmap)}
   S.fLayer=L.layerGroup().addTo(S.lmap);S.aLayer=L.layerGroup().addTo(S.lmap);S.apLayer=makeAreaPointLayer().addTo(S.lmap);S.prLayer=makeAreaPointLayer();S.pkLayer=makeAreaPointLayer();S.bdLayer=L.layerGroup();S.lmap.on("zoomend",applyZoomLayers);{const zn=$("#zoomNote");if(zn)lmapEl.appendChild(zn)}S.dLayer=L.layerGroup().addTo(S.lmap);S.lLayer=makeSiteLayer().addTo(S.lmap);S.sdLayer=L.layerGroup().addTo(S.lmap);if(L.Draw)hookDrawEvents();else showErr("the drawing tool did not load");
-  S.lmap.on("click",e=>liveClick(e.latlng));setTimeout(msInitBtn,0);setTimeout(cmBtnInit,0);
+  S.lmap.on("click",e=>liveClick(e.latlng));setTimeout(msInitBtn,0);
   S.lmap.on("moveend",()=>{if(S.view!=="site")hudSoon()});
   S.lmap.on("mousemove",e=>{if(isLive())$("#coord").textContent=`${e.latlng.lat.toFixed(4)}° N, ${e.latlng.lng.toFixed(4)}° E`});
   S.lmap.on("mouseout",()=>{$("#coord").textContent=""});S.lmap.on("contextmenu",e=>{if(S.mode==="view"&&!S.drawer&&!S.rp)tapCoord(e.latlng)});
@@ -3575,7 +3581,13 @@ async function cmLoad(force){const M=S.cm,map=S.lmap;if(!M)return;const z=Math.r
     if(run!==M.run)return;
     const water=(la,lo,tz)=>{const [X,Y]=shPx(la,lo,tz),tx=Math.floor(X/256),ty=Math.floor(Y/256),n=2**tz,m=got[tz+"/"+(((tx%n)+n)%n)+"/"+ty];if(!m)return 1;return m[Math.floor(Y-ty*256)*256+Math.floor(X-tx*256)]};
     /* the weather: MET forecast for the middle of the view, Open-Meteo rain the last days */
-    const [fc,days,vm]=await Promise.all([getForecast(c.lat,c.lng).catch(()=>null),omDays(omGrid(c.lat,c.lng)).catch(()=>null),(typeof visModel==="function"?visModel().catch(()=>null):null)]);
+    /* v155: wind and sea for a 3 × 3 grid over the view, each square uses the nearest */
+    const gp=[];for(const fy of [.17,.5,.83])for(const fx of [.17,.5,.83])gp.push(map.containerPointToLatLng([map.getSize().x*fx,map.getSize().y*fy]));
+    const [fcs,ocs,days,vm]=await Promise.all([Promise.all(gp.map(q=>getForecast(q.lat,q.lng).catch(()=>null))),Promise.all(gp.map(q=>getOcean(q.lat,q.lng).catch(()=>null))),omDays(omGrid(c.lat,c.lng)).catch(()=>null),(typeof visModel==="function"?visModel().catch(()=>null):null)]);
+    const fc=fcs[4]||fcs.find(Boolean)||null;
+    /* river mouths in the near tiles */
+    const mouths=[];for(const [tz,tx,ty] of tl){if(tz!==zn)continue;const mo=(SHM.mouths||{})[tz+"/"+tx+"/"+ty];if(!mo)continue;const n=2**tz*256;
+      for(const [X,Y,cls] of mo){const gx=tx*256+X,gy=ty*256+Y,lon=gx/n*360-180,lat=Math.atan(Math.sinh(Math.PI*(1-2*gy/n)))*180/Math.PI;mouths.push({lat,lon,cls})}}
     if(run!==M.run)return;
     /* the squares */
     const sz=map.getSize(),cells=[];
@@ -3583,8 +3595,10 @@ async function cmLoad(force){const M=S.cm,map=S.lmap;if(!M)return;const z=Math.r
       /* distance to land, 8 directions out to 1.5 km */
       let shore=1500;for(let a=0;a<360;a+=45){for(let d=40;d<shore;d+=40){const [la,lo]=shMove(ll.lat,ll.lng,a,d);if(!water(la,lo,zn)){shore=Math.min(shore,d);break}}}
       const b0=map.containerPointToLatLng([px-CM_CELL/2,py-CM_CELL/2]),b1=map.containerPointToLatLng([px+CM_CELL/2,py+CM_CELL/2]);
-      cells.push({ll,shore,bounds:[[b1.lat,b0.lng],[b0.lat,b1.lng]],rays:{}})}
-    M.cells=cells;M.water=water;M.zn=zn;M.fc=fc;M.days=days;M.vm=vm&&vm.ok?vm:null;M.at={z,ll:c};M.busy=false;
+      let gi=0,gd=1e18;gp.forEach((q,i)=>{const dd=(q.lat-ll.lat)**2+((q.lng-ll.lng)*Math.cos(ll.lat*Math.PI/180))**2;if(dd<gd){gd=dd;gi=i}});
+      let mouth=null;for(const mo of mouths){const dd=map.distance(ll,[mo.lat,mo.lon]);if(!mouth||dd<mouth.d)mouth={d:dd,cls:mo.cls}}
+      cells.push({ll,shore,gi,mouth,bounds:[[b1.lat,b0.lng],[b0.lat,b1.lng]],rays:{}})}
+    M.cells=cells;M.water=water;M.zn=zn;M.fc=fc;M.fcs=fcs;M.ocs=ocs;M.nMouth=mouths.length;M.days=days;M.vm=vm&&vm.ok?vm:null;M.at={z,ll:c};M.busy=false;
     if(!cells.length)M.note="No sea in view.";cmCompute();}
   catch(e){if(run!==M.run)return;M.busy=false;M.note="Couldn't load the coastline right now. Try again in a moment.";cmBox()}}
 /* open water upwind from a square, for a wind direction (cached per square and direction) */
@@ -3593,37 +3607,44 @@ function cmFetch(cell,dir){const k=Math.round(dir/10)*10;if(cell.rays[k]!=null)r
       if(M.water(la,lo,d<6000?M.zn:9))land=0;else if(++land>=2){d-=step;break}}
     const w=Math.cos(al*Math.PI/180)**2;sw+=w;sf+=w*Math.min(25000,d)}
   return cell.rays[k]=sf/sw}
-function cmWx(t){const M=S.cm,s=M.fc&&M.fc.series;if(!s||!s.length)return null;let best=s[0];for(const r of s)if(Math.abs(r[0]-t)<Math.abs(best[0]-t))best=r;
+function cmWx(t,fcx){const M=S.cm,s=(fcx||M.fc)&&(fcx||M.fc).series;if(!s||!s.length)return null;let best=s[0];for(const r of s)if(Math.abs(r[0]-t)<Math.abs(best[0]-t))best=r;
   return {t:best[0],dir:best[1],ws:best[2],gust:best[3]}}
 function cmCompute(){const M=S.cm;if(!M)return;const t=(cmTimes().find(x=>x[0]===M.tk)||cmTimes()[0])[2],w=cmWx(t),mon=new Date(t).getMonth();
+  const ocAt=i=>{const ser=M.ocs&&M.ocs[i]&&M.ocs[i].series;if(!ser)return null;let b=null;for(const x of ser)if(x[1]!=null&&(!b||Math.abs(x[0]-t)<Math.abs(b[0]-t)))b=x;return b&&Math.abs(b[0]-t)<=3*3600e3?b:null};
   const f=M.days?wxFeat(M.days,t):null,vm=M.vm;
   const base=vm?vm.mu+vm.b[mon]:CM_VBASE[mon],aR=vm?vm.a:-.06,cW=vm?vm.c:-.25,c1=vm?vm.c1:6;
   M.wx=w;M.feat=f;M.base=base;M.layer.clearLayers();
-  for(const cell of M.cells){let wc=null,hs=null,fe=null;
-    if(w){fe=cmFetch(cell,w.dir);const U=w.ws*.75+(w.gust??w.ws)*.25;hs=w.ws<2.5?0:Math.min(.243*U*U/9.81,.0016*U*Math.sqrt(fe/9.81));wc=hs<.2?0:hs<.4?1:hs<.7?2:3}
+  for(const cell of M.cells){let wc=null,hs=null,fe=null;const ww=(M.fcs&&M.fcs[cell.gi]&&cmWx(t,M.fcs[cell.gi]))||w,wwhy=[];
+    if(ww){fe=cmFetch(cell,ww.dir);const U=ww.ws*.75+(ww.gust??ww.ws)*.25;hs=ww.ws<2.5?0:Math.min(.243*U*U/9.81,.0016*U*Math.sqrt(fe/9.81));
+      /* sea coming in from outside (MET's ocean model): only where the square is open towards it */
+      const o=ocAt(cell.gi);if(o&&o[1]!=null&&o[2]!=null){const fo=cmFetch(cell,o[2]),part=o[1]*(fo>=20000?.8:fo>=8000?.4:.1);if(part>hs+.05){wwhy.push(`Sea from ${cmDir(o[2])} (${fnum(o[1],1)} m out in the open)`);hs=part}}
+      /* current against the wind makes steep, choppy waves */
+      if(o&&o[4]!=null&&o[4]>=.4&&o[5]!=null){const wto=(ww.dir+180)%360,dd=Math.abs(((o[5]-wto+540)%360)-180);if(dd>120&&hs>.1){hs*=1+Math.min(1,o[4])*.6;wwhy.push(`Current against the wind (${fnum(o[4],1)} m/s)`)}}
+      wc=hs<.2?0:hs<.4?1:hs<.7?2:3}
     const why=[];let v=base;why.push([vm?`The crew's reports for ${FULLM[mon]}`:`Usual for ${FULLM[mon]}`,base]);
-    if(f){const near=cell.shore<300?1.5:cell.shore<1000?1:.6,dr=aR*(f.r3-c1)*near;if(Math.abs(dr)>=.3)why.push([`Rain the last 3 days (${Math.round(f.r3)} mm)${near>1?", close to land":""}`,dr]);v+=dr;
+    const md=cell.mouth?cell.mouth.d:1e9,mf=md<500?2.5:md<1500?1.8:md<3000?1.3:0,sf=cell.shore<300?1.2:cell.shore<1000?1:.6,near=Math.max(mf,sf);
+    if(f){const dr=aR*(f.r3-c1)*near;if(Math.abs(dr)>=.3)why.push([`Rain the last 3 days (${Math.round(f.r3)} mm)${mf>=sf&&md<3000?`, ${md<1000?Math.round(md/50)*50+" m":(md/1000).toFixed(1)+" km"} from a ${cell.mouth.cls==="river"?"river":"stream"} mouth`:near>1?", close to land":""}`,dr]);v+=dr;
       const exp=fe!=null?Math.min(1,fe/5000):.5,dw=cW*f.x2*exp;if(Math.abs(dw)>=.3)why.push([`Strong wind the last 2 days (${Math.round(f.w2)} m/s)`,dw]);v+=dw}
-    if(mon>=3&&mon<=5&&cell.shore<500){why.push(["Snowmelt in the rivers (spring), close to land",-1]);v-=1}
+    if(mon>=3&&mon<=5){const sm=md<1500?-2:md<3000?-1:(!M.nMouth&&cell.shore<500)?-.5:0;if(sm){why.push([md<3000?"Snowmelt coming out of the river (spring)":"Snowmelt in the rivers (spring), close to land",sm]);v+=sm}}
     v=Math.max(1,Math.min(25,v));const vc=v>=10?0:v>=6?1:v>=3?2:3;
     const dc=wc==null?vc:Math.max(wc,vc);
-    cell.r={wc,hs,fe,v,vc,dc,why};
+    cell.r={wc,hs,fe,v,vc,dc,why,ww,wwhy};
     const col=M.mode==="waves"?(wc==null?null:CM_WCOL[wc]):M.mode==="vis"?CM_VCOL[vc]:CM_DCOL[Math.min(3,dc)];if(!col)continue;
     L.rectangle(cell.bounds,{renderer:M.R,stroke:false,fillColor:col,fillOpacity:.42,bubblingMouseEvents:false}).on("click",()=>cmPop(cell)).addTo(M.layer)}
   cmBox()}
-function cmPop(cell){const M=S.cm,r=cell.r;if(!M||!r)return;const w=M.wx;
+function cmPop(cell){const M=S.cm,r=cell.r;if(!M||!r)return;const w=r.ww||M.wx;
   const vs=r.why.map(([l,d],i)=>i?`<tr><td>${esc(l)}</td><td>${d>0?"+":"−"}${Math.abs(d).toFixed(1)} m</td></tr>`:`<tr><td>${esc(l)}</td><td>${d.toFixed(0)} m</td></tr>`).join("");
   const h=`<div class="cmpop"><b>${CM_DTXT[Math.min(3,r.dc)]} for diving</b>
-    ${w?`<p><span class="cmsw" style="background:${CM_WCOL[r.wc]}"></span>${CM_WTXT[r.wc]}: waves about ${r.hs<.05?"0":r.hs.toFixed(1)} m. Wind from ${cmDir(w.dir)} ${Math.round(w.ws)} m/s, ${r.fe>=24000?"more than 25 km":r.fe<1000?Math.round(r.fe/50)*50+" m":(r.fe/1000).toFixed(1)+" km"} of open water that way.</p>`:`<p>No wind forecast right now.</p>`}
+    ${w?`<p><span class="cmsw" style="background:${CM_WCOL[r.wc]}"></span>${CM_WTXT[r.wc]}: waves about ${r.hs<.05?"0":r.hs.toFixed(1)} m. Wind from ${cmDir(w.dir)} ${Math.round(w.ws)} m/s, ${r.fe>=24000?"more than 25 km":r.fe<1000?Math.round(r.fe/50)*50+" m":(r.fe/1000).toFixed(1)+" km"} of open water that way.${r.wwhy&&r.wwhy.length?" "+esc(r.wwhy.join(". "))+".":""}</p>`:`<p>No wind forecast right now.</p>`}
     <p><span class="cmsw" style="background:${CM_VCOL[r.vc]}"></span>Visibility, rough estimate: <b>about ${Math.round(r.v)} m</b></p><table>${vs}</table>
-    <small>An estimate, not a measurement. Swell from the open sea, currents, depth and bottom type are not included. Log the visibility when you dive and the estimate learns from it.</small></div>`;
+    <small>An estimate, not a measurement. Depth and bottom type are not included yet. Log the visibility when you dive and the estimate learns from it.</small></div>`;
   L.popup({maxWidth:300,className:"cmpopw"}).setLatLng(cell.ll).setContent(h).openOn(S.lmap)}
 function cmBox(){const M=S.cm,b=$("#cmBox");if(!M||!b)return;const w=M.wx,f=M.feat;
   const modes=[["both","Diving"],["waves","Waves"],["vis","Visibility"]],leg=M.mode==="waves"?[CM_WCOL,CM_WTXT]:M.mode==="vis"?[CM_VCOL,["Clear 10 m+","OK 6–10 m","Murky 3–6 m","Poor"]]:[CM_DCOL,CM_DTXT];
   b.innerHTML=`<div class="cm-top"><button type="button" class="cm-h" id="cmMin" aria-expanded="${!M.min}" title="Show or hide the choices">Dive conditions</button><span class="cm-wx">${M.busy?"Reading the coastline and the weather…":M.note?esc(M.note):w?`Wind ${cmDir(w.dir)} ${Math.round(w.ws)} m/s${w.gust!=null?` (gusts ${Math.round(w.gust)})`:""}${f?` · rain last 3 days ${Math.round(f.r3)} mm`:""}`:"No wind forecast right now"}</span><button type="button" class="cm-x" id="cmX" aria-label="Close the conditions map">✕</button></div>
     <div class="cm-row" role="group" aria-label="When">${cmTimes().map(([k,l])=>`<button type="button" data-cmt="${k}" aria-pressed="${M.tk===k}">${l}</button>`).join("")}</div>
     <div class="cm-row"><span role="group" aria-label="Show">${modes.map(([k,l])=>`<button type="button" data-cmm="${k}" aria-pressed="${M.mode===k}">${l}</button>`).join("")}</span><span class="cm-leg">${leg[1].map((t,i)=>`<i style="background:${leg[0][i]}"></i>${t}`).join("")}</span></div>
-    <p class="cm-note">Estimate from the coastline, MET's wind forecast, rain (Open-Meteo)${M.vm?` and the crew's ${M.vm.n} visibility reports`:""}. Tap a square for the reasons.${visTrackTxt()?" "+esc(visTrackTxt()):""}</p>`;
+    <p class="cm-note">Estimate from the coastline and river mouths (OpenStreetMap), MET's wind and ocean forecasts, rain (Open-Meteo)${M.vm?` and the crew's ${M.vm.n} visibility reports`:""}. Tap a square for the reasons.${visTrackTxt()?" "+esc(visTrackTxt()):""}</p>`;
   b.classList.toggle("min",!!M.min);$("#cmMin").onclick=()=>{M.min=!M.min;cmBox()};
   $("#cmX").onclick=cmOff;b.querySelectorAll("[data-cmt]").forEach(x=>x.onclick=()=>{M.tk=x.dataset.cmt;S.lmap.closePopup();cmCompute()});
   b.querySelectorAll("[data-cmm]").forEach(x=>x.onclick=()=>{M.mode=x.dataset.cmm;lsSet("dk-cmmode",M.mode);cmCompute()});
@@ -3711,13 +3732,17 @@ function renderGallery(){const d=$("#galDlg");if(!d)return;const all=galPhotos()
 /* ---------- v153: the important things within one tap ----------
    The bottom bar of the map gets "Conditions" (the conditions map) and "Week" (the week's weather for the open site, or for
    the middle of the map). The header gets "Gallery"; on a phone it is in the menu */
-function weekHere(){const s=S.sel&&getSite(S.sel);if(s){openWeek(s);return}if(!S.lmap)return;const c=S.lmap.getCenter();openWeek({id:"",name:"the middle of the map",lat:c.lat,lon:c.lng,wind:[]})}
-function quickInit(){const cs=$("#condSel");if(cs&&!$("#cmBar")){cs.insertAdjacentHTML("afterend",`<button type="button" id="cmBar" class="btn qbtn" title="Dive conditions on the map: waves and visibility"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg><span>Conditions</span></button><button type="button" id="wkBar" class="btn qbtn" title="The week's weather for the open dive site, or the middle of the map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg><span>Week</span></button>`);
+/* v155: the week for the open site, else for the last place you tapped or clicked on the map (a pin shows it), else the middle */
+function weekHere(){const s=S.sel&&getSite(S.sel);if(s){openWeek(s);return}if(!S.lmap)return;const p=S.lastLL;
+  if(p){if(!S.wkPin)S.wkPin=L.marker(p,{icon:L.divIcon({className:"wk-pin",html:"<i></i>",iconSize:[18,18],iconAnchor:[9,18]}),interactive:false}).addTo(S.lmap);else S.wkPin.setLatLng(p).addTo(S.lmap);
+    openWeek({id:"",name:`the pin (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)})`,lat:p.lat,lon:p.lng,wind:[]});return}
+  const c=S.lmap.getCenter();openWeek({id:"",name:"the middle of the map",lat:c.lat,lon:c.lng,wind:[]})}
+function quickInit(){const cs=$("#condSel");if(cs&&!$("#cmBar")){cs.insertAdjacentHTML("afterend",`<button type="button" id="cmBar" class="btn qbtn" title="Dive conditions on the map: waves and visibility"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg><span>Conditions</span></button><button type="button" id="wkBar" class="btn qbtn" title="The week's weather for the open dive site, or the place you last tapped on the map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg><span>Week</span></button>`);
     $("#cmBar").onclick=()=>{S.cm?cmOff():cmOn();$("#cmBar").classList.toggle("on",!!S.cm)};$("#wkBar").onclick=weekHere}
   const dx=$("#dexHdr");if(dx&&!$("#galHdr")){dx.insertAdjacentHTML("afterend",`<button id="galHdr" class="hdrbtn galbtn" type="button" title="Gallery: all the crew's catch photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg><span>Gallery</span></button>`);$("#galHdr").onclick=openGallery}}
 quickInit();
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#mGal");if(!b)return;const m=$("#menuDlg");if(m&&m.open)m.close();openGallery()});
-async function liveClick(ll){if(S.ms)return;
+async function liveClick(ll){if(S.ms)return;S.lastLL=ll;
   if(S.mode==="view"){if(!S.drawer&&!S.editingArea&&!S.rp){identifyAt(ll).catch(()=>{});tapCoord(ll)}return}
   const lat=+ll.lat.toFixed(6),lon=+ll.lng.toFixed(6);
   if(S.mode==="place"){setMode("view");S.draft={live:true,lat,lon,chartId:null};S.sel=null;S.view="edit";renderLive();renderEdit(null)}
@@ -3965,7 +3990,7 @@ async function shTpl(){if(SHM.tpl)return SHM.tpl;const c=lsGet("sh-tpl");if(c&&c
 function mvtWater(buf){const u=new Uint8Array(buf);let p=0;
   const vr=()=>{let r=0,s=1,b;do{b=u[p++];r+=(b&127)*s;s*=128}while(b>=128);return r};
   const skip=w=>{if(w===0)vr();else if(w===1)p+=8;else if(w===2){const l=vr();p+=l}else if(w===5)p+=4;else throw new Error("wire "+w)};
-  const str=(a,b)=>new TextDecoder().decode(u.subarray(a,b));const polys=[];let extent=4096;
+  const str=(a,b)=>new TextDecoder().decode(u.subarray(a,b));const polys=[],ways=[];let extent=4096;
   while(p<u.length){const tag=vr(),f=tag>>3,w=tag&7;if(f!==3||w!==2){skip(w);continue}const len=vr(),end=p+len;let name="",feats=[],ext=4096;const keys=[],vals=[];
     while(p<end){const t2=vr(),f2=t2>>3,w2=t2&7;
       if(f2===1&&w2===2){const l=vr();name=str(p,p+l);p+=l}
@@ -3973,6 +3998,12 @@ function mvtWater(buf){const u=new Uint8Array(buf);let p=0;
       else if(f2===3&&w2===2){const l=vr();keys.push(str(p,p+l));p+=l}
       else if(f2===4&&w2===2){const l=vr(),e=p+l;let v=null;while(p<e){const t4=vr(),f4=t4>>3,w4=t4&7;if(f4===1&&w4===2){const l2=vr();v=str(p,p+l2);p+=l2}else skip(w4)}vals.push(v);p=e}
       else if(f2===5&&w2===0)ext=vr();else skip(w2)}
+    if(name==="waterway"){/* v155: the ends of rivers and streams, to find where they run out into the sea */
+      const kc2=keys.indexOf("class");for(const [a,b] of feats){p=a;let type=0,geo=null,cls=null;while(p<b){const t3=vr(),f3=t3>>3,w3=t3&7;
+          if(f3===2&&w3===2){const l=vr(),e=p+l;while(p<e){const ki=vr(),vi=vr();if(ki===kc2)cls=vals[vi]}}else if(f3===3&&w3===0)type=vr();else if(f3===4&&w3===2){const l=vr();geo=[p,p+l];p+=l}else skip(w3)}
+        if(type!==2||!geo||!/river|stream|canal/.test(cls||""))continue;const sv=p;p=geo[0];let x=0,y=0,line=null;
+        while(p<geo[1]){const cmd=vr(),id=cmd&7,cnt=cmd>>3;if(id===1||id===2){for(let k=0;k<cnt;k++){const dx=vr(),dy=vr();x+=(dx>>>1)^-(dx&1);y+=(dy>>>1)^-(dy&1);if(id===1){if(line)ways.push([line[0],line[line.length-1],cls,ext]);line=[[x,y]]}else if(line)line.push([x,y])}}}
+        if(line)ways.push([line[0],line[line.length-1],cls,ext]);p=sv}p=end;continue}
     if(name!=="water"){p=end;continue}extent=ext;const kc=keys.indexOf("class");
     for(const [a,b] of feats){p=a;let type=0,geo=null,cls=null;while(p<b){const t3=vr(),f3=t3>>3,w3=t3&7;
         if(f3===2&&w3===2){const l=vr(),e=p+l;while(p<e){const ki=vr(),vi=vr();if(ki===kc)cls=vals[vi]}}
@@ -3984,13 +4015,17 @@ function mvtWater(buf){const u=new Uint8Array(buf);let p=0;
         else if(id===7){}}
       polys.push(rings);p=sv}
     p=end}
-  return {extent,polys}}
+  return {extent,polys,ways}}
 /* a tile as a 256×256 water mask */
 function shTile(z,x,y){const k=z+"/"+x+"/"+y;if(SHM.tiles[k])return SHM.tiles[k];
   SHM.tiles[k]=(async()=>{const tpl=await shTpl();const r=await fetch(tpl.replace("{z}",z).replace("{x}",x).replace("{y}",y));if(!r.ok)throw new Error("tile "+r.status);
-    const {extent,polys}=mvtWater(await r.arrayBuffer());const N=256,c=document.createElement("canvas");c.width=c.height=N;const g=c.getContext("2d");const s=N/extent;
+    const {extent,polys,ways}=mvtWater(await r.arrayBuffer());const N=256,c=document.createElement("canvas");c.width=c.height=N;const g=c.getContext("2d");const s=N/extent;
     g.fillStyle="#000";g.beginPath();for(const rings of polys)for(const ring of rings){ring.forEach(([a,b],i)=>i?g.lineTo(a*s,b*s):g.moveTo(a*s,b*s));g.closePath()}g.fill("evenodd");
-    const d=g.getImageData(0,0,N,N).data,m=new Uint8Array(N*N);for(let i=0;i<N*N;i++)m[i]=d[i*4+3]>127?1:0;return m})();
+    const d=g.getImageData(0,0,N,N).data,m=new Uint8Array(N*N);for(let i=0;i<N*N;i++)m[i]=d[i*4+3]>127?1:0;
+    /* a river end with sea within 3 px is a river mouth */
+    const mo=[];for(const [a,b2,cls,ex] of ways)for(const [px,py] of [a,b2]){const X=Math.round(px*N/ex),Y=Math.round(py*N/ex);let sea=false;
+      for(let dy=-3;dy<=3&&!sea;dy++)for(let dx=-3;dx<=3;dx++){const xx=X+dx,yy=Y+dy;if(xx>=0&&yy>=0&&xx<N&&yy<N&&m[yy*N+xx]){sea=true;break}}if(sea)mo.push([X,Y,cls])}
+    SHM.mouths=SHM.mouths||{};SHM.mouths[k]=mo;return m})();
   SHM.tiles[k].catch(()=>{delete SHM.tiles[k]});return SHM.tiles[k]}
 const shPx=(lat,lon,z)=>{const n=2**z*256,r=lat*Math.PI/180;return [(lon+180)/360*n,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n]};
 async function shWaterAt(lat,lon,z){const [X,Y]=shPx(lat,lon,z),tx=Math.floor(X/256),ty=Math.floor(Y/256),n=2**z;if(ty<0||ty>=n)return 0;
@@ -4182,7 +4217,7 @@ function renderMenu(){
   <p class="small">Then send them the link to this page: <b>${esc(location.origin+location.pathname)}</b>. They tap “First time? Create an account” and use the e-mail you added.</p><details class="mdet"><summary>Admin tools: merge two names</summary><form class="f" id="mMerge" style="margin-top:8px"><label for="mMgOld">Merge two names</label><p class="small" style="margin:0 0 6px">For a name typed in two ways, or the old name of someone who changed it. Everything under the old name moves to the new name. A name that a member uses now can't be merged, and what one person has logged can never be moved to someone else. Every merge is listed for the whole crew below.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="mMgOld" list="mMgList" required placeholder="Old name" style="flex:1;min-width:130px"><input type="text" id="mMgNew" list="mMgList" required placeholder="New name" style="flex:1;min-width:130px"><button class="btn">Merge</button></div><datalist id="mMgList">${allNamesSeen().map(x=>`<option value="${esc(x)}">`).join("")}</datalist></form></details>`:""}<div id="mNameLog" class="namelog"></div></div>
   <div class="menu-sec mobonly" id="secChart"><h3>Charts</h3><p class="small" style="margin:0 0 8px">Add your own chart image (screenshot or QGIS export) as an extra tab.</p><button class="btn" id="mChart">New chart</button></div>
   ${isStandalone()?"":`<div class="menu-sec mobonly" id="secApp"><h3>Put SeaHunter on your home screen</h3>${installEvt?`<button class="btn primary" id="mInstall">Install app</button>`:isIOS()?`<p class="small" style="margin:0">Open the page in Safari, tap the Share button (square with an arrow up) and choose “Add to Home Screen”.</p>`:`<p class="small" style="margin:0">Open the page in Chrome, tap ⋮ and choose “Install app” or “Add to Home screen”.</p>`}</div>`}
-  <details class="menu-sec mdet" id="secExp"><summary>Export and import (GPX, GeoJSON)</summary><h3>Export</h3><p class="small" style="margin:0 0 8px">All sites with coordinates as GPX, for GPS, OsmAnd or Google Earth.</p><button class="btn" id="mGpx">Download GPX</button>
+  <details class="menu-sec mdet" id="secExp"><summary>Export and import (GPX, GeoJSON)</summary><h3>Export</h3><p class="small" style="margin:0 0 8px">All sites with coordinates as GPX, for GPS, OsmAnd or Google Earth.</p><button class="btn" id="mGpx">Download GPX</button> <button class="btn" id="mGpxA" title="All areas, lines and markers you can see, as GPX tracks and waypoints">Areas and lines as GPX</button>
   <h3 style="margin-top:16px">GeoJSON (QGIS)</h3><p class="small" style="margin:0 0 8px">All dive sites and areas you can see, as GeoJSON.</p><button class="btn" id="mGeo">Download GeoJSON</button>
   <label for="mGeoKind" style="display:block;margin:14px 0 3px" class="small">Import areas, lines and markers (EPSG:4326). Type for objects without a type:</label>
   <select id="mGeoKind" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)">${AREA_ORDER.map(k=>`<optgroup label="${AREA_TYPES[k].name}">${Object.entries(AREA_TYPES[k].vals).filter(([v,x])=>!x[3]).map(([v,x])=>`<option value="${k}:${v}">${x[0]}</option>`).join("")}</optgroup>`).join("")}</select>
@@ -4202,7 +4237,7 @@ function renderMenu(){
     const r=await mergeNames(o,n);if(r.err){$("#mErr").textContent=r.err;return}toast(r.n?`${r.n} ${r.n===1?"entry":"entries"} moved from ${o} to ${n}`:`Nothing was registered as ${o}`);renderMenu()};
   loadErrList();
   {const mt=$("#mTour");if(mt)mt.onclick=()=>{mdlg.close();setTimeout(startTour,150)}}
-  $("#mGpx").onclick=downloadGpx;
+  $("#mGpx").onclick=downloadGpx;$("#mGpxA").onclick=()=>saveGpx(areaGpx(S.areas.filter(areaVisible)),"seahunter-areas.gpx");
   /* v123: every name change and merge in the crew, for everyone to see */
   sb.from("name_log").select("*").order("at",{ascending:false}).limit(15).then(({data,error})=>{const el=$("#mNameLog");if(!el||error||!data||!data.length)return;
     const d=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
@@ -4237,6 +4272,14 @@ $("#mChart").onclick=()=>{mdlg.close();openChartDlg(null)};
         Object.assign(S.crew,row);$("#mCrewMsg").textContent="Saved. The map will open here."}}
   }
 }
+/* v156: areas and lines as GPX tracks (closed for areas), e.g. as courses for a Garmin watch */
+function areaGpx(list){const x=v=>esc(v||"");const trk=a=>{const g=a.geom;if(!g)return "";
+    if(g.type==="Point")return `  <wpt lat="${g.coordinates[1]}" lon="${g.coordinates[0]}"><name>${x(a.name||areaLabel(a))}</name></wpt>`;
+    const lines=g.type==="LineString"?[g.coordinates]:g.type==="MultiLineString"?g.coordinates:g.type==="Polygon"?[g.coordinates[0]]:g.type==="MultiPolygon"?g.coordinates.map(pp=>pp[0]):[];
+    return `  <trk><name>${x(a.name||areaLabel(a))}</name><desc>${x(areaLabel(a))}</desc>\n${lines.map(l=>`    <trkseg>\n${l.map(([lo,la])=>`      <trkpt lat="${(+la).toFixed(6)}" lon="${(+lo).toFixed(6)}"/>`).join("\n")}\n    </trkseg>`).join("\n")}\n  </trk>`};
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="SeaHunter" xmlns="http://www.topografix.com/GPX/1/1">\n${list.map(trk).filter(Boolean).join("\n")}\n</gpx>\n`}
+function saveGpx(text,name){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"application/gpx+xml"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const gpxName=s=>(String(s||"area").replace(/[^\wæøåÆØÅ -]+/g,"").trim().replace(/\s+/g,"-")||"area")+".gpx";
 function downloadGpx(){
   const x=v=>esc(v||"");const pts=allSites().filter(s=>s.lat!=null&&s.lon!=null);
   const body=pts.map(s=>{const d=[depthTxt(s)?`Depth ${depthTxt(s)}`:"",s.bottom&&`Bottom: ${s.bottom}`,s.tide&&`Tide/current: ${s.tide}`,s.wind?.length&&`Tolerates wind from: ${s.wind.join(", ")}`,s.hazards&&`Hazards: ${s.hazards}`,s.species&&`Species: ${s.species}`,s.notes].filter(Boolean).join("\n");
@@ -4444,7 +4487,7 @@ function renderAreas(){
       if(sel)m.addTo(S.aLayer);else if(isParking(a))park.push(m);else if(isPractical(a))pract.push(m);else cluster.push(m);
       continue}
     let gl;try{gl=L.geoJSON({type:"Feature",geometry:a.geom,properties:{}},{style:()=>areaStyle(a,a.geom.type,sel),pointToLayer:(f,ll)=>L.marker(ll,{icon:pointIcon(a,sel)})})}catch(e){continue}
-    gl.eachLayer(l=>{l.on("click",click);l.bindTooltip(tip,{sticky:true});S.areaLayers[a.id]=l});
+    gl.eachLayer(l=>{l.on("click",click);l.on("dblclick",ev=>{if(S.mode!=="view"||S.drawer||S.editingArea)return;L.DomEvent.stop(ev);openArea(a.id);setTimeout(()=>{const x=S.areas.find(y=>y.id===a.id);if(x)startShapeEdit(x)},0)});l.bindTooltip(tip,{sticky:true});S.areaLayers[a.id]=l});
     gl.addTo(S.aLayer);
     if(a.icon&&!isPoint(a.geom)){try{L.marker(gl.getBounds().getCenter(),{icon:L.divIcon({className:"apt",html:badgeHTML(colorOf(a),iconOf(a),20,sel),iconSize:[20,20],iconAnchor:[10,10]}),keyboard:false}).on("click",click).addTo(sel?S.aLayer:S.bdLayer)}catch(e){}}
   }
@@ -4485,7 +4528,7 @@ function startDraw(kind){
     :kind==="point"?new L.Draw.Marker(S.lmap,{icon:pointIcon({kind:S.lastPointKind,value:S.lastPointValue},false)})
     :new L.Draw.Rectangle(S.lmap,{shapeOptions:sh,showArea:false});
   S.drawer.enable();
-  $("#hint").textContent=kind==="rect"?"Click and drag on the map to draw the rectangle.":kind==="poly"?"Click the corners. Click the first point or “Done” to finish.":kind==="point"?"Click on the map where the marker should be.":"Click the points along the line. Tap “Done” when you are finished.";
+  $("#hint").textContent=kind==="rect"?"Click and drag on the map to draw the rectangle.":kind==="poly"?"Click the corners. Click the first point or “Done” to finish.":kind==="point"?"Click on the map where the marker should be.":"Click the points along the line. Tap the first point to close it into a loop, or tap “Done” when you are finished.";
   updateDrawUI();
 }
 function cancelDraw(){
@@ -4505,7 +4548,7 @@ $("#dCancel").onclick=cancelDraw;
 function hookDrawEvents(){
   if(L.drawLocal){const d=L.drawLocal.draw.handlers;
     d.polygon.tooltip={start:"Click to start the area.",cont:"Click for the next corner.",end:"Click the first point to finish."};
-    d.polyline.tooltip={start:"Click to start the line.",cont:"Click for the next point.",end:"Click the last point again, or tap Done."};
+    d.polyline.tooltip={start:"Click to start the line.",cont:"Click for the next point.",end:"Click the first point to close it, the last point again or Done to finish."};
     d.polyline.error="<strong>Error:</strong> the edges cannot cross each other.";
     d.rectangle.tooltip={start:"Click and drag to draw."};d.simpleshape.tooltip={end:"Release to finish."};
     d.marker.tooltip={start:"Click to place the marker."};
@@ -4513,8 +4556,15 @@ function hookDrawEvents(){
   S.lmap.on(L.Draw.Event.CREATED,e=>{
     S.drawer=null;$("#hint").textContent="";updateDrawUI();
     S.dLayer.clearLayers();S.draftLayer=e.layer;S.draftArea=e.layer.toGeoJSON().geometry;e.layer.addTo(S.dLayer);
+    try{if(e.layer.editing&&!e.layer.getLatLng){e.layer.editing.enable();e.layer.on("edit",()=>{S.draftArea=e.layer.toGeoJSON().geometry});$("#hint").textContent="Drag the points to adjust before you save. Drag a small middle point to add a point."}}catch(err){}
     S.sel=null;S.logsFor=null;S.selArea=null;S.view="areaedit";renderPins();renderAreas();renderAreaEdit(null);
   });
+  /* v156: a line closes into a loop when you tap its first point, and finishes when you tap its last point again (16 px slack) */
+  S.lmap.on(L.Draw.Event.DRAWVERTEX,()=>{const d=S.drawer;if(!d||S.drawKind!=="line"||!d._markers)return;const m=d._markers,n=m.length;if(n<3)return;
+    const P=ll=>S.lmap.latLngToContainerPoint(ll),nw=m[n-1].getLatLng(),first=m[0].getLatLng(),prev=m[n-2].getLatLng();
+    if(!m[0]._shClose){m[0]._shClose=true;m[0].on("click",ev=>{const dd=S.drawer;if(!dd||S.drawKind!=="line"||!dd._markers||dd._markers.length<3)return;L.DomEvent.stop(ev);try{dd.addVertex(m[0].getLatLng());dd.completeShape()}catch(e){}})}
+    if(n>=4&&P(nw).distanceTo(P(first))<16){setTimeout(()=>{try{d.deleteLastVertex();d.addVertex(first);d.completeShape()}catch(e){}},0)}
+    else if(P(nw).distanceTo(P(prev))<16){setTimeout(()=>{try{d.deleteLastVertex();d.completeShape()}catch(e){}},0)}});
   S.lmap.on(L.Draw.Event.DRAWSTOP,()=>{if(S.drawer){S.drawer=null;if(S.mode==="view")$("#hint").textContent="";updateDrawUI()}});
 }
 function clearDraft(){S.draftArea=null;S.draftLayer=null;if(S.dLayer)S.dLayer.clearLayers()}
@@ -4548,11 +4598,11 @@ function renderAreaBody(){
       return sib.length?`<div class="sec sibs"><h3>Extras</h3>${sib.map(x=>`<button class="btn ghost" style="padding:2px 6px;margin:0 4px 4px 0" data-goarea="${esc(x.id)}">${areaBadge(x,12)} ${esc(x.name||areaLabel(x))}</button>`).join("")}</div>`:""})()}
     <div class="actions">${editing
       ?`<button class="btn primary" id="shSave">Save ${pt?"position":"form"}</button><button class="btn ghost" id="shCancel">Cancel</button>`
-      :`<button class="btn" id="arEdit">Edit</button>${canShape?`<button class="btn" id="arShape">${pt?"Move":"Change shape"}</button>`:""}<button class="btn" id="arZoom">Zoom to</button>${a._priv?"":'<button class="btn" id="arShare">Share link</button>'}${canDel?`<button class="btn ghost danger" id="arDel">Delete ${noun}</button>`:""}`}</div>`;
+      :`<button class="btn" id="arEdit">Edit</button>${canShape?`<button class="btn" id="arShape">${pt?"Move":"Change shape"}</button>`:""}<button class="btn" id="arZoom">Zoom to</button><button class="btn" id="arGpx" title="Download as a GPX file, for example as a course on a Garmin watch">GPX</button>${a._priv?"":'<button class="btn" id="arShare">Share link</button>'}${canDel?`<button class="btn ghost danger" id="arDel">Delete ${noun}</button>`:""}`}</div>`;
   const gs=$("#goSite");if(gs)gs.onclick=()=>openSite(site.id);
   if(editing){$("#shSave").onclick=()=>saveShape(a);$("#shCancel").onclick=()=>{cancelShapeEdit();renderAreaBody()};return}
   $("#arEdit").onclick=()=>{S.view="areaedit";renderAreaEdit(a)};
-  $("#arZoom").onclick=()=>zoomToArea(a);const ash=$("#arShare");if(ash)ash.onclick=()=>shareLink("omr",a.id,a.name||areaLabel(a));
+  $("#arZoom").onclick=()=>zoomToArea(a);$("#arGpx").onclick=()=>saveGpx(areaGpx([a]),gpxName(a.name||areaLabel(a)));const ash=$("#arShare");if(ash)ash.onclick=()=>shareLink("omr",a.id,a.name||areaLabel(a));
   const sh=$("#arShape");if(sh)sh.onclick=()=>startShapeEdit(a);
   const d=$("#arDel");if(d)d.onclick=()=>deleteArea(a);
 }
@@ -4561,7 +4611,7 @@ function startShapeEdit(a){
   const l=S.areaLayers[a.id];if(!l||!l.editing){alert("This shape cannot be changed here.");return}
   if(isPoint(a.geom)&&S.lmap.getZoom()<15)S.lmap.setView(l.getLatLng(),15,{animate:false});
   cancelDraw();setMode("view");S.editingArea=a.id;l.editing.enable();
-  $("#hint").textContent=isPoint(a.geom)?"Drag the marker to a new position.":"Drag the corners to change the shape. Click a corner to remove it.";
+  $("#hint").textContent=isPoint(a.geom)?"Drag the marker to a new position.":"Drag the points to change the shape, drag a small middle point to add one, click a point to remove it. Then Save.";
   updateDrawUI();renderAreaBody();
 }
 async function saveShape(a){
