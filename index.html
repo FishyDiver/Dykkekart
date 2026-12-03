@@ -2217,6 +2217,17 @@ body.rp-paused .rp-bub div,body.rp-paused .rp-pulse i{animation-play-state:pause
 .holo.still .holo-tw{display:none}
 @media (prefers-reduced-motion:reduce){.holo-tw{display:none}.holo-in{transform:none!important}}
 
+/* v147: bigger card, clear photo windows, no clipping when it tilts */
+#wcDlg{max-width:min(600px,96vw);width:min(600px,96vw)}
+#wcDlg .holo{width:min(100%,calc((100dvh - 200px)*.8));margin:6px auto 12px;padding:8px}
+.holo-win{position:absolute;z-index:2;display:block;margin:0;padding:0;border:0;background-color:transparent;background-repeat:no-repeat;pointer-events:none}
+button.holo-win{pointer-events:auto;cursor:zoom-in}
+button.holo-win:focus-visible{outline:3px solid #F3D67E;outline-offset:2px}
+.holo-tw{z-index:3}
+
+/* v148: all the header buttons the same height */
+.top #recHdr,.top #statHdr,.top #dexHdr,.top #seaHdr,.top #mndHdr,.top #gameHdr{height:37px;box-sizing:border-box;padding-top:0!important;padding-bottom:0!important;display:inline-flex;align-items:center;align-self:center;margin-top:0;margin-bottom:0}
+
 /* v145: area button, layers panel choice, base map button, coordinates on phones */
 .lyrbtn.arbtn.on{background:#DDB866;color:#10262E;border-color:rgba(0,0,0,.25)}
 .ly-am{display:flex;gap:4px;margin:2px 0 10px;padding:3px;border-radius:10px;background:rgba(128,145,160,.16);border:1px solid rgba(128,145,160,.25)}
@@ -2394,7 +2405,7 @@ body.measuring #lmap.leaflet-grab,body.measuring #lmap .leaflet-grab{cursor:cros
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v146 (Calm satellite timeline, measure tool, season suggestions)";
+const APP_VERSION="v148 (Grander Hunter of the year card)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -2799,7 +2810,7 @@ function wcFit(x,t,max,font,px){let s=px;do{x.font=font.replace("$",s);if(x.meas
 async function winnerCanvas(w,withPhoto){const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
   try{await Promise.all(['64px "Young Serif"','600 48px Barlow','400 36px Barlow'].map(f=>document.fonts.load(f)))}catch(e){}
   const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,"#0F4C75");g.addColorStop(.45,"#0A2440");g.addColorStop(1,"#06121F");x.fillStyle=g;x.fillRect(0,0,1080,1350);
-  const rg=x.createRadialGradient(540,110,40,540,110,620);rg.addColorStop(0,"rgba(243,214,126,.28)");rg.addColorStop(1,"rgba(243,214,126,0)");const holes=[{r:[96,330,888,620]}],seed="f"+w.month+w.name;wcFoil(x,holes,"fotm",seed);x.fillStyle=rg;x.fillRect(0,0,1080,700);
+  const rg=x.createRadialGradient(540,110,40,540,110,620);rg.addColorStop(0,"rgba(243,214,126,.28)");rg.addColorStop(1,"rgba(243,214,126,0)");const holes=[{r:[96,330,888,620],img:w.photo_path||"",cap:spn(w.species)}],seed="f"+w.month+w.name;wcFoil(x,holes,"fotm",seed);x.fillStyle=rg;x.fillRect(0,0,1080,700);
   x.strokeStyle="#E3B341";x.lineWidth=8;wcRound(x,28,28,1024,1294,34);x.stroke();x.strokeStyle="rgba(243,214,126,.55)";x.lineWidth=2;wcRound(x,46,46,988,1258,24);x.stroke();
   await wcIcon(x,NOTO_CROWN,540,122,140);
   x.textAlign="center";x.textBaseline="alphabetic";x.fillStyle="#F3D67E";x.font='64px "Young Serif",Georgia,serif';x.fillText("Fish of the month",540,238);
@@ -2985,66 +2996,79 @@ function wcMask(holes){const k=.25,c=document.createElement("canvas");c.width=27
   /* soft edges: draw the holes far to the left and let a blurred shadow land in place */
   x.globalCompositeOperation="destination-out";x.globalAlpha=.85;x.fillStyle="#000";x.shadowColor="#000";x.shadowBlur=7;x.shadowOffsetX=2000;
   x.beginPath();x.save();x.translate(-2000,0);x.scale(k,k);wcHolePath(x,holes);x.restore();x.fill();try{return c.toDataURL("image/png")}catch(e){return ""}}
-/* a catch's photo in a rounded tile: the crew's own photo, else the species photo, else a fish */
-async function wcPhoto(x,c,X,Y,W,H,r,withPhoto){const srcs=withPhoto?[c.photo_path?photoURL(c.photo_path):null,(spImg(c.species)||{}).src].filter(Boolean):[];
-  for(const src of srcs){try{const img=await wcLoad(src);const s=Math.max(W/img.naturalWidth,H/img.naturalHeight),sw=W/s,sh=H/s;
-    x.save();wcRound(x,X,Y,W,H,r);x.clip();x.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2.4,sw,sh,X,Y,W,H);x.restore();return true}catch(e){}}
+/* a catch's photo: the crew's own photo, else the species photo (loaded first, so the tile can take the photo's shape) */
+async function wcPic(c,withPhoto){if(!withPhoto)return null;for(const src of [c.photo_path?photoURL(c.photo_path):null,(spImg(c.species)||{}).src].filter(Boolean)){try{return await wcLoad(src)}catch(e){}}return null}
+async function wcPhoto(x,img,X,Y,W,H,r){if(img){const s=Math.max(W/img.naturalWidth,H/img.naturalHeight),sw=W/s,sh=H/s;
+    x.save();wcRound(x,X,Y,W,H,r);x.clip();x.imageSmoothingQuality="high";x.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2.4,sw,sh,X,Y,W,H);x.restore();return true}
   const g=x.createLinearGradient(0,Y,0,Y+H);g.addColorStop(0,"#16405A");g.addColorStop(1,"#0A2238");x.fillStyle=g;wcRound(x,X,Y,W,H,r);x.fill();
   x.save();x.globalAlpha=.55;await wcIcon(x,NOTO_FISH,X+W/2,Y+H/2,Math.min(W,H)*.6);x.restore();return false}
-/* the hunter winner card: emerald and gold for the month, all gold with sparkles for the year */
+/* the hunter winner card: emerald and gold for the month, all gold with sparkles for the year.
+   v147: laid out from the bottom up as well, so nothing can overlap; the fish photos get all the room that is left
+   (a single photo keeps its own shape), and the profile picture is drawn sharper */
 async function hunterCanvas(w,withPhoto=true){const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d"),yr=w.kind==="year",tier=yr?"year":"month",seed=w.kind+w.period+w.name;
   try{await Promise.all(['64px "Young Serif"','600 48px Barlow','400 36px Barlow'].map(f=>document.fonts.load(f)))}catch(e){}
   const GOLD="#F3D67E",GOLD2="#E3B341",EM="#2FA57D",LIGHT="#D5E3EE",MUTE="#9FC3E0";
-  const S2=huntSummary(w.name,w.period),m=memberOf(w.name),R=104,CX=540,CY=392;
+  const S2=huntSummary(w.name,w.period),m=memberOf(w.name),R=yr?92:96,CX=540,CY=yr?394:346;
   const wins=yr?hunterWins().filter(v=>v.kind==="month"&&v.period.startsWith(w.period+"-")&&nameEq(v.name,w.name)).length:0;
-  /* where things go */
-  let y=CY+R+102;const nameY=y,ptsY=y+52;y=ptsY;if(wins)y+=40;
-  const big=S2.big,n=big.length,TW=n===1?380:300,TH=n===1?250:212,GAP=24,rw=n*TW+(n-1)*GAP,x0=540-rw/2;let headY=0,TY=0;
-  if(n){headY=y+64;TY=headY+24;y=TY+TH+80}
-  const holes=[{c:[CX,CY,R+20]},...big.map((f,i)=>({r:[x0+i*(TW+GAP),TY,TW,TH]}))];
+  /* from the top */
+  /* v148: the year card gets a title line, "Hunting King", over the name; the month wins go on the points line */
+  const kingY=yr?CY+R+96:0,nameY=yr?kingY+80:CY+R+90,ptsY=nameY+48,winsY=ptsY+38;let y=(wins&&!yr)?winsY:ptsY;
+  /* from the bottom */
+  const FOOT=1282,TH0=84,TY0=FOOT-46-TH0,mostY=S2.most?TY0-26:0,lim=(S2.most?mostY-46:TY0-26)-78;
+  /* the fish photos fill what is in between */
+  const big=S2.big,n=big.length,pics=await Promise.all(big.map(f=>wcPic(f,withPhoto)));let headY=0,TY=0,TW=0,TH=0;
+  if(n){headY=y+(yr?52:58);TY=headY+(yr?18:20);TH=Math.max(160,Math.min(n===1?420:340,lim-TY));
+    if(n===1){const p=pics[0],a=p?Math.max(.75,Math.min(1.6,p.naturalWidth/p.naturalHeight)):1.4;TW=Math.min(640,Math.round(TH*a))}else TW=n===2?400:300}
+  const GAP=24,rw=n*TW+(n-1)*GAP,x0=540-rw/2;
+  const holes=[{c:[CX,CY,R+20]},...big.map((f,i)=>({r:[x0+i*(TW+GAP),TY,TW,TH],img:f.photo_path||"",cap:`${spn(f.species)} ${measureTxt(f)}`.trim()}))];
   /* background, foil and glow */
   const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,yr?"#3A2C0C":"#0E4A43");g.addColorStop(.42,yr?"#14203A":"#0A2C40");g.addColorStop(1,"#06121F");x.fillStyle=g;x.fillRect(0,0,1080,1350);
   wcFoil(x,holes,tier,seed);
-  const rg=x.createRadialGradient(CX,CY,40,CX,CY,560);rg.addColorStop(0,yr?"rgba(243,214,126,.32)":"rgba(47,165,125,.26)");rg.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=rg;x.fillRect(0,0,1080,1000);
+  const rg=x.createRadialGradient(CX,CY,40,CX,CY,520);rg.addColorStop(0,yr?"rgba(243,214,126,.3)":"rgba(47,165,125,.24)");rg.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=rg;x.fillRect(0,0,1080,900);
   /* frame */
   if(yr){const fg=x.createLinearGradient(0,0,1080,1350);fg.addColorStop(0,"#FFF1B8");fg.addColorStop(.3,"#C99A2E");fg.addColorStop(.55,"#F7D774");fg.addColorStop(.8,"#8A5A12");fg.addColorStop(1,"#F3D67E");x.strokeStyle=fg;x.lineWidth=12}
   else{x.strokeStyle=EM;x.lineWidth=9}
   wcRound(x,28,28,1024,1294,34);x.stroke();x.strokeStyle="rgba(243,214,126,.6)";x.lineWidth=2;wcRound(x,48,48,984,1254,24);x.stroke();
-  if(yr)for(const [sx,sy,s] of [[110,110,90],[970,110,90],[110,1240,70]])await wcIcon(x,NOTO_SPARK,sx,sy,s);
-  x.textAlign="center";x.fillStyle=GOLD;x.font='64px "Young Serif",Georgia,serif';x.fillText(yr?"Hunter of the year":"Hunter of the month",540,136);
-  x.fillStyle=MUTE;x.font='400 38px Barlow,sans-serif';x.fillText(yr?String(w.period):mfLabel(w.period),540,186);
+  if(yr)for(const [sx,sy,s] of [[104,104,76],[976,104,76],[92,1270,52]])await wcIcon(x,NOTO_SPARK,sx,sy,s);
+  x.textAlign="center";x.fillStyle=GOLD;x.font='62px "Young Serif",Georgia,serif';x.fillText(yr?"Hunter of the year":"Hunter of the month",540,128);
+  x.fillStyle=MUTE;x.font='400 36px Barlow,sans-serif';x.fillText(yr?String(w.period):mfLabel(w.period),540,172);
   /* the winner's picture with a ring; without a picture their initial (month) or a big trident (year) */
   let drawn=false;
+  if(yr){for(const a of [-.62,.62]){x.save();x.translate(CX,CY+10);x.rotate(a);x.globalAlpha=.95;await wcIcon(x,NOTO_TRIDENT,0,-40,270);x.restore()}}
   const glow=x.createRadialGradient(CX,CY,R*.6,CX,CY,R+64);glow.addColorStop(0,yr?"rgba(243,214,126,.35)":"rgba(47,165,125,.3)");glow.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=glow;x.fillRect(CX-R-70,CY-R-70,2*R+140,2*R+140);
   if(withPhoto&&m&&m.avatar_path){try{const img=await wcLoad(photoURL(m.avatar_path));
-    x.save();x.beginPath();x.arc(CX,CY,R,0,7);x.clip();const s=Math.max(2*R/img.naturalWidth,2*R/img.naturalHeight);x.drawImage(img,CX-img.naturalWidth*s/2,CY-img.naturalHeight*s/2,img.naturalWidth*s,img.naturalHeight*s);x.restore();drawn=true}catch(e){}}
+    x.save();x.beginPath();x.arc(CX,CY,R,0,7);x.clip();x.imageSmoothingQuality="high";const s=Math.max(2*R/img.naturalWidth,2*R/img.naturalHeight);x.drawImage(img,CX-img.naturalWidth*s/2,CY-img.naturalHeight*s/2,img.naturalWidth*s,img.naturalHeight*s);x.restore();drawn=true}catch(e){}}
   if(!drawn){const dg=x.createLinearGradient(0,CY-R,0,CY+R);dg.addColorStop(0,yr?"#1D2F4E":"#14524A");dg.addColorStop(1,"#0A1F36");x.beginPath();x.arc(CX,CY,R,0,7);x.fillStyle=dg;x.fill();
-    if(yr)await wcIcon(x,NOTO_TRIDENT,CX,CY+6,170);
-    else{x.fillStyle=GOLD;x.font='120px "Young Serif",Georgia,serif';x.textBaseline="middle";x.fillText(String(w.name||"?").trim().charAt(0).toUpperCase(),CX,CY+6);x.textBaseline="alphabetic"}}
+    if(yr)await wcIcon(x,NOTO_TRIDENT,CX,CY+6,160);
+    else{x.fillStyle=GOLD;x.font='112px "Young Serif",Georgia,serif';x.textBaseline="middle";x.fillText(String(w.name||"?").trim().charAt(0).toUpperCase(),CX,CY+6);x.textBaseline="alphabetic"}}
   const rgd=x.createLinearGradient(CX-R,CY-R,CX+R,CY+R);if(yr){rgd.addColorStop(0,"#FFF3C2");rgd.addColorStop(.35,"#C99A2E");rgd.addColorStop(.65,"#F7D774");rgd.addColorStop(1,"#8A5A12")}else{rgd.addColorStop(0,"#7FE0B8");rgd.addColorStop(.5,EM);rgd.addColorStop(1,"#0F5C45")}
   x.beginPath();x.arc(CX,CY,R+8,0,7);x.strokeStyle=rgd;x.lineWidth=12;x.stroke();x.beginPath();x.arc(CX,CY,R+16,0,7);x.strokeStyle=GOLD2;x.lineWidth=3;x.stroke();
-  await wcIcon(x,NOTO_CROWN,CX,CY-R-34,yr?96:112);
-  if(yr&&drawn){x.beginPath();x.arc(CX+R*.78,CY+R*.78,44,0,7);x.fillStyle="#0A1F36";x.fill();x.strokeStyle=GOLD;x.lineWidth=4;x.stroke();await wcIcon(x,NOTO_TRIDENT,CX+R*.78,CY+R*.78+2,70)}
-  if(yr){await wcIcon(x,NOTO_SPARK,CX-R-34,CY-R+18,60);await wcIcon(x,NOTO_SPARK,CX+R+38,CY-R+56,46)}
+  await wcIcon(x,NOTO_CROWN,CX,yr?CY-R-50:CY-R-30,yr?150:100);
+  if(yr&&drawn){x.beginPath();x.arc(CX+R*.82,CY+R*.82,52,0,7);x.fillStyle="#0A1F36";x.fill();x.strokeStyle=GOLD;x.lineWidth=5;x.stroke();await wcIcon(x,NOTO_TRIDENT,CX+R*.82,CY+R*.82+3,84)}
+  if(yr){await wcIcon(x,NOTO_SPARK,CX-R-120,CY-R+10,64);await wcIcon(x,NOTO_SPARK,CX+R+122,CY-R+40,50);await wcIcon(x,NOTO_SPARK,CX-R-96,CY+R-10,40)}
   /* name and points */
-  x.fillStyle="#F1E6C8";wcFit(x,w.name,900,'$px "Young Serif",Georgia,serif',84);x.fillText(w.name,540,nameY);
-  x.fillStyle=GOLD;x.font='600 48px Barlow,sans-serif';x.fillText(`${w.p} points`,540,ptsY);
-  if(wins){x.fillStyle=MUTE;x.font='400 30px Barlow,sans-serif';x.fillText(`Hunter of the month × ${wins}`,540,ptsY+40)}
+  if(yr){const kt="HUNTING KING";x.font='600 34px Barlow,sans-serif';const kw=x.measureText(kt).width+(kt.length-1)*6+70;
+    const kg=x.createLinearGradient(540-kw/2,0,540+kw/2,0);kg.addColorStop(0,"rgba(201,154,46,0)");kg.addColorStop(.18,"#C99A2E");kg.addColorStop(.5,"#F7D774");kg.addColorStop(.82,"#C99A2E");kg.addColorStop(1,"rgba(201,154,46,0)");
+    x.fillStyle=kg;x.fillRect(540-kw/2,kingY-34,kw,46);x.fillStyle="#2A1D05";x.letterSpacing="6px";x.fillText(kt,543,kingY);x.letterSpacing="0px"}
+  if(yr){const ng=x.createLinearGradient(0,nameY-70,0,nameY+8);ng.addColorStop(0,"#FFF6D0");ng.addColorStop(.55,"#F3D67E");ng.addColorStop(1,"#C99A2E");x.fillStyle=ng}else x.fillStyle="#F1E6C8";
+  wcFit(x,w.name,880,'$px "Young Serif",Georgia,serif',yr?88:80);x.fillText(w.name,540,nameY);
+  x.fillStyle=GOLD;x.font='600 44px Barlow,sans-serif';x.fillText(`${w.p} points`+(yr&&wins?` · Hunter of the month × ${wins}`:""),540,ptsY);
+  if(wins&&!yr){x.fillStyle=MUTE;x.font='400 29px Barlow,sans-serif';x.fillText(`Hunter of the month × ${wins}`,540,winsY)}
   /* the biggest fish, with their photos */
-  if(n){x.fillStyle=GOLD;x.font='38px "Young Serif",Georgia,serif';x.fillText(n===1?"Biggest fish":"Biggest fish",540,headY);
-    for(let i=0;i<n;i++){const f=big[i],X=x0+i*(TW+GAP);await wcPhoto(x,f,X,TY,TW,TH,22,withPhoto);
-      x.strokeStyle=yr?"rgba(243,214,126,.9)":"rgba(127,224,184,.85)";x.lineWidth=4;wcRound(x,X,TY,TW,TH,22);x.stroke();
-      const bs=bigScore(f);if(bs&&bs.f>=2){const t=bs.cls.charAt(0).toUpperCase()+bs.cls.slice(1);x.font='600 24px Barlow,sans-serif';const tw=x.measureText(t).width+26;
-        x.fillStyle=bs.f>=4?"#F3D67E":"rgba(6,18,31,.82)";wcRound(x,X+12,TY+12,tw,38,19);x.fill();x.fillStyle=bs.f>=4?"#2A1D05":GOLD;x.textAlign="left";x.fillText(t,X+25,TY+39);x.textAlign="center"}
-      x.fillStyle="#F1E6C8";wcFit(x,spn(f.species),TW-10,'600 $px Barlow,sans-serif',34);x.fillText(spn(f.species),X+TW/2,TY+TH+42);
-      x.fillStyle=MUTE;wcFit(x,measureTxt(f),TW-10,'400 $px Barlow,sans-serif',28);x.fillText(measureTxt(f),X+TW/2,TY+TH+76)}}
-  if(S2.most){y+=44;const a="Most fish: ",b=`${S2.most.n} ${spn(S2.most.sp).toLocaleLowerCase("en")}`;x.font='600 34px Barlow,sans-serif';const wa=x.measureText(a).width;x.font='400 34px Barlow,sans-serif';const wb=x.measureText(b).width;
-    const xa=540-(wa+wb)/2;x.textAlign="left";x.fillStyle=GOLD;x.font='600 34px Barlow,sans-serif';x.fillText(a,xa,y);x.fillStyle=LIGHT;x.font='400 34px Barlow,sans-serif';x.fillText(b,xa+wa,y);x.textAlign="center"}
+  if(n){x.fillStyle=GOLD;x.font='36px "Young Serif",Georgia,serif';x.fillText("Biggest fish",540,headY);
+    for(let i=0;i<n;i++){const f=big[i],X=x0+i*(TW+GAP);await wcPhoto(x,pics[i],X,TY,TW,TH,20);
+      x.strokeStyle=yr?"rgba(243,214,126,.9)":"rgba(127,224,184,.85)";x.lineWidth=4;wcRound(x,X,TY,TW,TH,20);x.stroke();
+      const bs=bigScore(f);if(bs&&bs.f>=2){const t=bs.cls.charAt(0).toUpperCase()+bs.cls.slice(1);x.font='600 23px Barlow,sans-serif';const tw=x.measureText(t).width+24;
+        x.fillStyle=bs.f>=4?"#F3D67E":"rgba(6,18,31,.82)";wcRound(x,X+10,TY+10,tw,34,17);x.fill();x.fillStyle=bs.f>=4?"#2A1D05":GOLD;x.textAlign="left";x.fillText(t,X+22,TY+35);x.textAlign="center"}
+      const cw=Math.max(TW,n===1?520:TW)-10;x.fillStyle="#F1E6C8";wcFit(x,spn(f.species),cw,'600 $px Barlow,sans-serif',34);x.fillText(spn(f.species),X+TW/2,TY+TH+40);
+      x.fillStyle=MUTE;wcFit(x,measureTxt(f),cw,'400 $px Barlow,sans-serif',28);x.fillText(measureTxt(f),X+TW/2,TY+TH+72)}}
+  if(S2.most){const a="Most fish: ",b=`${S2.most.n} ${spn(S2.most.sp).toLocaleLowerCase("en")}`;x.font='600 32px Barlow,sans-serif';const wa=x.measureText(a).width;x.font='400 32px Barlow,sans-serif';const wb=x.measureText(b).width;
+    const xa=540-(wa+wb)/2;x.textAlign="left";x.fillStyle=GOLD;x.font='600 32px Barlow,sans-serif';x.fillText(a,xa,mostY);x.fillStyle=LIGHT;x.font='400 32px Barlow,sans-serif';x.fillText(b,xa+wa,mostY);x.textAlign="center"}
   const tiles=[[S2.dives==null?"–":String(S2.dives),S2.dives===1?"dive":"dives"],[String(S2.sp),"species"],[String(S2.harvest),"harvested"]];
-  const ty=Math.min(y+32,1140),tw=268,th=94;
-  tiles.forEach(([v,l],i)=>{const tx=540+(i-1)*(tw+26)-tw/2;x.fillStyle="rgba(6,18,31,.45)";wcRound(x,tx,ty,tw,th,18);x.fill();x.strokeStyle=yr?"rgba(243,214,126,.45)":"rgba(47,165,125,.6)";x.lineWidth=2;x.stroke();
-    x.fillStyle=GOLD;x.font='600 44px Barlow,sans-serif';x.fillText(v,tx+tw/2,ty+50);x.fillStyle=MUTE;x.font='400 25px Barlow,sans-serif';x.fillText(l,tx+tw/2,ty+80)});
-  const foot="SeaHunter"+((S.crew&&S.crew.name)?" · "+S.crew.name:"");x.fillStyle="rgba(243,214,126,.92)";wcFit(x,foot,620,'$px "Young Serif",Georgia,serif',34);x.fillText(foot,540,1280);
+  const tw=250,gap=22;
+  tiles.forEach(([v,l],i)=>{const tx=540+(i-1)*(tw+gap)-tw/2;x.fillStyle="rgba(6,18,31,.45)";wcRound(x,tx,TY0,tw,TH0,16);x.fill();x.strokeStyle=yr?"rgba(243,214,126,.45)":"rgba(47,165,125,.6)";x.lineWidth=2;x.stroke();
+    x.fillStyle=GOLD;x.font='600 40px Barlow,sans-serif';x.fillText(v,tx+tw/2,TY0+44);x.fillStyle=MUTE;x.font='400 24px Barlow,sans-serif';x.fillText(l,tx+tw/2,TY0+72)});
+  const foot="SeaHunter"+((S.crew&&S.crew.name)?" · "+S.crew.name:"");x.fillStyle="rgba(243,214,126,.92)";wcFit(x,foot,620,'$px "Young Serif",Georgia,serif',32);x.fillText(foot,540,FOOT);
   wcGlints(x,tier,seed);await wcGems(x,yr?3:1);
   c._holes=holes;c._tier=tier;return c}
 /* the card in the app: a holo layer over the picture */
@@ -3056,15 +3080,23 @@ function holoView(url,alt,tier,c){const holes=(c&&c._holes)||[],mask=wcMask(hole
   for(let i=0;i<n;i++){let px=0,py=0;for(let k=0;k<20;k++){px=4+rnd()*92;py=3+rnd()*94;const X=px*10.8,Y=py*13.5;if(!holes.some(h=>h.c?Math.hypot(X-h.c[0],Y-h.c[1])<h.c[2]+30:X>h.r[0]-20&&X<h.r[0]+h.r[2]+20&&Y>h.r[1]-20&&Y<h.r[1]+h.r[3]+20))break}
     tw+=`<i class="holo-tw" style="left:${px.toFixed(1)}%;top:${py.toFixed(1)}%;--s:${(10+rnd()*12).toFixed(0)}px;animation-delay:${(rnd()*4).toFixed(2)}s;animation-duration:${(2.6+rnd()*2).toFixed(2)}s"></i>`}
   const mk=mask?`-webkit-mask-image:url(${mask});mask-image:url(${mask})`:"";
-  return `<div class="holo t-${tier}" style="--glit:url(${wcGlitter()})"><div class="holo-in"><img class="wc-img" src="${url}" alt="${esc(alt)}"><i class="holo-foil" style="${mk}"></i><i class="holo-glit"></i><i class="holo-glare"></i>${tw}</div></div>`}
+  /* v147: clear windows over the photos. They show the card's own pixels above the shine, so the photos stay sharp
+     whatever the light does; a catch photo can be tapped to see it full size */
+  const pc=v=>(+v).toFixed(3)+"%";
+  const win=holes.map(h=>{let L,T,Wd,Ht,rad;if(h.c){const [cx,cy,r]=h.c;L=cx-r;T=cy-r;Wd=Ht=2*r;rad="50%"}else{[L,T,Wd,Ht]=h.r;rad=`${pc(20/Wd*100)}/${pc(20/Ht*100)}`}
+    const st=`left:${pc(L/10.8)};top:${pc(T/13.5)};width:${pc(Wd/10.8)};height:${pc(Ht/13.5)};border-radius:${rad};background-image:url(${url});background-size:${pc(1080/Wd*100)} ${pc(1350/Ht*100)};background-position:${pc(L/(1080-Wd)*100)} ${pc(T/(1350-Ht)*100)}`;
+    return h.img?`<button type="button" class="holo-win" data-wimg="${esc(h.img)}" data-cap="${esc(h.cap||"")}" aria-label="${esc("Show the photo"+(h.cap?": "+h.cap:""))}" title="Show the photo" style="${st}"></button>`:`<i class="holo-win" style="${st}"></i>`}).join("");
+  return `<div class="holo t-${tier}" style="--glit:url(${wcGlitter()})"><div class="holo-in"><img class="wc-img" src="${url}" alt="${esc(alt)}"><i class="holo-foil" style="${mk}"></i><i class="holo-glit"></i><i class="holo-glare"></i>${win}${tw}</div></div>`}
 function holoWire(d){const h=d.querySelector(".holo");if(!h)return;const inn=h.querySelector(".holo-in");
+  d.querySelectorAll("[data-wimg]").forEach(b=>b.onclick=()=>{const list=[...d.querySelectorAll("[data-wimg]")].map(z=>({img:z.dataset.wimg,cap:z.dataset.cap||""}));
+    S.lb={list,i:Math.max(0,list.findIndex(z=>z.img===b.dataset.wimg))};showLb();const ld=$("#imgDlg");if(ld&&!ld.open)ld.showModal()});
   const set=(fx,fy,tilt)=>{const st=h.style;st.setProperty("--mx",(fx*100).toFixed(1)+"%");st.setProperty("--my",(fy*100).toFixed(1)+"%");
     st.setProperty("--rx",((.5-fy)*tilt).toFixed(2)+"deg");st.setProperty("--ry",((fx-.5)*tilt).toFixed(2)+"deg");st.setProperty("--hyp",Math.min(1,Math.hypot(fx-.5,fy-.5)*2).toFixed(3))};
   set(.32,.22,0);if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){h.classList.add("still");return}
   let user=0;const t0=performance.now();
-  const move=e=>{const r=inn.getBoundingClientRect();if(!r.width)return;user=performance.now();h.classList.add("live");set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)),18)};
+  const move=e=>{const r=inn.getBoundingClientRect();if(!r.width)return;user=performance.now();h.classList.add("live");set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)),10)};
   h.addEventListener("pointermove",move);h.addEventListener("pointerdown",move);h.addEventListener("pointerleave",()=>{user=0;h.classList.remove("live")});
-  const loop=now=>{if(!h.isConnected||!d.open)return;if(!user||now-user>2500){h.classList.remove("live");const t=(now-t0)/1000;set(.5+.44*Math.sin(t*.5),.5+.38*Math.sin(t*.33+1.1),8)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+  const loop=now=>{if(!h.isConnected||!d.open)return;if(!user||now-user>2500){h.classList.remove("live");const t=(now-t0)/1000;set(.5+.44*Math.sin(t*.5),.5+.38*Math.sin(t*.33+1.1),6)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 /* the crown from the Fish of the month card, in silver */
 function huntCrown(x,cx,cy,s){x.save();x.translate(cx,cy);x.scale(s,s);x.translate(-32,-26);x.lineJoin="round";x.lineWidth=2.6;x.strokeStyle="#4A5566";
   x.beginPath();x.moveTo(7,41);x.lineTo(3.5,15);x.lineTo(18,26);x.lineTo(32,6);x.lineTo(46,26);x.lineTo(60.5,15);x.lineTo(57,41);x.closePath();x.fillStyle="#D9DEE6";x.fill();x.stroke();
