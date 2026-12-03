@@ -2288,6 +2288,22 @@ body.measuring .leaflet-marker-pane .leaflet-marker-icon:not(.ms-v),body.measuri
 body.measuring #lmap.leaflet-grab,body.measuring #lmap .leaflet-grab{cursor:crosshair}
 @media (max-width:600px){.msbox{font-size:13px;padding:7px 6px 7px 12px}.msbox small{font-size:12px}.msbox button{padding:0 9px}}
 
+/* v149: conditions map */
+.lyrbtn.cmbtn.on{background:#2E9E62;color:#fff}
+.cmbox{position:absolute;left:50%;transform:translateX(-50%);z-index:1002;width:min(560px,calc(100% - 20px));padding:9px 10px 7px;border-radius:14px;background:rgba(8,26,46,.95);color:#E3EDF4;font:13px Barlow,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4);box-sizing:border-box}
+.cm-top{display:flex;align-items:baseline;gap:10px}.cm-h{flex:none;padding:0;border:0;background:none;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}.cmbox.min .cm-row,.cmbox.min .cm-note{display:none}.cm-wx{color:#9FC3E0;min-width:0;flex:1}
+.cm-x{flex:none;width:28px;height:28px;margin:-4px -2px 0 0;border:0;border-radius:8px;background:transparent;color:#cfe0ee;font-size:15px;cursor:pointer}
+.cm-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:6px}
+.cm-row>button,.cm-row span>button{height:28px;padding:0 9px;border:1px solid rgba(255,255,255,.18);border-radius:8px;background:rgba(255,255,255,.05);color:#E3EDF4;font:600 12.5px Barlow,sans-serif;cursor:pointer}
+.cm-row span>button+button{margin-left:4px}
+.cm-row button[aria-pressed="true"]{background:#DDB866;color:#10262E;border-color:#DDB866}
+.cm-leg{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;color:#cfe0ee;font-size:12px}.cm-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px;opacity:.85}
+.cm-note{margin:6px 0 0;font-size:11.5px;color:#8fb0c6}
+.cmpop{font:13px Barlow,sans-serif;line-height:1.35}.cmpop b{font-size:14px}.cmpop p{margin:5px 0}.cmpop table{width:100%;border-collapse:collapse;margin:2px 0 6px}.cmpop td{padding:1px 0;font-size:12.5px}.cmpop td+td{text-align:right;white-space:nowrap;padding-left:8px}
+.cmpop small{display:block;color:#666;font-size:11.5px}.cmsw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+body.replaying .cmbox{display:none}
+@media (max-width:600px){.cmbox{padding:7px 8px 6px}.cm-wx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.cm-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cm-row>*{flex:none}.cm-leg{display:none}.cm-h::after{content:" ▾";font-size:11px}.cm-row>button,.cm-row span>button{height:26px;padding:0 7px;font-size:12px}.cm-note{display:none}}
+
 </style>
 </head>
 <body>
@@ -2405,7 +2421,7 @@ body.measuring #lmap.leaflet-grab,body.measuring #lmap .leaflet-grab{cursor:cros
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v148 (Grander Hunter of the year card)";
+const APP_VERSION="v149 (Conditions map)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -3399,7 +3415,7 @@ function initLeaflet(){
   L.control.layers(BASES,null,{position:"topright"}).addTo(S.lmap);S.lmap.on("baselayerchange",e=>{lsSet(BKEY,e.name);stBase(e.layer)});initLayers();S.satLayer=sat;S.bases=BASES;stInit();
   L.control.scale({imperial:false}).addTo(S.lmap);{const TC=L.Control.extend({options:{position:"bottomleft"},onAdd(){const w=L.DomUtil.create("div","tapcoord");w.id="tapCoord";w.hidden=true;w.innerHTML=`<button type="button" class="tc-c" title="Copy the coordinates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="tc-t"></span></button><button type="button" class="tc-x" aria-label="Hide the coordinates">✕</button>`;L.DomEvent.disableClickPropagation(w);w.querySelector(".tc-c").onclick=tapCoordCopy;w.querySelector(".tc-x").onclick=tapCoordOff;return w}});new TC().addTo(S.lmap)}
   S.fLayer=L.layerGroup().addTo(S.lmap);S.aLayer=L.layerGroup().addTo(S.lmap);S.apLayer=makeAreaPointLayer().addTo(S.lmap);S.prLayer=makeAreaPointLayer();S.pkLayer=makeAreaPointLayer();S.bdLayer=L.layerGroup();S.lmap.on("zoomend",applyZoomLayers);{const zn=$("#zoomNote");if(zn)lmapEl.appendChild(zn)}S.dLayer=L.layerGroup().addTo(S.lmap);S.lLayer=makeSiteLayer().addTo(S.lmap);S.sdLayer=L.layerGroup().addTo(S.lmap);if(L.Draw)hookDrawEvents();else showErr("the drawing tool did not load");
-  S.lmap.on("click",e=>liveClick(e.latlng));setTimeout(msInitBtn,0);
+  S.lmap.on("click",e=>liveClick(e.latlng));setTimeout(msInitBtn,0);setTimeout(cmBtnInit,0);
   S.lmap.on("moveend",()=>{if(S.view!=="site")hudSoon()});
   S.lmap.on("mousemove",e=>{if(isLive())$("#coord").textContent=`${e.latlng.lat.toFixed(4)}° N, ${e.latlng.lng.toFixed(4)}° E`});
   S.lmap.on("mouseout",()=>{$("#coord").textContent=""});S.lmap.on("contextmenu",e=>{if(S.mode==="view"&&!S.drawer&&!S.rp)tapCoord(e.latlng)});
@@ -3472,6 +3488,102 @@ function msBox(){const M=S.ms,b=$("#msBox");if(!M||!b)return;const n=M.pts.lengt
 /* the box sits above the map's credits, and above the satellite timeline when that is open */
 function msPlace(){const b=$("#msBox"),m=S.lmap;if(!b||!m)return;const at=m.getContainer().querySelector(".leaflet-control-attribution"),st=$("#stBar");
   let y=((at&&at.offsetHeight)||16)+10;if(st&&!st.hidden&&st.offsetHeight)y+=st.offsetHeight+8;b.style.bottom=y+"px"}
+/* ---------- v149: the conditions map ----------
+   A quick look at where it is best to dive: the sea in view is split into squares, and each square gets
+   - waves: how far the open water reaches upwind (from the coastline, like the shelter calculation) and the forecast wind
+     give a rough wave height for the chosen time (a wind sea only; swell from the open ocean is not included),
+   - visibility: a rough estimate in metres from the season (or the crew's own reports when there are enough), rain the
+     last 3 days (more near land, where the runoff comes out), snowmelt in spring near land, and how exposed the square
+     has been to strong wind.
+   Both are shown together as one colour, or one at a time. Tap a square to see the reasons. It is an estimate, not a
+   measurement, and says so. */
+S.cm=null;
+const CM_CELL=34,CM_MINZ=9,CM_VBASE=[12,12,10,7,5,6,7,8,9,10,11,12];
+const cmDir=d=>DIRS[Math.round(((d%360)+360)%360/45)%8];
+const CM_WCOL=["#2E9E62","#A6C94A","#E8A33A","#D2483E"],CM_WTXT=["Calm","Small chop","Choppy","Rough"];
+const CM_VCOL=["#1F5FA8","#2E9AA6","#B7A35A","#8A5A2B"],CM_VTXT=["Clear","OK","Murky","Poor"];
+const CM_DCOL=["#2E9E62","#A6C94A","#E8A33A","#D2483E"],CM_DTXT=["Good","OK","Poor","No"];
+function cmTimes(){const now=new Date(),t=[["now","Now",Date.now()],["h3","+3 h",Date.now()+3*3600e3],["h6","+6 h",Date.now()+6*3600e3]];
+  for(const [k,dd,h,l] of [["t9",1,9,"Tomorrow 09"],["t15",1,15,"Tomorrow 15"],["d2",2,12,"Day after 12"]]){const d=new Date(now);d.setDate(d.getDate()+dd);d.setHours(h,0,0,0);t.push([k,l,d.getTime()])}return t}
+function cmBtnInit(){if(!S.lmap||$("#cmBtn"))return;const C=L.Control.extend({options:{position:"topright"},onAdd(){const b=L.DomUtil.create("button","lyrbtn cmbtn");b.id="cmBtn";b.type="button";
+    b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><circle cx="18" cy="4" r="1.6" fill="currentColor"/></svg>';
+    b.title="Dive conditions on the map: waves and visibility";b.setAttribute("aria-label","Dive conditions on the map");L.DomEvent.disableClickPropagation(b);b.onclick=()=>S.cm?cmOff():cmOn();return b}});
+  new C().addTo(S.lmap)}
+function cmOn(){if(S.cm||!S.lmap)return;if(!isLive()){toast("The conditions map works on the sea chart.");return}
+  const map=S.lmap,layer=L.layerGroup().addTo(map),R=L.canvas({padding:.2});
+  S.cm={layer,R,mode:lsGet("dk-cmmode")||"both",tk:"now",cells:[],run:0,at:null,wx:null,busy:false,note:""};
+  const box=document.createElement("div");box.id="cmBox";box.className="cmbox";$("#lmap").appendChild(box);L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);
+  box.addEventListener("click",e=>e.stopPropagation());
+  S.cm.mv=()=>{clearTimeout(S.cm.t);S.cm.t=setTimeout(()=>cmLoad(false),700)};map.on("moveend",S.cm.mv);
+  $("#cmBtn")&&$("#cmBtn").classList.add("on");cmBox();cmLoad(true)}
+function cmOff(){const M=S.cm;if(!M)return;S.lmap.off("moveend",M.mv);clearTimeout(M.t);M.layer.remove();const b=$("#cmBox");if(b)b.remove();S.cm=null;$("#cmBtn")&&$("#cmBtn").classList.remove("on")}
+/* the coastline tiles for the view: near tiles at a zoom that fits the view, far tiles at zoom 9 */
+function cmTileList(bb,z){const out=[];const [x0,y0]=shPx(bb.getNorth(),bb.getWest(),z),[x1,y1]=shPx(bb.getSouth(),bb.getEast(),z),n=2**z;
+  for(let tx=Math.floor(x0/256);tx<=Math.floor(x1/256);tx++)for(let ty=Math.max(0,Math.floor(y0/256));ty<=Math.min(n-1,Math.floor(y1/256));ty++)out.push([z,((tx%n)+n)%n,ty]);return out}
+async function cmLoad(force){const M=S.cm,map=S.lmap;if(!M)return;const z=Math.round(map.getZoom());
+  if(z<CM_MINZ){M.note="Zoom in a little to see the conditions.";M.layer.clearLayers();M.cells=[];M.at=null;cmBox();return}
+  const c=map.getCenter();
+  if(!force&&M.at&&Math.abs(z-M.at.z)<1){const p0=map.latLngToContainerPoint(M.at.ll),p1=map.latLngToContainerPoint(c),sz=map.getSize();if(Math.abs(p1.x-p0.x)<sz.x*.35&&Math.abs(p1.y-p0.y)<sz.y*.35)return}
+  const run=++M.run;M.busy=true;M.note="";cmBox();
+  try{const bb=map.getBounds(),zn=Math.max(10,Math.min(12,z)),near=bb.pad(.35),far=bb.pad(3);
+    const tl=[...cmTileList(near,zn),...cmTileList(far,9)];if(tl.length>140)throw new Error("too many tiles");
+    const got={};await Promise.race([Promise.allSettled(tl.map(([tz,tx,ty])=>shTile(tz,tx,ty).then(m=>{got[tz+"/"+tx+"/"+ty]=m}))),new Promise(r=>setTimeout(r,15000))]);
+    if(run!==M.run)return;
+    const water=(la,lo,tz)=>{const [X,Y]=shPx(la,lo,tz),tx=Math.floor(X/256),ty=Math.floor(Y/256),n=2**tz,m=got[tz+"/"+(((tx%n)+n)%n)+"/"+ty];if(!m)return 1;return m[Math.floor(Y-ty*256)*256+Math.floor(X-tx*256)]};
+    /* the weather: MET forecast for the middle of the view, Open-Meteo rain the last days */
+    const [fc,days,vm]=await Promise.all([getForecast(c.lat,c.lng).catch(()=>null),omDays(omGrid(c.lat,c.lng)).catch(()=>null),(typeof visModel==="function"?visModel().catch(()=>null):null)]);
+    if(run!==M.run)return;
+    /* the squares */
+    const sz=map.getSize(),cells=[];
+    for(let py=CM_CELL/2;py<sz.y;py+=CM_CELL)for(let px=CM_CELL/2;px<sz.x;px+=CM_CELL){const ll=map.containerPointToLatLng([px,py]);if(!water(ll.lat,ll.lng,zn))continue;
+      /* distance to land, 8 directions out to 1.5 km */
+      let shore=1500;for(let a=0;a<360;a+=45){for(let d=40;d<shore;d+=40){const [la,lo]=shMove(ll.lat,ll.lng,a,d);if(!water(la,lo,zn)){shore=Math.min(shore,d);break}}}
+      const b0=map.containerPointToLatLng([px-CM_CELL/2,py-CM_CELL/2]),b1=map.containerPointToLatLng([px+CM_CELL/2,py+CM_CELL/2]);
+      cells.push({ll,shore,bounds:[[b1.lat,b0.lng],[b0.lat,b1.lng]],rays:{}})}
+    M.cells=cells;M.water=water;M.zn=zn;M.fc=fc;M.days=days;M.vm=vm&&vm.ok?vm:null;M.at={z,ll:c};M.busy=false;
+    if(!cells.length)M.note="No sea in view.";cmCompute();}
+  catch(e){if(run!==M.run)return;M.busy=false;M.note="Couldn't load the coastline right now. Try again in a moment.";cmBox()}}
+/* open water upwind from a square, for a wind direction (cached per square and direction) */
+function cmFetch(cell,dir){const k=Math.round(dir/10)*10;if(cell.rays[k]!=null)return cell.rays[k];const M=S.cm;let sw=0,sf=0;
+  for(const al of [-20,-10,0,10,20]){let d=0,land=0,step=40;while(d<25000){d+=step;step=d<2000?40:d<6000?120:300;const [la,lo]=shMove(cell.ll.lat,cell.ll.lng,k+al,d);
+      if(M.water(la,lo,d<6000?M.zn:9))land=0;else if(++land>=2){d-=step;break}}
+    const w=Math.cos(al*Math.PI/180)**2;sw+=w;sf+=w*Math.min(25000,d)}
+  return cell.rays[k]=sf/sw}
+function cmWx(t){const M=S.cm,s=M.fc&&M.fc.series;if(!s||!s.length)return null;let best=s[0];for(const r of s)if(Math.abs(r[0]-t)<Math.abs(best[0]-t))best=r;
+  return {t:best[0],dir:best[1],ws:best[2],gust:best[3]}}
+function cmCompute(){const M=S.cm;if(!M)return;const t=(cmTimes().find(x=>x[0]===M.tk)||cmTimes()[0])[2],w=cmWx(t),mon=new Date(t).getMonth();
+  const f=M.days?wxFeat(M.days,t):null,vm=M.vm;
+  const base=vm?vm.mu+vm.b[mon]:CM_VBASE[mon],aR=vm?vm.a:-.06,cW=vm?vm.c:-.25,c1=vm?vm.c1:6;
+  M.wx=w;M.feat=f;M.base=base;M.layer.clearLayers();
+  for(const cell of M.cells){let wc=null,hs=null,fe=null;
+    if(w){fe=cmFetch(cell,w.dir);const U=w.ws*.75+(w.gust??w.ws)*.25;hs=w.ws<2.5?0:Math.min(.243*U*U/9.81,.0016*U*Math.sqrt(fe/9.81));wc=hs<.2?0:hs<.4?1:hs<.7?2:3}
+    const why=[];let v=base;why.push([vm?`The crew's reports for ${FULLM[mon]}`:`Usual for ${FULLM[mon]}`,base]);
+    if(f){const near=cell.shore<300?1.5:cell.shore<1000?1:.6,dr=aR*(f.r3-c1)*near;if(Math.abs(dr)>=.3)why.push([`Rain the last 3 days (${Math.round(f.r3)} mm)${near>1?", close to land":""}`,dr]);v+=dr;
+      const exp=fe!=null?Math.min(1,fe/5000):.5,dw=cW*f.x2*exp;if(Math.abs(dw)>=.3)why.push([`Strong wind the last 2 days (${Math.round(f.w2)} m/s)`,dw]);v+=dw}
+    if(mon>=3&&mon<=5&&cell.shore<500){why.push(["Snowmelt in the rivers (spring), close to land",-1]);v-=1}
+    v=Math.max(1,Math.min(25,v));const vc=v>=10?0:v>=6?1:v>=3?2:3;
+    const dc=wc==null?vc:Math.max(wc,vc);
+    cell.r={wc,hs,fe,v,vc,dc,why};
+    const col=M.mode==="waves"?(wc==null?null:CM_WCOL[wc]):M.mode==="vis"?CM_VCOL[vc]:CM_DCOL[Math.min(3,dc)];if(!col)continue;
+    L.rectangle(cell.bounds,{renderer:M.R,stroke:false,fillColor:col,fillOpacity:.42,bubblingMouseEvents:false}).on("click",()=>cmPop(cell)).addTo(M.layer)}
+  cmBox()}
+function cmPop(cell){const M=S.cm,r=cell.r;if(!M||!r)return;const w=M.wx;
+  const vs=r.why.map(([l,d],i)=>i?`<tr><td>${esc(l)}</td><td>${d>0?"+":"−"}${Math.abs(d).toFixed(1)} m</td></tr>`:`<tr><td>${esc(l)}</td><td>${d.toFixed(0)} m</td></tr>`).join("");
+  const h=`<div class="cmpop"><b>${CM_DTXT[Math.min(3,r.dc)]} for diving</b>
+    ${w?`<p><span class="cmsw" style="background:${CM_WCOL[r.wc]}"></span>${CM_WTXT[r.wc]}: waves about ${r.hs<.05?"0":r.hs.toFixed(1)} m. Wind from ${cmDir(w.dir)} ${Math.round(w.ws)} m/s, ${r.fe>=24000?"more than 25 km":r.fe<1000?Math.round(r.fe/50)*50+" m":(r.fe/1000).toFixed(1)+" km"} of open water that way.</p>`:`<p>No wind forecast right now.</p>`}
+    <p><span class="cmsw" style="background:${CM_VCOL[r.vc]}"></span>Visibility, rough estimate: <b>about ${Math.round(r.v)} m</b></p><table>${vs}</table>
+    <small>An estimate, not a measurement. Swell from the open sea, currents, depth and bottom type are not included. Log the visibility when you dive and the estimate learns from it.</small></div>`;
+  L.popup({maxWidth:300,className:"cmpopw"}).setLatLng(cell.ll).setContent(h).openOn(S.lmap)}
+function cmBox(){const M=S.cm,b=$("#cmBox");if(!M||!b)return;const w=M.wx,f=M.feat;
+  const modes=[["both","Diving"],["waves","Waves"],["vis","Visibility"]],leg=M.mode==="waves"?[CM_WCOL,CM_WTXT]:M.mode==="vis"?[CM_VCOL,["Clear 10 m+","OK 6–10 m","Murky 3–6 m","Poor"]]:[CM_DCOL,CM_DTXT];
+  b.innerHTML=`<div class="cm-top"><button type="button" class="cm-h" id="cmMin" aria-expanded="${!M.min}" title="Show or hide the choices">Dive conditions</button><span class="cm-wx">${M.busy?"Reading the coastline and the weather…":M.note?esc(M.note):w?`Wind ${cmDir(w.dir)} ${Math.round(w.ws)} m/s${w.gust!=null?` (gusts ${Math.round(w.gust)})`:""}${f?` · rain last 3 days ${Math.round(f.r3)} mm`:""}`:"No wind forecast right now"}</span><button type="button" class="cm-x" id="cmX" aria-label="Close the conditions map">✕</button></div>
+    <div class="cm-row" role="group" aria-label="When">${cmTimes().map(([k,l])=>`<button type="button" data-cmt="${k}" aria-pressed="${M.tk===k}">${l}</button>`).join("")}</div>
+    <div class="cm-row"><span role="group" aria-label="Show">${modes.map(([k,l])=>`<button type="button" data-cmm="${k}" aria-pressed="${M.mode===k}">${l}</button>`).join("")}</span><span class="cm-leg">${leg[1].map((t,i)=>`<i style="background:${leg[0][i]}"></i>${t}`).join("")}</span></div>
+    <p class="cm-note">Estimate from the coastline, MET's wind forecast, rain (Open-Meteo)${M.vm?` and the crew's ${M.vm.n} visibility reports`:""}. Tap a square for the reasons.</p>`;
+  b.classList.toggle("min",!!M.min);$("#cmMin").onclick=()=>{M.min=!M.min;cmBox()};
+  $("#cmX").onclick=cmOff;b.querySelectorAll("[data-cmt]").forEach(x=>x.onclick=()=>{M.tk=x.dataset.cmt;S.lmap.closePopup();cmCompute()});
+  b.querySelectorAll("[data-cmm]").forEach(x=>x.onclick=()=>{M.mode=x.dataset.cmm;lsSet("dk-cmmode",M.mode);cmCompute()});
+  const at=S.lmap.getContainer().querySelector(".leaflet-control-attribution");b.style.bottom=((at&&at.offsetHeight)||16)+8+"px"}
 async function liveClick(ll){if(S.ms)return;
   if(S.mode==="view"){if(!S.drawer&&!S.editingArea&&!S.rp){identifyAt(ll).catch(()=>{});tapCoord(ll)}return}
   const lat=+ll.lat.toFixed(6),lon=+ll.lng.toFixed(6);
