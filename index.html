@@ -2327,6 +2327,27 @@ body.mapmax #gameBar{display:inline-flex;align-items:center;gap:6px}
 .vquick button:hover{border-color:var(--alpha)}
 .cvis-tr{display:block;margin-top:3px}
 
+/* v153: gallery and quick buttons */
+#galDlg{max-width:min(1000px,96vw);width:min(1000px,96vw)}
+.gal-f{margin:6px 0 0}.gal-f small{opacity:.7;font-weight:400}
+.gal-n{margin:10px 0 6px}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gal-it{position:relative;display:block;padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:1;background:var(--soft);cursor:zoom-in}
+.gal-it img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.gal-it:hover img{transform:scale(1.04)}
+.gal-it span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font:600 13px Barlow,sans-serif;text-align:left}
+.gal-it span small{font-weight:400;opacity:.9}
+@media (max-width:600px){.gal-grid{grid-template-columns:repeat(3,1fr);gap:4px}.gal-it span{font-size:11px;padding:12px 5px 4px}.gal-it span small{display:none}}
+#galHdr{--hb:#B9A4E8}
+#galHdr{background:color-mix(in srgb,var(--hb) 24%,#10262E)!important;border-color:color-mix(in srgb,var(--hb) 70%,transparent)!important}#galHdr svg{color:var(--hb)}
+#galHdr:hover{background:color-mix(in srgb,var(--hb) 40%,#10262E)!important}
+.top #galHdr{height:37px;box-sizing:border-box;padding-top:0!important;padding-bottom:0!important;display:inline-flex;align-items:center;gap:6px}
+@media (max-width:700px){.top #galHdr{display:none}}
+.qbtn{display:inline-flex;align-items:center;gap:6px;margin-left:6px;border-color:#2E9E62!important;color:#1F6E46!important;background:#E7F4EC!important;font-weight:600}
+.qbtn.on{background:#2E9E62!important;color:#fff!important}
+@media (max-width:600px){.qbtn{margin-left:4px;padding-left:8px;padding-right:8px}.qbtn span{font-size:13px}}
+
+
 </style>
 </head>
 <body>
@@ -2444,7 +2465,7 @@ body.mapmax #gameBar{display:inline-flex;align-items:center;gap:6px}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v152 (Replay shows only your own fish)";
+const APP_VERSION="v153 (Gallery, quick buttons)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -3539,7 +3560,7 @@ function cmOn(){if(S.cm||!S.lmap)return;if(!isLive()){toast("The conditions map 
   box.addEventListener("click",e=>e.stopPropagation());
   S.cm.mv=()=>{clearTimeout(S.cm.t);S.cm.t=setTimeout(()=>cmLoad(false),700)};map.on("moveend",S.cm.mv);
   $("#cmBtn")&&$("#cmBtn").classList.add("on");cmBox();cmLoad(true)}
-function cmOff(){const M=S.cm;if(!M)return;S.lmap.off("moveend",M.mv);clearTimeout(M.t);M.layer.remove();const b=$("#cmBox");if(b)b.remove();S.cm=null;$("#cmBtn")&&$("#cmBtn").classList.remove("on")}
+function cmOff(){const M=S.cm;if(!M)return;const qb=$("#cmBar");if(qb)qb.classList.remove("on");S.lmap.off("moveend",M.mv);clearTimeout(M.t);M.layer.remove();const b=$("#cmBox");if(b)b.remove();S.cm=null;$("#cmBtn")&&$("#cmBtn").classList.remove("on")}
 /* the coastline tiles for the view: near tiles at a zoom that fits the view, far tiles at zoom 9 */
 function cmTileList(bb,z){const out=[];const [x0,y0]=shPx(bb.getNorth(),bb.getWest(),z),[x1,y1]=shPx(bb.getSouth(),bb.getEast(),z),n=2**z;
   for(let tx=Math.floor(x0/256);tx<=Math.floor(x1/256);tx++)for(let ty=Math.max(0,Math.floor(y0/256));ty<=Math.min(n-1,Math.floor(y1/256));ty++)out.push([z,((tx%n)+n)%n,ty]);return out}
@@ -3666,6 +3687,36 @@ async function openWeek(s){if(!s||s.lat==null)return;let d=$("#wkDlg");if(!d){d=
   h+=`</div><p class="wk-foot"><a class="btn ghost" href="${yr}" target="_blank" rel="noopener">Open on Yr</a><span class="small">Weather data: MET Norway, CC BY 4.0.</span></p>`;
   d.innerHTML=h;d.querySelector(".dlgx").onclick=()=>d.close()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-week]");if(!b)return;const s=getSite(b.dataset.week);if(s)openWeek(s)});
+/* ---------- v153: the gallery ----------
+   Every catch photo the crew has uploaded, newest first, with filters for species, person and year. Tap a photo to see it
+   full size and step through the rest */
+S.gal={sp:"*",who:"*",y:"*"};
+function galPhotos(){return (S.catches||[]).filter(c=>c.photo_path).slice().sort((a,b)=>String(b.date||b.created_at||"").localeCompare(String(a.date||a.created_at||"")))}
+function galCap(c){const st=getSite(c.site_id);return [`${spn(c.species)}${measureTxt(c)?" "+measureTxt(c):""}`,catcherName(c),c.date?fdate(c.date):"",st?st.name:""].filter(Boolean).join(" · ")}
+function openGallery(){let d=$("#galDlg");if(!d){d=document.createElement("dialog");d.id="galDlg";d.className="profdlg galdlg";document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}
+  renderGallery();if(!d.open)d.showModal()}
+function renderGallery(){const d=$("#galDlg");if(!d)return;const all=galPhotos(),G=S.gal;
+  const cnt=(f)=>{const o={};for(const c of all){const k=f(c);if(k)o[k]=(o[k]||0)+1}return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+  const sps=cnt(c=>c.species).slice(0,12),ppl=cnt(c=>catcherName(c)).slice(0,10),yrs=cnt(c=>String(c.date||"").slice(0,4)).sort((a,b)=>b[0].localeCompare(a[0]));
+  const list=all.filter(c=>(G.sp==="*"||c.species===G.sp)&&(G.who==="*"||nameEq(catcherName(c),G.who))&&(G.y==="*"||String(c.date||"").startsWith(G.y)));
+  const chips=(k,arr,lab)=>`<div class="chips gal-f" data-gk="${k}"><button class="chip ${G[k]==="*"?"on":""}" data-gv="*">${lab}</button>${arr.map(([v,n])=>`<button class="chip ${G[k]===v?"on":""}" data-gv="${esc(v)}">${esc(k==="sp"?spn(v):v)} <small>${n}</small></button>`).join("")}</div>`;
+  d.innerHTML=`<button type="button" class="dlgx" aria-label="Close">✕</button><h2>Gallery</h2>
+    ${all.length?`${chips("sp",sps,"All species")}${ppl.length>1?chips("who",ppl,"Everyone"):""}${yrs.length>1?chips("y",yrs,"All years"):""}
+    <p class="small gal-n">${list.length} ${list.length===1?"photo":"photos"}</p>
+    <div class="gal-grid">${list.map(c=>`<button type="button" class="gal-it" data-img="${esc(c.photo_path)}" data-cap="${esc(galCap(c))}" aria-label="${esc(galCap(c))}"><img src="${esc(photoURL(c.photo_path))}" alt="" loading="lazy"><span>${esc(spn(c.species))}${measureTxt(c)?` <small>${esc(measureTxt(c))}</small>`:""}</span></button>`).join("")}</div>`
+    :`<p class="emptytxt">No photos yet. Add a photo when you log a catch, and it shows up here.</p>`}`;
+  d.querySelector(".dlgx").onclick=()=>d.close();
+  d.querySelectorAll(".gal-f").forEach(g=>g.onclick=e=>{const b=e.target.closest("[data-gv]");if(!b)return;S.gal[g.dataset.gk]=b.dataset.gv;renderGallery()});
+  d.querySelectorAll(".gal-it").forEach(b=>b.onclick=()=>{const L2=[...d.querySelectorAll(".gal-it")].map(x=>({img:x.dataset.img,cap:x.dataset.cap}));S.lb={list:L2,i:Math.max(0,L2.findIndex(x=>x.img===b.dataset.img))};showLb();const ld=$("#imgDlg");if(ld&&!ld.open)ld.showModal()})}
+/* ---------- v153: the important things within one tap ----------
+   The bottom bar of the map gets "Conditions" (the conditions map) and "Week" (the week's weather for the open site, or for
+   the middle of the map). The header gets "Gallery"; on a phone it is in the menu */
+function weekHere(){const s=S.sel&&getSite(S.sel);if(s){openWeek(s);return}if(!S.lmap)return;const c=S.lmap.getCenter();openWeek({id:"",name:"the middle of the map",lat:c.lat,lon:c.lng,wind:[]})}
+function quickInit(){const cs=$("#condSel");if(cs&&!$("#cmBar")){cs.insertAdjacentHTML("afterend",`<button type="button" id="cmBar" class="btn qbtn" title="Dive conditions on the map: waves and visibility"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg><span>Conditions</span></button><button type="button" id="wkBar" class="btn qbtn" title="The week's weather for the open dive site, or the middle of the map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg><span>Week</span></button>`);
+    $("#cmBar").onclick=()=>{S.cm?cmOff():cmOn();$("#cmBar").classList.toggle("on",!!S.cm)};$("#wkBar").onclick=weekHere}
+  const dx=$("#dexHdr");if(dx&&!$("#galHdr")){dx.insertAdjacentHTML("afterend",`<button id="galHdr" class="hdrbtn galbtn" type="button" title="Gallery: all the crew's catch photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg><span>Gallery</span></button>`);$("#galHdr").onclick=openGallery}}
+quickInit();
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#mGal");if(!b)return;const m=$("#menuDlg");if(m&&m.open)m.close();openGallery()});
 async function liveClick(ll){if(S.ms)return;
   if(S.mode==="view"){if(!S.drawer&&!S.editingArea&&!S.rp){identifyAt(ll).catch(()=>{});tapCoord(ll)}return}
   const lat=+ll.lat.toFixed(6),lon=+ll.lng.toFixed(6);
@@ -4125,6 +4176,7 @@ function renderMenu(){
   const admin=S.me.role==="admin";
   $("#menuBody").innerHTML=`<button type="button" class="dlgx" aria-label="Close the menu">✕</button><h2>Menu</h2>
   <div class="menu-sec fg-menu mobonly" id="secGame"><h3>Harpooned</h3><p class="small" style="margin:0 0 8px">A small freediving game: swim from the kelp forest to the sandy bottom and look for fish. Four levels.${typeof fgBestTxt==="function"&&fgBestTxt()?` Records: <b>${esc(fgBestTxt())}</b>.`:""}</p><button class="btn primary" id="mGame">Play</button></div>
+  <div class="menu-sec" id="secGal"><h3>Gallery</h3><p class="small" style="margin:0 0 8px">All the crew's catch photos in one place.</p><button class="btn" id="mGal">Open the gallery</button></div>
   <div class="menu-sec" id="secMembers"><h3>Members</h3>${S.members.map(m=>`<div class="mrow"><button type="button" class="mwho" data-prof="${esc(m.name||"")}"${m.name?"":" disabled"}>${avatarHTML(m,36)}<span>${esc(m.name||"Invited, hasn't signed up yet")}<small>${esc(m.email)}${m.role==="admin"?", admin":""}</small></span></button>${admin&&m.email.toLowerCase()!==S.user.email.toLowerCase()?`<span class="mbtns"><button class="btn ghost" data-role="${esc(m.email)}" data-to="${m.role==="admin"?"member":"admin"}">${m.role==="admin"?"Remove admin":"Make admin"}</button><button class="btn ghost danger" data-rm="${esc(m.email)}">Remove</button></span>`:""}</div>`).join("")}
   ${admin?`<form class="f" id="mAdd"><label for="mEmail">Invite a dive buddy (e-mail)</label><div style="display:flex;gap:8px"><input type="text" id="mEmail" inputmode="email" required placeholder="buddy@email.com"><button class="btn primary">Add</button></div></form>
   <p class="small">Then send them the link to this page: <b>${esc(location.origin+location.pathname)}</b>. They tap “First time? Create an account” and use the e-mail you added.</p><details class="mdet"><summary>Admin tools: merge two names</summary><form class="f" id="mMerge" style="margin-top:8px"><label for="mMgOld">Merge two names</label><p class="small" style="margin:0 0 6px">For a name typed in two ways, or the old name of someone who changed it. Everything under the old name moves to the new name. A name that a member uses now can't be merged, and what one person has logged can never be moved to someone else. Every merge is listed for the whole crew below.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="mMgOld" list="mMgList" required placeholder="Old name" style="flex:1;min-width:130px"><input type="text" id="mMgNew" list="mMgList" required placeholder="New name" style="flex:1;min-width:130px"><button class="btn">Merge</button></div><datalist id="mMgList">${allNamesSeen().map(x=>`<option value="${esc(x)}">`).join("")}</datalist></form></details>`:""}<div id="mNameLog" class="namelog"></div></div>
