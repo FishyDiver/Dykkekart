@@ -2444,7 +2444,7 @@ body.mapmax #gameBar{display:inline-flex;align-items:center;gap:6px}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v151 (Week forecast, visibility track record)";
+const APP_VERSION="v152 (Replay shows only your own fish)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -5144,12 +5144,13 @@ function rpPicks(ev){const best={};for(const e of ev)for(const c of e.cs)if(c.ki
     e.tags=tags;if(c.kind==="fanget")cand.push([s,b&&b.kg||0,i])});
   const K=Math.min(cand.length,RP.max);
   cand.sort((a,b)=>b[0]-a[0]||b[1]-a[1]||a[2]-b[2]);for(const [,,i] of cand.slice(0,K))ev[i].hl=true}
-function playYear(logs,Y,label){stopReplay();if(S.ms)msOff();document.body.classList.add("replaying");if(!isLive())switchChart("live");
+function playYear(logs,Y,label,onlyWho){stopReplay();if(S.ms)msOff();document.body.classList.add("replaying");if(!isLive())switchChart("live");
   const map=S.lmap,L2=logs.filter(l=>{const st=getSite(l.site_id);return st&&st.lat!=null&&l.date}).sort((a,b)=>String(a.date+(a.time_of_day||"")).localeCompare(String(b.date+(b.time_of_day||""))));
   if(!L2.length){document.body.classList.remove("replaying");toast("No dives with a position to replay.");return}
   if(window.matchMedia&&window.matchMedia("(max-width:860px)").matches){try{$(".mapcol").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}
   const reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const byLog={};for(const c of S.catches)(byLog[c.log_id]=byLog[c.log_id]||[]).push(c);
+  /* v152: one person's year only shows the fish that person caught, not the buddies' fish on the same dives */
+  const byLog={};for(const c of S.catches)if(!onlyWho||nameEq(catcherName(c),onlyWho))(byLog[c.log_id]=byLog[c.log_id]||[]).push(c);
   const firstEver={};for(const c of S.catches.slice().sort(catchSort))if(c.species&&!firstEver[c.species])firstEver[c.species]=c.id;
   /* one event per dive */
   const ev=L2.map(l=>{const st=getSite(l.site_id),cs=byLog[l.id]||[],big=cs.filter(c=>c.kind==="fanget").sort((a,b)=>bigger(a,b)?-1:1)[0]||cs[0]||null;
@@ -5236,7 +5237,7 @@ function playYear(logs,Y,label){stopReplay();if(S.ms)msOff();document.body.class
     while(R.k<steps.length)run(steps[R.k++]);for(const o of R.tmp)layer.removeLayer(o.m);R.tmp=[];R.done=true;
     const sites=Object.keys(R.visits).filter(k=>!k.startsWith("_m")).length;
     box.querySelector(".rp-stats").innerHTML=`<b>${R.n} dive${R.n===1?"":"s"}</b> at ${sites} ${sites===1?"site":"sites"} · <b>${R.spec.size}</b> species${R.best?` · biggest: ${esc(spn(R.best.species))} ${esc(measureTxt(R.best))}`:""}<div class="rp-end"><button type="button" class="btn" id="rpAgain">Play again</button><button type="button" class="btn" id="rpClose">Close</button></div>`;
-    $("#rpAgain").onclick=()=>playYear(logs,Y,label);$("#rpClose").onclick=stopReplay;for(const id of ["rpPause","rpSpd","rpFol"]){const b=$("#"+id);if(b)b.remove()}}
+    $("#rpAgain").onclick=()=>playYear(logs,Y,label,onlyWho);$("#rpClose").onclick=stopReplay;for(const id of ["rpPause","rpSpd","rpFol"]){const b=$("#"+id);if(b)b.remove()}}
   R.steps=steps;R.total=total;R.zHl=zHl;
   const need=[...new Set(ev.flatMap(e=>e.cs.map(c=>c.species)))].filter(sp=>!(sp in S.spImg));if(need.length&&!S.spImgBusy)loadSpImages(need).catch(()=>{});
   R.raf=requestAnimationFrame(tick)}
@@ -7707,7 +7708,7 @@ function renderYear(){
   wireStatHead();
   $("#yrY").onclick=e=>{const b=e.target.closest("[data-y]");if(!b)return;S.yrYear=b.dataset.y;renderYear()};
   $("#yrW").onclick=e=>{const b=e.target.closest("[data-w]");if(!b)return;S.yrWho=b.dataset.w;renderYear()};
-  {const yp=$("#yrPlay");if(yp)yp.onclick=()=>{closeStats();playYear(logs,Y,whoLbl)}}
+  {const yp=$("#yrPlay");if(yp)yp.onclick=()=>{closeStats();playYear(logs,Y,whoLbl,grp?null:W)}}
 }
 
 /* ---------- statistics window: everything logged on the map ---------- */
