@@ -2173,6 +2173,10 @@ img.av-spark{position:absolute;z-index:3;right:calc(var(--avs)*-.18);top:calc(va
 .sc-envhead{margin:6px 0 4px!important}.sc-envhead b{font-size:16px!important}
 @media (max-width:700px){.sc-nn{grid-template-columns:1fr;gap:8px}.sc-bars{min-height:24px}.sc-bars .sb-g,.sc-bars .sb-t,.sc-bars .sb-x{height:12px;margin-top:-6px}}
 
+/* v146: "hard" months as a dotted line */
+.sc-bars .sb-h{height:0;margin-top:-1px;border-top:2px dotted var(--lv2);opacity:.95}
+.sc-leg .lgb.h{width:22px;height:0;border-top:2px dotted var(--lv2);border-radius:0;vertical-align:3px}
+
 /* v143: slower replay with close-ups */
 .rp-top .rp-spd{width:auto;min-width:34px;padding:0 6px;font:700 13px Barlow,sans-serif}
 .rp-top .rp-fol{width:auto;padding:0 9px;font:600 12.5px Barlow,sans-serif;background:#F3D67E;color:#14202c}
@@ -2195,18 +2199,18 @@ body.rp-paused .rp-bub div,body.rp-paused .rp-pulse i{animation-play-state:pause
 .holo.live .holo-in{transition:transform .08s linear}
 .holo .wc-img{margin:0;border-radius:0;box-shadow:none;-webkit-user-drag:none}
 .holo-foil,.holo-glit,.holo-glare{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%}
-.holo-foil{background:repeating-linear-gradient(112deg,rgba(255,255,255,0) 0 5%,rgba(255,255,255,.5) 7%,rgba(255,255,255,0) 9% 14%),
-  repeating-linear-gradient(118deg,hsl(0 80% 60%) 0%,hsl(45 85% 60%) 5%,hsl(110 70% 55%) 10%,hsl(180 80% 58%) 15%,hsl(230 75% 65%) 20%,hsl(300 75% 65%) 25%,hsl(360 80% 60%) 30%);
-  background-size:220% 220%,200% 200%;background-position:calc(var(--mx)*1.4) calc(var(--my)*1.4),var(--mx) var(--my);mix-blend-mode:color-dodge;opacity:calc(.1 + var(--hyp)*.14)}
-.holo.t-month .holo-foil{background-image:repeating-linear-gradient(112deg,rgba(255,255,255,0) 0 5%,rgba(255,255,255,.5) 7%,rgba(255,255,255,0) 9% 14%),
-  repeating-linear-gradient(118deg,hsl(160 75% 55%) 0%,hsl(190 80% 60%) 6%,hsl(48 90% 62%) 12%,hsl(140 70% 52%) 18%,hsl(200 80% 62%) 24%,hsl(160 75% 55%) 30%)}
-.holo.t-fotm .holo-foil{background-image:repeating-linear-gradient(112deg,rgba(255,255,255,0) 0 5%,rgba(255,255,255,.5) 7%,rgba(255,255,255,0) 9% 14%),
-  repeating-linear-gradient(118deg,#fff3b0 0%,#e3b341 6%,#fff8d8 12%,#c99a2e 18%,#ffe08a 24%,#fff3b0 30%);opacity:calc(.08 + var(--hyp)*.12)}
-.holo.t-year .holo-foil{opacity:calc(.13 + var(--hyp)*.17)}
-.holo-glit{background-image:var(--glit);background-size:160px 160px;background-position:calc(var(--mx)*-.4) calc(var(--my)*-.4);mix-blend-mode:color-dodge;opacity:.85;
+.holo-foil{background:repeating-linear-gradient(112deg,rgba(255,255,255,0) 0 5%,rgba(255,255,255,.3) 7%,rgba(255,255,255,0) 9% 14%),
+  repeating-linear-gradient(118deg,hsl(45 65% 68%) 0%,hsl(190 35% 72%) 8%,hsl(40 70% 64%) 15%,hsl(330 25% 74%) 22%,hsl(45 65% 68%) 30%);
+  background-size:220% 220%,200% 200%;background-position:calc(var(--mx)*1.4) calc(var(--my)*1.4),var(--mx) var(--my);mix-blend-mode:color-dodge;opacity:calc(.07 + var(--hyp)*.1)}
+.holo.t-month .holo-foil{background-image:repeating-linear-gradient(112deg,rgba(255,255,255,0) 0 5%,rgba(255,255,255,.3) 7%,rgba(255,255,255,0) 9% 14%),
+  repeating-linear-gradient(118deg,hsl(160 55% 55%) 0%,hsl(48 75% 62%) 10%,hsl(170 50% 58%) 20%,hsl(160 55% 55%) 30%)}
+.holo.t-fotm .holo-foil{background-image:repeating-linear-gradient(112deg,rgba(255,255,255,0) 0 5%,rgba(255,255,255,.3) 7%,rgba(255,255,255,0) 9% 14%),
+  repeating-linear-gradient(118deg,#fff3b0 0%,#e3b341 6%,#fff8d8 12%,#c99a2e 18%,#ffe08a 24%,#fff3b0 30%);opacity:calc(.06 + var(--hyp)*.09)}
+.holo.t-year .holo-foil{opacity:calc(.09 + var(--hyp)*.12)}
+.holo-glit{background-image:var(--glit);background-size:160px 160px;background-position:calc(var(--mx)*-.4) calc(var(--my)*-.4);mix-blend-mode:color-dodge;opacity:.5;
   -webkit-mask-image:radial-gradient(circle at var(--mx) var(--my),#000 0,rgba(0,0,0,.35) 32%,transparent 62%);mask-image:radial-gradient(circle at var(--mx) var(--my),#000 0,rgba(0,0,0,.35) 32%,transparent 62%)}
-.holo.t-year .holo-glit{background-size:120px 120px;opacity:1}
-.holo-glare{background:radial-gradient(farthest-corner circle at var(--mx) var(--my),rgba(255,255,255,.5) 0,rgba(255,255,255,.12) 22%,rgba(0,0,0,.22) 85%);mix-blend-mode:overlay;opacity:.75}
+.holo.t-year .holo-glit{background-size:140px 140px;opacity:.65}
+.holo-glare{background:radial-gradient(farthest-corner circle at var(--mx) var(--my),rgba(255,255,255,.5) 0,rgba(255,255,255,.12) 22%,rgba(0,0,0,.22) 85%);mix-blend-mode:overlay;opacity:.6}
 .holo-tw{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);pointer-events:none;opacity:0;
   background:radial-gradient(circle,#fff 0 12%,rgba(255,244,200,.9) 18%,rgba(255,230,160,0) 60%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:holoTw 3.4s ease-in-out infinite}
 @keyframes holoTw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}45%{opacity:1;transform:scale(1) rotate(30deg)}60%{opacity:.9;transform:scale(.85) rotate(40deg)}75%{opacity:0;transform:scale(.3) rotate(60deg)}}
@@ -2244,6 +2248,34 @@ body.replaying .leaflet-top.leaflet-left,body.replaying #gWrap,body.replaying #h
 .rp-strip.mob{width:56px;left:6px}
 .rp-strip.mob .rp-it,.rp-fly.mob{padding:3px;border-radius:12px;justify-content:center}
 .rp-strip.mob .rp-tx,.rp-fly.mob .rp-tx{display:none}
+
+/* v146: calmer satellite timeline */
+.stbar.busy .st-strip{opacity:.55;transition:opacity .3s}
+.st-re{flex:none;width:28px;height:28px;margin:-4px 0 0 auto;border:0;border-radius:8px;background:transparent;color:#cfe0ee;font-size:16px;cursor:pointer}
+.st-re:hover{background:rgba(255,255,255,.08)}
+.st-re+.st-x{margin-left:0}
+/* v146: measure */
+.msbtn{position:absolute;left:10px;top:168px;z-index:1000;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:4px;border:2px solid rgba(0,0,0,.2);background:#fff;background-clip:padding-box;color:#333;padding:0;cursor:pointer}
+.msbtn:hover{background-color:#f4f4f4}
+.msbtn.on{background:#C0266D;color:#fff;border-color:rgba(0,0,0,.25)}
+body.replaying .msbtn,.mapcol.img .msbtn{display:none}
+.ms-v{background:none!important;border:0!important}
+.ms-v i{position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #C0266D;box-sizing:border-box;cursor:grab;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.ms-v b{position:absolute;left:18px;top:-3px;white-space:nowrap;padding:2px 7px;border-radius:7px;background:rgba(8,26,46,.9);color:#fff;font:600 12.5px Barlow,sans-serif;pointer-events:none}
+.ms-v b.end{background:#C0266D;font-size:14px}
+.leaflet-tooltip.ms-tip{padding:2px 7px;border:0;border-radius:7px;background:rgba(8,26,46,.9);color:#fff;font:600 12.5px Barlow,sans-serif;box-shadow:none}
+.leaflet-tooltip.ms-tip::before{display:none}
+.msbox{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:1002;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 24px);padding:8px 8px 8px 14px;border-radius:14px;background:rgba(8,26,46,.94);color:#E3EDF4;font:14px Barlow,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.msbox .ms-t{min-width:0;margin-right:6px;line-height:1.25}
+.msbox .ms-t b{color:#fff;font-size:17px;font-weight:600}
+.msbox .ms-nm{color:#9FC3E0;font-size:13px;margin-left:4px}
+.msbox small{display:block;color:#9FC3E0;font-size:12.5px}
+.msbox button{flex:none;height:32px;padding:0 11px;border:1px solid rgba(255,255,255,.2);border-radius:9px;background:rgba(255,255,255,.06);color:#E3EDF4;font:600 13px Barlow,sans-serif;cursor:pointer}
+.msbox button:hover{background:rgba(255,255,255,.14)}
+.msbox .ms-x{width:32px;padding:0;border-color:transparent;background:transparent;font-size:15px}
+body.measuring .leaflet-marker-pane .leaflet-marker-icon:not(.ms-v),body.measuring .leaflet-overlay-pane .leaflet-interactive,body.measuring .leaflet-rpPane-pane{pointer-events:none!important}
+body.measuring #lmap.leaflet-grab,body.measuring #lmap .leaflet-grab{cursor:crosshair}
+@media (max-width:600px){.msbox{font-size:13px;padding:7px 6px 7px 12px}.msbox small{font-size:12px}.msbox button{padding:0 9px}}
 
 </style>
 </head>
@@ -2362,7 +2394,7 @@ body.replaying .leaflet-top.leaflet-left,body.replaying #gWrap,body.replaying #h
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v145 (Area switch, coordinates and map height on phones)";
+const APP_VERSION="v146 (Calm satellite timeline, measure tool, season suggestions)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -2925,17 +2957,17 @@ function wcRand(seed){let h=2166136261;for(const ch of String(seed))h=Math.imul(
   return ()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)/4294967296}}
 function wcLoad(src){return new Promise((res,rej)=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>res(i);i.onerror=rej;i.src=src.startsWith("data:")?src:src+(src.includes("?")?"&":"?")+"wc=1"})}
 function wcHolePath(x,holes){for(const h of holes){if(h.c){x.moveTo(h.c[0]+h.c[2],h.c[1]);x.arc(h.c[0],h.c[1],h.c[2],0,Math.PI*2)}else{const [X,Y,W,H]=h.r;x.rect(X,Y,W,H)}}}
-const WC_HUES={fotm:[44,38,50,32,46,40,44],month:[160,175,190,48,165,195,160],year:[350,40,110,180,230,290,350]};
+const WC_HUES={fotm:[44,38,50,32,46,40,44],month:[160,168,48,162,172,45,160],year:[45,38,50,195,44,36,48]};
 /* foil sheen and glitter on the background (not on the photos) */
 function wcFoil(x,holes,tier,seed){const W=1080,H=1350,rnd=wcRand(seed),yr=tier==="year";
   x.save();x.beginPath();x.rect(0,0,W,H);wcHolePath(x,holes);x.clip("evenodd");
   const g=x.createLinearGradient(0,0,W,H),hs=WC_HUES[tier]||WC_HUES.month;hs.forEach((h,i)=>g.addColorStop(i/(hs.length-1),`hsl(${h},${tier==="fotm"?75:85}%,62%)`));
-  x.globalCompositeOperation="soft-light";x.globalAlpha=yr?.5:.38;x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalCompositeOperation="soft-light";x.globalAlpha=yr?.26:.2;x.fillStyle=g;x.fillRect(0,0,W,H);
   /* soft diagonal light bands */
   x.globalCompositeOperation="screen";for(let k=-H;k<W;k+=190){const b=x.createLinearGradient(k,0,k+H*.55,H*.55);b.addColorStop(0,"rgba(255,255,255,0)");b.addColorStop(.5,"rgba(255,255,255,1)");b.addColorStop(1,"rgba(255,255,255,0)");
-    x.globalAlpha=.035+rnd()*.03;x.fillStyle=b;x.beginPath();x.moveTo(k,0);x.lineTo(k+60,0);x.lineTo(k+60+H,H);x.lineTo(k+H,H);x.closePath();x.fill()}
+    x.globalAlpha=.022+rnd()*.018;x.fillStyle=b;x.beginPath();x.moveTo(k,0);x.lineTo(k+60,0);x.lineTo(k+60+H,H);x.lineTo(k+H,H);x.closePath();x.fill()}
   /* glitter */
-  const n=yr?1100:650,cols=tier==="fotm"?["255,240,190","255,214,120","255,255,255"]:yr?["255,255,255","255,214,120","160,240,255","255,170,230","200,255,170"]:["255,255,255","170,255,220","255,224,150"];
+  const n=yr?520:320,cols=tier==="fotm"?["255,240,190","255,214,120","255,255,255"]:yr?["255,255,255","255,214,120","255,240,200"]:["255,255,255","170,255,220","255,224,150"];
   x.globalAlpha=1;for(let i=0;i<n;i++){const px=rnd()*W,py=rnd()*H,big=rnd()<.08,s=big?2.4+rnd()*2.2:1+rnd()*1.3;x.fillStyle=`rgba(${cols[Math.floor(rnd()*cols.length)]},${(big?.5:.18)+rnd()*.45})`;x.fillRect(px,py,s,s)}
   x.restore()}
 /* a four-pointed glint */
@@ -2944,7 +2976,7 @@ function wcGlint(x,cx,cy,s,a){x.save();x.globalCompositeOperation="screen";x.glo
   x.beginPath();x.moveTo(cx-s*.7,cy);x.quadraticCurveTo(cx,cy,cx,cy-s*.16);x.quadraticCurveTo(cx,cy,cx+s*.7,cy);x.quadraticCurveTo(cx,cy,cx,cy+s*.16);x.quadraticCurveTo(cx,cy,cx-s*.7,cy);x.fill();
   x.beginPath();x.arc(cx,cy,s*.12,0,7);x.fillStyle="#fff";x.fill();x.restore()}
 /* glints along the frame, where they never cover text */
-function wcGlints(x,tier,seed){const rnd=wcRand(seed+"g"),n=tier==="year"?14:8;for(let i=0;i<n;i++){const side=Math.floor(rnd()*4),t=.08+rnd()*.84;
+function wcGlints(x,tier,seed){const rnd=wcRand(seed+"g"),n=tier==="year"?8:5;for(let i=0;i<n;i++){const side=Math.floor(rnd()*4),t=.08+rnd()*.84;
   const [cx,cy]=side===0?[60+t*960,38]:side===1?[1042,60+t*1230]:side===2?[60+t*960,1312]:[38,60+t*1230];wcGlint(x,cx,cy,14+rnd()*24,.55+rnd()*.45)}}
 /* the rarity gems, bottom right */
 async function wcGems(x,n){for(let i=0;i<n;i++)await wcIcon(x,NOTO_GEM,994-(n-1-i)*44,1268,n>1?42:50)}
@@ -3020,7 +3052,7 @@ let WC_GLIT="";
 function wcGlitter(){if(WC_GLIT)return WC_GLIT;const c=document.createElement("canvas");c.width=c.height=220;const x=c.getContext("2d"),rnd=wcRand("glitter");
   for(let i=0;i<340;i++){const px=rnd()*220,py=rnd()*220,s=rnd()<.12?2+rnd()*1.6:.8+rnd()*1.1,h=Math.floor(rnd()*360);x.fillStyle=rnd()<.5?`rgba(255,255,255,${.5+rnd()*.5})`:`hsla(${h},100%,80%,${.5+rnd()*.5})`;x.fillRect(px,py,s,s)}
   try{WC_GLIT=c.toDataURL("image/png")}catch(e){}return WC_GLIT}
-function holoView(url,alt,tier,c){const holes=(c&&c._holes)||[],mask=wcMask(holes),rnd=wcRand(alt),n=tier==="year"?9:5;let tw="";
+function holoView(url,alt,tier,c){const holes=(c&&c._holes)||[],mask=wcMask(holes),rnd=wcRand(alt),n=tier==="year"?5:3;let tw="";
   for(let i=0;i<n;i++){let px=0,py=0;for(let k=0;k<20;k++){px=4+rnd()*92;py=3+rnd()*94;const X=px*10.8,Y=py*13.5;if(!holes.some(h=>h.c?Math.hypot(X-h.c[0],Y-h.c[1])<h.c[2]+30:X>h.r[0]-20&&X<h.r[0]+h.r[2]+20&&Y>h.r[1]-20&&Y<h.r[1]+h.r[3]+20))break}
     tw+=`<i class="holo-tw" style="left:${px.toFixed(1)}%;top:${py.toFixed(1)}%;--s:${(10+rnd()*12).toFixed(0)}px;animation-delay:${(rnd()*4).toFixed(2)}s;animation-duration:${(2.6+rnd()*2).toFixed(2)}s"></i>`}
   const mk=mask?`-webkit-mask-image:url(${mask});mask-image:url(${mask})`:"";
@@ -3245,20 +3277,31 @@ function stThumb(it){return it.kind==="dk"?dkOrtoUrl(it.year,it.z,it.x,it.y,128)
 async function stLoad(force){const m=S.lmap,st=S.st;if(!m||!st.open)return;const zr=Math.round(m.getZoom());
   if(zr<ST_MINZ){st.run++;st.list=null;st.busy=false;st.err=null;st.note="zoom";st.at=null;stRender();return}
   const c=m.getCenter(),lat=c.lat,lon=c.lng,z=Math.min(18,zr),[x0,y0]=tileXY(lat,lon,z),key=z+"/"+x0+"/"+y0;
+  /* v146: stay calm. The list stays as it is while the middle of the map is still near where it was found (less than about half
+     a screen away, and the zoom within one step). Further away, a new list is found in the background and swapped in once,
+     when it is complete, and only if it is different */
+  if(!force&&st.list&&st.list.length&&!st.err&&st.from&&Math.abs(zr-st.from.z)<2){const p0=m.latLngToContainerPoint(st.from.ll),p1=m.latLngToContainerPoint(c),sz=m.getSize();
+    if(Math.abs(p1.x-p0.x)<sz.x*.45&&Math.abs(p1.y-p0.y)<sz.y*.45)return}
   if(!force&&st.at===key&&st.list&&!st.err)return;
-  const run=++st.run;st.at=key;st.note=null;st.err=null;
-  if(st.cache[key]){st.list=stMerge(st.cache[key].items,st.cache[key].dk);st.busy=false;stRender();return}
+  const run=++st.run;st.at=key;st.note=null;st.err=null;const from={z:zr,ll:c};
+  if(st.cache[key]){stSwap(stMerge(st.cache[key].items,st.cache[key].dk),from);return}
   const dz=Math.min(z,17),[dx,dy]=tileXY(lat,lon,dz),dk=DFD_KEY&&ccAt(lat,lon)==="dk"?Array.from({length:new Date().getFullYear()-DK_ORTO_FIRST+1},(_,i)=>{const year=DK_ORTO_FIRST+i;return {kind:"dk",id:"dk"+year,year,z:dz,x:dx,y:dy}}):[];
-  const items=[];st.busy=true;st.list=stMerge(items,dk);stRender();
+  const items=[];st.busy=true;st.found=0;if(!st.list||!st.list.length){st.list=null;stRender()}else stHead();
   try{for(let zz=z;zz>=ST_MINZ&&!items.length;zz--){const [x,y]=tileXY(lat,lon,zz);
       const rels=await wbChain(zz,x,y,run,rel=>{const it={kind:"esri",id:"e"+rel,rel,z:zz,x,y,rd:WBC.rd(rel),meta:undefined};
-        it.p=wbMeta(rel,lat,lon,zz).then(mt=>{it.meta=mt;if(run===st.run){st.list=stMerge(items,dk);stRender()}});items.push(it);
-        if(run===st.run){st.list=stMerge(items,dk);stRender()}});
+        it.p=wbMeta(rel,lat,lon,zz).then(mt=>{it.meta=mt});items.push(it);if(run===st.run){st.found=items.length;stHead()}});
       if(rels===null)return}
     await Promise.all(items.map(i=>i.p));if(run!==st.run)return;
-    st.list=stMerge(items,dk);if(!st.list.length)st.note="none";else st.cache[key]={items,dk}}
-  catch(e){if(run!==st.run)return;st.list=stMerge(items,dk);st.err="Couldn't fetch the older satellite pictures right now. Try again in a moment."}
-  st.busy=false;stRender()}
+    const list=stMerge(items,dk);if(list.length)st.cache[key]={items,dk};stSwap(list,from)}
+  catch(e){if(run!==st.run)return;st.err="Couldn't fetch the older satellite pictures right now. Try again in a moment.";stSwap(stMerge(items,dk),from)}}
+/* put a finished list in place; nothing is redrawn if the pictures are the same */
+function stSwap(list,from){const st=S.st,sig=l=>(l||[]).map(x=>x.id+":"+stDate(x)).join("|"),same=!!st.list&&sig(list)===sig(st.list);
+  st.busy=false;st.from=from;st.note=list.length?null:"none";if(same&&!st.err){stHead();return}st.list=list;stRender()}
+function stHeadTxt(){const st=S.st,list=st.list||[],yrs=list.map(x=>stDate(x).slice(0,4));
+  if(st.note==="zoom")return "Zoom in on a spot to see its older pictures.";if(st.note==="none")return "No older pictures of this spot.";
+  if(!list.length)return st.err?st.err:`Finding older pictures of this spot…${st.found?` ${st.found} found so far`:""}`;
+  return `${list.length} ${list.length===1?"picture":"pictures"} of this spot${list.length>1?`, ${yrs[yrs.length-1]}–${yrs[0]}`:""}${st.busy?" · updating for the middle of the map…":st.err?" · the satellite archive didn't answer":""}`}
+function stHead(){const n=$("#stBar .st-n"),bar=$("#stBar");if(!n){stRender();return}n.textContent=stHeadTxt();if(bar)bar.classList.toggle("busy",!!(S.st.busy&&S.st.list&&S.st.list.length))}
 function stSoon(){clearTimeout(S.st.t);S.st.t=setTimeout(()=>stLoad(false),650)}
 /* pick a picture; none (or the newest Esri picture) is what the Satellite map shows anyway */
 function stPick(it){const L1=S.satLayer,m=S.lmap;if(!L1||!m)return;const st=S.st,std=!it||it.std;
@@ -3291,19 +3334,18 @@ function stRender(){const bar=$("#stBar"),btn=$("#stBtn"),st=S.st,m=S.lmap;if(!b
   if(!st.open){bar.className="stbar mini";
     bar.innerHTML=`<button type="button" class="st-mini" id="stOpen">${st.selIt&&st.selIt.kind==="dk"?"Aerial photo":"Older picture"}: <b>${esc(stWhen(st.selIt))}</b></button><button type="button" class="st-now" id="stNow">Back to newest</button>`;
     $("#stOpen").onclick=()=>stToggle(true);$("#stNow").onclick=()=>stPick(null);stPlace();return}
-  bar.className="stbar";const hadFocus=bar.contains(document.activeElement);
+  bar.className="stbar"+(st.busy&&st.list&&st.list.length?" busy":"");const hadFocus=bar.contains(document.activeElement);
   const list=st.list||[],selI=stSelI(list),cur=selI>=0?list[selI]:st.selIt,yrs=list.map(x=>stDate(x).slice(0,4));
-  const head=st.note==="zoom"?"Zoom in on a spot to see its older pictures.":st.note==="none"?"No older pictures of this spot.":
-    !list.length?(st.err?esc(st.err):"Finding older pictures of this spot…"):`${list.length} ${list.length===1?"picture":"pictures"} of this spot${list.length>1?`, ${esc(yrs[yrs.length-1])}–${esc(yrs[0])}`:""}${st.busy?" · looking for more…":st.err?" · the satellite archive didn't answer":""}`;
+  const head=esc(stHeadTxt());
   const strip=list.map((it,i)=>[it,i]).reverse().map(([it,i])=>{const on=i===selI,d=it.meta&&it.meta.date;
     const lab=it.kind==="dk"?"Spring":d?stD(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):it.meta===undefined?"…":"date unknown";
     return `<button type="button" class="st-t${on?" on":""}${it.kind==="dk"?" dk":""}" data-sti="${i}" aria-pressed="${on}" aria-label="${esc((it.kind==="dk"?"Aerial photo, ":it.std?"Standard satellite picture, ":"Satellite picture, ")+"taken "+stWhen(it,true)+(it.meta&&it.meta.src?", "+it.meta.src:""))}" tabindex="${on?0:-1}"><img src="${esc(stThumb(it))}" alt="" loading="lazy" draggable="false"${it.kind==="dk"?` data-dk="${esc(it.id)}"`:""}><b>${esc(stDate(it).slice(0,4))}</b><small>${esc(lab)}</small>${it.std?`<i>${i===0?"Newest":"Standard"}</i>`:it.kind==="dk"?`<i class="dk">Aerial</i>`:""}</button>`}).join("");
   const info=!cur?"The Satellite map shows Esri's newest picture.":cur.kind==="dk"?`<b>Aerial photo, spring ${esc(String(cur.year))}</b> · GeoDanmark · 12.5 cm per pixel`:
     `Satellite picture taken <b>${esc(stWhen(cur,true))}</b>${cur.meta&&cur.meta.src?` · ${esc(cur.meta.src)}`:""}${cur.meta&&cur.meta.res?` · ${esc(stRes(cur.meta.res))}`:""}`;
-  bar.innerHTML=`<div class="st-top"><b class="st-h">Satellite timeline</b><span class="st-n" aria-live="polite">${head}</span><button type="button" class="st-x" id="stX" aria-label="Close the timeline">✕</button></div>
+  bar.innerHTML=`<div class="st-top"><b class="st-h">Satellite timeline</b><span class="st-n" aria-live="polite">${head}</span>${list.length?`<button type="button" class="st-re" id="stRe" title="Look again for the middle of the map" aria-label="Look again for the middle of the map">↻</button>`:""}<button type="button" class="st-x" id="stX" aria-label="Close the timeline">✕</button></div>
     ${list.length?`<div class="st-row"><button type="button" class="st-step" id="stOlder" aria-label="Older picture"${selI>=list.length-1?" disabled":""}>‹</button><div class="st-strip" id="stStrip">${strip}</div><button type="button" class="st-step" id="stNewer" aria-label="Newer picture"${selI<=0?" disabled":""}>›</button></div>
-    <p class="st-info">${info}${st.sel&&selI<0?" (picked further away)":""}<span class="st-tip">Satellite dates are for the middle of the map. Pick the one with the calmest, clearest water.</span></p>`:""}`;
-  $("#stX").onclick=()=>stToggle(false);
+    <p class="st-info">${info}${st.sel&&selI<0?" (picked further away)":""}<span class="st-tip">Dates are for the middle of the map when the list was made (↻ looks again). Pick the one with the calmest, clearest water.</span></p>`:""}`;
+  $("#stX").onclick=()=>stToggle(false);const re=$("#stRe");if(re)re.onclick=()=>{S.st.at=null;stLoad(true)};
   bar.querySelectorAll("[data-sti]").forEach(b=>b.onclick=()=>stPick(list[+b.dataset.sti]));stPlace();
   const step=d=>{const i=selI<0?0:selI,j=Math.min(list.length-1,Math.max(0,i+d));if(j!==i)stPick(list[j])};
   const o=$("#stOlder"),n=$("#stNewer");if(o)o.onclick=()=>step(1);if(n)n.onclick=()=>step(-1);
@@ -3325,7 +3367,7 @@ function initLeaflet(){
   L.control.layers(BASES,null,{position:"topright"}).addTo(S.lmap);S.lmap.on("baselayerchange",e=>{lsSet(BKEY,e.name);stBase(e.layer)});initLayers();S.satLayer=sat;S.bases=BASES;stInit();
   L.control.scale({imperial:false}).addTo(S.lmap);{const TC=L.Control.extend({options:{position:"bottomleft"},onAdd(){const w=L.DomUtil.create("div","tapcoord");w.id="tapCoord";w.hidden=true;w.innerHTML=`<button type="button" class="tc-c" title="Copy the coordinates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="tc-t"></span></button><button type="button" class="tc-x" aria-label="Hide the coordinates">✕</button>`;L.DomEvent.disableClickPropagation(w);w.querySelector(".tc-c").onclick=tapCoordCopy;w.querySelector(".tc-x").onclick=tapCoordOff;return w}});new TC().addTo(S.lmap)}
   S.fLayer=L.layerGroup().addTo(S.lmap);S.aLayer=L.layerGroup().addTo(S.lmap);S.apLayer=makeAreaPointLayer().addTo(S.lmap);S.prLayer=makeAreaPointLayer();S.pkLayer=makeAreaPointLayer();S.bdLayer=L.layerGroup();S.lmap.on("zoomend",applyZoomLayers);{const zn=$("#zoomNote");if(zn)lmapEl.appendChild(zn)}S.dLayer=L.layerGroup().addTo(S.lmap);S.lLayer=makeSiteLayer().addTo(S.lmap);S.sdLayer=L.layerGroup().addTo(S.lmap);if(L.Draw)hookDrawEvents();else showErr("the drawing tool did not load");
-  S.lmap.on("click",e=>liveClick(e.latlng));
+  S.lmap.on("click",e=>liveClick(e.latlng));setTimeout(msInitBtn,0);
   S.lmap.on("moveend",()=>{if(S.view!=="site")hudSoon()});
   S.lmap.on("mousemove",e=>{if(isLive())$("#coord").textContent=`${e.latlng.lat.toFixed(4)}° N, ${e.latlng.lng.toFixed(4)}° E`});
   S.lmap.on("mouseout",()=>{$("#coord").textContent=""});S.lmap.on("contextmenu",e=>{if(S.mode==="view"&&!S.drawer&&!S.rp)tapCoord(e.latlng)});
@@ -3341,7 +3383,64 @@ function renderLive(){
     L.rectangle([[Math.min(...la),Math.min(...lo)],[Math.max(...la),Math.max(...lo)]],{color:"#C0266D",weight:2,dashArray:"6 5",fillOpacity:.05,interactive:S.mode==="view"})
      .bindTooltip(c.name,{permanent:true,direction:"center",className:"ftip"}).on("click",()=>switchChart(c.id)).addTo(S.fLayer)}
 }
-async function liveClick(ll){
+/* ---------- v146: measure on the map ----------
+   The ruler under the zoom buttons. Tap points on the map: the line shows the distance at each point and the total, for
+   example how far out from the shore a spot is. Drag a point to move it. On a PC a thin line follows the mouse with the
+   distance so far. Esc ends it, Backspace takes the last point away */
+S.ms=null;
+const msFmt=m=>m<1000?Math.round(m)+" m":(m<10000?(m/1000).toFixed(2):(m/1000).toFixed(1))+" km";
+const msNm=m=>(m/1852).toFixed(m<18520?2:1)+" nm";
+const MS_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7.5 12.5 9.5 14.5M10.5 9.5l2 2M13.5 6.5l2 2"/></svg>';
+function msBtnUI(){const b=$("#msBtn");if(!b)return;const on=!!S.ms;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.title=on?"Stop measuring":"Measure a distance on the map"}
+function msBtnPlace(){const b=$("#msBtn");if(!b)return;const par=b.offsetParent||b.parentNode;if(!par)return;const pr=par.getBoundingClientRect();let top=84;
+  for(const id of ["maxBtn","minMap"]){const e=$("#"+id);if(e&&e.offsetParent&&getComputedStyle(e).visibility!=="hidden"){const r=e.getBoundingClientRect();if(r.height)top=Math.max(top,r.bottom-pr.top+8)}}
+  b.style.top=Math.round(top)+"px"}
+function msInitBtn(){const mx=$("#maxBtn");if(!mx||$("#msBtn"))return;const b=document.createElement("button");b.type="button";b.id="msBtn";b.className="msbtn";b.innerHTML=MS_SVG;
+  b.setAttribute("aria-label","Measure a distance on the map");mx.parentNode.appendChild(b);b.onclick=()=>S.ms?msOff():msOn();msBtnUI();setTimeout(msBtnPlace,0);
+  if(S.lmap)S.lmap.on("resize",()=>setTimeout(msBtnPlace,60));addEventListener("resize",()=>setTimeout(msBtnPlace,60))}
+function msOn(){if(S.ms)return;const map=S.lmap;if(!map||!isLive())return;
+  if(S.drawer||S.editingArea||S.rp||S.mode!=="view"){toast("Finish what you're doing on the map first.");return}
+  const layer=L.layerGroup().addTo(map);
+  S.ms={pts:[],marks:[],layer,total:0,
+    under:L.polyline([],{color:"#fff",weight:5,opacity:.9,interactive:false}).addTo(layer),line:L.polyline([],{color:"#C0266D",weight:2.5,interactive:false}).addTo(layer),
+    rub:L.polyline([],{color:"#C0266D",weight:2,opacity:.8,dashArray:"5 6",interactive:false}).addTo(layer),tip:null};
+  document.body.classList.add("measuring");map.doubleClickZoom.disable();
+  map.on("click",msClick);map.on("mousemove",msMove);map.getContainer().addEventListener("mouseleave",msLeave);document.addEventListener("keydown",msKey);
+  S.ms.pd=e=>{if(S.ms)S.ms.touch=e.pointerType!=="mouse"};map.getContainer().addEventListener("pointerdown",S.ms.pd);
+  const box=document.createElement("div");box.id="msBox";box.className="msbox";box.setAttribute("role","status");$("#lmap").appendChild(box);L.DomEvent.disableClickPropagation(box);
+  /* a real stop: the buttons are redrawn while their click is still on its way, and the map must not see it as a tap */
+  box.addEventListener("click",e=>e.stopPropagation());
+  S.ms.iv=setInterval(msPlace,500);msBox();msBtnUI();if(typeof tapCoordOff==="function")tapCoordOff()}
+function msOff(){const M=S.ms;if(!M)return;const map=S.lmap;clearInterval(M.iv);M.layer.remove();if(M.tip)M.tip.remove();
+  map.off("click",msClick);map.off("mousemove",msMove);map.getContainer().removeEventListener("mouseleave",msLeave);map.getContainer().removeEventListener("pointerdown",M.pd);document.removeEventListener("keydown",msKey);
+  map.doubleClickZoom.enable();document.body.classList.remove("measuring");const b=$("#msBox");if(b)b.remove();S.ms=null;msBtnUI()}
+function msClick(e){const M=S.ms;if(!M)return;M.pts.push(e.latlng);msLeave();msRedraw()}
+function msRedraw(){const M=S.ms;if(!M)return;const p=M.pts,map=S.lmap;M.under.setLatLngs(p);M.line.setLatLngs(p);let d=0;
+  p.forEach((ll,i)=>{if(i)d+=map.distance(p[i-1],ll);const last=i===p.length-1,lab=i===0?(p.length>1?"Start":""):msFmt(d);
+    const html=`<i></i>${lab?`<b class="${last&&i?"end":""}">${esc(lab)}</b>`:""}`;let m=M.marks[i];
+    if(!m){m=M.marks[i]=L.marker(ll,{draggable:true,autoPan:true,keyboard:false,zIndexOffset:3000,icon:L.divIcon({className:"ms-v",html,iconSize:[16,16],iconAnchor:[8,8]})}).addTo(M.layer);
+      m.on("drag",ev=>{if(!S.ms)return;S.ms.pts[ev.target._msi]=ev.target.getLatLng();msRedraw()});m.on("click",ev=>{L.DomEvent.stopPropagation(ev)})}
+    else{m.setLatLng(ll);const el=m.getElement();if(el&&el.innerHTML!==html)el.innerHTML=html}
+    m._msi=i});
+  while(M.marks.length>p.length)M.layer.removeLayer(M.marks.pop());
+  M.total=d;msBox()}
+function msMove(e){const M=S.ms;if(!M||!M.pts.length||M.touch)return;const a=M.pts[M.pts.length-1],d=S.lmap.distance(a,e.latlng);
+  M.rub.setLatLngs([a,e.latlng]);const t=`+${msFmt(d)}${M.pts.length>1?` · total ${msFmt(M.total+d)}`:""}`;
+  if(!M.tip)M.tip=L.tooltip({permanent:true,direction:"right",offset:[14,0],className:"ms-tip",interactive:false}).setLatLng(e.latlng).setContent(t).addTo(S.lmap);else M.tip.setLatLng(e.latlng).setContent(t)}
+function msLeave(){const M=S.ms;if(!M)return;M.rub.setLatLngs([]);if(M.tip){M.tip.remove();M.tip=null}}
+function msKey(e){if(!S.ms)return;const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+  if(e.key==="Escape"){e.preventDefault();msOff()}else if(e.key==="Backspace"||e.key==="Delete"){e.preventDefault();msUndo()}}
+function msUndo(){const M=S.ms;if(!M||!M.pts.length)return;M.pts.pop();msLeave();msRedraw()}
+function msClear(){const M=S.ms;if(!M)return;M.pts=[];msLeave();msRedraw()}
+function msBox(){const M=S.ms,b=$("#msBox");if(!M||!b)return;const n=M.pts.length;
+  const txt=n===0?`<b>Measure</b><small>Tap the map where you want to start.</small>`:n===1?`<b>Measure</b><small>Now tap where you want to measure to.</small>`:
+    `<b>${esc(msFmt(M.total))}</b> <span class="ms-nm">${esc(msNm(M.total))}</span><small>${n} points · tap to add more, drag a point to move it</small>`;
+  b.innerHTML=`<div class="ms-t">${txt}</div>${n?`<button type="button" id="msUndo">Undo</button>`:""}${n>1?`<button type="button" id="msClr">Clear</button>`:""}<button type="button" class="ms-x" id="msX" aria-label="Stop measuring">✕</button>`;
+  const u=$("#msUndo"),c=$("#msClr");if(u)u.onclick=msUndo;if(c)c.onclick=msClear;$("#msX").onclick=msOff;msPlace()}
+/* the box sits above the map's credits, and above the satellite timeline when that is open */
+function msPlace(){const b=$("#msBox"),m=S.lmap;if(!b||!m)return;const at=m.getContainer().querySelector(".leaflet-control-attribution"),st=$("#stBar");
+  let y=((at&&at.offsetHeight)||16)+10;if(st&&!st.hidden&&st.offsetHeight)y+=st.offsetHeight+8;b.style.bottom=y+"px"}
+async function liveClick(ll){if(S.ms)return;
   if(S.mode==="view"){if(!S.drawer&&!S.editingArea&&!S.rp){identifyAt(ll).catch(()=>{});tapCoord(ll)}return}
   const lat=+ll.lat.toFixed(6),lon=+ll.lng.toFixed(6);
   if(S.mode==="place"){setMode("view");S.draft={live:true,lat,lon,chartId:null};S.sel=null;S.view="edit";renderLive();renderEdit(null)}
@@ -4819,7 +4918,7 @@ function rpPicks(ev){const best={};for(const e of ev)for(const c of e.cs)if(c.ki
     e.tags=tags;if(c.kind==="fanget")cand.push([s,b&&b.kg||0,i])});
   const K=Math.min(cand.length,RP.max);
   cand.sort((a,b)=>b[0]-a[0]||b[1]-a[1]||a[2]-b[2]);for(const [,,i] of cand.slice(0,K))ev[i].hl=true}
-function playYear(logs,Y,label){stopReplay();document.body.classList.add("replaying");if(!isLive())switchChart("live");
+function playYear(logs,Y,label){stopReplay();if(S.ms)msOff();document.body.classList.add("replaying");if(!isLive())switchChart("live");
   const map=S.lmap,L2=logs.filter(l=>{const st=getSite(l.site_id);return st&&st.lat!=null&&l.date}).sort((a,b)=>String(a.date+(a.time_of_day||"")).localeCompare(String(b.date+(b.time_of_day||""))));
   if(!L2.length){document.body.classList.remove("replaying");toast("No dives with a position to replay.");return}
   if(window.matchMedia&&window.matchMedia("(max-width:860px)").matches){try{$(".mapcol").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}
@@ -7554,17 +7653,19 @@ function moonLine(T,td){
    Rows saved from v43 on carry a 13th value (SEA_SCALE) so older 0–3 rows can be told apart and converted.
    DEFAULT_SEASON is a starting suggestion; the group can adjust it in the app (stored in season_cal). */
 const DEFAULT_SEASON={
- "Torsk":[3,4,4,4,3,3,3,3,4,4,4,3,"Coastal cod all year. The skrei (spawning cod) comes in to spawn in February–April."],
- "Sei":[2,1,1,2,3,4,4,4,4,4,3,2,"Big saithe move in towards land and currents summer–autumn. In winter they stay deeper."],
- "Lyr":[0,0,1,1,2,3,3,3,3,2,1,0,"Less common in the north. Mostly in the kelp forest summer–autumn."],
- "Makrell":[0,0,0,0,0,1,3,4,4,1,0,0,"Comes north in summer, mostly July–September."],
- "Kveite":[0,0,0,1,3,4,4,4,4,3,2,1,"Shallow in summer and deeper in winter. Protected 20.12–20.04."],
- "Steinbit":[2,2,3,4,4,4,3,3,3,2,2,2,"Often shallower in spring and summer."],
- "Breiflabb":[0,0,0,1,2,3,4,4,3,2,1,0,"Moves into shallow water in summer."],
- "Rognkjeks":[1,2,3,4,4,3,1,0,0,0,0,0,"Comes into shallow water to spawn in spring. The male guards the eggs."],
- "Rødspette":[1,1,1,2,3,4,4,4,3,3,2,1,"On sandy bottoms, shallower in summer."],
- "Hyse":[1,1,1,1,1,1,1,1,1,1,1,1,"Usually deeper than normal diving depth."],
- "Kamskjell":[3,3,3,3,3,3,3,3,3,3,3,3,"All year. Often the best visibility in winter."],
+ "Torsk":[3,4,4,4,3,3,3,3,3,4,4,3,"Coastal cod all year. The skrei (spawning cod) comes into Vestfjorden to spawn in February–April, and big cod come shallower again in autumn."],
+ "Sei":[2,1,1,2,3,3,4,4,4,4,3,2,"Big saithe move in towards land and strong currents in summer and autumn, best July–October. In winter they stay deeper."],
+ "Lyr":[0,0,0,1,1,2,3,3,3,2,1,0,"Less common this far north. Mostly in and above the kelp forest July–September."],
+ "Hyse":[1,1,1,1,1,1,1,1,1,1,1,1,"Usually deeper than normal diving depth. Now and then shallower inside the fjords."],
+ "Lange":[2,2,2,2,2,3,3,3,3,2,2,2,"Lives in holes, caves and steep rock walls, often at 15–30 m. Most often within diving depth in summer."],
+ "Steinbit":[2,2,3,4,4,4,3,3,3,2,2,2,"Comes shallow to feed in spring and early summer, best April–June. Deeper in autumn and winter."],
+ "Breiflabb":[0,0,0,1,2,3,4,4,3,2,1,0,"Moves into shallow water in summer, best July–August."],
+ "Kveite":[0,0,0,1,3,4,4,4,3,3,2,1,"Protected 20 December–20 April. Comes shallow onto sand and gravel in summer, best June–August, and moves deeper in autumn."],
+ "Rødspette":[1,1,1,2,3,4,4,4,3,2,1,1,"On sandy bottoms, shallower in summer, best June–August."],
+ "Skrubbe":[1,1,1,2,3,3,3,3,3,2,1,1,"In shallow sandy and muddy bays and near river mouths, mostly in the summer half of the year."],
+ "Makrell":[0,0,0,0,0,1,3,4,4,2,0,0,"Comes north when the water gets warmer, mostly August–September. Varies a lot from year to year."],
+ "Rognkjeks":[0,1,3,4,4,3,1,0,0,0,0,0,"Comes into shallow water to spawn in spring, best April–May. The male guards the eggs, so many leave him alone."],
+ "Kamskjell":[3,3,3,3,3,3,3,3,3,3,3,3,"All year. Often the clearest water in winter; the spring plankton bloom makes it murky."],
  "Taskekrabbe":[1,1,1,2,3,3,4,4,4,3,2,1,"Mostly in shallow water summer–autumn."]
 };
 /* longer season texts, shown when a species is opened in the calendar and in the Artsdex card */
@@ -7741,13 +7842,14 @@ function scRuns(lv,test){const out=[];let m=0;while(m<12){if(test(lv[m])){let j=
 const scPct=v=>v.toFixed(3)+"%";
 function scSpan(runs){return runs.map(([a,b])=>b-a===1?scMn(a):scMn(a)+"–"+scMn(b-1)).join(", ")}
 function scBars(lv,sp){const r=rulesFor(sp),now=new Date();let h="";
+  for(const [a,b] of scRuns(lv,l=>l===1))h+=`<i class="sb-h" style="left:${scPct(a/12*100)};width:${scPct((b-a)/12*100)}"></i>`;
   for(const [a,b] of scRuns(lv,l=>l===2))h+=`<i class="sb-p" style="left:${scPct(a/12*100)};width:${scPct((b-a)/12*100)}"></i>`;
   for(const [a,b] of scRuns(lv,l=>l>=3))h+=`<i class="sb-g" style="left:${scPct(a/12*100)};width:${scPct((b-a)/12*100)}"></i>`;
   for(const [a,b] of scRuns(lv,l=>l===4))h+=`<i class="sb-t" style="left:${scPct(a/12*100)};width:${scPct((b-a)/12*100)}"></i>`;
   const segs=closedSegs(r);for(const [x0,x1] of segs)h+=`<i class="sb-x" style="left:${scPct(x0/12)};width:${scPct((x1-x0)/12)}"></i>`;
   h+=`<i class="sb-now" style="left:${scPct(yearFrac(now)*100)}"></i>`;
   const g=scRuns(lv,l=>l>=3),t=scRuns(lv,l=>l===4),pr=closedDays(r);
-  const lab=`${spn(sp)}: ${g.length?"good "+scSpan(g):"no good months"}${t.length?", best "+scSpan(t):""}${pr?", protected "+pr:""}`;
+  const hd=scRuns(lv,l=>l===1),ps=scRuns(lv,l=>l===2),lab=`${spn(sp)}: ${g.length?"good "+scSpan(g):"no good months"}${!g.length&&ps.length?", possible "+scSpan(ps):""}${!g.length&&!ps.length&&hd.length?", hard to find "+scSpan(hd):""}${t.length?", best "+scSpan(t):""}${pr?", protected "+pr:""}`;
   return `<div class="sc-bars" data-sp="${esc(sp)}" role="img" aria-label="${esc(lab)}" title="${esc(lab)}">${h}</div>`}
 const scDay=(m,d)=>new Date(2026,m-1,d).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 function closedDays(r){if(!r||!r.closed)return "";if(closedFull(r))return "all year";const [m1,d1,m2,d2]=r.closed;return `${scDay(m1,d1)}–${scDay(m2,d2)}`}
@@ -7820,11 +7922,11 @@ function renderSeason(){const wrap=$("#seaWrap");if(!wrap)return;const stTop=wra
       <label class="sc-reg" title="${ed?"Save or cancel the editing before you change area":"Choose area"}"><span>Area</span><select id="seaReg"${ed?" disabled":""}>${regionOpts(rid,crewCC())}</select></label></div>
       ${ed?"":scNowNext(data,sps,cm,rid)}</div>
     <div class="sc-tools"><div class="chips" id="seaF"><button class="chip ${S.seaFilter==="alle"?"on":""}" data-f="alle">All</button><button class="chip ${S.seaFilter==="naa"?"on":""}" data-f="naa">In season now</button><button class="chip ${S.seaSort==="naa"?"on":""}" data-s="naa">Best now first</button></div>
-      <div class="chips" id="seaO"><button class="chip ${O.own?"on":""}" data-o="own" title="Switch to curves of when the crew has recorded each species">Our finds</button><button class="chip ${O.env?"on":""}" data-o="env" title="Show daylight, water temperature and visibility">Conditions</button>${ed?`<button class="chip" id="seaCancel">Cancel</button><button class="chip on" id="seaSave">Save</button>`:`<button class="chip" id="seaEditB">Edit</button>`}</div></div>
+      <div class="chips" id="seaO"><button class="chip ${O.own?"on":""}" data-o="own" title="Switch to curves of when the crew has recorded each species">Our finds</button><button class="chip ${O.env?"on":""}" data-o="env" title="Show daylight, water temperature and visibility">Conditions</button>${ed?`<button class="chip" id="seaSug" title="Put the suggested months back in for every species. Nothing is saved until you press Save.">Use suggestions</button><button class="chip" id="seaCancel">Cancel</button><button class="chip on" id="seaSave">Save</button>`:`<button class="chip" id="seaEditB">Edit</button>`}</div></div>
     ${ed?`<p class="sc-edithint">Choose a level, and tap a month or drag along the row to paint. Tap “Save” when you are done. The changes apply to the whole crew.</p>`:""}
     ${ed?`<div class="sc-leg sc-legtop sc-brush" id="seaBrush"><b>Paint with:</b>${[4,3,2,1,0].map(k=>`<button type="button" class="${S.seaBrush===k?"on":""}" data-b="${k}" aria-pressed="${S.seaBrush===k}"><i class="sbx l${k}"></i>${LVL[k]}</button>`).join("")}</div>`
       :O.own?`<div class="sc-leg sc-legtop"><span><i class="sc-lgbar"></i>The crew's records per month (seen and caught), all years together. Same scale for all species.</span></div>`
-      :`<div class="sc-leg sc-legtop"><span><i class="lgb t"></i>Best</span><span><i class="lgb g"></i>Good</span><span><i class="lgb p"></i>Possible</span><span><i class="lgb x"></i>Protected</span><span><i class="lgb n"></i>Today</span></div>`}
+      :`<div class="sc-leg sc-legtop"><span><i class="lgb t"></i>Best</span><span><i class="lgb g"></i>Good</span><span><i class="lgb p"></i>Possible</span><span><i class="lgb h"></i>Hard</span><span><i class="lgb x"></i>Protected</span><span><i class="lgb n"></i>Today</span></div>`}
     <div class="sc-head"><div></div><div class="sc-months">${scMonthsHTML(false)}</div></div>
     ${env}
     <div id="scRows">${rows||`<p class="emptytxt" style="color:var(--lb-t3)">No species are in season this month.</p>`}</div>
@@ -7846,6 +7948,8 @@ function renderSeason(){const wrap=$("#seaWrap");if(!wrap)return;const stTop=wra
   if(!ed)$("#scRows").onclick=e=>{const c=e.target.closest(".sbx[data-sp],.sc-fbars[data-sp],.sc-bars[data-sp]");if(c)toggleSp(c.dataset.sp)};
   const eb=$("#seaEditB");if(eb)eb.onclick=()=>{if(S.seaErr){alert(S.seaErr);return}S.seaEdit={};renderSeason()};
   const cb=$("#seaCancel");if(cb)cb.onclick=()=>{S.seaEdit=null;renderSeason()};
+  const sg=$("#seaSug");if(sg)sg.onclick=()=>{const def=seaDefaults();let n=0;for(const sp of sps){const d=def[sp];if(!d)continue;const lv=d.slice(0,12);if(data[sp].custom||String(data[sp].lv)!==String(lv)){S.seaEdit[sp]={lv,note:""};n++}}
+    renderSeason();toast(n?`The suggestions are filled in for ${n} species. Check them, then press Save.`:"Everything already matches the suggestions.")};
   if(ed){const rowsEl=$("#scRows");let painting=false,changed=false;
     const paint=c=>{if(!c||!c.matches||!c.matches("button.sbx[data-sp]"))return;const sp=c.dataset.sp,m=+c.dataset.m,b=S.seaBrush,cur2=S.seaEdit[sp]||{lv:data[sp].lv.slice(),note:seaNoteVal(sp)};
       if(cur2.lv[m]===b)return;cur2.lv=cur2.lv.slice();cur2.lv[m]=b;S.seaEdit[sp]=cur2;changed=true;for(let k=0;k<SEA_N;k++)c.classList.remove("l"+k);c.classList.add("l"+b)};
