@@ -2303,6 +2303,12 @@ body.measuring #lmap.leaflet-grab,body.measuring #lmap .leaflet-grab{cursor:cros
 .cmpop small{display:block;color:#666;font-size:11.5px}.cmsw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
 body.replaying .cmbox{display:none}
 @media (max-width:600px){.cmbox{padding:7px 8px 6px}.cm-wx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.cm-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cm-row>*{flex:none}.cm-leg{display:none}.cm-h::after{content:" ▾";font-size:11px}.cm-row>button,.cm-row span>button{height:26px;padding:0 7px;font-size:12px}.cm-note{display:none}}
+/* v150: maximised map buttons */
+body.mapmax .maptools .mndbtn{gap:6px}
+#gameBar{--hb:#E39AB4;display:none;background:color-mix(in srgb,var(--hb) 24%,#10262E)!important;border:1px solid color-mix(in srgb,var(--hb) 70%,transparent)!important;color:#F1E7CF!important}
+#gameBar:hover{background:color-mix(in srgb,var(--hb) 40%,#10262E)!important}
+#gameBar svg{color:var(--hb)}
+body.mapmax #gameBar{display:inline-flex;align-items:center;gap:6px}
 
 </style>
 </head>
@@ -2421,7 +2427,7 @@ body.replaying .cmbox{display:none}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v149 (Conditions map)";
+const APP_VERSION="v150 (Conditions map, full-screen buttons)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -3584,6 +3590,10 @@ function cmBox(){const M=S.cm,b=$("#cmBox");if(!M||!b)return;const w=M.wx,f=M.fe
   $("#cmX").onclick=cmOff;b.querySelectorAll("[data-cmt]").forEach(x=>x.onclick=()=>{M.tk=x.dataset.cmt;S.lmap.closePopup();cmCompute()});
   b.querySelectorAll("[data-cmm]").forEach(x=>x.onclick=()=>{M.mode=x.dataset.cmm;lsSet("dk-cmmode",M.mode);cmCompute()});
   const at=S.lmap.getContainer().querySelector(".leaflet-control-attribution");b.style.bottom=((at&&at.offsetHeight)||16)+8+"px"}
+/* v150: in the maximised map the monthly button gets its text, and Harpooned gets a button too */
+{const mb=$("#mndBar"),gh=$("#gameHdr");if(mb&&!mb.querySelector("span"))mb.insertAdjacentHTML("beforeend","<span>Monthly</span>");
+  if(mb&&gh&&!$("#gameBar")){const b=document.createElement("button");b.id="gameBar";b.type="button";b.className="btn maxonly gamebar";b.title=gh.title;
+    const sv=gh.querySelector("svg");b.innerHTML=(sv?sv.outerHTML:"")+"<span>Harpooned</span>";b.onclick=()=>gh.click();mb.after(b)}}
 async function liveClick(ll){if(S.ms)return;
   if(S.mode==="view"){if(!S.drawer&&!S.editingArea&&!S.rp){identifyAt(ll).catch(()=>{});tapCoord(ll)}return}
   const lat=+ll.lat.toFixed(6),lon=+ll.lng.toFixed(6);
