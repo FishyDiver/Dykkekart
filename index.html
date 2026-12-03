@@ -2310,6 +2310,23 @@ body.mapmax .maptools .mndbtn{gap:6px}
 #gameBar svg{color:var(--hb)}
 body.mapmax #gameBar{display:inline-flex;align-items:center;gap:6px}
 
+/* v151: week forecast, quick visibility, track record */
+.wkbtn{margin:6px 0 8px}
+#wkDlg{max-width:min(760px,96vw);width:min(760px,96vw)}
+.wk-lead{margin:2px 0 10px}
+.wk-day{border-top:1px solid var(--line);padding:8px 0 6px}
+.wk-day h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 6px;font-size:16px}.wk-day h3 small{font:400 13px Barlow,sans-serif;color:var(--muted)}
+.wk-row{display:grid;grid-template-columns:repeat(7,minmax(64px,1fr));gap:4px;overflow-x:auto}
+.wk-c{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border-radius:8px;background:var(--soft);font-size:13px;min-width:64px}
+.wk-c b{font-size:12.5px}.wk-sym{font-size:17px;line-height:1.1}.wk-c svg{margin:1px 0}
+.wk-w{white-space:nowrap;font-weight:600}.wk-w small{font-weight:400;color:var(--muted)}.wk-r{color:#3D7FB5;font-size:12px}.wk-v{color:var(--muted);font-size:12px}
+.wk-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.wk-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0}
+.vquick{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 8px}.vquick span{font-size:13px;color:var(--muted);margin-right:2px}
+.vquick button{min-width:38px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font:600 13px Barlow,sans-serif;cursor:pointer}
+.vquick button:hover{border-color:var(--alpha)}
+.cvis-tr{display:block;margin-top:3px}
+
 </style>
 </head>
 <body>
@@ -2427,7 +2444,7 @@ body.mapmax #gameBar{display:inline-flex;align-items:center;gap:6px}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v150 (Conditions map, full-screen buttons)";
+const APP_VERSION="v151 (Week forecast, visibility track record)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -3585,7 +3602,7 @@ function cmBox(){const M=S.cm,b=$("#cmBox");if(!M||!b)return;const w=M.wx,f=M.fe
   b.innerHTML=`<div class="cm-top"><button type="button" class="cm-h" id="cmMin" aria-expanded="${!M.min}" title="Show or hide the choices">Dive conditions</button><span class="cm-wx">${M.busy?"Reading the coastline and the weather…":M.note?esc(M.note):w?`Wind ${cmDir(w.dir)} ${Math.round(w.ws)} m/s${w.gust!=null?` (gusts ${Math.round(w.gust)})`:""}${f?` · rain last 3 days ${Math.round(f.r3)} mm`:""}`:"No wind forecast right now"}</span><button type="button" class="cm-x" id="cmX" aria-label="Close the conditions map">✕</button></div>
     <div class="cm-row" role="group" aria-label="When">${cmTimes().map(([k,l])=>`<button type="button" data-cmt="${k}" aria-pressed="${M.tk===k}">${l}</button>`).join("")}</div>
     <div class="cm-row"><span role="group" aria-label="Show">${modes.map(([k,l])=>`<button type="button" data-cmm="${k}" aria-pressed="${M.mode===k}">${l}</button>`).join("")}</span><span class="cm-leg">${leg[1].map((t,i)=>`<i style="background:${leg[0][i]}"></i>${t}`).join("")}</span></div>
-    <p class="cm-note">Estimate from the coastline, MET's wind forecast, rain (Open-Meteo)${M.vm?` and the crew's ${M.vm.n} visibility reports`:""}. Tap a square for the reasons.</p>`;
+    <p class="cm-note">Estimate from the coastline, MET's wind forecast, rain (Open-Meteo)${M.vm?` and the crew's ${M.vm.n} visibility reports`:""}. Tap a square for the reasons.${visTrackTxt()?" "+esc(visTrackTxt()):""}</p>`;
   b.classList.toggle("min",!!M.min);$("#cmMin").onclick=()=>{M.min=!M.min;cmBox()};
   $("#cmX").onclick=cmOff;b.querySelectorAll("[data-cmt]").forEach(x=>x.onclick=()=>{M.tk=x.dataset.cmt;S.lmap.closePopup();cmCompute()});
   b.querySelectorAll("[data-cmm]").forEach(x=>x.onclick=()=>{M.mode=x.dataset.cmm;lsSet("dk-cmmode",M.mode);cmCompute()});
@@ -3594,6 +3611,61 @@ function cmBox(){const M=S.cm,b=$("#cmBox");if(!M||!b)return;const w=M.wx,f=M.fe
 {const mb=$("#mndBar"),gh=$("#gameHdr");if(mb&&!mb.querySelector("span"))mb.insertAdjacentHTML("beforeend","<span>Monthly</span>");
   if(mb&&gh&&!$("#gameBar")){const b=document.createElement("button");b.id="gameBar";b.type="button";b.className="btn maxonly gamebar";b.title=gh.title;
     const sv=gh.querySelector("svg");b.innerHTML=(sv?sv.outerHTML:"")+"<span>Harpooned</span>";b.onclick=()=>gh.click();mb.after(b)}}
+/* ---------- v151: the visibility track record ----------
+   Every visibility report now also stores what the app predicted for that site and time, and the weather it was based on
+   (rain, wind, shelter, tide, month). Years from now that is the data a better model is trained and tested on: the
+   prediction can always be compared with what the divers actually saw. Until enough reports have a stored prediction,
+   the track record is worked out by leaving each old report out in turn and predicting it from the others */
+const PRED_VER=1,PRED_COLS=["pred","pred_lo","pred_hi","pred_ver","feat"];
+async function predSnap(s,ts,snap){try{if(typeof COLFILE==="object")for(const c of PRED_COLS)COLFILE[c]=["predict.sql","the visibility track record"]}catch(e){}
+  const o={};try{const mon=new Date(ts).getMonth();let days=null;try{days=await withTimeout(omDays(omGrid(+s.lat,+s.lon)),6000)}catch(e){}
+    const f=days?wxFeat(days,ts):null,m=await withTimeout(visModel(),6000).catch(()=>null);
+    const sec=snap&&snap.wind_dir!=null?DIRS[Math.round(snap.wind_dir/45)%8]:null,sh=sec?shelterAt(s,sec):null;
+    let p=m&&m.ok?visPredict(m,s,ts,days):null,ver=PRED_VER;
+    if(!p){/* no crew model yet: the season rule with rain and wind, the same as the conditions map */
+      let v=CM_VBASE[mon];if(f){v+=-.06*(f.r3-6)+(-.25)*f.x2*(sh&&sh.m!=null?Math.min(1,sh.m/5000):.5)}v=Math.max(1,Math.min(25,v));p={v,lo:Math.max(.5,v-3),hi:v+3};ver=0}
+    o.pred=Math.round(p.v*10)/10;o.pred_lo=Math.round(p.lo*10)/10;o.pred_hi=Math.round(p.hi*10)/10;o.pred_ver=ver;
+    o.feat={mon,r3:f?Math.round(f.r3*10)/10:null,w2:f?Math.round(f.w2*10)/10:null,wd:snap&&snap.wind_dir!=null?snap.wind_dir:null,ws:snap&&snap.wind_speed!=null?snap.wind_speed:null,
+      sec,fetch:sh&&sh.m!=null?Math.round(sh.m):null,shelter:sh?sh.cls:null,tide:snap&&snap.tide_phase!=null?snap.tide_phase:null,n:m&&m.ok?m.n:0}}catch(e){}
+  return o}
+/* how good the estimate has been: stored predictions first, otherwise leave-one-out on the crew's reports */
+let VTR=null;
+function visTrack(){const m=VM.model;const key=(S.allReports||[]).length+"|"+(m&&m.n||0);if(VTR&&VTR.key===key)return VTR;
+  const st=(S.allReports||[]).filter(r=>r.pred!=null&&r.vis!=null&&r.vis>0).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)).slice(0,40);
+  let out=null;
+  if(st.length>=8){const e=st.map(r=>Math.abs(r.vis-r.pred)),inside=st.filter(r=>r.pred_lo!=null&&r.vis>=r.pred_lo&&r.vis<=r.pred_hi).length;
+    out={n:st.length,mae:e.reduce((a,b)=>a+b,0)/e.length,hit:inside/st.length,kind:"stored"}}
+  else if(m&&m.ok&&m.obs&&m.obs.length>=8){const obs=m.obs.slice().sort((a,b)=>b.t-a.t).slice(0,40),errs=[];
+    for(const o of obs){const rest=m.obs.filter(x=>x!==o);if(rest.length<6)continue;const q=fitVis(rest),mon=new Date(o.t).getMonth();
+      const pv=q.mu+q.b[mon]+(q.off[o.site]||0)+(o.f?q.a*(o.f.x1-q.c1)+q.c*(o.f.x2-q.c2):0);errs.push(Math.abs(o.vis-Math.max(.5,pv)))}
+    if(errs.length>=8)out={n:errs.length,mae:errs.reduce((a,b)=>a+b,0)/errs.length,kind:"loo"}}
+  VTR={key,out};return VTR}
+function visTrackTxt(){const t=visTrack().out;if(!t)return "";return `Track record: on average ${fnum(t.mae,1)} m off on ${t.n} ${t.kind==="stored"?"checks against the crew's reports":"of the crew's reports (each left out and predicted from the rest)"}${t.hit!=null?`, inside the range ${Math.round(t.hit*100)}% of the time`:""}.`}
+/* ---------- v151: a week's weather for a site, from MET (the same forecasts as Yr) ---------- */
+const WK={};
+async function weekFc(lat,lon){const k=lat.toFixed(2)+","+lon.toFixed(2);const c=WK[k];if(c&&c.exp>Date.now())return c;
+  const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`);if(!r.ok)throw new Error("MET replied "+r.status);const j=await r.json();
+  const rows=j.properties.timeseries.map(t=>{const d=t.data.instant.details,n1=t.data.next_1_hours,n6=t.data.next_6_hours;
+    return {t:Date.parse(t.time),dir:d.wind_from_direction,ws:d.wind_speed,g:d.wind_speed_of_gust??null,temp:d.air_temperature,rain:n1?n1.details.precipitation_amount:n6?n6.details.precipitation_amount:null,rainH:n1?1:6,sym:(n1||n6||{}).summary?.symbol_code||""}});
+  const out={exp:Date.now()+30*60e3,rows};WK[k]=out;return out}
+function wkSym(s){s=s||"";return /thunder/.test(s)?"⛈":/snow|sleet/.test(s)?"🌨":/rain/.test(s)?"🌧":/fog/.test(s)?"🌫":/clearsky/.test(s)?(/night/.test(s)?"🌙":"☀️"):/fair/.test(s)?"🌤":/partlycloudy/.test(s)?"⛅":/cloudy/.test(s)?"☁️":""}
+async function openWeek(s){if(!s||s.lat==null)return;let d=$("#wkDlg");if(!d){d=document.createElement("dialog");d.id="wkDlg";d.className="profdlg wkdlg";document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}
+  const yr=`https://www.yr.no/en/forecast/daily-table/${(+s.lat).toFixed(3)},${(+s.lon).toFixed(3)}`;
+  const head=`<button type="button" class="dlgx" aria-label="Close">✕</button><h2>The week at ${esc(s.name)}</h2>`;
+  d.innerHTML=head+`<p class="small">Fetching the forecast…</p>`;d.querySelector(".dlgx").onclick=()=>d.close();if(!d.open)d.showModal();
+  let fc,oc=null;try{[fc,oc]=await Promise.all([weekFc(+s.lat,+s.lon),getOcean(+s.lat,+s.lon).catch(()=>null)])}catch(e){d.innerHTML=head+`<p class="small err">The forecast could not be fetched right now. <a href="${yr}" target="_blank" rel="noopener">Open it on Yr</a></p>`;d.querySelector(".dlgx").onclick=()=>d.close();return}
+  const byDay={};for(const r of fc.rows){const dt=new Date(r.t),k=isoDay(dt);(byDay[k]||(byDay[k]=[])).push(r)}
+  const waveAt=t=>{const ser=oc&&oc.series;if(!ser)return null;let b=null;for(const x of ser)if(x[1]!=null&&(!b||Math.abs(x[0]-t)<Math.abs(b[0]-t)))b=x;return b&&Math.abs(b[0]-t)<=3*3600e3?b[1]:null};
+  const days=Object.keys(byDay).sort().slice(0,8);let h=head+`<p class="small wk-lead">Wind, gusts, rain and air temperature from MET (the same forecasts as Yr)${oc&&oc.series?", waves for the first days":""}. The dot says how divable the wind is at this site, with its shelter.</p><div class="wk">`;
+  for(const k of days){const rs=byDay[k];const pick=[];for(const hh of [3,6,9,12,15,18,21]){let b=null;for(const r of rs){const H=new Date(r.t).getHours();if(Math.abs(H-hh)<=1&&(!b||Math.abs(new Date(b.t).getHours()-hh)>Math.abs(H-hh)))b=r}if(b&&!pick.includes(b)&&b.t>Date.now()-3600e3)pick.push(b)}
+    if(!pick.length)continue;const rain=rs.reduce((a,r)=>a+(r.rain||0)*(r.rainH===6?1:1),0);
+    const ws=pick.map(r=>windStatus(s,[r.t,r.dir,r.ws,r.g])),best=ws.reduce((a,x)=>Math.min(a,x?x.lvl:9),9);
+    h+=`<section class="wk-day"><h3><span>${esc(dayLbl(new Date(k+"T12:00").getTime()).replace(/^./,c=>c.toUpperCase()))}</span><small>${new Date(k+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"})} · rain ${fnum(rain,1)} mm${best<9?` · <i class="wk-dot" style="background:${LV[best][1]}"></i>${best===0?"divable spells":best===1?"doubtful at best":"not divable"}`:""}</small></h3><div class="wk-row">`;
+    pick.forEach((r,i)=>{const st=ws[i],wv=waveAt(r.t);h+=`<div class="wk-c"><b>${hm(r.t)}</b><span class="wk-sym" aria-hidden="true">${wkSym(r.sym)}</span>${arrowSVG(r.dir,26)}<span class="wk-w"><i class="wk-dot" style="background:${st?LV[st.lvl][1]:"#999"}"></i>${fnum(r.ws,0)}${r.g!=null?` <small>(${fnum(r.g,0)})</small>`:""} m/s</span><span>${fnum(r.temp,0)}°</span><span class="wk-r">${r.rain?fnum(r.rain,1)+" mm":"–"}</span>${wv!=null?`<span class="wk-v">${fnum(wv,1)} m</span>`:""}</div>`});
+    h+=`</div></section>`}
+  h+=`</div><p class="wk-foot"><a class="btn ghost" href="${yr}" target="_blank" rel="noopener">Open on Yr</a><span class="small">Weather data: MET Norway, CC BY 4.0.</span></p>`;
+  d.innerHTML=h;d.querySelector(".dlgx").onclick=()=>d.close()}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-week]");if(!b)return;const s=getSite(b.dataset.week);if(s)openWeek(s)});
 async function liveClick(ll){if(S.ms)return;
   if(S.mode==="view"){if(!S.drawer&&!S.editingArea&&!S.rp){identifyAt(ll).catch(()=>{});tapCoord(ll)}return}
   const lat=+ll.lat.toFixed(6),lon=+ll.lng.toFixed(6);
@@ -5229,6 +5301,7 @@ async function renderCond(s){
       h+=`<div class="cnow">${arrowSVG(st.dir)}<div><strong style="color:${LV[lvl][1]}">${LV[lvl][0]} ${esc(when)}</strong><span>Wind ${fnum(st.sp,0)} m/s${w[3]!=null?` (gusts ${fnum(st.g,0)})`:""} from ${st.sec}${w[4]!=null?`, air ${fnum(w[4],0)} °C`:""}</span>${vT?`<span style="display:block">Sea: ${esc(oceanLine(vT))}</span>`:""}<span class="small" style="display:block;margin:0">${esc(why)}</span></div></div>`;
     }else if(fut)h+=`<p class="small" style="margin:0 0 6px">The wind forecast does not reach ${esc(when)}.</p>`;
     h+=windStrip(s,fc,now,T,hz)+waveStrip(s,oc,now,T,hz);
+    h+=`<button type="button" class="btn ghost wkbtn" data-week="${esc(s.id)}">The week ahead</button>`;
   }else{h+=`<p class="small err" style="margin:0 0 8px">Weather: ${esc(fr.reason?.message||"could not be fetched")}</p>`;if(vT)h+=`<p style="margin:0 0 4px">Sea ${esc(when)}: ${esc(oceanLine(vT))}</p>`+waveStrip(s,oc,now,T,hz)}
   h+=`<div class="cvis" id="cVis"></div>`;
   h+=sunLine(s.lat,s.lon,T,fut)+moonLine(T,tr.status==="fulfilled"?tr.value:null);
@@ -5358,11 +5431,12 @@ function renderVis(s){
   el.innerHTML=`<div class="visq">${r0?`<p style="margin:0 0 6px"><strong class="vbig${fresh?"":" old"}">Visibility ${fnum(r0.vis,1)} m</strong> <span class="small">${esc(ago(r0.created_at))}, ${mine(r0)?"you":esc(r0.author_name||"a member")}${noteTxt(r0)}</span>${editBtn(r0)}</p>`:`<p class="small" style="margin:0 0 6px">No visibility report in the last 14 days.</p>`}
     ${R.length>1?`<p class="small" style="margin:0 0 6px">Before: ${R.slice(1).map(r=>`${fnum(r.vis,1)} m ${esc(ago(r.created_at))}${mine(r)?"":", "+esc(r.author_name||"")}${editBtn(r)}`).join(" · ")}</p>`:""}
     ${ed?`<p class="vedhead">Editing your report from ${esc(visWhen(ed.created_at))}</p>`:""}
-    <form class="f vform" id="vForm"><input type="number" id="vVis" min="0" step="0.5" placeholder="Visibility (m)" aria-label="Visibility in metres" required value="${ed?esc(String(ed.vis)):""}"><input type="text" id="vNote" placeholder="${ed&&ed.note==="Fra dykkelogg"?"Comment (from the dive log)":"Comment (optional)"}" aria-label="Comment" value="${ed&&ed.note!=="Fra dykkelogg"?esc(ed.note||""):""}"><button class="btn primary" id="vSave">${ed?"Save changes":"Report visibility"}</button>
+    ${ed?"":`<div class="vquick" role="group" aria-label="Visibility now"><span>Visibility now:</span>${[2,4,6,8,10,15,20].map(v=>`<button type="button" data-qv="${v}">${v} m</button>`).join("")}</div>`}<form class="f vform" id="vForm"><input type="number" id="vVis" min="0" step="0.5" placeholder="Visibility (m)" aria-label="Visibility in metres" required value="${ed?esc(String(ed.vis)):""}"><input type="text" id="vNote" placeholder="${ed&&ed.note==="Fra dykkelogg"?"Comment (from the dive log)":"Comment (optional)"}" aria-label="Comment" value="${ed&&ed.note!=="Fra dykkelogg"?esc(ed.note||""):""}"><button class="btn primary" id="vSave">${ed?"Save changes":"Report visibility"}</button>
       <div class="vwhen"><span>When</span><input type="date" id="vDate" value="${d0}" max="${today()}" aria-label="Date of the dive" required><input type="time" id="vTime" value="${t0}" aria-label="Time" required>${ed?"":`<button type="button" class="linkbtn" id="vNow"${" hidden"}>Now</button>`}</div>
       ${ed?`<div class="vedbtns"><button type="button" class="btn ghost danger" id="vDel">Delete</button><button type="button" class="btn ghost" id="vCancel">Cancel</button></div>`:""}</form>
     ${S.visErr?`<p class="small err">${esc(S.visErr)}</p>`:""}<div class="err" id="vErr"></div></div>`;
   let touched=!!ed;
+  el.querySelectorAll("[data-qv]").forEach(b=>b.onclick=()=>{$("#vVis").value=b.dataset.qv;$("#vForm").requestSubmit()});
   const nowBtn=$("#vNow"),mark=()=>{touched=true;if(nowBtn)nowBtn.hidden=false};
   $("#vDate").oninput=mark;$("#vTime").oninput=mark;
   if(nowBtn)nowBtn.onclick=()=>{const [d,t]=localDT(Date.now());$("#vDate").value=d;$("#vTime").value=t;touched=false;nowBtn.hidden=true};
@@ -5378,7 +5452,8 @@ function renderVis(s){
     const snap=same?Object.fromEntries(["wind_dir","wind_speed","tide_phase"].filter(k=>ed[k]!=null).map(k=>[k,ed[k]])):await condSnapshot(s.lat,s.lon,ts);
     const typed=$("#vNote").value.trim(),note=ed&&ed.note==="Fra dykkelogg"&&!typed?"Fra dykkelogg":typed;
     const row={site_id:s.id,vis:v,note,author:S.user.id,author_name:S.me.name,...snap};if(touched)row.created_at=new Date(ts).toISOString();
-    const {error}=await colSafe(r=>sb.from("vis_reports").insert(r),row,["wind_dir","wind_speed","tide_phase"],"stats.sql","wind and tide");
+    Object.assign(row,await predSnap(s,ts,snap));
+    const {error}=await colSafe(r=>sb.from("vis_reports").insert(r),row,["wind_dir","wind_speed","tide_phase",...PRED_COLS],"stats.sql","wind and tide");
     if(error){$("#vErr").textContent="Could not save: "+tableErr(error,"catch.sql");$("#vSave").disabled=false;return}
     if(ed){const {error:de}=await sb.from("vis_reports").delete().eq("id",ed.id);if(de)toast("Saved, but the old report could not be removed: "+errMsg(de))}
     S.visEdit=null;
@@ -5581,7 +5656,7 @@ async function afterLogSaved(s,log,catches,snap){
   const at=log.date?new Date(`${log.date}T${log.time_of_day||"12:00"}`).getTime():NaN;
   if(log.vis!=null&&log.date&&log.date<=today()&&(log.date===today()||Date.now()-at<14*864e5)){const vr={site_id:s.id,vis:log.vis,note:"Fra dykkelogg",author:S.user.id,author_name:S.me.name,...(snap||{})};
     if(log.date!==today()||log.time_of_day)vr.created_at=new Date(Math.min(at,Date.now())).toISOString();
-    const {error}=await colSafe(r=>sb.from("vis_reports").insert(r),vr,["wind_dir","wind_speed","tide_phase"],"stats.sql","wind and tide");if(error&&!/does not exist/.test(tableErr(error,"")))warn.push("Visibility report: "+errMsg(error))}
+    Object.assign(vr,await predSnap(s,vr.created_at?Date.parse(vr.created_at):Date.now(),snap));const {error}=await colSafe(r=>sb.from("vis_reports").insert(r),vr,["wind_dir","wind_speed","tide_phase",...PRED_COLS],"stats.sql","wind and tide");if(error&&!/does not exist/.test(tableErr(error,"")))warn.push("Visibility report: "+errMsg(error))}
   return warn;
 }
 function catchesHTML(logId){const L=S.catches.filter(c=>c.log_id===logId);if(!L.length)return"";
@@ -5846,7 +5921,7 @@ function visWhy(p){const bits=[`${{god:"good",middels:"medium",lav:"low"}[p.conf
   return bits.join(" · ")}
 function visHTML(p){if(!p)return "";
   if(p.none)return `<p class="small cvis-n">Visibility forecast: comes when the crew has ${VIS_MIN} visibility measurements (have ${p.n}). Fill in visibility when you log dives.</p>`;
-  return `<div class="cvis-b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div><strong>Expected visibility ${visRange(p)}</strong><span class="small">${esc(visWhy(p))}</span></div></div>`}
+  return `<div class="cvis-b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div><strong>Expected visibility ${visRange(p)}</strong><span class="small">${esc(visWhy(p))}${visTrackTxt()?`<span class="cvis-tr">${esc(visTrackTxt())}</span>`:""}</span></div></div>`}
 async function fillVis(s,T){const el=$("#cVis");if(!el)return;el.innerHTML=`<p class="small cvis-n">Expected visibility: calculating …</p>`;
   let p=null;try{p=await visFor(s,T)}catch(e){p=null}
   const e2=$("#cVis");if(!e2||S.sel!==s.id)return;e2.innerHTML=visHTML(p)}
