@@ -6,7 +6,7 @@
      Esri satellite pictures are not saved here (their terms); the browser's normal cache still applies.
    - Crew data (Supabase), weather, tide and all other live data: never saved here, always live.
    - Parts of ddm.pack (byte ranges) go straight to the network. */
-const V="sh-v161",APP=V+"-app",LIB=V+"-lib",TILE="sh-tiles-1",TILE_MAX=4000,TILE_AGE=30*864e5;
+const V="sh-v163",APP=V+"-app",LIB=V+"-lib",TILE="sh-tiles-1",TILE_MAX=4000,TILE_AGE=30*864e5;
 const LIB_HOSTS=["cdn.jsdelivr.net","cdnjs.cloudflare.com","fonts.googleapis.com","fonts.gstatic.com"];
 const TILE_HOSTS=["cache.kartverket.no","tiles.emodnet-bathymetry.eu","ows.emodnet-bathymetry.eu","wms.geonorge.no","julkinen.traficom.fi","gis.charttools.noaa.gov","tiles.openseamap.org","tiles.openfreemap.org","gibs.earthdata.nasa.gov","gis.fiskeridir.no","kart.miljodirektoratet.no","geo.ngu.no"];
 self.addEventListener("install",()=>self.skipWaiting());
@@ -20,7 +20,8 @@ self.addEventListener("fetch",e=>{const q=e.request;if(q.method!=="GET"||q.heade
   if(TILE_HOSTS.includes(u.hostname))return e.respondWith(tile(q))});
 /* network first; the saved copy if offline or slow */
 async function fresh(q){const c=await caches.open(APP),k=q.mode==="navigate"?new URL("index.html",location).href:q.url;
-  const net=fetch(q).then(r=>{if(r.ok)c.put(k,r.clone()).catch(()=>{});return r});
+  /* "no-cache": always ask the server whether there is a newer file (GitHub lets browsers reuse it for 10 minutes otherwise) */
+  const net=fetch(q.mode==="navigate"?q.url:q,{cache:"no-cache",credentials:"same-origin"}).then(r=>{if(r.ok)c.put(k,r.clone()).catch(()=>{});return r});
   const slow=new Promise(res=>setTimeout(res,4000,null));
   try{const r=await Promise.race([net,slow]);if(r)return r}catch(_){}
   const hit=await c.match(k);if(hit)return hit;return net}
