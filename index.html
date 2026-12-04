@@ -2556,14 +2556,29 @@ body.replaying .sh-pin .rp,body.measuring .sh-pin .rp{display:none}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v165 (Danish contours on retina screens)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v166 (Stay logged in)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
 function spn(k){return SP_EN[k]||k}
 function spKey(x){const t=String(x||"").trim();return SP_NO[t.toLowerCase()]||t}
+/* v166: weather, ocean, tide and shelter copies are kept in the browser's small local storage (about 5 MB) and used to
+   pile up forever. When it was full, the login could not save its renewed key and you were logged out the next time.
+   Now: copies more than a day past their expiry are deleted at start, the copies are kept under 1.5 MB (oldest out
+   first), and if storage is ever full anyway, the copies are thinned out and the save is tried again */
+const LS_PRE=/^(fc|oc|td|oma|omf|sh):/;
+function lsPrune(force){try{const now=Date.now(),A=[];let tot=0;
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!LS_PRE.test(k))continue;const raw=localStorage.getItem(k)||"";let v=null;try{v=JSON.parse(raw)}catch(e){}
+    A.push({k,t:(v&&(v.exp||v.at))||0,exp:v&&v.exp,n:raw.length+k.length});tot+=raw.length+k.length}
+  const del=x=>{try{localStorage.removeItem(x.k)}catch(e){}tot-=x.n;x.gone=true};
+  for(const x of A)if(x.exp&&x.exp<now-864e5)del(x);
+  const cap=force?6e5:15e5;if(tot>cap)for(const x of A.filter(x=>!x.gone).sort((a,b)=>a.t-b.t)){if(tot<=cap*.7)break;del(x)}
+  return tot}catch(e){return null}}
+let LSN=0;
+function lsPut(k,s){if(LS_PRE.test(k)&&++LSN%40===0)lsPrune(false);try{localStorage.setItem(k,s);return true}catch(e){lsPrune(true);try{localStorage.setItem(k,s);return true}catch(e2){return false}}}
 function lsGet0(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
-function lsSet0(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function lsSet0(k,v){try{lsPut(k,JSON.stringify(v))}catch(e){}}
+setTimeout(()=>lsPrune(false),3000);
 function isNetErr(e){return !navigator.onLine||/fetch|network|load failed|timed? ?out/i.test(String((e&&(e.message||e.details))||e||""))}
 function setOffline(on){const b=document.getElementById("offBar");if(b)b.hidden=!on}
 async function cachedQ(key,query){
@@ -5061,7 +5076,7 @@ const FC={},FCP={},TD={},TDP={};
 const LV=[["Divable","var(--kelp)"],["Doubtful","#E0B020"],["Not divable","#D0452F"]];
 function gk(lat,lon){return lat.toFixed(2)+","+lon.toFixed(2)}
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
-function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function lsSet(k,v){try{lsPut(k,JSON.stringify(v))}catch(e){}}
 function hm(t){return new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}
 function dayLbl(t){const d=new Date(t),n=new Date();const a=new Date(d.getFullYear(),d.getMonth(),d.getDate()),b=new Date(n.getFullYear(),n.getMonth(),n.getDate());const diff=Math.round((a-b)/864e5);
   return diff===0?"today":diff===1?"tomorrow":d.toLocaleDateString("en-GB",{weekday:"long"})}
