@@ -2397,6 +2397,21 @@ body.replaying .pinbox,body.measuring .pinbox{display:none}
 @media (prefers-reduced-motion:reduce){.wk-pin.drop::before{animation:none;opacity:0}}
 .pin-sl{color:#BFE6FF}.pin-sl a{color:#9FC3E0}
 
+/* v162: the pin as a stone in water: rings keep rolling out, and the map inside each ring is slightly blurred and
+   brightened, like light bending through a ripple. The old pulse ring is gone */
+.wk-pin.drop::before{display:none}
+.wk-pin::after{display:none}
+.wk-pin .rp{position:absolute;left:9px;top:18px;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;pointer-events:none;opacity:0;
+  border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(255,77,46,.35),inset 0 0 6px rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(2px) brightness(1.22) saturate(1.3);backdrop-filter:blur(2px) brightness(1.22) saturate(1.3);
+  -webkit-mask:radial-gradient(circle,transparent 58%,#000 66%,#000 74%,transparent 82%);mask:radial-gradient(circle,transparent 58%,#000 66%,#000 74%,transparent 82%);
+  animation:stoneRing 2.4s cubic-bezier(.2,.6,.35,1) infinite}
+.wk-pin .rp:nth-child(2){animation-delay:.8s}.wk-pin .rp:nth-child(3){animation-delay:1.6s}
+@keyframes stoneRing{0%{transform:scale(.08);opacity:0}12%{opacity:1}100%{transform:scale(1);opacity:0}}
+.wk-pin i{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.wk-pin .rp{animation:none;opacity:0}}
+body.replaying .wk-pin .rp,body.measuring .wk-pin .rp{display:none}
+
 </style>
 </head>
 <body>
@@ -2514,7 +2529,7 @@ body.replaying .pinbox,body.measuring .pinbox{display:none}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v161 (Faster with lots of data)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v162 (Stone in water)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -3975,7 +3990,7 @@ async function pinName(ll){if(typeof ccAt==="function"&&ccAt(ll.lat,ll.lng)!=="n
   return n?{name:n.stedsnavn[0].skrivemåte,m:n.meterFraPunkt||0,type:n.navneobjekttype||""}:null}
 function pinOff(){const b=$("#pinBox");if(b)b.remove();if(S.wkPin)S.wkPin.remove();S.lastLL=null;S.pinSeq++;S.pinLabel=null;hudSoon()}
 function pinAt(ll){if(!S.lmap||!isLive())return;S.lastLL=ll;const seq=++S.pinSeq;
-  if(!S.wkPin)S.wkPin=L.marker(ll,{icon:L.divIcon({className:"wk-pin drop",html:"<i></i>",iconSize:[18,18],iconAnchor:[9,18]}),interactive:false,zIndexOffset:2500}).addTo(S.lmap);
+  if(!S.wkPin)S.wkPin=L.marker(ll,{icon:L.divIcon({className:"wk-pin drop",html:"<b class=\"rp\"></b><b class=\"rp\"></b><b class=\"rp\"></b><i></i>",iconSize:[18,18],iconAnchor:[9,18]}),interactive:false,zIndexOffset:2500}).addTo(S.lmap);
   else{S.wkPin.setLatLng(ll).addTo(S.lmap);const el=S.wkPin.getElement();if(el){el.classList.remove("drop");void el.offsetWidth;el.classList.add("drop")}}
   let b=$("#pinBox");if(!b){b=document.createElement("div");b.id="pinBox";b.className="pinbox";$("#lmap").appendChild(b);L.DomEvent.disableClickPropagation(b);L.DomEvent.disableScrollPropagation(b);b.addEventListener("click",e=>e.stopPropagation())}
   const st={name:undefined,fc:undefined,td:undefined,oc:undefined,sh:undefined},ps={id:"",name:"",lat:ll.lat,lon:ll.lng,wind:[]};let sel=0;
