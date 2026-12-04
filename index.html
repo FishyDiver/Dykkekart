@@ -2486,7 +2486,7 @@ body.replaying .pinbox,body.measuring .pinbox{display:none}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v158 (Sea charts and depth contours abroad)";
+const APP_VERSION="v159 (Danish depth model)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -3469,6 +3469,49 @@ function stRender(){const bar=$("#stBar"),btn=$("#stBtn"),st=S.st,m=S.lmap;if(!b
   const s=$("#stStrip"),t=s&&s.querySelector(".st-t.on");if(s&&t){s.scrollLeft=t.offsetLeft-(s.clientWidth-t.offsetWidth)/2;if(hadFocus)t.focus({preventScroll:true})}else if(s)s.scrollLeft=s.scrollWidth}
 /* the bar sits just above the map's credits line, which wraps to two lines on a phone */
 function stPlace(){const bar=$("#stBar"),m=S.lmap;if(!bar||!m||bar.hidden)return;const at=m.getContainer().querySelector(".leaflet-control-attribution");bar.style.bottom=((at&&at.offsetHeight)||16)+10+"px"}
+/* ---------- v159: Danmarks Dybdemodel (Geodatastyrelsen, 50 m grid, version 2.0 2024) ----------
+   Free to copy, publish and combine, also commercially; not for navigation; the credit line below must be shown.
+   The depth model was turned into our own files once (see GUIDE): ddm.pack holds all tiles back to back, ddm.json says where
+   each one starts. So no key, no outside server: the tiles come from SeaHunter's own site, a piece of the pack at a time.
+   r/z/x/y: seabed relief (depth colours with exaggerated hill shading), z7–12, WebP
+   c/z/x/y: depth contours as lines (gzip JSON), z10 for zoom 10+, z7 (main depths only) for zoom 7–9 */
+const DDM_ATT='Indeholder data fra <a href="https://dataforsyningen.dk/data/danmarks-dybdemodel" target="_blank" rel="noopener">Geodatastyrelsen, Danmarks Dybdemodel, 50 m opløsning</a>. Not for navigation';
+S.ddm={idx:null,p:null,all:null,bad:false};
+function ddmIdx(){if(!S.ddm.p)S.ddm.p=fetch("ddm.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>(S.ddm.idx=j)).catch(()=>{S.ddm.bad=true;return null});return S.ddm.p}
+/* one tile out of the pack. If the server ignores the byte range and sends the whole file, keep it and cut from that */
+async function ddmGet(key){const ix=await ddmIdx();const e=ix&&ix.t[key];if(!e)return null;const [o,n]=e;
+  if(S.ddm.all)return (await S.ddm.all).slice(o,o+n);
+  const r=await fetch("ddm.pack",{headers:{Range:`bytes=${o}-${o+n-1}`}});if(!r.ok)throw new Error("pack "+r.status);
+  if(r.status===200){S.ddm.all=r.arrayBuffer();return (await S.ddm.all).slice(o,o+n)}
+  return r.arrayBuffer()}
+const ddmHas=k=>!!(S.ddm.idx&&S.ddm.idx.t[k]);
+/* ---- the relief layer ---- */
+const DdmRelief=L.GridLayer.extend({createTile(c,done){const im=document.createElement("img");im.alt="";
+    ddmGet(`r/${c.z}/${c.x}/${c.y}`).then(b=>{if(!b){done(null,im);return}const u=URL.createObjectURL(new Blob([b],{type:"image/webp"}));
+      im.onload=()=>{URL.revokeObjectURL(u);done(null,im)};im.onerror=()=>{URL.revokeObjectURL(u);done(new Error("tile"),im)};im.src=u}).catch(e=>done(e,im));
+    return im}});
+function ddmReliefLayer(){const l=new DdmRelief({minZoom:5,minNativeZoom:7,maxNativeZoom:12,maxZoom:19,opacity:.85,zIndex:5,attribution:DDM_ATT,
+  bounds:L.latLngBounds([53.9,2.9],[58.5,17.2])});l._src={};watchLayer(l);return l}
+/* ---- the contours, drawn on a canvas so they stay sharp at every zoom ---- */
+const ddmBuckets=new Map();
+function ddmBucket(k){if(!ddmBuckets.has(k))ddmBuckets.set(k,ddmGet(k).then(b=>b?new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json():null));return ddmBuckets.get(k)}
+/* which contours at which zoom: the main ones far out, all of them close in */
+const ddmShow=(L,z)=>z>=12||(z===11?L!==12&&L!==125&&L!==250:z===10?L%10===0||L>=50:[10,20,50,100,200].includes(L));
+const ddmKey=c=>{const bz=c.z>=10?10:7,dz=c.z-bz;return {bz,dz,k:`c/${bz}/${c.x>>dz}/${c.y>>dz}`}};
+function ddmDraw(cv,ls,c,bz,dz){const r=cv.width/256,Q=(S.ddm.idx&&S.ddm.idx.q)||8192,s=256*2**dz/Q*r,ox=(c.x-((c.x>>dz)<<dz))*256*r,oy=(c.y-((c.y>>dz)<<dz))*256*r,g=cv.getContext("2d");
+  const paths=[];for(const a of ls){const L=a[0];if(!ddmShow(L,c.z))continue;const pts=[];let x=0,y=0;for(let i=1;i<a.length;i+=2){x+=a[i];y+=a[i+1];pts.push([x*s-ox,y*s-oy])}paths.push([L,pts])}
+  const major=L=>L%10===0;g.lineJoin=g.lineCap="round";
+  for(const pass of [0,1])for(const [L,p] of paths){g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
+    g.strokeStyle=pass?DC_LINE:DC_HALO;g.lineWidth=(c.z<10?(pass?.9:2.2):pass?(major(L)?1.8:1.1):(major(L)?4:3))*r;g.stroke()}
+  if(c.z<11)return;
+  /* depth numbers: one per line in this tile, not too close to the edge or to each other */
+  g.font=`600 ${10.5*r}px system-ui,sans-serif`;g.textAlign="center";g.textBaseline="middle";const put=[],W=cv.width,m=14*r;
+  for(const [L,p] of paths){if(p.length<3)continue;const [x,y]=p[p.length>>1];if(x<m||y<m||x>W-m||y>W-m)continue;if(put.some(([a,b])=>Math.hypot(a-x,b-y)<70*r))continue;put.push([x,y]);
+    const t=L+" m";g.lineWidth=3.2*r;g.strokeStyle=DC_HALO;g.strokeText(t,x,y);g.fillStyle=DC_LINE;g.fillText(t,x,y)}}
+/* a contour tile in Danish waters, or null if the depth model has nothing here (then EMODnet is used) */
+function ddmContourTile(c,wrap,done){if(c.z<7)return false;const {bz,dz,k}=ddmKey(c);if(!ddmHas(k))return false;
+  const r=L.Browser.retina?2:1,cv=document.createElement("canvas");cv.width=cv.height=256*r;wrap.appendChild(cv);
+  ddmBucket(k).then(ls=>{if(ls)ddmDraw(cv,ls,c,bz,dz);done(null,wrap)}).catch(e=>done(e,wrap));return true}
 /* ---------- v158: sea charts and depth contours beyond Norway ----------
    Every service below is free and draws nothing (transparent) outside its own country, so they can lie on top of each
    other: the Sea chart map is EMODnet's world depth map at the bottom, with Kartverket (Norway), Traficom (Finland) and
@@ -3499,14 +3542,19 @@ function gateTiles(l,want){const own=l.createTile;l.createTile=function(c,done){
 function noaaLayer(bounds,first){const T=L.TileLayer.extend({getTileUrl(c){const m=this._map,ts=this.getTileSize(),nw=c.scaleBy(ts),se=nw.add(ts),
     a=L.CRS.EPSG3857.project(m.unproject(nw,c.z)),b=L.CRS.EPSG3857.project(m.unproject(se,c.z)),r=L.Browser.retina?2:1;
     return `${NOAA_MCS}/export?bbox=${a.x.toFixed(1)},${b.y.toFixed(1)},${b.x.toFixed(1)},${a.y.toFixed(1)}&bboxSR=3857&imageSR=3857&size=${ts.x*r},${ts.y*r}&dpi=${96*r}&format=png32&transparent=true&display_params=${NOAA_DP}&f=image`}});
-  return retryTiles(new T("",{bounds:L.latLngBounds(bounds),minZoom:4,maxZoom:19,zIndex:4,attribution:first?NOAA_ATT:""}))}
+  return retryTiles(new T("",{bounds:L.latLngBounds(bounds),minZoom:4,maxZoom:19,zIndex:4,attribution:NOAA_ATT}))}
 /* the sea chart stack. kvSea: Kartverket's sea chart layer if the caller already has one */
 function seaChartLayer(kvSea){
   const under=emodLayer();under.eachLayer(l=>gateTiles(l,ll=>!inNorway(ll)));
   if(kvSea)kvSea.options.bounds=L.latLngBounds([57.5,2.5],[81.5,35]);
   const kv=kvSea||retryTiles(L.tileLayer("https://cache.kartverket.no/v1/wmts/1.0.0/sjokartraster/default/webmercator/{z}/{y}/{x}.png",{maxZoom:18,bounds:L.latLngBounds([57.5,2.5],[81.5,35]),attribution:'&copy; <a href="https://www.kartverket.no/">Kartverket</a>'}));
   const fi=retryTiles(L.tileLayer(FI_URL,{bounds:L.latLngBounds([59.3,19],[66,30.3]),minZoom:5,maxNativeZoom:15,maxZoom:19,zIndex:3,attribution:FI_ATT}));
-  return L.layerGroup([under,kv,fi,...NOAA_BOX.map((b,i)=>noaaLayer(b,i===0))])}
+  return new RegionGroup([under,kv,fi,...NOAA_BOX.map((b,i)=>noaaLayer(b,i===0))])}
+/* a group whose country layers are only on the map while their country is in view, so only the right credit lines show */
+const RegionGroup=L.LayerGroup.extend({
+  onAdd(m){this._m=m;this._fit=()=>{const vb=m.getBounds();this.eachLayer(l=>{const b=l.options&&l.options.bounds;const want=!b||b.intersects(vb);if(want&&!m.hasLayer(l))m.addLayer(l);if(!want&&m.hasLayer(l))m.removeLayer(l)})};
+    m.on("moveend",this._fit);this._fit()},
+  onRemove(m){m.off("moveend",this._fit);this.eachLayer(l=>{if(m.hasLayer(l))m.removeLayer(l)})}});
 /* Kartverket's contours are thin grey lines made for a white chart; on satellite they vanish. So each tile is redrawn:
    the white boxes behind the labels are removed, the grey lines are thickened, and lines, labels and soundings are made
    white with a dark halo. (If the browser can't read the picture's pixels, the whole picture is thickened instead) */
@@ -3536,15 +3584,23 @@ const DcLayer=L.GridLayer.extend({
       if(c.z>=15)dcImg(q("Dybdepunkt"),im=>{dcPaint(cv,im,false);fin()},()=>{err++;fin()},null,1);
       this._src.kv=1;return cv}
     if(!inEuropeSeas(mid)){const d=document.createElement("div");setTimeout(()=>done(null,d),0);return d}
-    /* EMODnet: already white lines with depth labels */
-    const r=1,im=document.createElement("img");im.alt="";im.className="dc-em";
-    dcImg(`${EMOD_WMS}?service=WMS&request=GetMap&version=1.3.0&layers=emodnet:contours&styles=&format=image/png&transparent=true&crs=EPSG:3857&width=${256*r}&height=${256*r}&bbox=${box}`,
-      ()=>done(null,im),()=>done(new Error("tile"),im),im);
-    this._src.em=1;return im}});
-function dcLayer(){const l=new DcLayer({maxZoom:19,zIndex:6,attribution:EMOD_ATT+" · "+KV_DYP_ATT});l._src={};watchLayer(l);return l}
+    /* v159: Danish waters get our own contours from Danmarks Dybdemodel; everywhere else EMODnet's */
+    const wrap=document.createElement("div");
+    const emod=()=>{const im=document.createElement("img");im.alt="";im.className="dc-em";wrap.appendChild(im);this._src.em=1;
+      dcImg(`${EMOD_WMS}?service=WMS&request=GetMap&version=1.3.0&layers=emodnet:contours&styles=&format=image/png&transparent=true&crs=EPSG:3857&width=256&height=256&bbox=${box}`,
+        ()=>done(null,wrap),()=>done(new Error("tile"),wrap),im)};
+    if(mid.lat>53.5&&mid.lat<58.6&&mid.lng>2.5&&mid.lng<17.5)ddmIdx().then(()=>{if(ddmContourTile(c,wrap,done))this._src.dk=1;else emod()});else emod();
+    return wrap}});
+function dcAtt(m){const c=m.getCenter(),z=m.getZoom();if(inNorway(c))return z>=12?KV_DYP_ATT:EMOD_ATT;
+  if(typeof DDM_ATT!=="undefined"&&c.lat>54.4&&c.lat<57.9&&c.lng>7.8&&c.lng<15.4&&z>=7)return DDM_ATT;return inEuropeSeas(c)?EMOD_ATT:""}
+function dcLayer(){const l=new DcLayer({maxZoom:19,zIndex:6});l._src={};watchLayer(l);
+  const upd=()=>{const m=l._map,ac=m&&m.attributionControl;if(!ac)return;const a=dcAtt(m);if(a===l._att)return;if(l._att)ac.removeAttribution(l._att);if(a)ac.addAttribution(a);l._att=a};
+  l.on("add",()=>{l._map.on("moveend",upd);upd()});l.on("remove",e=>{const m=e.target._map||S.lmap;if(m){m.off("moveend",upd);if(l._att&&m.attributionControl)m.attributionControl.removeAttribution(l._att)}l._att=null});
+  return l}
 /* which source the contours come from where the map is now (shown in the layer list) */
 function dcHere(){const m=S.lmap;if(!m)return "";const c=m.getCenter();
   if(inNorway(c))return m.getZoom()>=12?"Kartverket (detailed)":"EMODnet; Kartverket's detailed contours from zoom 12";
+  if(c.lat>54.4&&c.lat<57.9&&c.lng>7.8&&c.lng<15.4&&m.getZoom()>=7&&S.ddm.idx&&!S.ddm.bad)return "Danmarks Dybdemodel (50 m) in Danish waters, EMODnet outside them";
   return inEuropeSeas(c)?"EMODnet (about 115 m grid)":"none here"}
 function initLeaflet(){
   if(S.lmap)return;
@@ -3563,7 +3619,7 @@ function initLeaflet(){
   L.control.scale({imperial:false}).addTo(S.lmap);{const TC=L.Control.extend({options:{position:"bottomleft"},onAdd(){const w=L.DomUtil.create("div","tapcoord");w.id="tapCoord";w.hidden=true;w.innerHTML=`<button type="button" class="tc-c" title="Copy the coordinates" data-x="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="tc-t"></span></button><button type="button" class="tc-x" aria-label="Hide the coordinates">✕</button>`;L.DomEvent.disableClickPropagation(w);w.querySelector(".tc-c").onclick=tapCoordCopy;w.querySelector(".tc-x").onclick=tapCoordOff;return w}});new TC().addTo(S.lmap)}
   S.fLayer=L.layerGroup().addTo(S.lmap);S.aLayer=L.layerGroup().addTo(S.lmap);S.apLayer=makeAreaPointLayer().addTo(S.lmap);S.prLayer=makeAreaPointLayer();S.pkLayer=makeAreaPointLayer();S.bdLayer=L.layerGroup();S.lmap.on("zoomend",applyZoomLayers);{const zn=$("#zoomNote");if(zn)lmapEl.appendChild(zn)}S.dLayer=L.layerGroup().addTo(S.lmap);S.lLayer=makeSiteLayer().addTo(S.lmap);S.sdLayer=L.layerGroup().addTo(S.lmap);if(L.Draw)hookDrawEvents();else showErr("the drawing tool did not load");
   S.lmap.on("click",e=>liveClick(e.latlng));setTimeout(msInitBtn,0);
-  S.lmap.on("moveend",()=>{if(S.view!=="site")hudSoon();if(S.lyrOpen&&lyrOn("dcont"))renderLyr()});
+  S.lmap.on("moveend",()=>{if(S.view!=="site")hudSoon();if(S.lyrOpen&&(lyrOn("dcont")||lyrOn("ddmr")))renderLyr()});
   S.lmap.on("mousemove",e=>{if(isLive())$("#coord").textContent=`${e.latlng.lat.toFixed(4)}° N, ${e.latlng.lng.toFixed(4)}° E`});
   S.lmap.on("mouseout",()=>{$("#coord").textContent=""});S.lmap.on("contextmenu",e=>{if(S.mode==="view"&&!S.drawer&&!S.rp)pinAt(e.latlng)});
 }
@@ -5197,8 +5253,10 @@ const LYR=[
 /* v132: the Norwegian layers are only offered to Norwegian crews; crews elsewhere get seamarks from OpenSeaMap instead */
 LYR.splice(LYR.findIndex(d=>d.id==="chl"),0,{id:"seamark",w:true,g:"Charts",name:"Seamarks (OpenSeaMap)",src:"OpenSeaMap",minZ:9,
   desc:"Buoys, beacons, lights, harbours and other seamarks drawn on top of the map. Made by volunteers from OpenStreetMap data, so it can be incomplete. Not for navigation."});
-LYR.splice(LYR.findIndex(d=>d.id==="seamark"),0,{id:"dcont",g:"Charts",name:"Depth contours",src:"Kartverket in Norway, EMODnet elsewhere in Europe",
-  desc:"Depth curves on top of any map, best on Satellite, so you can see drop-offs and shoals together with the bottom. In Norway they come from Kartverket's detailed depth data from zoom 12 (with depth soundings when you zoom right in). Elsewhere in Europe, including the Mediterranean and the Azores, they come from EMODnet, which is coarse (about 115 m grid): small shoals and reefs can be missing. Outside Europe, use the sea chart map instead. Not for navigation."});
+LYR.splice(LYR.findIndex(d=>d.id==="seamark"),0,{id:"dcont",g:"Charts",name:"Depth contours",src:"Kartverket in Norway, Geodatastyrelsen in Denmark, EMODnet elsewhere in Europe",
+  desc:"Depth curves on top of any map, best on Satellite, so you can see drop-offs and shoals together with the bottom. In Norway they come from Kartverket's detailed depth data from zoom 12 (with depth soundings when you zoom right in). In Danish waters they come from Danmarks Dybdemodel (50 m grid), every 2 m down to 12 m, then every 5–10 m. Elsewhere in Europe, including the Mediterranean and the Azores, they come from EMODnet, which is coarse (about 115 m grid): small shoals and reefs can be missing. Outside Europe, use the sea chart map instead. Not for navigation."});
+LYR.splice(LYR.findIndex(d=>d.id==="seamark"),0,{id:"ddmr",g:"Charts",name:"Seabed relief (Denmark)",src:"Geodatastyrelsen, Danmarks Dybdemodel",
+  desc:"The shape of the bottom in Danish waters: depth colours (light is shallow, dark is deep) with exaggerated shading, so reefs, stone ridges, holes, channels and drop-offs stand out. Made from Danmarks Dybdemodel (50 m grid, 2024), so single boulders and small reefs don't show. Turn on Depth contours too for the depths. Not for navigation."});
 const LYR_NO=new Set(["tare","strom","skjell","alegras","grunt","sed","slope","nat","kamskjell","gyte","oppvekst","vern","forbud"]);
 function lyrList(){const no=crewCC()==="no";return LYR.filter(d=>no?!d.w:!LYR_NO.has(d.id))}
 const LY={};for(const d of LYR)LY[d.id]=d;
@@ -5209,6 +5267,7 @@ function lyrMake(d){if(d.layer)return d.layer;
   else if(d.id==="chl"){if(!S.chlDate){const x=new Date();x.setDate(x.getDate()-1);S.chlDate=isoDay(x)}
     d.layer=grp(...CHL_LAYERS.map(id=>L.tileLayer(chlUrl(id,S.chlDate),{maxNativeZoom:7,maxZoom:19,opacity:.6,attribution:'Chlorophyll: <a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noopener">NASA GIBS</a>'})))}
   else if(d.id==="dcont")d.layer=dcLayer();
+  else if(d.id==="ddmr")d.layer=ddmReliefLayer();
   else if(d.id==="fog")d.layer=makeFog();
   else if(d.id==="seamark")d.layer=L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",{minZoom:9,maxZoom:18,zIndex:5,attribution:'Seamarks: <a href="https://www.openseamap.org" target="_blank" rel="noopener">OpenSeaMap</a> (CC BY-SA)'});
   return d.layer}
@@ -5220,6 +5279,8 @@ function lyrParts(d){const l=d.layer;return l?(l._parts||[l]):[]}
 function lyrStatus(d){if(d.feat)return featStatus(d);const ps=lyrParts(d);if(!ps.length)return "";const ok=ps.some(p=>p._ok>0),bad=ps.some(p=>p._bad>0);
   if(bad&&!ok)return `<small class="ly-err">The map did not respond. Try again later.</small>`;
   if(d.minZ&&S.lmap&&S.lmap.getZoom()<d.minZ)return `<small class="ly-hint">Zoom in to see the layer.</small>`;
+  if(d.id==="ddmr"){if(S.ddm.bad)return `<small class="ly-err">The depth model files (ddm.json and ddm.pack) could not be loaded. See GUIDE v159.</small>`;
+    const c=S.lmap&&S.lmap.getCenter();if(c&&!(c.lat>54.4&&c.lat<57.9&&c.lng>7.8&&c.lng<15.4))return `<small class="ly-hint">Only covers Danish waters.</small>`;return ""}
   if(d.id==="dcont"){const h=dcHere();return h==="none here"?`<small class="ly-hint">No depth contours here. Pick the sea chart map in the map switcher (top right) instead.</small>`:`<small class="ly-hint">Here: ${esc(h)}</small>`}return ""}
 /* legends: ArcGIS legend JSON (cached per service), NGU legend image, colour bar for plankton */
 S.lgd={};
