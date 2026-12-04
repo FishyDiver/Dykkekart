@@ -2369,6 +2369,22 @@ body.replaying .pinbox,body.measuring .pinbox{display:none}
 /* v158 */
 .dc-em{filter:drop-shadow(0 0 1px rgba(2,18,30,.9)) drop-shadow(0 0 1px rgba(2,18,30,.6))}
 
+/* v160: diveable? on the pin card */
+.pin-dv{margin:6px 0 2px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14)}
+.pin-dl{font-weight:600;color:#fff;margin-bottom:4px}.pin-dl small{font-weight:400;color:#9FC3E0}
+.pin-ds{display:flex;flex-wrap:wrap;gap:4px}
+.pin-d{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 7px 0 6px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.06);color:#E3EDF4;font:12px Barlow,sans-serif;cursor:pointer;white-space:nowrap}
+.pin-d i{width:9px;height:9px;border-radius:50%;background:#6b7d8c;flex:none}
+.pin-d.l0 i{background:#3ECF8E}.pin-d.l1 i{background:#F2C14E}.pin-d.l2 i{background:#EF5B5B}.pin-d.dk i{background:#2b3a4a;box-shadow:inset 0 0 0 1px #6b7d8c}
+.pin-d.on{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.55)}
+.pin-d:focus-visible{outline:2px solid #9FC3E0;outline-offset:1px}
+.pin-why{margin:5px 0 0;font-size:12px;line-height:1.35;color:#cfe0ee}
+#pinBox.pinbox{z-index:1350}
+@media (max-width:700px){.pin-ds{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-6px;padding-right:6px}.pin-ds::-webkit-scrollbar{display:none}.pin-d{flex:none}.pin-why{font-size:11.5px}}
+.hd-row .hd-w{display:inline-flex;align-items:center;gap:4px;justify-content:flex-end}.hd-row .hd-w svg{flex:none}
+@media (max-width:700px){.mapcol:has(#pinBox) #minMap{visibility:hidden}}
+.hud-pop{--ink:#E3EDF4;--line:rgba(255,255,255,.35)}
+
 </style>
 </head>
 <body>
@@ -2486,7 +2502,7 @@ body.replaying .pinbox,body.measuring .pinbox{display:none}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v159 (Danish depth model)";
+const APP_VERSION="v160 (Diveable? on the pin)";
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -3899,17 +3915,44 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
    A tap (or click) on empty map drops a pin straight away, and a small card shows the nearest place name (Kartverket's
    place names), the coordinates (tap to copy), the weather now, the sea, and the next high and low tide. "Week" opens
    the week's forecast for the pin, "New dive site here" starts a site at the pin. ✕ takes the pin away */
+/* ---------- v160: "Diveable?" on the pin card ----------
+   The same check as the dive sites use (combinedStatus: wind against the shelter worked out from the coastline, plus
+   waves) and daylight, for now, in 2, 4, 6, 12 and 24 hours, and the best stretch tomorrow. Tap a time for the reason */
+const PIN_T=[["Now",0],["+2 h",2],["+4 h",4],["+6 h",6],["+12 h",12],["+24 h",24],["Tomorrow",-1]];
+function pinStat(ps,fc,oc,t){const light=lightAt(t,ps.lat,ps.lon);if(light==="dark")return {cls:"dk",light};
+  const s=combinedStatus(ps,fc,oc,t);if(!s)return null;return {cls:"l"+s.lvl,lvl:s.lvl,s,light,t}}
+function pinTomorrow(ps,fc,oc){const d=new Date();d.setHours(0,0,0,0);const T0=d.getTime()+864e5;const end=fc.series[fc.series.length-1][0];
+  const hrs=[];for(let h=5;h<=22;h++){const t=T0+h*3600e3;if(t>end+1800e3)break;const x=pinStat(ps,fc,oc,t);if(x&&x.cls!=="dk")hrs.push(x)}
+  if(!hrs.length)return null;const lo=Math.min(...hrs.map(x=>x.lvl));
+  /* the longest run of hours at the best level */
+  let best=null,run=null;for(const x of hrs){if(x.lvl===lo){if(run&&x.t-run.b<=3600e3+1)run.b=x.t;else{run={a:x.t,b:x.t,x}}if(!best||run.b-run.a>best.b-best.a)best={...run}}else run=null}
+  const mid=hrs.find(x=>x.t>=(best.a+best.b)/2&&x.lvl===lo)||best.x;return {...mid,a:best.a,b:best.b+3600e3}}
+function pinWhy(x){if(!x)return "No forecast for that time.";if(x.cls==="dk")return "Dark at that time.";const s=x.s,bits=[];
+  const head=["Looks diveable","Marginal","Too rough"][x.lvl];
+  if(s.sp!=null)bits.push(`${s.sec||""} ${fnum(s.sp,0)} m/s${s.g!=null?` (gusts ${fnum(s.g,0)})`:""}`);
+  bits.push(s.has?(s.lee?`sheltered from ${s.sec}`:s.part?`partly sheltered from ${s.sec}`:`open to ${s.sec}`):"shelter unknown");
+  if(s.wave&&s.wave.wh!=null)bits.push(`waves ${fnum(s.wave.wh,1)} m`);
+  if(x.light==="dusk")bits.push("dusk");
+  return `${head}${x.a?` ${hm(x.a)}–${hm(x.b)}`:""}: ${bits.join(", ")}.`}
+function pinDiveHTML(ps,st,sel){if(st.fc===undefined)return `<div class="pin-dv"><span class="pin-wait">Diveable? Checking…</span></div>`;if(!st.fc)return "";
+  const now=Date.now(),H=Math.floor(now/3600e3)*3600e3,end=st.fc.series[st.fc.series.length-1][0];
+  const xs=PIN_T.map(([lab,h])=>h<0?pinTomorrow(ps,st.fc,st.oc):(h===0?now:H+h*3600e3)>end+1800e3?null:pinStat(ps,st.fc,st.oc,h===0?now:H+h*3600e3));
+  st.xs=xs;const i=Math.min(sel,xs.length-1);
+  return `<div class="pin-dv"><div class="pin-dl">Diveable?${st.sh===undefined?` <small>(working out the shelter…)</small>`:""}</div><div class="pin-ds" role="group" aria-label="Diveable at the pin">${PIN_T.map(([lab,h],k)=>{const x=xs[k];
+      const tt=h<0&&x&&x.a?`${lab} ${hm(x.a)}–${hm(x.b)}`:h>0?`${lab} (${hm(H+h*3600e3)})`:lab;
+      return `<button type="button" class="pin-d ${x?x.cls:"na"}${k===i?" on":""}" data-pd="${k}" title="${esc(tt)}" aria-pressed="${k===i}"><i></i>${esc(lab)}</button>`}).join("")}</div>
+    <p class="pin-why">${esc(pinWhy(xs[i]))}</p></div>`}
 S.pinSeq=0;
 async function pinName(ll){if(typeof ccAt==="function"&&ccAt(ll.lat,ll.lng)!=="no")return null;
   const r=await fetch(`https://ws.geonorge.no/stedsnavn/v1/punkt?nord=${ll.lat.toFixed(5)}&ost=${ll.lng.toFixed(5)}&koordsys=4258&radius=2000&treffPerSide=10&utkoordsys=4258`);if(!r.ok)return null;
   const j=await r.json();const n=(j.navn||[]).filter(x=>x.stedsnavn&&x.stedsnavn.length).sort((a,b)=>(a.meterFraPunkt||0)-(b.meterFraPunkt||0))[0];
   return n?{name:n.stedsnavn[0].skrivemåte,m:n.meterFraPunkt||0,type:n.navneobjekttype||""}:null}
-function pinOff(){const b=$("#pinBox");if(b)b.remove();if(S.wkPin)S.wkPin.remove();S.lastLL=null;S.pinSeq++}
+function pinOff(){const b=$("#pinBox");if(b)b.remove();if(S.wkPin)S.wkPin.remove();S.lastLL=null;S.pinSeq++;S.pinLabel=null;hudSoon()}
 function pinAt(ll){if(!S.lmap||!isLive())return;S.lastLL=ll;const seq=++S.pinSeq;
   if(!S.wkPin)S.wkPin=L.marker(ll,{icon:L.divIcon({className:"wk-pin drop",html:"<i></i>",iconSize:[18,18],iconAnchor:[9,18]}),interactive:false,zIndexOffset:2500}).addTo(S.lmap);
   else{S.wkPin.setLatLng(ll).addTo(S.lmap);const el=S.wkPin.getElement();if(el){el.classList.remove("drop");void el.offsetWidth;el.classList.add("drop")}}
   let b=$("#pinBox");if(!b){b=document.createElement("div");b.id="pinBox";b.className="pinbox";$("#lmap").appendChild(b);L.DomEvent.disableClickPropagation(b);L.DomEvent.disableScrollPropagation(b);b.addEventListener("click",e=>e.stopPropagation())}
-  const st={name:undefined,fc:undefined,td:undefined,oc:undefined};
+  const st={name:undefined,fc:undefined,td:undefined,oc:undefined,sh:undefined},ps={id:"",name:"",lat:ll.lat,lon:ll.lng,wind:[]};let sel=0;
   const draw=()=>{if(seq!==S.pinSeq)return;const now=Date.now();
     const near=st.name===undefined?`<span class="pin-wait">Finding the place…</span>`:st.name?`${esc(st.name.name)}${st.name.m>60?` <small>${st.name.m<1000?Math.round(st.name.m/10)*10+" m":(st.name.m/1000).toFixed(1)+" km"} away</small>`:""}`:"Dropped pin";
     let wx=`<span class="pin-wait">Weather…</span>`;if(st.fc===null)wx="No weather forecast here";else if(st.fc){const s=st.fc.series;let r=s[0];for(const x of s)if(Math.abs(x[0]-now)<Math.abs(r[0]-now))r=x;
@@ -3918,17 +3961,19 @@ function pinAt(ll){if(!S.lmap||!isLive())return;S.lastLL=ll;const seq=++S.pinSeq
     let tide="";if(st.td&&st.td.ext){const nx=st.td.ext.filter(e=>e[0]>now).slice(0,2);if(nx.length)tide=nx.map(e=>`${e[2]==="high"?"High":"Low"} ${hm(e[0])}`).join(" · ")}
     b.innerHTML=`<div class="pin-h"><b>${near}</b><button type="button" class="pin-x" aria-label="Remove the pin">✕</button></div>
       <button type="button" class="pin-c" title="Copy the coordinates">${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
-      <div class="pin-r">${wx}</div>${sea?`<div class="pin-r">${sea}</div>`:""}${tide?`<div class="pin-r">Tide: ${tide}</div>`:""}
+      <div class="pin-r">${wx}</div>${sea?`<div class="pin-r">${sea}</div>`:""}${tide?`<div class="pin-r">Tide: ${tide}</div>`:""}${pinDiveHTML(ps,st,sel)}
       <div class="pin-b"><button type="button" class="btn qbtn" id="pinWeek">Week</button><button type="button" class="btn" id="pinSite">New dive site here</button></div>`;
-    b.querySelector(".pin-x").onclick=pinOff;
+    b.querySelector(".pin-x").onclick=pinOff;b.querySelectorAll("[data-pd]").forEach(x=>x.onclick=()=>{sel=+x.dataset.pd;draw()});
     b.querySelector(".pin-c").onclick=async()=>{const t=`${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)}`;try{await navigator.clipboard.writeText(t);toast("Copied: "+t)}catch(e){toast(t)}};
     $("#pinWeek").onclick=()=>openWeek({id:"",name:st.name?st.name.name:`the pin (${ll.lat.toFixed(4)}, ${ll.lng.toFixed(4)})`,lat:ll.lat,lon:ll.lng,wind:[]});
     $("#pinSite").onclick=()=>{const la=+ll.lat.toFixed(6),lo=+ll.lng.toFixed(6);pinOff();cancelDraw();setMode("view");S.draft={live:true,lat:la,lon:lo,chartId:null};S.sel=null;S.view="edit";renderLive();renderEdit(null)}};
   draw();
-  pinName(ll).then(v=>{st.name=v},()=>{st.name=null}).then(draw);
+  S.pinLabel="the pin";hudSoon();
+  pinName(ll).then(v=>{st.name=v;if(v&&seq===S.pinSeq){S.pinLabel=v.name;if(S.hud.at&&S.hud.at.label==="the pin"){S.hud.at.label=v.name;renderHud()}}},()=>{st.name=null}).then(draw);
   getForecast(ll.lat,ll.lng).then(v=>{st.fc=v&&v.series&&v.series.length?v:null},()=>{st.fc=null}).then(draw);
   getOcean(ll.lat,ll.lng).then(v=>{st.oc=v},()=>{st.oc=null}).then(draw);
-  getTide(ll.lat,ll.lng).then(v=>{st.td=v},()=>{st.td=null}).then(draw)}
+  getTide(ll.lat,ll.lng).then(v=>{st.td=v},()=>{st.td=null}).then(draw);
+  shelterFor(ps).then(v=>{st.sh=v||null},()=>{st.sh=null}).then(draw)}
 async function liveClick(ll){if(S.ms)return;
   if(S.mode==="view"){if(!S.drawer&&!S.editingArea&&!S.rp){identifyAt(ll).catch(()=>{});pinAt(ll)}return}
   const lat=+ll.lat.toFixed(6),lon=+ll.lng.toFixed(6);
@@ -5136,6 +5181,8 @@ function sunIcon(down){return `<svg width="20" height="20" viewBox="0 0 24 24" f
 const MOON_SHORT={"Nymåne":"New moon","Voksende månesigd":"Crescent","Første kvarter":"1st quarter","Voksende måne":"Waxing","Fullmåne":"Full moon","Minkende måne":"Waning","Siste kvarter":"Last quarter","Minkende månesigd":"Crescent"};
 S.hud={open:null,at:null,wx:null,td:null,seq:0};
 function hudPoint(){if(S.view==="site"){const st=getSite(S.sel);if(st&&st.lat!=null&&st.lon!=null)return{lat:st.lat,lon:st.lon,label:st.name,site:st}}
+  /* v160: a dropped pin wins over the middle of the map */
+  if(S.lastLL&&S.wkPin&&S.lmap&&S.lmap.hasLayer(S.wkPin))return{lat:+S.lastLL.lat.toFixed(4),lon:+S.lastLL.lng.toFixed(4),label:S.pinLabel||"the pin"};
   if(!S.lmap)return null;const c=S.lmap.getCenter();return{lat:Math.round(c.lat*10)/10,lon:Math.round(c.lng*5)/5,label:"the centre of the map"}}
 async function loadHud(){const pt=hudPoint();if(!pt)return;const seq=++S.hud.seq;S.hud.at=pt;
   const [fr,tr,orr]=await Promise.allSettled([getForecast(pt.lat,pt.lon),getTide(pt.lat,pt.lon),getOcean(pt.lat,pt.lon)]);if(seq!==S.hud.seq)return;
@@ -5168,7 +5215,7 @@ function hudItems(){const pt=S.hud.at;if(!pt)return[];const now=Date.now(),out=[
   return out}
 function hudDetail(k){const pt=S.hud.at,now=Date.now();if(!pt)return"";
   if(k==="wx"&&S.hud.wx){const rows=S.hud.wx.series.filter(e=>e[0]>=now-1800e3).filter((e,i)=>i%3===0).slice(0,6);
-    return `<b>Weather at ${esc(pt.label)}</b>${rows.map(e=>`<div class="hd-row"><span>${hm(e[0])}</span>${wxIcon(e[5])}<span>${e[4]!=null?fnum(e[4],0)+"°":""}</span><span>${fnum(e[2],0)} m/s ${DIRS[Math.round(e[1]/45)%8]}</span></div>`).join("")}<p class="hd-src">MET Norway</p>`}
+    return `<b>Weather at ${esc(pt.label)}</b>${rows.map(e=>`<div class="hd-row"><span>${hm(e[0])}</span>${wxIcon(e[5])}<span>${e[4]!=null?fnum(e[4],0)+"°":""}</span><span class="hd-w">${arrowSVG(e[1],14)}${fnum(e[2],0)} m/s ${DIRS[Math.round(e[1]/45)%8]}</span></div>`).join("")}<p class="hd-src">MET Norway</p>`}
   if(k==="sea"&&S.hud.oc&&S.hud.oc.series){const rows=S.hud.oc.series.filter(e=>e[0]>=now-1800e3).filter((e,i)=>i%3===0).slice(0,6);
     return `<b>Sea at ${esc(pt.label)}</b>${rows.map(e=>`<div class="hd-row"><span>${hm(e[0])}</span><span>${e[1]!=null?fnum(e[1],1)+" m":"–"}${e[2]!=null?" "+DIRS[Math.round(e[2]/45)%8]:""}</span><span>${e[3]!=null?fnum(e[3],1)+" °C":""}</span></div>`).join("")}<p class="hd-src">Waves and sea temperature · ${S.hud.oc.src==="om"?"Open-Meteo":"MET Norway"}</p>`}
   if(k==="td"&&S.hud.td){const nx=S.hud.td.ext.filter(e=>e[0]>now-3600e3).slice(0,4);return `<b>Tide at ${esc(pt.label)}</b>${nx.map(e=>`<div class="hd-row"><span>${e[2]==="high"?"High":"Low"}</span><span>${esc(dayLbl(e[0])==="today"?"":dayLbl(e[0])+" ")}${hm(e[0])}</span><span>${Math.round(e[1])} cm</span></div>`).join("")}<p class="hd-src">${S.hud.td.src==="dmi"?"DMI water level forecast, cm above or below mean sea level. Not for navigation.":S.hud.td.src==="om"?"Model (Open-Meteo), cm above or below mean sea level. Not for navigation.":"Kartverket"+(S.hud.td.station?" · "+esc(S.hud.td.station):"")}</p>`}
