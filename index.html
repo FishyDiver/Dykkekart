@@ -2385,6 +2385,18 @@ body.replaying .pinbox,body.measuring .pinbox{display:none}
 @media (max-width:700px){.mapcol:has(#pinBox) #minMap{visibility:hidden}}
 .hud-pop{--ink:#E3EDF4;--line:rgba(255,255,255,.35)}
 
+/* v161: quick times in "Where do we dive?" */
+.bd-q{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;padding-bottom:1px}.bd-q::-webkit-scrollbar{display:none}.bd-q .chip{flex:none}
+
+/* v161: a clearer pin */
+.wk-pin{overflow:visible!important}
+.wk-pin i{width:22px!important;height:22px!important;margin:-6px 0 0 -4px!important;background:#FF4D2E!important;border:3px solid #fff!important;box-shadow:0 2px 8px rgba(0,0,0,.55)!important}
+.wk-pin::after{content:"";position:absolute;left:50%;top:100%;width:12px;height:12px;margin:-4px 0 0 -6px;border-radius:50%;background:rgba(255,77,46,.35);pointer-events:none}
+.wk-pin.drop::before{content:"";position:absolute;left:50%;top:100%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:3px solid #FF4D2E;animation:pinRing 1.1s ease-out 3;pointer-events:none}
+@keyframes pinRing{0%{transform:scale(.4);opacity:1}100%{transform:scale(3.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wk-pin.drop::before{animation:none;opacity:0}}
+.pin-sl{color:#BFE6FF}.pin-sl a{color:#9FC3E0}
+
 </style>
 </head>
 <body>
@@ -2502,7 +2514,7 @@ body.replaying .pinbox,body.measuring .pinbox{display:none}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v160 (Diveable? on the pin)";
+const APP_VERSION="v161 (Faster with lots of data)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -2554,6 +2566,18 @@ let sb=null;
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function num(v){if(v===""||v==null)return null;const n=parseFloat(String(v).trim().replace(",","."));return isFinite(n)?n:null}
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+/* ---------- v161: speed ----------
+   toLocaleDateString / toLocaleTimeString / toLocaleString build a new formatter on every call, which is slow when a
+   list has thousands of rows. These wrappers keep one formatter per locale and options and give exactly the same text.
+   Cases they don't cover exactly (no options, a missing date or time field, dateStyle, an invalid date) use the original */
+(()=>{const FM=new Map(),D=Date.prototype,N=Number.prototype,oD=D.toLocaleDateString,oT=D.toLocaleTimeString,oN=N.toLocaleString;
+  const DF=["weekday","year","month","day"],TF=["dayPeriod","hour","minute","second","fractionalSecondDigits"];
+  const get=(k,mk)=>{let f=FM.get(k);if(!f){if(FM.size>400)FM.clear();f=mk();FM.set(k,f)}return f};
+  const wrap=(orig,need)=>function(loc,o){if(!o||typeof o!=="object"||o.dateStyle||o.timeStyle||!need.some(x=>o[x]!==undefined)||Array.isArray(loc))return orig.call(this,loc,o);
+    const t=this.getTime();if(t!==t)return orig.call(this,loc,o);
+    try{return get((need===DF?"d|":"t|")+loc+"|"+JSON.stringify(o),()=>new Intl.DateTimeFormat(loc,o)).format(this)}catch(e){return orig.call(this,loc,o)}};
+  D.toLocaleDateString=wrap(oD,DF);D.toLocaleTimeString=wrap(oT,TF);
+  N.toLocaleString=function(loc,o){if(Array.isArray(loc))return oN.call(this,loc,o);try{return get("n|"+loc+"|"+(o?JSON.stringify(o):""),()=>new Intl.NumberFormat(loc,o)).format(this)}catch(e){return oN.call(this,loc,o)}}})();
 function fdate(d,short){if(!d)return"";try{return new Date(d+"T12:00:00").toLocaleDateString("en-GB",short?{day:"numeric",month:"short"}:{day:"numeric",month:"short",year:"numeric"})}catch(e){return d}}
 function fnum(n,dec=0){return n==null?"":Number(n).toLocaleString("en-GB",{maximumFractionDigits:dec})}
 function flagSVG(priv,size=30,color){const h=size*36/30;return `<svg width="${size}" height="${h}" viewBox="0 0 30 36" aria-hidden="true"><path d="M5 2H15V20H5Z" fill="#fff" stroke="#0F2A3F" stroke-width="1.2"/><path d="M15 2H28L22 11L28 20H15Z" style="fill:${color||`var(${priv?"--magenta":"--alpha"})`}" stroke="${priv&&color?"#C0266D":"#0F2A3F"}" stroke-width="${priv&&color?2.4:1.2}"/><path d="M4 1V34" stroke="#0F2A3F" stroke-width="2.2"/><circle cx="4" cy="34" r="2.4" fill="#0F2A3F"/></svg>`}
@@ -3349,7 +3373,9 @@ function sitePos(s,c){
   if(c.geo&&s.lat!=null&&s.lon!=null){const[fx,fy]=llToFrac(c.geo,s.lat,s.lon);return fx>=0&&fx<=1&&fy>=0&&fy<=1?[fx,fy]:null}
   if(s.chartId===c.id&&s.x!=null)return[s.x,s.y];return null}
 function chartSites(){const c=activeChart();return allSites().map(s=>({s,p:sitePos(s,c)})).filter(o=>o.p)}
-function getSite(id){return allSites().find(s=>s.id===id)}
+let GSI=null,GSA=null,GSN=-1;
+function getSite(id){const a=allSites();if(!a)return undefined;if(a!==GSA||a.length!==GSN){GSI=new Map();a.forEach((s,i)=>GSI.set(s.id,i));GSA=a;GSN=a.length}
+  const i=GSI.get(id),s=i!=null?a[i]:null;if(s&&s.id===id)return s;const f=a.find(s=>s.id===id);if(f){GSI=null;GSA=null}return f}
 function onSites(){S.bd.at=0;bdSoon();if(S.condSel&&S.condSel!=="off")debounced("cond",refreshCond);renderPins();if(S.view==="list")renderList();else if(S.view==="site"){if(!getSite(S.sel)){S.view="list";S.sel=null;renderPanel()}else renderSiteBody()}}
 function overlay(t,p,btn){const o=$("#overlay");if(!t){o.hidden=true;return}o.hidden=false;o.innerHTML=`<div><h2>${esc(t)}</h2><p>${esc(p)}</p>${btn||""}</div>`}
 
@@ -3958,10 +3984,12 @@ function pinAt(ll){if(!S.lmap||!isLive())return;S.lastLL=ll;const seq=++S.pinSeq
     let wx=`<span class="pin-wait">Weather…</span>`;if(st.fc===null)wx="No weather forecast here";else if(st.fc){const s=st.fc.series;let r=s[0];for(const x of s)if(Math.abs(x[0]-now)<Math.abs(r[0]-now))r=x;
       wx=`${wkSym(r[5])} ${fnum(r[4],0)}° · ${arrowSVG(r[1],16)} ${DIRS[Math.round(r[1]/45)%8]} ${fnum(r[2],0)} m/s${r[3]!=null?` (gusts ${fnum(r[3],0)})`:""}`}
     let sea="";if(st.oc&&st.oc.series){let r=null;for(const x of st.oc.series)if(x[1]!=null&&(!r||Math.abs(x[0]-now)<Math.abs(r[0]-now)))r=x;if(r)sea=`Waves ${fnum(r[1],1)} m${r[3]!=null?` · sea ${fnum(r[3],0)}°`:""}${r[4]!=null&&r[4]>=.2?` · current ${fnum(r[4],1)} m/s`:""}`}
+    let slack="";if(st.sl&&st.sl.v){const {cur,next}=slackNow(st.sl.v,now);slack=`<div class="pin-r pin-sl">${SLACK_ICON} ${cur?`Slack water now, until ${hm(cur.b)}`:next?`Slack water ${hm(next.a)}–${hm(next.b)}`:"No slack water in the forecast"} <small>(as at ${esc(st.sl.s.name)})</small></div>`}
+    else if(st.sl===null&&ll.lat>67.215&&ll.lat<67.245&&ll.lng>14.56&&ll.lng<14.66)slack=`<div class="pin-r pin-sl">${SLACK_ICON} Current turns: see <a href="https://straumsnu.no/" target="_blank" rel="noopener">straumsnu.no</a></div>`;
     let tide="";if(st.td&&st.td.ext){const nx=st.td.ext.filter(e=>e[0]>now).slice(0,2);if(nx.length)tide=nx.map(e=>`${e[2]==="high"?"High":"Low"} ${hm(e[0])}`).join(" · ")}
     b.innerHTML=`<div class="pin-h"><b>${near}</b><button type="button" class="pin-x" aria-label="Remove the pin">✕</button></div>
       <button type="button" class="pin-c" title="Copy the coordinates">${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
-      <div class="pin-r">${wx}</div>${sea?`<div class="pin-r">${sea}</div>`:""}${tide?`<div class="pin-r">Tide: ${tide}</div>`:""}${pinDiveHTML(ps,st,sel)}
+      <div class="pin-r">${wx}</div>${sea?`<div class="pin-r">${sea}</div>`:""}${tide?`<div class="pin-r">Tide here: ${tide}</div>`:""}${slack}${pinDiveHTML(ps,st,sel)}
       <div class="pin-b"><button type="button" class="btn qbtn" id="pinWeek">Week</button><button type="button" class="btn" id="pinSite">New dive site here</button></div>`;
     b.querySelector(".pin-x").onclick=pinOff;b.querySelectorAll("[data-pd]").forEach(x=>x.onclick=()=>{sel=+x.dataset.pd;draw()});
     b.querySelector(".pin-c").onclick=async()=>{const t=`${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)}`;try{await navigator.clipboard.writeText(t);toast("Copied: "+t)}catch(e){toast(t)}};
@@ -3973,7 +4001,9 @@ function pinAt(ll){if(!S.lmap||!isLive())return;S.lastLL=ll;const seq=++S.pinSeq
   getForecast(ll.lat,ll.lng).then(v=>{st.fc=v&&v.series&&v.series.length?v:null},()=>{st.fc=null}).then(draw);
   getOcean(ll.lat,ll.lng).then(v=>{st.oc=v},()=>{st.oc=null}).then(draw);
   getTide(ll.lat,ll.lng).then(v=>{st.td=v},()=>{st.td=null}).then(draw);
-  shelterFor(ps).then(v=>{st.sh=v||null},()=>{st.sh=null}).then(draw)}
+  shelterFor(ps).then(v=>{st.sh=v||null},()=>{st.sh=null}).then(draw);
+  {const near=allSites().filter(hasSlack).map(x=>[x,L.latLng(ll).distanceTo([+x.lat,+x.lon])]).filter(x=>x[1]<2500).sort((a,b)=>a[1]-b[1])[0];
+   if(!near)st.sl=null;else slackFor(near[0]).then(v=>{st.sl=v?{s:near[0],v}:null},()=>{st.sl=null}).then(draw)}}
 async function liveClick(ll){if(S.ms)return;
   if(S.mode==="view"){if(!S.drawer&&!S.editingArea&&!S.rp){identifyAt(ll).catch(()=>{});pinAt(ll)}return}
   const lat=+ll.lat.toFixed(6),lon=+ll.lng.toFixed(6);
@@ -6275,6 +6305,8 @@ async function fillVis(s,T){const el=$("#cVis");if(!el)return;el.innerHTML=`<p c
 /* ---------- "Hvor dykker vi?": the best time at every site, ranked ---------- */
 S.bd={res:null,at:0,busy:false,key:"",when:lsGet("dk-bdw")||"48",sp:lsGet("dk-bdsp")||"",all:false,prog:[0,0],m:null};
 function bdRange(when){const now=Date.now(),d0=new Date();d0.setHours(0,0,0,0);
+  /* v161: quick times: now (the next 1.5 h) or a 2-hour stretch starting about then */
+  if(/^h\d+$/.test(when)){const h=+when.slice(1);return h===0?[Math.floor(now/3600e3)*3600e3,now+90*60e3]:[now+h*3600e3-30*60e3,now+h*3600e3+90*60e3]}
   if(when==="idag")return [now,d0.getTime()+864e5];if(when==="imorgen")return [d0.getTime()+864e5,d0.getTime()+2*864e5];return [now,now+48*3600e3]}
 async function bdPool(items,n,fn){let i=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){await fn(items[i++])}}))}
 function bdSpecies(s,mo,sp,rid){const here=new Set(S.catches.filter(c=>c.site_id===s.id).map(c=>c.species)),txt=String(s.species||"").toLocaleLowerCase("nb");
@@ -6339,13 +6371,14 @@ function bdTags(r){const x=r.best,st=x.st,t=[];
   return t}
 function renderBestDive(){const el=$("#bestDive");if(!el)return;const B=S.bd,cm=new Date().getMonth(),rid=curRegion();
   const chips=[["48","48 hours"],["idag","Today"],["imorgen","Tomorrow"]].map(([k,l])=>`<button type="button" class="chip${B.when===k?" on":""}" data-bw="${k}">${l}</button>`).join("");
+  const qchips=[["h0","Now"],["h2","+2 h"],["h4","+4 h"],["h6","+6 h"],["h12","+12 h"],["h24","+24 h"]].map(([k,l])=>`<button type="button" class="chip${B.when===k?" on":""}" data-bw="${k}"${k!=="h0"?` title="From about ${hm(Date.now()+ +k.slice(1)*3600e3)}"`:""}>${l}</button>`).join("");
   const sps=seaSpecies(rid).map(x=>[x,seaLevels(x,rid).lv[cm]]).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"nb")).map(x=>x[0]);
   if(B.sp&&!sps.includes(B.sp))sps.unshift(B.sp);
   let body="";
   if(!B.res)body=`<p class="bd-wait">Calculating${B.busy&&B.prog[1]?` … ${B.prog[0]} of ${B.prog[1]} sites`:" …"}</p>`;
   else{const ok=B.res.filter(r=>r.best),none=B.res.filter(r=>r.none),err=B.res.filter(r=>r.err),skip=B.res.filter(r=>r.skip),show=B.all?ok:ok.slice(0,3),spl=B.sp?spn(B.sp).toLocaleLowerCase("nb"):"";
     body=ok.length?`${B.all&&ok.length>3?`<div class="bd-topbar"><span>All ${ok.length} sites</span><button type="button" class="linkbtn" data-bdmore>Show fewer</button></div>`:""}<ol class="bd-l">${show.map((r,i)=>`<li><button type="button" class="bd-r" data-bs="${esc(r.s.id)}" data-bt="${r.best.t}"><span class="bd-n">${i+1}</span><span class="bd-m"><b>${esc(r.s.name)}</b><span class="bd-when">${esc(bdWhen(r))}</span><span class="bd-tags">${bdTags(r).map(t=>`<i>${esc(t)}</i>`).join("")}</span></span><span class="bd-sc l${bdLvl(r.best.sc)}" title="Points out of 100">${r.best.sc}</span></button></li>`).join("")}</ol>${ok.length>3?`<button type="button" class="linkbtn bd-more" id="bdMore" data-bdmore>${B.all?"Show fewer":`Show all ${ok.length}`}</button>`:""}`
-      :`<p class="bd-none">${B.sp&&skip.length===B.res.length?`No sites have recorded ${esc(spl)} yet. Log the catch, or write the species under “Species” at the site.`:`No sites look divable ${B.when==="idag"?"for the rest of the day":B.when==="imorgen"?"tomorrow":"in the next 48 hours"}${B.sp?` for ${esc(spl)}`:""}.`}</p>`;
+      :`<p class="bd-none">${B.sp&&skip.length===B.res.length?`No sites have recorded ${esc(spl)} yet. Log the catch, or write the species under “Species” at the site.`:`No sites look divable ${B.when==="h0"?"right now":/^h\d/.test(B.when)?"around "+hm(Date.now()+ +B.when.slice(1)*3600e3):B.when==="idag"?"for the rest of the day":B.when==="imorgen"?"tomorrow":"in the next 48 hours"}${B.sp?` for ${esc(spl)}`:""}.`}</p>`;
     const notes=[];
     if(none.length)notes.push(`${none.length} ${none.length===1?"site is":"sites are"} not divable in the period`);
     if(B.sp&&skip.length&&ok.length)notes.push(`${skip.length} sites without recorded ${spl} are hidden`);
@@ -6354,7 +6387,7 @@ function renderBestDive(){const el=$("#bestDive");if(!el)return;const B=S.bd,cm=
     if(B.m&&!B.m.ok)notes.push(`the visibility forecast comes when you have ${VIS_MIN} visibility measurements (have ${B.m.n})`);
     body+=`<p class="bd-foot">${notes.length?esc(notes.join(" · "))+". ":""}${crewCC()==="no"?"Wind and waves from MET, tide from Kartverket":"Wind from MET, waves from MET or Open-Meteo, tide from "+(crewCC()==="dk"?"DMI":"Open-Meteo's model")}, daylight, visibility forecast and season. A suggestion, not a guarantee.</p>`}
   el.innerHTML=`<section class="bd"><div class="bd-h"><div><h3>Where do we dive?</h3><p>Best time at each site</p></div><button type="button" class="bd-re" id="bdRe" title="Recalculate" aria-label="Recalculate"${B.busy?" disabled":""}>↻</button></div>
-    <div class="bd-f"><span class="chips">${chips}</span><select id="bdSp" aria-label="Species you want to hunt"><option value="">All species</option>${sps.map(x=>`<option value="${esc(x)}"${x===B.sp?" selected":""}>${esc(spn(x))}</option>`).join("")}</select></div>${body}</section>`;
+    <div class="bd-q chips" role="group" aria-label="Quick times">${qchips}</div><div class="bd-f"><span class="chips">${chips}</span><select id="bdSp" aria-label="Species you want to hunt"><option value="">All species</option>${sps.map(x=>`<option value="${esc(x)}"${x===B.sp?" selected":""}>${esc(spn(x))}</option>`).join("")}</select></div>${body}</section>`;
   el.querySelectorAll("[data-bw]").forEach(b=>b.onclick=()=>{if(B.when===b.dataset.bw)return;B.when=b.dataset.bw;lsSet("dk-bdw",B.when);B.all=false;renderBestDive();bdCompute()});
   const sel=$("#bdSp");if(sel)sel.onchange=()=>{B.sp=sel.value;lsSet("dk-bdsp",B.sp);B.all=false;renderBestDive();bdCompute()};
   const re=$("#bdRe");if(re)re.onclick=()=>{VM.at=0;bdCompute(true)};
@@ -7105,8 +7138,9 @@ async function loadFeed(){
 }
 function feedItems(){
   const items=[];
+  const CBL=new Map();for(const c of S.catches){const a=CBL.get(c.log_id);if(a)a.push(c);else CBL.set(c.log_id,[c])}
   for(const l of S.feedLogs){const s=getSite(l.site_id);if(!s)continue;
-    const C=S.catches.filter(c=>c.log_id===l.id),caught=C.filter(c=>c.kind==="fanget"),seen=C.filter(c=>c.kind!=="fanget");
+    const C=CBL.get(l.id)||[],caught=C.filter(c=>c.kind==="fanget"),seen=C.filter(c=>c.kind!=="fanget");
     const cap=caught.slice(0,3).map(c=>{const extra=[measureTxt(c),caughtBy(c)||""].filter(Boolean).join(", ");return `${c.count>1?c.count+" ":""}${spn(c.species).toLocaleLowerCase("nb")}${extra?" ("+extra+")":""}`}).join(", ")+(caught.length>3?` and ${caught.length-3} more`:"");
     const parts=[cap?"Caught "+cap:"",seen.length?`saw ${seen.length} species`:"",l.vis!=null?`visibility ${fnum(l.vis,1)} m`:""].filter(Boolean);
     const dt=Date.parse(`${l.date}T${l.time_of_day||"12:00"}`);
@@ -7589,7 +7623,8 @@ function spGroups(){const cc=crewCC();if(cc==="no")return SPGROUPS;if(spGroups.c
   return spGroups.c=SPGROUPS.map(([g,L])=>{let l=cc==="dk"?L.filter(x=>!SP_ARCTIC.includes(x)):L.slice();if(g==="Fish")l=[...l,...SP_EU.filter(x=>!l.includes(x))];return [g,l]})}
 const SPGROUPS=[["Fish", ["Torsk", "Sei", "Lyr", "Hyse", "Hvitting", "Sypike", "Lysing", "Lange", "Brosme", "Steinbit", "Flekksteinbit", "Breiflabb", "Kveite", "Rødspette", "Skrubbe", "Sandflyndre", "Lomre", "Piggvar", "Uer", "Lusuer", "Berggylt", "Grønngylt", "Bergnebb", "Rødnebb/blåstål", "Makrell", "Sild", "Ulke", "Rognkjeks", "Ålekvabbe", "Tangsprell", "Pigghå", "Laks", "Sjøørret", "Sanktpetersfisk", "Klumpfisk", "Brugde", "Håbrann"]], ["Shellfish and snails", ["Scallops", "Harpeskjell", "Blåskjell", "O-skjell", "Hestskjell", "Kuskjell", "Hjerteskjell", "Sandskjell", "Kongsnegl", "Strandsnegl"]], ["Crustaceans", ["Kongekrabbe", "Taskekrabbe", "Strandkrabbe", "Pyntekrabbe", "Hummer", "Sjøkreps"]], ["Echinoderms", ["Kråkebolle", "Rød kråkebolle", "Sjøpølse", "Sjøstjerne"]], ["Squid", ["Akkar"]], ["Seaweed and kelp", ["Sukkertare", "Fingertare", "Stortare", "Butare", "Søl", "Krusflik", "Havsalat", "Blæretang", "Grisetang"]], ["Mammals", ["Sel", "Havert", "Oter", "Nise", "Spekkhogger", "Vågehval", "Knølhval", "Kvitnos"]]];
 S.dexSel=null;S.dexMiss=true;
-function catchSort(a,b){return String(a.date||"9").localeCompare(String(b.date||"9"))||String(a.created_at||"").localeCompare(String(b.created_at||""))}
+const strCmp=(a,b)=>a<b?-1:a>b?1:0;
+function catchSort(a,b){return strCmp(String(a.date||"9"),String(b.date||"9"))||strCmp(String(a.created_at||""),String(b.created_at||""))}
 /* v100: the dex can show what the crew has seen, or only what it has caught (remembered per device) */
 S.dexMode=lsGet("dk-dexmode")==="caught"?"caught":"seen";
 const TROPHY='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a4 4 0 0 1-4 4M7 5H4v2a4 4 0 0 0 4 4"/></svg>';
@@ -7876,6 +7911,14 @@ function mfCands(M){const cs=S.catches.filter(c=>(c.date||"").startsWith(M));
   return cs.filter(c=>c.photo_path||(c.kind==="fanget"&&(c.weight_kg!=null||c.size_cm!=null))).sort((a,b)=>(b.photo_path?1:0)-(a.photo_path?1:0)||(bigger(a,b)?-1:bigger(b,a)?1:0))}
 function mfTally(M){const v=(S.mf.votes||[]).filter(x=>x.month===M),t={};for(const x of v)(t[x.catch_id]=t[x.catch_id]||[]).push(x.voter_name||"?");return {list:v,t,mine:v.find(x=>x.voter===S.user.id)}}
 function mfVoteWinners(M){const {t}=mfTally(M),ids=Object.keys(t);if(!ids.length)return [];const mx=Math.max(...ids.map(k=>t[k].length));return ids.filter(k=>t[k].length===mx).map(k=>({c:S.catches.find(c=>c.id===k),n:mx})).filter(x=>x.c)}
+/* v161: the first catch of each species ever, kept until the catches change (a fingerprint of every field it depends on) */
+let MFE=null;
+let CSG=null;
+function catchSig(){const A0=S.catches;if(CSG&&CSG.a===A0&&CSG.n===A0.length)return CSG.v;const v=catchSig0();CSG={a:A0,n:A0.length,v};setTimeout(()=>{CSG=null},0);return v}
+function catchSig0(){let h=2166136261>>>0;const A=S.catches;for(let i=0;i<A.length;i++){const c=A[i];const t=c.id+"|"+c.date+"|"+c.created_at+"|"+c.kind+"|"+c.species+"|"+c.size_cm+"|"+c.weight_kg+"|"+c.count+"|"+c.caught_by;
+  for(let j=0;j<t.length;j++){h^=t.charCodeAt(j);h=Math.imul(h,16777619)}}return A.length+":"+(h>>>0)}
+function mfFirstEver(counts){const sig=catchSig()+"|"+curRegion();if(MFE&&MFE.sig===sig)return MFE.v;
+  const v={};for(const c of S.catches.filter(counts).sort(catchSort))if(c.species&&!v[c.species])v[c.species]=c;MFE={sig,v};return v}
 /* automatic disciplines; for catch-based ones each person only counts with their best catch */
 function mfDisciplines(M){const inM=x=>(x.date||"").startsWith(M),cs=S.catches.filter(inM),caught=cs.filter(c=>c.kind==="fanget");
   const who=c=>catcherName(c)||"Unknown";
@@ -7887,7 +7930,7 @@ function mfDisciplines(M){const inM=x=>(x.date||"").startsWith(M),cs=S.catches.f
   const logs=(S.allLogs||[]).filter(inM);
   /* v96: the disciplines count caught fish only; a sighting counts only for rare species and marine mammals (MF_NOTABLE) */
   const counts=c=>c.kind==="fanget"?!huntIllegal(c):MF_NOTABLE.has(c.species);
-  const firstEver={};for(const c of S.catches.filter(counts).sort(catchSort))if(c.species&&!firstEver[c.species])firstEver[c.species]=c;
+  const firstEver=mfFirstEver(counts);
   const newSp=Object.values(firstEver).filter(inM);
   /* biggest per species: weight when both have it, otherwise length; each person counts with their best catch of the species */
   const big=(a,b)=>{const aw=a.weight_kg!=null?+a.weight_kg:null,bw=b.weight_kg!=null?+b.weight_kg:null,al=a.size_cm!=null?+a.size_cm:null,bl=b.size_cm!=null?+b.size_cm:null;

@@ -1,72 +1,40 @@
-/* SeaHunter (formerly Jaktkart and Dykkekart) service worker: keeps the app on the phone and caches map tiles you have viewed. */
-const V = "dk-app-v9";
-const TILES = "dk-tiles-2", TILE_MAX = 2500; // new name: drops tiles cached by older versions (some were error responses)
-const SHELL = ["./", "./index.html", "./config.js", "./manifest.webmanifest", "./icon-192.png?v=53", "./icon-512.png?v=53", "./favicon.png?v=53"];
-
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
-});
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k !== V && k !== TILES).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
-});
-
-self.addEventListener("fetch", e => {
-  const r = e.request;
-  if (r.method !== "GET") return;
-  const u = new URL(r.url);
-  // Live data is handled by the app itself (database, weather, tide)
-  if (u.hostname.endsWith("supabase.co") && !u.pathname.includes("/storage/")) return;
-  if (u.hostname === "api.met.no" || u.hostname === "vannstand.kartverket.no") return;
-  // Sea chart tiles: keep the ones you have looked at
-  if (u.hostname === "cache.kartverket.no") { e.respondWith(tile(r)); return; }
-  // The app itself: always try the newest version first
-  if (u.origin === location.origin) {
-    // The page, settings, manifest and app icons: newest first, so a new icon or name reaches installed apps
-    if (r.mode === "navigate" || /\/(index\.html|config\.js|manifest\.webmanifest|(icon|favicon)[^/]*\.png)?$/.test(u.pathname)) { e.respondWith(networkFirst(r)); return; }
-    e.respondWith(staleWhileRevalidate(r)); return;
-  }
-  // Libraries, fonts and uploaded images
-  if (/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(u.hostname) || u.pathname.includes("/storage/")) {
-    e.respondWith(staleWhileRevalidate(r));
-  }
-});
-
-async function networkFirst(r) {
-  const c = await caches.open(V);
-  try {
-    const res = await fetch(r);
-    if (res.ok) c.put(r, res.clone());
-    return res;
-  } catch (err) {
-    return (await c.match(r)) || (await c.match("./index.html")) || Response.error();
-  }
-}
-async function staleWhileRevalidate(r) {
-  const c = await caches.open(V);
-  const hit = await c.match(r);
-  const net = fetch(r).then(res => { if (res.ok || res.type === "opaque") c.put(r, res.clone()); return res; }).catch(() => null);
-  if (hit) return hit;
-  return (await net) || Response.error();
-}
-async function tile(r) {
-  const c = await caches.open(TILES);
-  const hit = await c.match(r.url);
-  if (hit) return hit;
-  try {
-    // Ask for a readable (CORS) response so we can see if the tile is OK, and only keep good tiles
-    const res = await fetch(r.url, { mode: "cors", credentials: "omit" });
-    if (res.ok) { await c.put(r.url, res.clone()); trim(c); }
-    return res;
-  } catch (err) {
-    // Server without CORS: load the tile normally, but never store it (we can't tell if it is an error)
-    try { return await fetch(r); } catch (e) { return Response.error(); }
-  }
-}
-let trimming = false;
-async function trim(c) {
-  if (trimming) return; trimming = true;
-  try { const ks = await c.keys(); if (ks.length > TILE_MAX) for (const k of ks.slice(0, ks.length - TILE_MAX)) await c.delete(k); }
-  finally { trimming = false; }
-}
+/* SeaHunter service worker (v161): faster reopening, and the map keeps working with poor coverage.
+   - The app itself (index.html, config.js, ddm.json): always fetched fresh when online, so a new upload shows straight away.
+     The saved copy is only used if the network fails or takes more than 4 seconds.
+   - Map libraries and fonts: saved once and reused (their addresses contain the version).
+   - Map tiles from open map services: saved as they are seen (up to about 4000), reused for 30 days.
+     Esri satellite pictures are not saved here (their terms); the browser's normal cache still applies.
+   - Crew data (Supabase), weather, tide and all other live data: never saved here, always live.
+   - Parts of ddm.pack (byte ranges) go straight to the network. */
+const V="sh-v161",APP=V+"-app",LIB=V+"-lib",TILE="sh-tiles-1",TILE_MAX=4000,TILE_AGE=30*864e5;
+const LIB_HOSTS=["cdn.jsdelivr.net","cdnjs.cloudflare.com","fonts.googleapis.com","fonts.gstatic.com"];
+const TILE_HOSTS=["cache.kartverket.no","tiles.emodnet-bathymetry.eu","ows.emodnet-bathymetry.eu","wms.geonorge.no","julkinen.traficom.fi","gis.charttools.noaa.gov","tiles.openseamap.org","tiles.openfreemap.org","gibs.earthdata.nasa.gov","gis.fiskeridir.no","kart.miljodirektoratet.no","geo.ngu.no"];
+self.addEventListener("install",()=>self.skipWaiting());
+self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==APP&&k!==LIB&&k!==TILE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener("fetch",e=>{const q=e.request;if(q.method!=="GET"||q.headers.has("range"))return;
+  let u;try{u=new URL(q.url)}catch(_){return}
+  if(u.origin===location.origin){const f=u.pathname.split("/").pop();
+    if(q.mode==="navigate"||f===""||f==="index.html"||f==="config.js"||f==="ddm.json")return e.respondWith(fresh(q));
+    return}
+  if(LIB_HOSTS.includes(u.hostname))return e.respondWith(u.pathname.includes("supabase-js")?swr(q,LIB):keep(q,LIB));
+  if(TILE_HOSTS.includes(u.hostname))return e.respondWith(tile(q))});
+/* network first; the saved copy if offline or slow */
+async function fresh(q){const c=await caches.open(APP),k=q.mode==="navigate"?new URL("index.html",location).href:q.url;
+  const net=fetch(q).then(r=>{if(r.ok)c.put(k,r.clone()).catch(()=>{});return r});
+  const slow=new Promise(res=>setTimeout(res,4000,null));
+  try{const r=await Promise.race([net,slow]);if(r)return r}catch(_){}
+  const hit=await c.match(k);if(hit)return hit;return net}
+async function keep(q,name){const c=await caches.open(name),hit=await c.match(q);if(hit)return hit;const r=await fetch(q);if(r.ok||r.type==="opaque")c.put(q,r.clone()).catch(()=>{});return r}
+async function swr(q,name){const c=await caches.open(name),hit=await c.match(q);const net=fetch(q).then(r=>{if(r.ok)c.put(q,r.clone()).catch(()=>{});return r}).catch(()=>null);
+  if(hit){e_wait(net);return hit}const r=await net;return r||Response.error()}
+function e_wait(p){p.catch(()=>{})}
+/* tiles: only saved when the server allows it to be read (no "opaque" copies, they take far too much room) */
+let trimT=null;const NOCORS=new Set();
+async function tile(q){const host=new URL(q.url).hostname;if(NOCORS.has(host))return fetch(q);const c=await caches.open(TILE),hit=await c.match(q.url);
+  if(hit){const at=+(hit.headers.get("sw-at")||0);if(Date.now()-at<TILE_AGE)return hit}
+  try{const r=await fetch(q.url,{mode:"cors",credentials:"omit"});
+    if(r.ok&&r.type!=="opaque"){const b=await r.blob(),h=new Headers(r.headers);h.set("sw-at",String(Date.now()));
+      c.put(q.url,new Response(b,{status:200,headers:h})).catch(()=>{});clearTimeout(trimT);trimT=setTimeout(trim,15000);return new Response(b,{status:200,headers:r.headers})}
+    if(hit)return hit;return r}
+  catch(_){if(hit)return hit;if(navigator.onLine!==false)NOCORS.add(host);try{return await fetch(q)}catch(e2){return Response.error()}}}
+async function trim(){const c=await caches.open(TILE),ks=await c.keys();if(ks.length<=TILE_MAX)return;for(const k of ks.slice(0,ks.length-TILE_MAX))await c.delete(k)}
