@@ -2952,7 +2952,7 @@ function avatarHTML(x,size=32,cls=""){const core=avatarCore(x,size,cls),m=member
   if(!fr&&!bd&&!yc)return core;
   if(size<24){const r=fr;return r?core.replace('class="av ','class="av avr-'+r+' '):core}
   const crown=yc?CROWN_YEAR:hc?CROWN_SILVER:champ?CROWN_SVG:"",tip=[champ?"Reigning Fish of the month":"",hc?"Reigning Hunter of the month":"",yc?"Hunter of the year":""].filter(Boolean).join(" · ");
-  return `<span class="avx avf-${fr||"none"}${crown?" has-crown":""}${yc?" has-crown-y":""}" style="width:${size}px;height:${size}px;--avs:${size}px"${tip?` title="${tip}"`:""}>${core}${crown}${yc?TRIDENT_SVG+SPARK_IMG:""}${bd?`<i class="av-badge" aria-hidden="true">${BADGES[bd][0]}</i>`:""}</span>`}
+  return `<span class="avx avf-${fr||"none"}${crown?" has-crown":""}${yc?" has-crown-y":""}" style="width:${size}px;height:${size}px;--avs:${size}px"${tip?` title="${tip}"`:""}>${core}${crown}${yc?SPARK_IMG:""}${bd?`<i class="av-badge" aria-hidden="true">${BADGES[bd][0]}</i>`:""}</span>`}
 /* trophy shelf in the profile */
 function trophyHTML(nm,self){const W=winsOf(nm),H=huntWinsOf(nm),hm=H.filter(w=>w.kind==="month"),hy=H.filter(w=>w.kind==="year");if(!W.length&&!H.length)return "";const un=self?unclaimedWins():[];
   const hrow=w=>`<div class="tro"><span class="tro-ph tro-${w.kind==="year"?"y":"h"}"><img src="${w.kind==="year"?NOTO_TRIDENT:NOTO_CROWN}" alt=""></span><div><b>${esc(w.kind==="year"?w.period:mfLabel(w.period))}</b><span>${w.p} points</span><small>${esc((w.why||[]).slice(0,2).join(" · "))}</small><button type="button" class="linkbtn" data-hcard="${w.kind}|${esc(w.period)}|${esc(w.name)}">Winner card</button></div></div>`;
@@ -3074,7 +3074,7 @@ function winDlg(list){const d=prizeDlg("fwDlg"),un=unclaimedWins(),names=list.ma
   const lines=list.map(x=>x.kind==="fotm"?`<p>The crew voted your ${esc(spn(x.w.species).toLowerCase())}${wMeasure(x.w)?" ("+esc(wMeasure(x.w))+")":""} Fish of the month for ${esc(mfLabel(x.key))}, with ${x.w.votes} ${x.w.votes===1?"vote":"votes"}.</p>`
     :`<p>${esc(huntLabel(x.w))}, with ${x.w.p} points${x.w.why&&x.w.why.length?`: ${esc(x.w.why.slice(0,3).join(", "))}`:""}.</p>`).join("");
   const has=k=>list.some(x=>x.kind===k);
-  const prizes=[has("fotm")?"A silver frame and a silver sea crown on your picture until the next Fish of the month":"",has("month")?"An emerald and gold frame and a gold sea crown with emeralds on your picture until the next Hunter of the month":"",has("year")?"The grand sea crown with a trident, a shining gold frame, a gold trident badge and sparkles on your picture until the next Hunter of the year":"",
+  const prizes=[has("fotm")?"A silver frame and a silver sea crown on your picture until the next Fish of the month":"",has("month")?"An emerald and gold frame and a gold sea crown with emeralds on your picture until the next Hunter of the month":"",has("year")?"The grand sea crown with a trident, a shining gold frame and sparkles on your picture until the next Hunter of the year":"",
     "The win on your trophy shelf","A winner card you can share",S.rewards!=null?(list.length>1?"One reward you pick yourself for each win":"One reward you pick yourself"):""].filter(Boolean);
   const icon=`<div class="fw-icons"><img class="fw-crown fw-sc${has("year")?" fw-sc-year":""}" src="${has("year")?SC_YEAR:has("month")?SC_HUNT:SC_FOTM}" alt=""></div>`;
   d.innerHTML=`<button type="button" class="dlgx" aria-label="Close">✕</button><div class="fw-hero">${icon}<h2>${esc(head)}</h2>${lines}</div>
