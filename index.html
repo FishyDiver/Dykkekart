@@ -2622,7 +2622,7 @@ img.av-crown.av-sc-year{width:calc(var(--avs)*1.25);top:calc(var(--avs)*-.64);tr
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v170 (Halibut in 3D)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v171 (Whole photo on winner cards)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -3055,6 +3055,18 @@ function wcCrown(x,cx,cy,s){x.save();x.translate(cx,cy);x.scale(s,s);x.translate
   wcRound(x,6.5,40,51,7.5,2.2);x.fillStyle="#E3A93A";x.fill();x.stroke();
   for(const [a,b,r,c] of [[3.6,14,3.4,"#FFF1B8"],[32,5,3.6,"#FFF1B8"],[60.4,14,3.4,"#FFF1B8"],[32,31,3.4,"#C0392B"],[19,34,2.2,"#2E86AB"],[45,34,2.2,"#2E86AB"]]){x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=c;x.fill();x.lineWidth=1.8;x.stroke()}x.restore()}
 function wcFit(x,t,max,font,px){let s=px;do{x.font=font.replace("$",s);if(x.measureText(t).width<=max)break;s-=2}while(s>18);return s}
+/* v171: a photo in a winner card. If its shape is close to the frame's, it fills the frame (cropped a little);
+   otherwise the whole photo is shown, on a blurred, darkened copy of itself, so nobody's head or fish gets cut off */
+function wcDrawFit(x,img,X,Y,W,H,r,bias){const iw=img.naturalWidth,ih=img.naturalHeight,ra=(iw/ih)/(W/H);
+  x.save();wcRound(x,X,Y,W,H,r);x.clip();x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
+  const cs=Math.max(W/iw,H/ih),csw=W/cs,csh=H/cs;
+  if(ra>.85&&ra<1.18){x.drawImage(img,(iw-csw)/2,(ih-csh)/(bias||2),csw,csh,X,Y,W,H);x.restore();return}
+  /* the backdrop: the photo shrunk to a few pixels and blown up again is a blur that works in every browser */
+  const t=document.createElement("canvas"),tw=Math.max(8,Math.round(W/28)),th=Math.max(8,Math.round(H/28));t.width=tw;t.height=th;
+  const tx=t.getContext("2d");tx.imageSmoothingQuality="high";tx.drawImage(img,(iw-csw)/2,(ih-csh)/2,csw,csh,0,0,tw,th);
+  x.drawImage(t,X-12,Y-12,W+24,H+24);x.fillStyle="rgba(6,18,31,.45)";x.fillRect(X,Y,W,H);
+  const s=Math.min(W/iw,H/ih),dw=iw*s,dh=ih*s,dx=X+(W-dw)/2,dy=Y+(H-dh)/2;
+  x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=28;x.drawImage(img,dx,dy,dw,dh);x.restore()}
 async function winnerCanvas(w,withPhoto){const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
   try{await Promise.all(['64px "Young Serif"','600 48px Barlow','400 36px Barlow'].map(f=>document.fonts.load(f)))}catch(e){}
   const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,"#0F4C75");g.addColorStop(.45,"#0A2440");g.addColorStop(1,"#06121F");x.fillStyle=g;x.fillRect(0,0,1080,1350);
@@ -3067,8 +3079,7 @@ async function winnerCanvas(w,withPhoto){const c=document.createElement("canvas"
   const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>res(i);i.onerror=rej;i.src=src});
   /* the crew's own photo; without one, the species' reference photo */
   const srcs=withPhoto?[w.photo_path?photoURL(w.photo_path):null,(spImg(w.species)||{}).src].filter(Boolean):[];
-  for(const src of srcs){try{const img=await load(src+(src.includes("?")?"&":"?")+"wc=1");const s=Math.max(PW/img.naturalWidth,PH/img.naturalHeight),sw=PW/s,sh=PH/s;
-    x.save();wcRound(x,PX,PY,PW,PH,30);x.clip();x.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,PX,PY,PW,PH);x.restore();drawn=true;break}catch(e){}}
+  for(const src of srcs){try{const img=await load(src+(src.includes("?")?"&":"?")+"wc=1");wcDrawFit(x,img,PX,PY,PW,PH,30,2);drawn=true;break}catch(e){}}
   if(!drawn){x.fillStyle="rgba(255,255,255,.07)";wcRound(x,PX,PY,PW,PH,30);x.fill();x.save();x.globalAlpha=.5;x.fillStyle="#F3D67E";x.font="230px serif";x.fillText("🐟",540,PY+PH/2+80);x.restore()}
   x.strokeStyle="rgba(243,214,126,.85)";x.lineWidth=4;wcRound(x,PX,PY,PW,PH,30);x.stroke();
   const sp=spn(w.species)||"A fish";x.fillStyle="#F1E6C8";wcFit(x,sp,900,'$px "Young Serif",Georgia,serif',84);x.fillText(sp,540,1046);
@@ -3301,8 +3312,7 @@ function wcMask(holes){const k=.25,c=document.createElement("canvas");c.width=27
   x.beginPath();x.save();x.translate(-2000,0);x.scale(k,k);wcHolePath(x,holes);x.restore();x.fill();try{return c.toDataURL("image/png")}catch(e){return ""}}
 /* a catch's photo: the crew's own photo, else the species photo (loaded first, so the tile can take the photo's shape) */
 async function wcPic(c,withPhoto){if(!withPhoto)return null;for(const src of [c.photo_path?photoURL(c.photo_path):null,(spImg(c.species)||{}).src].filter(Boolean)){try{return await wcLoad(src)}catch(e){}}return null}
-async function wcPhoto(x,img,X,Y,W,H,r){if(img){const s=Math.max(W/img.naturalWidth,H/img.naturalHeight),sw=W/s,sh=H/s;
-    x.save();wcRound(x,X,Y,W,H,r);x.clip();x.imageSmoothingQuality="high";x.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2.4,sw,sh,X,Y,W,H);x.restore();return true}
+async function wcPhoto(x,img,X,Y,W,H,r){if(img){wcDrawFit(x,img,X,Y,W,H,r,2.4);return true}
   const g=x.createLinearGradient(0,Y,0,Y+H);g.addColorStop(0,"#16405A");g.addColorStop(1,"#0A2238");x.fillStyle=g;wcRound(x,X,Y,W,H,r);x.fill();
   x.save();x.globalAlpha=.55;await wcIcon(x,NOTO_FISH,X+W/2,Y+H/2,Math.min(W,H)*.6);x.restore();return false}
 /* the hunter winner card: emerald and gold for the month, all gold with sparkles for the year.
