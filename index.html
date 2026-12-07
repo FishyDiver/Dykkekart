@@ -2505,6 +2505,58 @@ img.av-crown.av-sc-year{width:calc(var(--avs)*1.25);top:calc(var(--avs)*-.64);tr
 .hp-rip{position:absolute;bottom:26px;width:90px;height:26px;margin-left:3px;border-radius:50%;border:2px solid rgba(255,255,255,.75);pointer-events:none;z-index:640}
 @media (prefers-reduced-motion:reduce){.av-hali{animation:none;transform:translate(0,calc(var(--avs)*.56))}}
 
+/* v172: real 3D for the halibut: perspective on the map pet, rings on the water, and a 3D turn around the profile picture */
+.hal-pet{perspective:520px;perspective-origin:50% 40%}
+.hal-pet .hp-in{transform-style:preserve-3d;backface-visibility:visible;will-change:transform}
+.hp-rip{position:absolute;bottom:30px;width:120px;height:34px;margin:0;border-radius:50%;border:2px solid rgba(235,248,255,.8);box-shadow:0 0 6px rgba(160,220,255,.35),inset 0 0 6px rgba(160,220,255,.25);pointer-events:none;z-index:640}
+.hp-pool{position:absolute;bottom:30px;width:70px;height:20px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(4,20,36,.55),rgba(4,20,36,0) 70%);pointer-events:none;z-index:639}
+.av-hali{animation-name:haliOrbit3}
+@keyframes haliOrbit3{
+  0%,16%{transform:perspective(360px) translate(0,calc(var(--avs)*.56)) scale(1) rotateY(0deg);z-index:4;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)) brightness(1)}
+  30%{transform:perspective(360px) translate(calc(var(--avs)*-.66),calc(var(--avs)*.12)) scale(.82) rotateY(30deg) rotateX(6deg);z-index:4}
+  36%{transform:perspective(360px) translate(calc(var(--avs)*-.7),calc(var(--avs)*-.05)) scale(.74) rotateY(90deg) rotateX(8deg);z-index:1}
+  42%{transform:perspective(360px) translate(calc(var(--avs)*-.62),calc(var(--avs)*-.22)) scale(.66) rotateY(150deg) rotateX(6deg);z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3)) brightness(.7)}
+  50%{transform:perspective(360px) translate(calc(var(--avs)*-.36),calc(var(--avs)*-.42)) scale(.6) rotateY(180deg);z-index:1}
+  58%{transform:perspective(360px) translate(0,calc(var(--avs)*-.48)) scale(.58) rotateY(180deg);z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3)) brightness(.62)}
+  72%{transform:perspective(360px) translate(calc(var(--avs)*.62),calc(var(--avs)*-.22)) scale(.66) rotateY(210deg) rotateX(-6deg);z-index:1}
+  78%{transform:perspective(360px) translate(calc(var(--avs)*.7),calc(var(--avs)*-.05)) scale(.74) rotateY(270deg) rotateX(-8deg);z-index:4}
+  86%{transform:perspective(360px) translate(calc(var(--avs)*.62),calc(var(--avs)*.14)) scale(.84) rotateY(330deg) rotateX(-6deg);z-index:4;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)) brightness(.92)}
+  100%{transform:perspective(360px) translate(0,calc(var(--avs)*.56)) scale(1) rotateY(360deg);z-index:4;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)) brightness(1)}}
+@media (prefers-reduced-motion:reduce){.av-hali{animation:none}}
+
+/* v173: the halibut's body: faces and tapered inner layers stacked in depth (--th = thickness) */
+.hb{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d}
+.hb>img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;pointer-events:none}
+.hb-m{transform:translateZ(calc(var(--z)*var(--th)/2)) scale(var(--s));filter:brightness(var(--b))}
+.hb-top{transform:translateZ(calc(var(--th)/2)) scale(.86)}
+.hb-bot{transform:translateZ(calc(var(--th)/-2)) scale(.86)}
+.hal-pet .hp-in{--th:16px;transform-style:preserve-3d}
+.hal-pet .hp-in>img{display:none}
+/* by the profile picture: the outer box flies the orbit (and carries shadow and light), the body inside turns */
+span.av-hali{display:block;aspect-ratio:160/72;height:auto;perspective:calc(var(--avs)*3);animation-name:haliOrbit4}
+span.av-hali>.hb{--th:calc(var(--avs)*.11);animation:haliSpin 16s linear infinite}
+@keyframes haliOrbit4{
+  0%,16%{transform:translate(0,calc(var(--avs)*.56)) scale(1);z-index:4;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)) brightness(1)}
+  30%{transform:translate(calc(var(--avs)*-.66),calc(var(--avs)*.12)) scale(.82);z-index:4}
+  36%{transform:translate(calc(var(--avs)*-.7),calc(var(--avs)*-.05)) scale(.74);z-index:1}
+  42%{transform:translate(calc(var(--avs)*-.62),calc(var(--avs)*-.22)) scale(.66);z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3)) brightness(.7)}
+  58%{transform:translate(0,calc(var(--avs)*-.48)) scale(.58);z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3)) brightness(.62)}
+  72%{transform:translate(calc(var(--avs)*.62),calc(var(--avs)*-.22)) scale(.66);z-index:1}
+  78%{transform:translate(calc(var(--avs)*.7),calc(var(--avs)*-.05)) scale(.74);z-index:4}
+  86%{transform:translate(calc(var(--avs)*.62),calc(var(--avs)*.14)) scale(.84);z-index:4;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)) brightness(.92)}
+  100%{transform:translate(0,calc(var(--avs)*.56)) scale(1);z-index:4;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)) brightness(1)}}
+@keyframes haliSpin{
+  0%,16%{transform:rotateY(0deg)}
+  30%{transform:rotateY(30deg) rotateX(6deg)}
+  36%{transform:rotateY(90deg) rotateX(8deg)}
+  42%{transform:rotateY(150deg) rotateX(6deg)}
+  50%,58%{transform:rotateY(180deg)}
+  72%{transform:rotateY(210deg) rotateX(-6deg)}
+  78%{transform:rotateY(270deg) rotateX(-8deg)}
+  86%{transform:rotateY(330deg) rotateX(-6deg)}
+  100%{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){span.av-hali,span.av-hali>.hb{animation:none}}
+
 </style>
 </head>
 <body>
@@ -2622,7 +2674,7 @@ img.av-crown.av-sc-year{width:calc(var(--avs)*1.25);top:calc(var(--avs)*-.64);tr
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v171 (Whole photo on winner cards)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v173 (Halibut with a body)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -2983,7 +3035,7 @@ function avatarHTML(x,size=32,cls=""){const core=avatarCore(x,size,cls),m=member
   const rc0=isRareChamp(name);if(!fr&&!bd&&!yc&&!rc0)return core;
   if(size<24){const r=fr;return r?core.replace('class="av ','class="av avr-'+r+' '):core}
   const rc=rc0,crown=yc?CROWN_YEAR:hc?CROWN_SILVER:champ?CROWN_SVG:"",tip=[champ?"Reigning Fish of the month":"",hc?"Reigning Hunter of the month":"",yc?"Hunter of the year":"",rc?"Rarest catch this month":""].filter(Boolean).join(" · ");
-  return `<span class="avx avf-${fr||"none"}${crown?" has-crown":""}${yc?" has-crown-y":""}" style="width:${size}px;height:${size}px;--avs:${size}px"${tip?` title="${tip}"`:""}>${core}${crown}${rc?TRIDENT_SVG:""}${yc?HALI_BADGE+SPARK_IMG:""}${bd?`<i class="av-badge" aria-hidden="true">${BADGES[bd][0]}</i>`:""}</span>`}
+  return `<span class="avx avf-${fr||"none"}${crown?" has-crown":""}${yc?" has-crown-y":""}" style="width:${size}px;height:${size}px;--avs:${size}px"${tip?` title="${tip}"`:""}>${core}${crown}${rc?TRIDENT_SVG:""}${yc?haliBadge()+SPARK_IMG:""}${bd?`<i class="av-badge" aria-hidden="true">${BADGES[bd][0]}</i>`:""}</span>`}
 /* trophy shelf in the profile */
 function trophyHTML(nm,self){const W=winsOf(nm),H=huntWinsOf(nm),hm=H.filter(w=>w.kind==="month"),hy=H.filter(w=>w.kind==="year");if(!W.length&&!H.length)return "";const un=self?unclaimedWins():[];
   const hrow=w=>`<div class="tro"><span class="tro-ph tro-${w.kind==="year"?"y":"h"}"><img src="${w.kind==="year"?NOTO_TRIDENT:NOTO_CROWN}" alt=""></span><div><b>${esc(w.kind==="year"?w.period:mfLabel(w.period))}</b><span>${w.p} points</span><small>${esc((w.why||[]).slice(0,2).join(" · "))}</small><button type="button" class="linkbtn" data-hcard="${w.kind}|${esc(w.period)}|${esc(w.name)}">Winner card</button></div></div>`;
@@ -3205,7 +3257,14 @@ const TRIDENT_SVG='<span class="av-trident" aria-hidden="true"><img src="'+NOTO_
    Rarest = among this month's caught (legal) fish, the species the crew has caught the fewest times ever. Ties: heavier,
    then longer, then the earliest. With no catches yet this month, last month's holder keeps it */
 const HALI_PNG="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iNTgiIHZpZXdCb3g9IjAgMCAxNjAgNzIiPgo8ZGVmcz4KPHJhZGlhbEdyYWRpZW50IGlkPSJjYiIgY3g9Ii40MiIgY3k9Ii4zNiIgcj0iLjgiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0E4Nzg0RiIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiM4MzVBMzgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1RTNGMjYiLz48L3JhZGlhbEdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9ImNmIiBjeD0iLjUiIGN5PSIuNSIgcj0iLjU1Ij48c3RvcCBvZmZzZXQ9Ii43OCIgc3RvcC1jb2xvcj0iI0M4QTI3QiIgc3RvcC1vcGFjaXR5PSIuOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0UyQzZBMiIgc3RvcC1vcGFjaXR5PSIuNTUiLz48L3JhZGlhbEdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImN0IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQjk4RjY3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDlCQzk3IiBzdG9wLW9wYWNpdHk9Ii43Ii8+PC9saW5lYXJHcmFkaWVudD4KPGZpbHRlciBpZD0ic29mdCI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iLjciLz48L2ZpbHRlcj4KPGNsaXBQYXRoIGlkPSJjYyI+PHBhdGggZD0iTTEyIDM3IEMxNSAyMiAzNiAxMSA2NCAxMCBDOTAgMTAgMTEwIDE4IDEyMiAzMCBMMTI2IDM1IEwxMjYgMzkgTDEyMiA0NCBDMTEwIDU2IDkwIDYzIDY0IDYzIEMzNiA2MiAxNSA1MiAxMiAzN1oiLz48L2NsaXBQYXRoPgo8cmFkaWFsR3JhZGllbnQgaWQ9ImNpIiBjeD0iLjQ1IiBjeT0iLjQ1IiByPSIuNTUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJBMTYwQyIvPjxzdG9wIG9mZnNldD0iLjciIHN0b3AtY29sb3I9IiM0QjJBMTciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxQTBEMDYiLz48L3JhZGlhbEdyYWRpZW50Pgo8L2RlZnM+CjwhLS0gc2VlLXRocm91Z2ggZnJpbmdlIGZpbiBhbGwgcm91bmQsIHJheXMgcmlwcGxlIC0tPgo8cGF0aCBkPSJNMTAgMzcgQzEyIDE4IDM2IDQgNjQgMyBDOTIgMyAxMTQgMTMgMTI3IDI4IEwxMjggNDYgQzExNCA2MSA5MiA3MCA2NCA3MCBDMzYgNjkgMTIgNTYgMTAgMzdaIiBmaWxsPSJ1cmwoI2NmKSIgc3Ryb2tlPSIjOUU3QTU1IiBzdHJva2Utd2lkdGg9Ii44IiBzdHJva2UtZGFzaGFycmF5PSIyLjQgMS4yIiBvcGFjaXR5PSIuOTUiLz4KPHBhdGggZD0iTTk3LjEgNTcuNSBMMTAyLjYgNjAuOCBNOTMuOCA1OS4yIEw5OC44IDYyLjcgTTkwLjMgNjAuNyBMOTQuNyA2NC41IE04Ni42IDYyLjEgTDkwLjQgNjYuMCBNODIuNyA2My4yIEw4NS44IDY3LjMgTTc4LjcgNjQuMSBMODEuMSA2OC40IE03NC41IDY0LjggTDc2LjMgNjkuMiBNNzAuMyA2NS4zIEw3MS4zIDY5LjcgTTY2LjAgNjUuNSBMNjYuMyA3MC4wIE02MS42IDY1LjUgTDYxLjIgNzAuMCBNNTcuMyA2NS4yIEw1Ni4yIDY5LjcgTTUzLjEgNjQuNyBMNTEuMyA2OS4xIE00OC45IDY0LjAgTDQ2LjQgNjguMyBNNDQuOSA2My4xIEw0MS43IDY3LjIgTTQxLjAgNjIuMCBMMzcuMiA2NS45IE0zNy4zIDYwLjYgTDMyLjkgNjQuNCBNMzMuOCA1OS4xIEwyOC44IDYyLjYgTTMwLjYgNTcuMyBMMjUuMCA2MC42IE0yNy42IDU1LjQgTDIxLjYgNTguNCBNMjUuMCA1My40IEwxOC41IDU2LjAgTTIyLjYgNTEuMiBMMTUuNyA1My41IE0yMC42IDQ4LjkgTDEzLjQgNTAuOCBNMTguOSA0Ni41IEwxMS40IDQ4LjAgTTE3LjYgNDQuMCBMOS45IDQ1LjIgTTE2LjcgNDEuNSBMOC44IDQyLjIgTTE2LjIgMzguOSBMOC4yIDM5LjIgTTE2LjAgMzYuMyBMOC4wIDM2LjIgTTE2LjIgMzMuNyBMOC4zIDMzLjIgTTE2LjggMzEuMSBMOS4wIDMwLjIgTTE3LjggMjguNSBMMTAuMiAyNy4zIE0xOS4yIDI2LjEgTDExLjggMjQuNCBNMjEuMCAyMy43IEwxMy44IDIxLjcgTTIzLjAgMjEuNCBMMTYuMiAxOS4wIE0yNS41IDE5LjIgTDE5LjAgMTYuNSBNMjguMiAxNy4yIEwyMi4yIDE0LjIgTTMxLjIgMTUuMyBMMjUuNyAxMi4wIE0zNC41IDEzLjYgTDI5LjYgMTAuMSBNMzguMCAxMi4xIEwzMy43IDguMyBNNDEuNyAxMC44IEwzOC4wIDYuOCBNNDUuNiA5LjcgTDQyLjYgNS41IE00OS43IDguOCBMNDcuMyA0LjUgTTUzLjkgOC4yIEw1Mi4yIDMuOCBNNTguMSA3LjcgTDU3LjIgMy4zIE02Mi40IDcuNSBMNjIuMiAzLjAgTTY2LjggNy41IEw2Ny4yIDMuMSBNNzEuMSA3LjggTDcyLjIgMy40IE03NS4zIDguMyBMNzcuMiAzLjkgTTc5LjQgOS4wIEw4Mi4wIDQuOCBNODMuNSAxMC4wIEw4Ni43IDUuOSBNODcuMyAxMS4yIEw5MS4yIDcuMiBNOTEuMCAxMi41IEw5NS41IDguOCBNOTQuNSAxNC4xIEw5OS41IDEwLjYgIiBzdHJva2U9IiNBODgyNUMiIHN0cm9rZS13aWR0aD0iLjciIG9wYWNpdHk9Ii41NSIgc3Ryb2tlLWRhc2hhcnJheT0iMiAxIj48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJzdHJva2UtZGFzaG9mZnNldCIgdmFsdWVzPSIwOy02IiBkdXI9Ii44cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48L3BhdGg+CjwhLS0gdGFpbCwgYmVhdHMgLS0+CjxnPjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0icm90YXRlIiB2YWx1ZXM9Ii04IDEyNCAzNi41OzggMTI0IDM2LjU7LTggMTI0IDM2LjUiIGR1cj0iMS42cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIGNhbGNNb2RlPSJzcGxpbmUiIGtleVNwbGluZXM9Ii40NSAwIC41NSAxOy40NSAwIC41NSAxIi8+CiA8cGF0aCBkPSJNMTI0IDMxIEMxMzQgMjIgMTQ2IDE4IDE1NSAxNyBDMTUyIDI3IDE1MiA0NiAxNTUgNTYgQzE0NiA1NSAxMzQgNTEgMTI0IDQyWiIgZmlsbD0idXJsKCNjdCkiIHN0cm9rZT0iIzlFN0E1NSIgc3Ryb2tlLXdpZHRoPSIuOSIvPgogPHBhdGggZD0iTTEyNiAzNCBMMTUxIDIyIE0xMjYgMzYuNSBMMTUyIDM2LjUgTTEyNiAzOSBMMTUxIDUxIE0xMjYgMzUgTDE1MCAyOSBNMTI2IDM4IEwxNTAgNDQiIHN0cm9rZT0iI0E4ODI1QyIgc3Ryb2tlLXdpZHRoPSIuNyIgb3BhY2l0eT0iLjYiLz4KPC9nPgo8IS0tIGJvZHkgLS0+CjxnPjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0ic2NhbGUiIHZhbHVlcz0iMSAxOzEgMS4wMzsxIDEiIGR1cj0iMi40cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz4KIDxwYXRoIGQ9Ik0xMiAzNyBDMTUgMjIgMzYgMTEgNjQgMTAgQzkwIDEwIDExMCAxOCAxMjIgMzAgTDEyNiAzNSBMMTI2IDM5IEwxMjIgNDQgQzExMCA1NiA5MCA2MyA2NCA2MyBDMzYgNjIgMTUgNTIgMTIgMzdaIiBmaWxsPSJ1cmwoI2NiKSIgc3Ryb2tlPSIjNEUzMzFGIiBzdHJva2Utd2lkdGg9IjEiLz4KIDxnIGNsaXAtcGF0aD0idXJsKCNjYykiPjxnIGZpbGw9IiNENkFFODQiIG9wYWNpdHk9Ii41NSIgZmlsdGVyPSJ1cmwoI3NvZnQpIj48Y2lyY2xlIGN4PSI0NiIgY3k9IjIyIiByPSIzLjQiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjE3IiByPSIyLjYiLz48Y2lyY2xlIGN4PSI3NCIgY3k9IjI0IiByPSIzLjgiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjE5IiByPSIyLjgiLz48Y2lyY2xlIGN4PSIxMDQiIGN5PSIyOCIgcj0iMyIvPjxjaXJjbGUgY3g9IjU2IiBjeT0iMzMiIHI9IjIuNCIvPjxjaXJjbGUgY3g9IjcwIiBjeT0iMzgiIHI9IjMuMiIvPjxjaXJjbGUgY3g9Ijg2IiBjeT0iMzQiIHI9IjIuNiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjQyIiByPSIzLjIiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjQ2IiByPSIzIi8+PGNpcmNsZSBjeD0iNjQiIGN5PSI1MiIgcj0iMy42Ii8+PGNpcmNsZSBjeD0iODIiIGN5PSI1MCIgcj0iMi44Ii8+PGNpcmNsZSBjeD0iOTYiIGN5PSI1NCIgcj0iMi4yIi8+PGNpcmNsZSBjeD0iMTEyIiBjeT0iMzYiIHI9IjIuMiIvPjxjaXJjbGUgY3g9IjM4IiBjeT0iMzIiIHI9IjIiLz48Y2lyY2xlIGN4PSI3NiIgY3k9IjU4IiByPSIyIi8+PC9nPgogIDxlbGxpcHNlIGN4PSI2MiIgY3k9IjIwIiByeD0iMzgiIHJ5PSI3IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMSIvPjxwYXRoIGQ9Ik0xNCA0NCBDNDAgNjAgOTIgNjQgMTI0IDQyIiBzdHJva2U9IiMzRTI4MTYiIHN0cm9rZS13aWR0aD0iNyIgb3BhY2l0eT0iLjE4IiBmaWxsPSJub25lIi8+PC9nPgogPCEtLSBzbWFsbCBwb3V0eSBtb3V0aCBhbmQgYSBibHVzaCAtLT4KIDxwYXRoIGQ9Ik0xNC41IDQwLjUgQzE2LjUgMzkgMTkgMzkuNCAxOS42IDQxLjIgQzE5IDQzIDE2LjYgNDMuNCAxNC42IDQyLjIiIGZpbGw9IiM2QjNFMkEiIHN0cm9rZT0iIzNFMjIxNCIgc3Ryb2tlLXdpZHRoPSIuOCIvPgogPGVsbGlwc2UgY3g9IjI0IiBjeT0iNDMiIHJ4PSIzLjQiIHJ5PSIxLjgiIGZpbGw9IiNFMzlBOEEiIG9wYWNpdHk9Ii4zNSIvPgogPCEtLSBiaWcgZ2xvc3N5IGV5ZXMgb24gdGhlIHVwcGVyIHNpZGUsIHRoZXkgYmxpbmsgLS0+CiA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMCAyNCkiPjxnPjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0ic2NhbGUiIHZhbHVlcz0iMSAxOzEgMTsxIC4xOzEgMSIga2V5VGltZXM9IjA7Ljk0Oy45NzsxIiBkdXI9IjUuNXMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTMwIC0yNCkiPgogICA8Y2lyY2xlIGN4PSIyNSIgY3k9IjI3IiByPSI1LjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzNFMjIxNCIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iMjQuMiIgY3k9IjI3LjYiIHI9IjMuNiIgZmlsbD0idXJsKCNjaSkiLz48Y2lyY2xlIGN4PSIyMyIgY3k9IjI2IiByPSIxLjUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyNS42IiBjeT0iMjkuMiIgcj0iLjYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44Ii8+CiAgIDxjaXJjbGUgY3g9IjM1IiBjeT0iMjAiIHI9IjUuMiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjM0UyMjE0IiBzdHJva2Utd2lkdGg9IjEiLz48Y2lyY2xlIGN4PSIzNC4zIiBjeT0iMjAuNiIgcj0iMy4zIiBmaWxsPSJ1cmwoI2NpKSIvPjxjaXJjbGUgY3g9IjMzLjIiIGN5PSIxOS4xIiByPSIxLjQiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIzNS42IiBjeT0iMjIiIHI9Ii41NSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjgiLz4KICA8L2c+PC9nPjwvZz4KPC9nPgo8L3N2Zz4=";
-const HALI_BADGE='<img class="av-hali" src="'+HALI_PNG+'" alt="" aria-hidden="true" draggable="false">';
+/* v173: the halibut gets a body. Two faces (top and underside) with layers between them, tapered at the edges, so it
+   has real thickness when it turns. The inner layers use a still picture (rendered once) to spare the CPU */
+let HALI_MID=null;(()=>{try{const i=new Image();i.onload=()=>{try{const c=document.createElement("canvas");c.width=320;c.height=144;c.getContext("2d").drawImage(i,0,0,320,144);HALI_MID=c.toDataURL("image/png")}catch(e){}};i.src=HALI_PNG}catch(e){}})();
+function haliBody(){const N=9;let h='<span class="hb">';
+  for(let i=0;i<N;i++){const t=(i/(N-1))*2-1,s=.86+.14*Math.sqrt(1-t*t);
+    h+=`<img class="hb-m" src="${HALI_MID||HALI_PNG}" style="--z:${t.toFixed(3)};--s:${s.toFixed(3)};--b:${(.5+.3*Math.abs(t)).toFixed(2)}" alt="" draggable="false">`}
+  return h+`<img class="hb-f hb-top" src="${HALI_PNG}" alt="" draggable="false"><img class="hb-f hb-bot" src="${HALI_PNG}" alt="" draggable="false"></span>`}
+const haliBadge=()=>'<span class="av-hali" aria-hidden="true">'+haliBody()+'</span>',HALI_BADGE=haliBadge();
 let RRC=null;
 function rareReign(){const sig=catchSig();if(RRC&&RRC.sig===sig)return RRC.v;
   const ok=c=>c&&c.kind==="fanget"&&c.species&&c.caught_by&&!huntIllegal(c);const all=S.catches.filter(ok),tot={};
@@ -3219,31 +3278,40 @@ const isRareChamp=name=>{const r=!!name&&rareReign();return !!(r&&nameEq(r.name,
 /* the halibut (our own drawing, animated: rippling fins, beating tail) */
 /* the halibut pet: swims along the bottom of the map, on the Hunter of the year's own screen only */
 const PET_LINES=["Blub. Hunter of the year coming through.","Both my eyes are on you. Literally.","I'm flat, but I'm proud.","Psst… the big ones lie still on the sand.","I'm not dinner. I'm family.","Did someone say halibut? Asking for a friend.","Lying low. Like a pro.","Glub glub. That means \"nice map\"."];
-/* v170: the halibut's life on the map: swim somewhere, turn properly, chill on the bottom, dive into the map and
-   come up somewhere else a while later. Uses the browser's own animation engine; stops when the pet is removed */
+/* v173: the halibut's life on the map, in real 3D with a real body: it turns with perspective while it swims,
+   chills on the bottom, and dives head first into the map with rings on the surface, then comes up elsewhere.
+   The turn sits on .hp-in (which keeps 3D); fading and darkening sit on the button, so the body stays solid */
 async function petLife(el){const inner=el.querySelector(".hp-in"),host=$("#lmap");if(!inner||!host)return;
   const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let x=Math.max(10,Math.min(host.clientWidth-110,host.clientWidth*.25)),dir=-1;
-  const W=()=>host.clientWidth||360,face=d=>d<0?1:-1,wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const W=()=>host.clientWidth||360,base=d=>d<0?0:180,wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const T=(d,o={})=>`translate3d(0,${o.y||0}px,${o.z||0}px) rotateY(${base(d)+(o.ry||0)}deg) rotateZ(${o.rz||0}deg) rotateX(${o.rx||0}deg) scale(${o.s||1})`;
   const run=(t,k,ms,e)=>new Promise(r=>{try{const a=t.animate(k,{duration:ms,easing:e||"ease-in-out",fill:"forwards"});a.onfinish=r;a.oncancel=r}catch(_){r()}});
-  const pos=()=>`translateX(${x}px)`;el.style.transform=pos();inner.style.transform=`scaleX(${face(dir)})`;
-  const ripple=async()=>{const s=document.createElement("span");s.className="hp-rip";s.style.left=x+"px";host.appendChild(s);await run(s,[{transform:"scale(.3)",opacity:.9},{transform:"scale(1.6)",opacity:0}],1300,"ease-out");s.remove()};
+  const pos=()=>`translateX(${x}px)`;el.style.transform=pos();inner.style.transform=T(dir);
+  const rings=(n=3)=>{const cx=x+48;for(let i=0;i<n;i++){const s=document.createElement("span");s.className="hp-rip";s.style.left=cx+"px";s.style.opacity=0;host.appendChild(s);
+      try{const a=s.animate([{transform:"translate(-50%,50%) scale(.15)",opacity:0},{transform:"translate(-50%,50%) scale(.5)",opacity:.85,offset:.15},{transform:"translate(-50%,50%) scale(1.9)",opacity:0}],{duration:2200+i*300,delay:i*420,easing:"cubic-bezier(.2,.6,.4,1)",fill:"both"});a.onfinish=a.oncancel=()=>s.remove()}catch(_){s.remove()}}
+    const p=document.createElement("span");p.className="hp-pool";p.style.left=cx+"px";host.appendChild(p);
+    run(p,[{transform:"translate(-50%,50%) scale(.3)",opacity:.55},{transform:"translate(-50%,50%) scale(1.3)",opacity:0}],1500,"ease-out").then(()=>p.remove())};
+  const SH="drop-shadow(0 3px 3px rgba(0,0,0,.35))";
   if(still)return;
   await wait(1500);
   while(el.isConnected){const r=Math.random();
-    if(r<.5){/* swim */const nx=10+Math.random()*Math.max(20,W()-120),nd=nx<x?-1:1;
-      if(nd!==dir){await run(inner,[{transform:`scaleX(${face(dir)})`},{transform:`scaleX(${face(dir)*.06}) translateY(-2px)`},{transform:`scaleX(${face(nd)})`}],650);dir=nd}
-      const from=pos();x=nx;await run(el,[{transform:from},{transform:pos()}],Math.max(1500,Math.abs(nx-parseFloat(from.slice(11)))/38*1000),"cubic-bezier(.35,0,.6,1)")}
-    else if(r<.8){/* chill on the bottom */await run(inner,[{transform:`scaleX(${face(dir)})`},{transform:`scaleX(${face(dir)}) translateY(3px) rotate(${dir*2}deg)`}],900);await wait(7000+Math.random()*14000);await run(inner,[{transform:`scaleX(${face(dir)}) translateY(3px) rotate(${dir*2}deg)`},{transform:`scaleX(${face(dir)})`}],700)}
-    else{/* dive into the map, come back up elsewhere */const f=face(dir);el.classList.add("gone");ripple();
-      await run(inner,[{transform:`scaleX(${f})`,opacity:1,filter:"blur(0)"},{transform:`scaleX(${f}) translateY(10px) scale(.32) rotate(${-dir*14}deg)`,opacity:0,filter:"blur(2.5px)"}],1700,"ease-in");
+    if(r<.5){const nx=10+Math.random()*Math.max(20,W()-120),nd=nx<x?-1:1,from=pos();
+      const turn=nd!==dir?run(inner,[{transform:T(dir)},{transform:T(dir,{ry:nd>dir?-55:55,z:-20,rx:8,y:-2}),offset:.35},{transform:T(dir,{ry:nd>dir?-125:125,z:-20,rx:8,y:-2}),offset:.68},{transform:T(nd)}],1200,"cubic-bezier(.45,.05,.4,1)"):null;
+      dir=nd;x=nx;
+      await wait(turn?280:0);await run(el,[{transform:from},{transform:pos()}],Math.max(1500,Math.abs(nx-parseFloat(from.slice(11)))/38*1000),"cubic-bezier(.35,0,.6,1)");if(turn)await turn}
+    else if(r<.8){await run(inner,[{transform:T(dir)},{transform:T(dir,{y:3,rz:-2})}],900);await wait(7000+Math.random()*14000);await run(inner,[{transform:T(dir,{y:3,rz:-2})},{transform:T(dir)}],700)}
+    else{el.classList.add("gone");setTimeout(rings,700);
+      run(el,[{opacity:1,filter:SH+" brightness(1) blur(0)"},{opacity:1,filter:SH+" brightness(1) blur(0)",offset:.3},{opacity:.75,filter:SH+" brightness(.6) blur(.6px)",offset:.62},{opacity:0,filter:SH+" brightness(.35) blur(2px)"}],1900,"cubic-bezier(.5,0,.75,.4)");
+      await run(inner,[{transform:T(dir)},{transform:T(dir,{ry:-35,rz:-24,y:-4}),offset:.3},{transform:T(dir,{ry:-70,rz:-30,z:-160,y:8,s:.8}),offset:.62},{transform:T(dir,{ry:-82,rz:-34,z:-420,y:14,s:.55})}],1900,"cubic-bezier(.5,0,.75,.4)");
       await wait(14000+Math.random()*30000);if(!el.isConnected)break;
-      x=10+Math.random()*Math.max(20,W()-120);dir=Math.random()<.5?-1:1;el.style.transform=pos();el.getAnimations().forEach(a=>a.cancel());el.style.transform=pos();ripple();
-      await run(inner,[{transform:`scaleX(${face(dir)}) translateY(10px) scale(.32) rotate(${dir*14}deg)`,opacity:0,filter:"blur(2.5px)"},{transform:`scaleX(${face(dir)})`,opacity:1,filter:"blur(0)"}],1500,"ease-out");el.classList.remove("gone")}
+      el.getAnimations().forEach(a=>a.cancel());x=10+Math.random()*Math.max(20,W()-120);dir=Math.random()<.5?-1:1;el.style.transform=pos();rings(2);
+      run(el,[{opacity:0,filter:SH+" brightness(.35) blur(2px)"},{opacity:.8,filter:SH+" brightness(.7) blur(.4px)",offset:.5},{opacity:1,filter:SH+" brightness(1) blur(0)",offset:.82},{opacity:1,filter:SH+" brightness(1) blur(0)"}],1800,"cubic-bezier(.2,.6,.35,1)");
+      await run(inner,[{transform:T(dir,{ry:80,rz:30,z:-420,y:14,s:.55})},{transform:T(dir,{ry:55,rz:22,z:-120,y:6,s:.85}),offset:.5},{transform:T(dir,{ry:12,rz:6,y:-3}),offset:.82},{transform:T(dir)}],1800,"cubic-bezier(.2,.6,.35,1)");el.classList.remove("gone")}
     await wait(600+Math.random()*1800)}}
 function petInit(){try{const me=S.me&&S.me.name,host=$("#lmap");if(!host)return;let el=$("#halPet");
   const want=!!me&&isYearChamp(me)&&!lsGet("dk-pet-off");if(!want){if(el)el.remove();return}if(el)return;
-  el=document.createElement("button");el.type="button";el.id="halPet";el.className="hal-pet";el.setAttribute("aria-label","Your halibut companion, Hunter of the year");el.innerHTML=`<span class="hp-in"><img src="${HALI_PNG}" alt="" draggable="false"></span>`;
+  el=document.createElement("button");el.type="button";el.id="halPet";el.className="hal-pet";el.setAttribute("aria-label","Your halibut companion, Hunter of the year");el.innerHTML=`<span class="hp-in">${haliBody()}</span>`;
   host.appendChild(el);L.DomEvent.disableClickPropagation(el);petLife(el);
   el.onclick=e=>{e.stopPropagation();let b=$("#halBub");if(b){b.remove();return}b=document.createElement("div");b.id="halBub";b.className="hal-bub";
     b.innerHTML=`<p>${esc(PET_LINES[Math.floor(Math.random()*PET_LINES.length)])}</p><button type="button" class="hal-hide">Hide the halibut</button>`;host.appendChild(b);L.DomEvent.disableClickPropagation(b);
