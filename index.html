@@ -2668,7 +2668,7 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v177 (Eyes side by side)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v178 (Halibut swims all over the map)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -3276,29 +3276,35 @@ const isRareChamp=name=>{const r=!!name&&rareReign();return !!(r&&nameEq(r.name,
 /* the halibut (our own drawing, animated: rippling fins, beating tail) */
 /* the halibut pet: swims along the bottom of the map, on the Hunter of the year's own screen only */
 const PET_LINES=["Blub. Hunter of the year coming through.","Both my eyes are on you. Literally.","I'm flat, but I'm proud.","Psst… the big ones lie still on the sand.","I'm not dinner. I'm family.","Did someone say halibut? Asking for a friend.","Lying low. Like a pro.","Glub glub. That means \"nice map\"."];
-/* v175: the halibut's life on the map. It turns as a real 3D fish (head towards you halfway), chills on the bottom,
-   and dives into the map with rings on the surface, then comes up somewhere else */
+/* v178: the halibut swims all over the map (up and down too, in soft curves, nose tilted the way it goes), turns as a
+   real 3D fish (head towards you halfway), chills now and then, and dives into the map with rings, then comes up elsewhere */
 async function petLife(el){const inner=el.querySelector(".hp-in"),hb=el.querySelector(".hb"),host=$("#lmap");if(!inner||!hb||!host)return;
   const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let x=Math.max(10,Math.min(host.clientWidth-110,host.clientWidth*.25)),dir=-1;
-  const W=()=>host.clientWidth||360,base=d=>d<0?0:180,wait=ms=>new Promise(r=>setTimeout(r,ms));
+  let x=Math.max(10,Math.min(host.clientWidth-110,host.clientWidth*.25)),y=0,dir=-1;
+  const W=()=>host.clientWidth||360,TOP=()=>-Math.max(0,(host.clientHeight||400)-26-44-86),rx=()=>10+Math.random()*Math.max(20,W()-120),ry=()=>TOP()*Math.pow(Math.random(),.8),base=d=>d<0?0:180,wait=ms=>new Promise(r=>setTimeout(r,ms));
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   /* a number tween on the browser's frame clock */
   const tween=(ms,fn,e=ease)=>new Promise(r=>{const t0=performance.now();const f=now=>{if(!el.isConnected)return r();const t=Math.min(1,(now-t0)/ms);fn(e(t));t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
   const run=(t,k,ms,e)=>new Promise(r=>{try{const a=t.animate(k,{duration:ms,easing:e||"ease-in-out",fill:"forwards"});a.onfinish=r;a.oncancel=r}catch(_){r()}});
-  const pos=()=>`translateX(${x}px)`;el.style.transform=pos();haliAng(hb,base(dir));
-  const rings=(n=3)=>{const cx=x+48;for(let i=0;i<n;i++){const s=document.createElement("span");s.className="hp-rip";s.style.left=cx+"px";s.style.opacity=0;host.appendChild(s);
+  const pos=(p=0)=>`translate(${x}px,${y}px) rotate(${p}deg)`;el.style.transform=pos();haliAng(hb,base(dir));
+  const rings=(n=3)=>{const cx=x+48;for(let i=0;i<n;i++){const s=document.createElement("span");s.className="hp-rip";s.style.left=cx+"px";s.style.bottom=(30-y)+"px";s.style.opacity=0;host.appendChild(s);
       try{const a=s.animate([{transform:"translate(-50%,50%) scale(.15)",opacity:0},{transform:"translate(-50%,50%) scale(.5)",opacity:.85,offset:.15},{transform:"translate(-50%,50%) scale(1.9)",opacity:0}],{duration:2200+i*300,delay:i*420,easing:"cubic-bezier(.2,.6,.4,1)",fill:"both"});a.onfinish=a.oncancel=()=>s.remove()}catch(_){s.remove()}}
-    const p=document.createElement("span");p.className="hp-pool";p.style.left=cx+"px";host.appendChild(p);
+    const p=document.createElement("span");p.className="hp-pool";p.style.left=cx+"px";p.style.bottom=(30-y)+"px";host.appendChild(p);
     run(p,[{transform:"translate(-50%,50%) scale(.3)",opacity:.55},{transform:"translate(-50%,50%) scale(1.3)",opacity:0}],1500,"ease-out").then(()=>p.remove())};
   const SH="drop-shadow(0 3px 3px rgba(0,0,0,.35))";
   if(still)return;
   await wait(1500);
   while(el.isConnected){const r=Math.random();
-    if(r<.5){/* swim, turning on the way if it has to */const nx=10+Math.random()*Math.max(20,W()-120),nd=nx<x?-1:1,from=pos(),a0=base(dir),a1=base(nd);
+    if(r<.55){/* swim somewhere on the map, in a soft curve, turning on the way if it has to */
+      const x0=x,y0=y;let nx=rx(),ny=ry();if(Math.hypot(nx-x0,ny-y0)<60){nx=rx();ny=ry()}
+      const nd=nx<x0?-1:1,a0=base(dir),a1=base(nd),d=Math.hypot(nx-x0,ny-y0);
       const turn=nd!==dir?tween(1300,t=>{haliAng(hb,a0+(a1-a0)*t);inner.style.transform=`translateY(${(-3*Math.sin(Math.PI*t)).toFixed(2)}px)`}):null;
-      dir=nd;x=nx;await wait(turn?250:0);
-      await run(el,[{transform:from},{transform:pos()}],Math.max(1500,Math.abs(nx-parseFloat(from.slice(11)))/38*1000),"cubic-bezier(.35,0,.6,1)");if(turn)await turn}
+      dir=nd;await wait(turn?250:0);
+      /* nose up when it climbs, down when it sinks (the picture faces left at 0 degrees) */
+      const pitch=Math.max(-14,Math.min(14,Math.atan2(y0-ny,Math.abs(nx-x0)+1)*180/Math.PI*.6))*(dir<0?1:-1);
+      const bend=(Math.random()-.5)*.5*d,mx=(x0+nx)/2-(ny-y0)/d*bend,my=Math.max(TOP(),Math.min(0,(y0+ny)/2+(nx-x0)/d*bend));
+      const k=[{transform:`translate(${x0}px,${y0}px) rotate(0deg)`},{transform:`translate(${mx}px,${my}px) rotate(${pitch}deg)`,offset:.5},{transform:`translate(${nx}px,${ny}px) rotate(0deg)`}];
+      x=nx;y=ny;await run(el,k,Math.max(1800,d/36*1000),"ease-in-out");if(turn)await turn}
     else if(r<.8){/* chill on the bottom */await run(inner,[{transform:"none"},{transform:"translateY(3px) rotate(-2deg)"}],900);await wait(7000+Math.random()*14000);await run(inner,[{transform:"translateY(3px) rotate(-2deg)"},{transform:"none"}],700)}
     else{/* dive: turn head on, tip down, sink into the map */el.classList.add("gone");setTimeout(rings,800);const a0=base(dir),a1=a0+(dir<0?80:-80);
       run(el,[{opacity:1,filter:SH+" brightness(1) blur(0)"},{opacity:1,filter:SH+" brightness(1) blur(0)",offset:.35},{opacity:.7,filter:SH+" brightness(.6) blur(.5px)",offset:.7},{opacity:0,filter:SH+" brightness(.35) blur(2px)"}],2000,"ease-in");
@@ -3306,7 +3312,7 @@ async function petLife(el){const inner=el.querySelector(".hp-in"),hb=el.querySel
       await tween(1500,t=>haliAng(hb,a0+(a1-a0)*t));
       await wait(14500+Math.random()*30000);if(!el.isConnected)break;
       el.getAnimations().forEach(a=>a.cancel());inner.getAnimations().forEach(a=>a.cancel());
-      x=10+Math.random()*Math.max(20,W()-120);dir=Math.random()<.5?-1:1;el.style.transform=pos();rings(2);const b1=base(dir),b0=b1+(dir<0?80:-80);haliAng(hb,b0);
+      x=rx();y=ry();dir=Math.random()<.5?-1:1;el.style.transform=pos();rings(2);const b1=base(dir),b0=b1+(dir<0?80:-80);haliAng(hb,b0);
       run(el,[{opacity:0,filter:SH+" brightness(.35) blur(2px)"},{opacity:.8,filter:SH+" brightness(.7) blur(.4px)",offset:.5},{opacity:1,filter:SH+" brightness(1) blur(0)"}],1800,"ease-out");
       run(inner,[{transform:"translateY(14px) rotate(14deg) scale(.5)"},{transform:"translateY(4px) rotate(6deg) scale(.85)",offset:.5},{transform:"none"}],1800,"cubic-bezier(.2,.6,.35,1)");
       await wait(500);await tween(1300,t=>haliAng(hb,b0+(b1-b0)*t));el.classList.remove("gone")}
@@ -3317,7 +3323,7 @@ function petInit(){try{const me=S.me&&S.me.name,host=$("#lmap");if(!host)return;
   host.appendChild(el);L.DomEvent.disableClickPropagation(el);petLife(el);
   el.onclick=e=>{e.stopPropagation();let b=$("#halBub");if(b){b.remove();return}b=document.createElement("div");b.id="halBub";b.className="hal-bub";
     b.innerHTML=`<p>${esc(PET_LINES[Math.floor(Math.random()*PET_LINES.length)])}</p><button type="button" class="hal-hide">Hide the halibut</button>`;host.appendChild(b);L.DomEvent.disableClickPropagation(b);
-    const r=el.getBoundingClientRect(),h=host.getBoundingClientRect();b.style.left=Math.max(6,Math.min(h.width-226,r.left-h.left-80))+"px";
+    const r=el.getBoundingClientRect(),h=host.getBoundingClientRect();b.style.left=Math.max(6,Math.min(h.width-226,r.left-h.left-80))+"px";/* v178: the bubble sits over the fish, wherever it swims (below it if there is no room above) */b.style.bottom="auto";const bh=b.offsetHeight||80,ab=r.top-h.top-bh-8;b.style.top=(ab>8?ab:r.bottom-h.top+8)+"px";
     b.querySelector(".hal-hide").onclick=()=>{lsSet("dk-pet-off",true);b.remove();el.remove();toast("Halibut hidden. Bring it back from your profile.")};setTimeout(()=>{if(b.isConnected)b.remove()},6000)}}catch(e){}}
 setInterval(()=>{const h=$("#lmap");if(h)h.style.setProperty("--mw",h.clientWidth+"px");if(typeof S!=="undefined"&&S.lmap&&S.me)petInit()},4000);
 function champLine(nm){const a=[];if(isChamp(nm))a.push("👑 Reigning Fish of the month");if(isHuntChamp(nm))a.push("🏆 Reigning Hunter of the month");const y=huntReign("year").find(w=>nameEq(w.name,nm));if(y)a.push(`🐟 Hunter of the year ${y.period}`);
