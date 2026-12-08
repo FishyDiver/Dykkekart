@@ -2668,7 +2668,7 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v179 (Rules: cod 55 cm, redfish, protected species)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v180 (Visibility from satellite)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -2678,7 +2678,7 @@ function spKey(x){const t=String(x||"").trim();return SP_NO[t.toLowerCase()]||t}
    pile up forever. When it was full, the login could not save its renewed key and you were logged out the next time.
    Now: copies more than a day past their expiry are deleted at start, the copies are kept under 1.5 MB (oldest out
    first), and if storage is ever full anyway, the copies are thinned out and the save is tried again */
-const LS_PRE=/^(fc|oc|td|oma|omf|sh):/;
+const LS_PRE=/^(fc|oc|td|oma|omf|sh|sat):/;
 function lsPrune(force){try{const now=Date.now(),A=[];let tot=0;
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!LS_PRE.test(k))continue;const raw=localStorage.getItem(k)||"";let v=null;try{v=JSON.parse(raw)}catch(e){}
     A.push({k,t:(v&&(v.exp||v.at))||0,exp:v&&v.exp,n:raw.length+k.length});tot+=raw.length+k.length}
@@ -6563,17 +6563,53 @@ function visPredict(m,s,t,days){if(!m||!m.ok)return null;const f=wxFeat(days,t);
   const rr=recentVis(m,s,t);let w=0;if(rr){w=0.7*Math.exp(-Math.max(0,(t-rr.t)/3600e3)/30);v=w*rr.vis+(1-w)*v}
   v=Math.max(0.5,Math.min(30,v));const sd=m.sd*(1-0.5*w);
   return {v,lo:Math.max(0.5,v-0.8*sd),hi:Math.min(35,v+0.8*sd),f,rr,wx:!!m.wxOk,n:m.n,siteN:m.siteN[s.id]||0,conf:m.n>=40?"god":m.n>=15?"middels":"lav",rain:f?m.a*(f.x1-m.c1):0}}
-async function visFor(s,t){const m=await visModel();if(!m.ok)return {none:true,n:m.n};
+/* v180: visibility from satellite. Copernicus Marine's ocean colour gives the Secchi depth (ZSD): how deep a white disc can be
+   seen from above. A diver's sideways visibility is roughly 0.8 x the Secchi depth (a rule of thumb).
+   Only real observations (L3, not gap-filled guesses): the North Atlantic 1 km product first, the global 4 km one if that has none.
+   The median of the last 14 days, so a single odd value can't steer it. Winter values at low sun are unreliable (we saw 22 m and
+   1.3 m a few days apart in Aarhus Bay in November), so north of 50°N the satellite is not used November–January.
+   Cells right by land are empty, so we also look about 2 km around the site. At least 3 observations are needed. The crew's own reports take over when there are enough. */
+const SAT_LS=["OCEANCOLOUR_ATL_BGC_L3_NRT_009_111/cmems_obs-oc_atl_bgc-transp_nrt_l3-multi-1km_P1D_202311/ZSD","OCEANCOLOUR_GLO_BGC_L3_NRT_009_101/cmems_obs-oc_glo_bgc-transp_nrt_l3-multi-4km_P1D_202311/ZSD"],SAT_K=0.8,SATM={};
+async function satZ(layer,lat,lon,time){const z=9,n=2**z,X=(lon+180)/360*n*256,r=lat*Math.PI/180,Y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n*256;
+  const col=Math.floor(X/256),row=Math.floor(Y/256),i=Math.floor(X-col*256),j=Math.floor(Y-row*256);
+  const u=`https://wmts.marine.copernicus.eu/teroWmts?SERVICE=WMTS&REQUEST=GetFeatureInfo&VERSION=1.0.0&LAYER=${encodeURIComponent(layer)}&STYLE=cmap:viridis&TILEMATRIXSET=EPSG:3857&TILEMATRIX=${z}&TILEROW=${row}&TILECOL=${col}&I=${i}&J=${j}&INFOFORMAT=application/json&time=${time}T00:00:00Z`;
+  try{const res=await fetch(u);if(!res.ok)return null;const j2=await res.json();const v=j2&&j2.features&&j2.features[0]&&j2.features[0].properties&&j2.features[0].properties.value;return typeof v==="number"&&isFinite(v)&&v>0&&v<60?v:null}catch(e){return null}}
+const satDark=(lat,t=Date.now())=>{const m=new Date(t).getMonth();return Math.abs(lat)>50&&(lat>0?(m>=10||m===0):(m>=4&&m<=6))};
+async function satVis(s){if(!s||s.lat==null||s.lon==null)return null;const lat=+s.lat,lon=+s.lon;
+  if(satDark(lat))return {none:true,dark:true};
+  const k="sat:"+lat.toFixed(3)+","+lon.toFixed(3);const c=SATM[k]||lsGet(k);if(c&&c.exp>Date.now())return SATM[k]=c;if(SATM["p"+k])return SATM["p"+k];
+  SATM["p"+k]=(async()=>{const dl=0.02,dn=dl/Math.max(.2,Math.cos(lat*Math.PI/180));
+    const ring=[[0,0],[dl,0],[-dl,0],[0,dn],[0,-dn]];
+    const days=[];for(let b=2;b<=16;b+=2)days.push(isoDay(new Date(Date.now()-b*864e5)));
+    for(const L of SAT_LS){const obs=[];
+      await Promise.all(days.map(async d=>{for(const [a,o] of ring){const v=await satZ(L,lat+a,lon+o,d);if(v!=null){obs.push({d,v,km:Math.hypot(a*111,o*111*Math.cos(lat*Math.PI/180))});return}}}));
+      if(obs.length){obs.sort((a,b)=>a.v-b.v);const med=obs[Math.floor((obs.length-1)/2)].v,last=obs.map(o=>o.d).sort().pop();
+        const o={exp:Date.now()+12*3600e3,z:med,n:obs.length,date:last,km:Math.round(Math.max(...obs.map(o=>o.km))*10)/10,res:L===SAT_LS[0]?1:4,at:Date.now()};SATM[k]=o;lsSet(k,o);return o}}
+    const o={exp:Date.now()+24*3600e3,none:true};SATM[k]=o;lsSet(k,o);return o})().finally(()=>{delete SATM["p"+k]});
+  return SATM["p"+k]}
+/* the satellite estimate: median Secchi x 0.8, a wide range since it is a rule of thumb. Needs at least 3 observations: two that disagree (we saw 3.8 and 21.9 m) say nothing */
+function satEst(sat){if(!sat||sat.none||sat.n<3)return null;const v=Math.max(0.5,sat.z*SAT_K);return {v,lo:Math.max(0.5,v*0.65),hi:v*1.35}}
+function satTxt(sat){if(!sat)return"";if(sat.dark)return"Satellite visibility is not used now: in the dark months the satellite values are unreliable";
+  if(sat.none)return"No satellite observations here the last 2 weeks (clouds, or too close to land)";
+  return `satellite Secchi depth ${fnum(sat.z,1)} m (median of ${sat.n} ${sat.n===1?"observation":"observations"} the last 2 weeks, latest ${fdate(sat.date)}, ${sat.res} km cells, Copernicus)${sat.n<3?", too few to use":""}`}
+async function visFor(s,t){const m=await visModel();let sat=null;try{sat=await satVis(s)}catch(e){}
+  /* v180: too few crew reports: the satellite gives the estimate on its own */
+  if(!m.ok){const e=satEst(sat);return e?{sat:true,satv:sat,...e,n:m.n}:{none:true,n:m.n,satv:sat}}
   let days=null;try{days=await omDays(omGrid(s.lat,s.lon))}catch(e){}
-  return visPredict(m,s,t,days)}
+  const p=visPredict(m,s,t,days);if(!p)return p;
+  /* a site the crew has never measured: the model only knows the crew average, so the satellite gets half the say */
+  const e=satEst(sat);if(e&&!p.siteN&&!p.rr){p.v=(p.v+e.v)/2;p.lo=Math.min(p.lo,e.lo);p.hi=Math.max(p.hi,e.hi);p.mixed=true}
+  p.satv=sat;return p}
 function visRange(p){const lo=Math.round(p.lo),hi=Math.round(p.hi);return lo===hi?`approx. ${lo} m`:`${lo}–${hi} m`}
 function visWhy(p){const bits=[`${{god:"good",middels:"medium",lav:"low"}[p.conf]||p.conf} confidence: ${p.n} visibility measurements${p.siteN?`, ${p.siteN} from here`:", none from here yet"}`];
   if(p.f)bits.push(`rain last 3 days ${fnum(p.f.r3,0)} mm${Math.abs(p.rain)>=0.5?` (${p.rain<0?"pulls down":"raises"} approx. ${fnum(Math.abs(p.rain),0)} m)`:""}`);
   if(!p.f&&!p.wx)bits.push("no rainfall data right now");
   if(p.rr)bits.push(`latest report ${fnum(p.rr.vis,0)} m ${ago(new Date(p.rr.t).toISOString())}`);
+  if(p.satv&&!p.satv.none)bits.push(satTxt(p.satv)+(p.mixed?", weighed in since nobody has measured here":""));
   return bits.join(" · ")}
 function visHTML(p){if(!p)return "";
-  if(p.none)return `<p class="small cvis-n">Visibility forecast: comes when the crew has ${VIS_MIN} visibility measurements (have ${p.n}). Fill in visibility when you log dives.</p>`;
+  if(p.none)return `<p class="small cvis-n">Visibility forecast: comes when the crew has ${VIS_MIN} visibility measurements (have ${p.n}). Fill in visibility when you log dives.${p.satv&&!satEst(p.satv)?" "+esc(satTxt(p.satv).replace(/^s/,"S"))+".":""}</p>`;
+  if(p.sat)return `<div class="cvis-b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div><strong>Expected visibility ${visRange(p)}</strong><span class="small">From satellite only: ${esc(satTxt(p.satv))}. A rough guide, since a cell is ${p.satv.res} km and water by the shore can differ. The crew's own measurements take over at ${VIS_MIN} (have ${p.n}).</span></div></div>`;
   return `<div class="cvis-b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div><strong>Expected visibility ${visRange(p)}</strong><span class="small">${esc(visWhy(p))}${visTrackTxt()?`<span class="cvis-tr">${esc(visTrackTxt())}</span>`:""}</span></div></div>`}
 async function fillVis(s,T){const el=$("#cVis");if(!el)return;el.innerHTML=`<p class="small cvis-n">Expected visibility: calculating …</p>`;
   let p=null;try{p=await visFor(s,T)}catch(e){p=null}
