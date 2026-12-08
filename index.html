@@ -2668,7 +2668,7 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v178 (Halibut swims all over the map)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v179 (Rules: cod 55 cm, redfish, protected species)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -7698,15 +7698,21 @@ function spPic(sp,{miss=false,own=null,cls="",fit=false,big=false}={}){const v=s
 /* ---------- fishing rules for recreational fishing / spearfishing in Nordland (north of 62°N) ----------
    Checked 13 Oct 2026 against Fiskeridirektoratet (minstemål page, modified 2026-09-15), dykking.no (kveite 2025) and SNL (undervannsjakt).
    Always shown with a link to the official sources; the app only warns, it never blocks. */
-const RULES_CHECKED="13 October 2026";
+const RULES_CHECKED="8 December 2026";
 const RULES={
  "Kveite":{min:84,maxKeep:200,closed:[12,20,4,20],text:["Minimum size 84 cm.","Protected 20 December–20 April north of 62°N. Applies to all gear, including spearguns and knives.","Halibut over 200 cm must be released.","South of 62°N it is forbidden to fish halibut all year."]},
- "Torsk":{min:44,text:["Minimum size 44 cm north of 62°N."]},
+ /* v179: 55 cm within 4 nautical miles of the baselines north of 62°N, which is everywhere you spearfish from shore */
+ "Torsk":{min:55,text:["Minimum size 55 cm north of 62°N within 4 nautical miles of the baselines, which covers all spearfishing from shore.","Outside 4 nautical miles the minimum size is 44 cm."]},
  "Hyse":{min:40,text:["Minimum size 40 cm north of 62°N."]},
  "Hvitting":{min:32,text:["Minimum size 32 cm."]},
  "Rødspette":{min:29,text:["Minimum size 29 cm."]},
  "Lysing":{min:30,text:["Minimum size 30 cm."]},
- "Uer":{min:32,text:["Minimum size 32 cm within 12 nautical miles of the baselines (30 cm outside)."]},
+ /* v179: redfish (Sebastes norvegicus) may not be fished north of 62°N; the summer exception is for jigging only, not spearguns */
+ "Uer":{closed:[1,1,12,31],text:["Forbidden to fish redfish (uer) north of 62°N, also with a speargun. The only exception is jigging (juksa) 1 June–31 August.","Minimum size 32 cm within 12 nautical miles of the baselines (30 cm outside), where fishing is allowed."]},
+ "Ål":{ban:"European eel is protected. It may not be taken.",text:["Protected all year. May not be taken."]},
+ "Pigghå":{ban:"Spurdog (pigghå) is protected. It may not be taken.",text:["Protected all year. May not be taken."]},
+ "Brugde":{ban:"Basking shark is protected. It may not be taken.",text:["Protected all year. May not be taken."]},
+ "Håbrann":{ban:"Porbeagle (håbrann) is protected. It may not be taken.",text:["Protected all year. May not be taken."]},
  "Breiflabb":{text:["The 60 cm minimum size only applies to net fishing."]},
  "Sjøørret":{ban:"It is not allowed to take sea trout with a speargun (spearfishing).",min:30,text:["Not allowed with spearfishing.","Minimum size 30 cm in Nordland, Troms and Finnmark (for other fishing)."]},
  "Laks":{ban:"It is not allowed to take salmon with a speargun (spearfishing).",text:["Not allowed with spearfishing."]},
