@@ -2551,6 +2551,33 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 @keyframes haliFrames{0%{background-position:0% 0}18%{background-position:4.167% 0}21.25%{background-position:8.333% 0}25%{background-position:12.5% 0}28.25%{background-position:16.67% 0}30.5%{background-position:20.83% 0}31.25%{background-position:25% 0}32%{background-position:29.17% 0}32.75%{background-position:33.33% 0}33.5%{background-position:37.5% 0}34.25%{background-position:41.67% 0}35%{background-position:45.83% 0}35.75%{background-position:50% 0}36.5%{background-position:54.17% 0}37.25%{background-position:58.33% 0}38%{background-position:62.5% 0}38.75%{background-position:66.67% 0}39.5%{background-position:70.83% 0}40.25%{background-position:75% 0}41%{background-position:79.17% 0}41.75%{background-position:83.33% 0}43.25%{background-position:87.5% 0}45%{background-position:91.67% 0}47.25%{background-position:95.83% 0}49%{background-position:100% 0}60%{background-position:95.83% 0}63.25%{background-position:91.67% 0}67%{background-position:87.5% 0}70.25%{background-position:83.33% 0}72.5%{background-position:79.17% 0}73.25%{background-position:75% 0}74%{background-position:70.83% 0}74.75%{background-position:66.67% 0}75.5%{background-position:62.5% 0}76.25%{background-position:58.33% 0}77%{background-position:54.17% 0}77.75%{background-position:50% 0}78.75%{background-position:45.83% 0}79.5%{background-position:41.67% 0}80.75%{background-position:37.5% 0}81.5%{background-position:33.33% 0}82.75%{background-position:29.17% 0}83.5%{background-position:25% 0}84.75%{background-position:20.83% 0}85.5%{background-position:16.67% 0}88%{background-position:12.5% 0}91.25%{background-position:8.333% 0}95%{background-position:4.167% 0}98.25%{background-position:0% 0}100%{background-position:0% 0}}
 @media (prefers-reduced-motion:reduce){span.av-hali .hb-spr{animation:none}}
 
+/* v181: your own limits in the profile */
+.limbox{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.limbox p{margin:4px 0 8px}.limchips{display:flex;gap:6px;flex-wrap:wrap}.limtxt{margin-top:8px!important}
+
+/* v182: drop-offs near a site */
+.dobox{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.dobox ul{margin:6px 0 4px;padding-left:18px}.dobox li{margin:2px 0}.dobox p{margin:4px 0 0}
+.do-mk{background:none;border:0}
+.do-far .do-mk{display:none}
+.do-mk span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;padding:2px 6px;border-radius:9px;background:rgba(10,30,45,.82);color:#fff;font:600 11px/1.3 Barlow,sans-serif;border:1.5px solid #E3C77A;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+
+/* v183: the public map */
+.pubbox{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.pubbox.on{border-color:#E3C77A;background:rgba(227,199,122,.08)}
+.pubbox p{margin:4px 0 8px}.pubbox-b{display:flex;gap:6px;flex-wrap:wrap}
+.pubform summary{display:inline-block;list-style:none;cursor:pointer}.pubform summary::-webkit-details-marker{display:none}
+.pubform[open] summary{margin-bottom:8px}.pubform .chk{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-size:14px}
+.pubform #pubGo{margin-top:10px}.pubmsg{margin-top:6px}
+.pub-mk{background:none;border:0}
+.pub-mk span{display:block;width:20px;height:20px;border-radius:50%;background:#6B4FA0;border:2.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}
+.pub-mk span::after{content:"";position:absolute;left:6px;top:6px;width:8px;height:8px;border-radius:50%;background:#fff}
+.pub-mk.own span{background:#B8862B}
+.pubp{font:14px/1.4 Barlow,sans-serif;min-width:200px}.pubp-n{display:block;font-size:16px;margin-bottom:2px}
+.pubp-ap{margin:6px 0;color:#7a6a3a}.pubp-f{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0}
+.pubp-f dt{font-weight:600}.pubp-f dd{margin:0}.pubp-b{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.pubp-msg{margin-top:6px}.pubp-msg select{display:block;width:100%;margin:4px 0 6px}
+
 </style>
 </head>
 <body>
@@ -2668,7 +2695,7 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v180 (Visibility from satellite)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v183 (Public map, step 1)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -2678,7 +2705,7 @@ function spKey(x){const t=String(x||"").trim();return SP_NO[t.toLowerCase()]||t}
    pile up forever. When it was full, the login could not save its renewed key and you were logged out the next time.
    Now: copies more than a day past their expiry are deleted at start, the copies are kept under 1.5 MB (oldest out
    first), and if storage is ever full anyway, the copies are thinned out and the save is tried again */
-const LS_PRE=/^(fc|oc|td|oma|omf|sh|sat):/;
+const LS_PRE=/^(fc|oc|td|oma|omf|sh|sat|do):/;
 function lsPrune(force){try{const now=Date.now(),A=[];let tot=0;
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!LS_PRE.test(k))continue;const raw=localStorage.getItem(k)||"";let v=null;try{v=JSON.parse(raw)}catch(e){}
     A.push({k,t:(v&&(v.exp||v.at))||0,exp:v&&v.exp,n:raw.length+k.length});tot+=raw.length+k.length}
@@ -2898,8 +2925,8 @@ async function openProfile(name,keep){const d=$("#profDlg");if(!d||!name)return;
     <div class="prof-stats"><div><b>${logs.length}</b><span>${logs.length===1?"dive":"dives"}</span></div><div><b>${nFish}</b><span>fish caught</span></div><div><b>${nSp}</b><span>${nSp===1?"species":"species"}</span></div></div>
     ${big?`<p class="small">Biggest catch: <b>${esc(spn(big.species))}, ${esc(fnum(big.weight_kg,1))} kg</b>${big.date?", "+esc(fdate(big.date)):""}.</p>`:""}
     ${ts?`<p class="small">Dives most at <b>${esc(ts.name)}</b>${last?`. Last dive ${esc(fdate(last))}`:""}.</p>`:""}
-    ${trophyHTML(nm,self)}${self?lookHTML():""}${self?`<details class="mdet prof-edit"${!S.me.bio&&!S.me.avatar_path?" open":""}><summary>Edit your profile</summary>${profileFormHTML()}${prizeSettingsHTML()}</details>`:""}</div>`;
-  d.dataset.self=self?"1":"";if(self)wireProfileForm();wireTrophies(d,nm,self);if(self)wireLook(d);if(!d.open)d.showModal()}
+    ${trophyHTML(nm,self)}${self?lookHTML():""}${self?`<details class="mdet prof-edit"${!S.me.bio&&!S.me.avatar_path?" open":""}><summary>Edit your profile</summary>${profileFormHTML()}${prizeSettingsHTML()}</details>${limHTML()}`:""}</div>`;
+  d.dataset.self=self?"1":"";if(self){wireProfileForm();wireLim(d)}wireTrophies(d,nm,self);if(self)wireLook(d);if(!d.open)d.showModal()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-prof]");if(!b||!b.dataset.prof)return;e.preventDefault();e.stopPropagation();openProfile(b.dataset.prof)},true);
 /* v128: your own profile lives behind your picture in the header, not in the menu */
 function profileFormHTML(){return `  <div class="prof-top"><div class="prof-avb"><label class="btn" for="mAvFile" id="mAvLab">${S.me.avatar_path?"Change photo":"Add a photo"}</label><input type="file" id="mAvFile" accept="image/*" class="sr-only">${S.me.avatar_path?`<button type="button" class="linkbtn" id="mAvDel">Remove photo</button>`:""}</div></div>
@@ -4372,6 +4399,8 @@ async function mapClick(e){
 function filtered(){const q=S.q.trim().toLowerCase(),ss=S.sp?spSiteSet():null,useSp=ss&&ss.size>0;
   return chartSites().filter(({s})=>(!useSp||ss.has(s.id))&&(S.acc==="alle"||s.access===S.acc||s.access==="begge")&&(!q||[s.name,s.species,s.bottom,s.notes].join(" ").toLowerCase().includes(q)))}
 function renderPins(){
+  /* v182: the drop-off marks belong to the open site only */
+  try{if(S.doLayer&&(S.view!=="site"||!S.sel))S.doLayer.clearLayers()}catch(e){}
   if(isLive()){renderLive();return}
   let h=filtered().map(({s,p})=>`<button class="pin ${siteHasPin(s)?"round":""} ${s._priv?"priv":""} ${S.sel===s.id?"sel":""}" data-id="${esc(s.id)}" style="left:${p[0]*100}%;top:${p[1]*100}%" aria-label="${esc(s.name)}">${siteMarkerHTML(s)}${condDot(s)}${visBadge(s)}<span class="lbl">${esc(s.name)}</span></button>`).join("");
   if(S.draft&&!S.draft.live&&S.draft.chartId===S.active)h+=`<span class="pin draft" style="left:${S.draft.x*100}%;top:${S.draft.y*100}%">${flagSVG(false)}<span class="lbl">New site</span></span>`;
@@ -4439,6 +4468,118 @@ function dots(r){if(!r)return"";let h='<span aria-label="Rating '+r+' of 5">';fo
 function openSite(id){S.siteFrom=S.siteFromNext||null;S.siteFromNext=null;setTimeout(mobileReveal,0);cancelShapeEdit();clearDraft();if(S.selArea){S.selArea=null;renderAreas()}S.sel=id;S.view="site";S.draft=null;renderPins();S.logs=[];S.logsFor=id;S.siteReports=[];renderSiteView();loadLogs(id);loadSiteReports(id)}
 async function loadLogs(id){const {data,error}=await cachedQ("logs:"+id,sb.from("logs").select("*").eq("site_id",id));if(error||S.logsFor!==id)return;
   S.logs=data.sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.created_at||"").localeCompare(a.created_at||""));renderLogs();renderStats();renderSpecies();renderVisStats()}
+/* v182: drop-offs near a site. EMODnet's open depth model (cells about 25–100 m near the Norwegian coast, coarser elsewhere)
+   is read along 16 lines out from the site, 1.2 km long. Along each line we look for the steepest edge in diving depth:
+   at least 8 m of drop over at most 150 m, steeper than about 1 in 8, between 1 and 45 m deep. Ranked by height times steepness. The three best, in different directions, are shown
+   in the site card and as marks on the map. The seabed doesn't change, so the answer is kept on the device for half a year. */
+const DO_LEN=1200,DOM={};
+async function doRay(lat,lon,brg){const [la2,lo2]=shMove(lat,lon,brg,DO_LEN);
+  const u=`https://rest.emodnet-bathymetry.eu/depth_profile?geom=LINESTRING(${lon.toFixed(5)}%20${lat.toFixed(5)},${lo2.toFixed(5)}%20${la2.toFixed(5)})`;
+  /* the service turns away too many requests at once: one retry after a short pause */
+  let a=null;for(let t=0;t<2&&!a;t++){try{const r=await fetch(u);if(r.ok)a=await r.json()}catch(e){}if(!a)await new Promise(x=>setTimeout(x,500))}
+  if(!Array.isArray(a)||a.length<4)return null;
+  const step=DO_LEN/(a.length-1),seg=[];
+  a.forEach((v,i)=>{const d=v==null?0:-v,L=seg[seg.length-1];if(L&&Math.abs(L.d-d)<1e-6)L.i1=i;else seg.push({d,i0:i,i1:i})});
+  let best=null;
+  for(let k=0;k<seg.length-1;k++)for(let m=k+1;m<=Math.min(k+5,seg.length-1);m++){const A=seg[k],B=seg[m];if(A.d<1||B.d<1)continue;
+    if(seg.slice(k,m+1).some(x=>x.d<1))continue;
+    const dz=Math.abs(B.d-A.d),dx=Math.max(20,((B.i0+B.i1)/2-(A.i0+A.i1)/2)*step),lo=Math.min(A.d,B.d),hi=Math.max(A.d,B.d);
+    const sl=dz/dx;if(dz<8||dx>150||hi>45||sl<0.12)continue;const sc=dz*sl;
+    if(!best||sc>best.sc){const at=((A.i1+B.i0)/2)*step;best={sl,sc,brg,dist:Math.round(at/10)*10,from:Math.round(lo),to:Math.round(hi),dx:Math.round(dx/10)*10,deepOut:B.d>A.d}}}
+  return best||{none:true}}
+async function dropoffs(s){if(!s||s.lat==null||s.lon==null)return null;const lat=+s.lat,lon=+s.lon,k="do:"+lat.toFixed(4)+","+lon.toFixed(4);
+  const c=DOM[k]||lsGet(k);if(c&&c.v===2)return DOM[k]=c;if(DOM["p"+k])return DOM["p"+k];
+  DOM["p"+k]=(async()=>{const rays=new Array(16);let n=0;
+    await Promise.all(Array.from({length:4},async()=>{while(n<16){const i=n++;rays[i]=await doRay(lat,lon,i*22.5)}}));
+    const got=rays.filter(r=>r&&!r.none).sort((a,b)=>b.sc-a.sc),pick=[];
+    for(const r of got){if(pick.length>=3)break;if(pick.every(p=>{const d=Math.abs(((p.brg-r.brg)%360+540)%360-180);return d>=45}))pick.push(r)}
+    pick.forEach(p=>{const [a,o]=shMove(lat,lon,p.brg,p.dist);p.lat=+a.toFixed(5);p.lon=+o.toFixed(5)});
+    const o={v:2,exp:Date.now()+180*864e5,list:pick,answered:rays.filter(Boolean).length,at:Date.now()};
+    if(o.answered>=8){DOM[k]=o;lsSet(k,o)}return o})().finally(()=>{delete DOM["p"+k]});
+  return DOM["p"+k]}
+function doDir(b){return DIRS[Math.round(b/45)%8]}
+function doMarks(s,list){try{if(!S.lmap)return;if(!S.doLayer){S.doLayer=L.layerGroup().addTo(S.lmap);
+    /* the edges lie a few hundred metres from the pin: only show them when zoomed in, so they don't sit on top of it */
+    const z=()=>S.lmap.getContainer().classList.toggle("do-far",S.lmap.getZoom()<13);S.lmap.on("zoomend",z);z()}S.doLayer.clearLayers();
+  for(const p of list||[])L.marker([p.lat,p.lon],{icon:L.divIcon({className:"do-mk",html:`<span>${p.from}→${p.to} m</span>`,iconSize:null}),keyboard:false,interactive:false}).addTo(S.doLayer)}catch(e){}}
+async function doFill(s){const el=$("#doBox");if(!el)return;if(s.lat==null||s.lon==null){el.innerHTML="";return}
+  el.innerHTML=`<div class="dobox"><b>Drop-offs nearby</b><p class="small">Looking at the depth model …</p></div>`;
+  let r=null;try{r=await dropoffs(s)}catch(e){}const e2=$("#doBox");if(!e2||S.sel!==s.id)return;
+  if(!r){e2.innerHTML="";return}
+  if(!r.list.length){e2.innerHTML=`<div class="dobox"><b>Drop-offs nearby</b><p class="small">${r.answered?"No clear drop-offs in diving depth within 1.2 km, or the depth model has too little detail here.":"The depth model could not be reached right now."}</p></div>`;doMarks(s,[]);return}
+  e2.innerHTML=`<div class="dobox"><b>Drop-offs nearby</b><ul>${r.list.map(p=>`<li><b>${p.from} → ${p.to} m</b> over about ${p.dx} m, ${p.dist} m ${doDir(p.brg)} of the site${p.deepOut?"":" (shallower further out)"}</li>`).join("")}</ul>
+    <p class="small">Marked on the map when you zoom in. From EMODnet's depth model, with cells of about 25–100 m near the coast: a hint where to look, not for navigation.</p></div>`;
+  doMarks(s,r.list)}
+/* ---------- v183: the public map, step 1 ----------
+   A crew can share a site with everyone who uses SeaHunter (all crews). Shared spots live in their own table
+   (public_spots), so the crew wall on the crew's own data stays as it is. By default only an area of about 1 km is
+   shown, never the exact spot. Others can see the spot on the layer "Public spots", save it to their own map, or
+   report it. Needs public.sql to be run once. */
+S.pub={list:null,err:null,busy:null,at:0};
+async function loadPub(force){if(S.pub.busy)return S.pub.busy;if(S.pub.list&&!force&&Date.now()-S.pub.at<5*60e3)return S.pub.list;
+  S.pub.busy=(async()=>{try{const {data,error}=await sb.from("public_spots").select("*").order("created_at",{ascending:false}).limit(3000);
+      if(error){S.pub.err=tableErr(error,"public.sql");S.pub.list=[]}else{S.pub.err=null;S.pub.list=data||[]}}catch(e){S.pub.err=errMsg(e);S.pub.list=[]}
+    S.pub.at=Date.now();return S.pub.list})().finally(()=>{S.pub.busy=null});
+  return S.pub.busy}
+const pubFor=id=>(S.pub.list||[]).find(p=>p.site_id===id)||null;
+/* an approximate spot is snapped to a grid of about 1 km, so the exact place never leaves the crew */
+function pubFuzz(lat,lon){const dl=0.01,dn=0.01/Math.max(.2,Math.cos(lat*Math.PI/180));return [+(Math.round(lat/dl)*dl).toFixed(4),+(Math.round(lon/dn)*dn).toFixed(4)]}
+const pubDepth=p=>p.min_depth!=null&&p.max_depth!=null?`${fnum(p.min_depth,0)}–${fnum(p.max_depth,0)} m`:p.max_depth!=null?`down to ${fnum(p.max_depth,0)} m`:"";
+const pubMine=p=>S.me&&p.crew_id===S.me.crew_id;
+function pubLayer(){const g=L.layerGroup();g.on("add",async()=>{await loadPub();drawPub(g);if(S.pub.err&&S.me&&S.me.role==="admin")toast(S.pub.err)});return g}
+function drawPub(g){g=g||(LY.pub&&LY.pub.layer);if(!g||!S.lmap||!S.lmap.hasLayer(g))return;g.clearLayers();
+  for(const p of S.pub.list||[]){if(p.hidden&&!pubMine(p))continue;
+    if(p.approx)L.circle([p.lat,p.lon],{radius:600,color:"#E3C77A",weight:1.5,dashArray:"4 5",fillColor:"#E3C77A",fillOpacity:.07,interactive:false}).addTo(g);
+    const m=L.marker([p.lat,p.lon],{icon:L.divIcon({className:"pub-mk"+(pubMine(p)?" own":""),html:"<span></span>",iconSize:[20,20],iconAnchor:[10,10]}),title:p.name,keyboard:true}).addTo(g);
+    m.bindPopup(()=>pubPopupHTML(p),{maxWidth:290,className:"pub-pop",autoPanPaddingTopLeft:L.point(20,150),autoPanPaddingBottomRight:L.point(20,40)});m.on("popupopen",e=>wirePubPopup(e.popup.getElement(),p))}}
+function pubPopupHTML(p){const rows=[["Depth",pubDepth(p)],["Bottom",p.bottom],["Species",p.species],["Hazards",p.hazards],["Notes",p.notes]].filter(r=>r[1]);
+  const mine=pubMine(p),own=S.user&&p.shared_by===S.user.id;
+  return `<div class="pubp"><b class="pubp-n">${esc(p.name)}</b><span class="small">Shared by ${esc(p.shared_by_name||"someone")}${p.crew_name?` (${esc(p.crew_name)})`:""}, ${esc(fdate(p.created_at.slice(0,10)))}</span>
+    ${p.approx?`<p class="small pubp-ap">Only the area is shown (about 1 km). Ask the crew, or explore it yourself.</p>`:""}${p.hidden?`<p class="small pubp-ap">Hidden after reports. Only your crew sees it.</p>`:""}
+    ${rows.length?`<dl class="pubp-f">${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>`:""}
+    <div class="pubp-b">${mine?"":`<button type="button" class="btn primary" data-pub="save">Save to our map</button>`}${own?`<button type="button" class="btn ghost" data-pub="del">Remove</button>`:""}${mine?"":`<button type="button" class="linkbtn" data-pub="rep">Report</button>`}</div><div class="pubp-msg small" role="status"></div></div>`}
+function wirePubPopup(el,p){if(!el)return;const msg=el.querySelector(".pubp-msg");
+  el.querySelectorAll("[data-pub]").forEach(b=>b.onclick=async()=>{const a=b.dataset.pub;
+    if(a==="save"){b.disabled=true;try{await pubSave(p);toast(`Saved “${p.name}” to your crew's map.`);if(b.isConnected)b.remove()}catch(e){if(msg.isConnected)msg.textContent=errMsg(e);else toast(errMsg(e));b.disabled=false}}
+    if(a==="del"){b.disabled=true;const {error}=await sb.from("public_spots").delete().eq("id",p.id);if(error){msg.textContent=errMsg(error);b.disabled=false;return}
+      S.lmap.closePopup();await loadPub(true);drawPub();toast("Removed from the public map.")}
+    if(a==="rep"){msg.innerHTML=`<label class="small">What is wrong?</label><select class="pubp-r"><option>Wrong place or wrong information</option><option>Someone's private spot, shared without asking</option><option>Dangerous, or against the rules</option><option>Spam or rude</option></select><button type="button" class="btn ghost" data-pub2="send">Send report</button>`;
+      msg.querySelector("[data-pub2]").onclick=async()=>{const reason=msg.querySelector(".pubp-r").value;const {error}=await sb.from("public_reports").insert({spot_id:p.id,reason});
+        const t=error?(/duplicate|unique/i.test(errMsg(error))?"You have already reported this spot.":errMsg(error)):"Thanks. After 3 reports the spot is hidden until it has been checked.";if(msg.isConnected)msg.textContent=t;toast(t)}}})}
+/* copy a public spot into your own crew's sites (shared in the crew, not private) */
+async function pubSave(p){const note=`From the public map: shared by ${p.shared_by_name||"someone"}${p.crew_name?" ("+p.crew_name+")":""}${p.approx?". Only the area (about 1 km) was shared, so the pin is not the exact spot":""}.`;
+  const row={name:p.name,access:p.access||"land",max_depth:p.max_depth,min_depth:p.min_depth,bottom:p.bottom||"",species:p.species||"",hazards:p.hazards||"",
+    notes:[p.notes,note].filter(Boolean).join("\n\n"),lat:p.lat,lon:p.lon,private:false,created_by:S.user.id};
+  const {data,error}=await colSafe(x=>sb.from("sites").insert(x).select().single(),row,["min_depth"],"style.sql");if(error)throw error;
+  S.sites.push(rowToSite(data));renderPins();loadSites()}
+/* the box in the site card: share, update or remove */
+async function pubFill(s){const el=$("#pubBox");if(!el)return;el.innerHTML="";if(s.lat==null||s.lon==null)return;
+  const can=(S.user&&s.createdBy===S.user.id)||(S.me&&S.me.role==="admin");
+  await loadPub();const e2=$("#pubBox");if(!e2||S.sel!==s.id)return;
+  if(S.pub.err){if(S.me&&S.me.role==="admin")e2.innerHTML=`<div class="pubbox"><b>Public map</b><p class="small">Not switched on yet: run public.sql in Supabase once.</p></div>`;return}
+  const p=pubFor(s.id);
+  if(p){const own=S.user&&p.shared_by===S.user.id,canDel=own||(S.me&&S.me.role==="admin");
+    e2.innerHTML=`<div class="pubbox on"><b>On the public map</b><p class="small">${p.approx?"Only the area (about 1 km) is shown":"The exact position is shown"}. Shared by ${esc(p.shared_by_name||"someone")}, ${esc(fdate(p.created_at.slice(0,10)))}.${p.hidden?" Hidden after reports from others.":""}</p>
+      <div class="pubbox-b">${own?`<button type="button" class="btn ghost" id="pubUpd">Update from this site</button>`:""}${canDel?`<button type="button" class="btn ghost" id="pubDel">Remove from the public map</button>`:""}</div><div class="small pubmsg" role="status"></div></div>`;
+    const u=$("#pubUpd");if(u)u.onclick=async()=>{const r=pubRow(s,p.approx,{depth:true,bottom:!!p.bottom,species:!!p.species,hazards:!!p.hazards,notes:!!p.notes});delete r.site_id;delete r.crew_id;delete r.shared_by;r.updated_at=new Date().toISOString();
+      const {error}=await sb.from("public_spots").update(r).eq("id",p.id);e2.querySelector(".pubmsg").textContent=error?errMsg(error):"Updated.";await loadPub(true);drawPub()};
+    const d=$("#pubDel");if(d)d.onclick=async()=>{const {error}=await sb.from("public_spots").delete().eq("id",p.id);if(error){e2.querySelector(".pubmsg").textContent=errMsg(error);return}await loadPub(true);drawPub();pubFill(s);toast("Removed from the public map.")};return}
+  if(!can)return;
+  if(s._priv){e2.innerHTML=`<div class="pubbox"><b>Public map</b><p class="small">Private sites can't be shared. Make it a crew site first if you want to share it.</p></div>`;return}
+  e2.innerHTML=`<div class="pubbox"><b>Public map</b><p class="small">Share this site with everyone who uses SeaHunter, in all crews. Your crew's dives, catches and visibility stay in the crew.</p>
+    <details class="pubform"><summary class="btn ghost">Share on the public map</summary>
+      <label class="chk"><input type="checkbox" id="pubAp" checked> Show only the area (about 1 km), not the exact spot</label>
+      <p class="small" style="margin:8px 0 2px">What to share besides the name:</p>
+      <label class="chk"><input type="checkbox" id="pubDp" checked> Depth</label><label class="chk"><input type="checkbox" id="pubBt" checked> Bottom</label><label class="chk"><input type="checkbox" id="pubSp" checked> Species</label><label class="chk"><input type="checkbox" id="pubHz" checked> Hazards</label><label class="chk"><input type="checkbox" id="pubNt"> Notes (often entry and parking: check them first)</label>
+      <button type="button" class="btn primary" id="pubGo">Share</button><div class="small pubmsg" role="status"></div></details></div>`;
+  $("#pubGo").onclick=async()=>{const b=$("#pubGo");b.disabled=true;
+    const r=pubRow(s,$("#pubAp").checked,{depth:$("#pubDp").checked,bottom:$("#pubBt").checked,species:$("#pubSp").checked,hazards:$("#pubHz").checked,notes:$("#pubNt").checked});
+    const {error}=await sb.from("public_spots").insert(r);if(error){e2.querySelector(".pubmsg").textContent=errMsg(error);b.disabled=false;return}
+    await loadPub(true);drawPub();pubFill(s);toast("Shared on the public map.")}}
+function pubRow(s,approx,inc){const [la,lo]=approx?pubFuzz(+s.lat,+s.lon):[+s.lat,+s.lon];
+  return {site_id:s.id,crew_id:S.me.crew_id,shared_by:S.user.id,crew_name:(S.crew&&S.crew.name)||"",shared_by_name:S.me.name||"",name:String(s.name||"").slice(0,80),lat:la,lon:lo,approx:!!approx,access:s.access||"",
+    min_depth:inc.depth?(s.minDepth??null):null,max_depth:inc.depth?(s.maxDepth??null):null,bottom:inc.bottom?String(s.bottom||"").slice(0,300):"",species:inc.species?String(s.species||"").slice(0,300):"",
+    hazards:inc.hazards?String(s.hazards||"").slice(0,600):"",notes:inc.notes?String(s.notes||"").slice(0,1000):""}}
 function renderSiteView(){
   panel.innerHTML=`<button class="btn ghost back" id="back">${S.siteFrom==="records"?"‹ Back to records":"‹ All sites"}</button><div id="siteBody"></div>
   <div id="stats"></div><div id="visStats"></div><div id="speciesBox"></div>
@@ -4462,12 +4603,12 @@ function renderSiteBody(){
     <div id="siteHero"></div><div id="visBox"></div><div id="slackBox"></div><div id="condBox"></div>
     
     ${facts.length?`<dl class="facts">${facts.map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>`:""}
-    ${wind?`<div class="windbox">${rose(s.wind||[],false,96)}<p><strong>Tolerates wind from ${esc(wind)}</strong>Green sectors give shelter at the site.</p></div>`:shWindboxHTML(s)}
+    ${wind?`<div class="windbox">${rose(s.wind||[],false,96)}<p><strong>Tolerates wind from ${esc(wind)}</strong>Green sectors give shelter at the site.</p></div>`:shWindboxHTML(s)}<div id="doBox"></div><div id="pubBox"></div>
     ${secs.map(x=>`<div class="sec ${x[2]}"><h3>${x[0]}</h3><p>${esc(x[1])}</p></div>`).join("")}${linkedAreasHTML(s)}${coords}`;
   $("#siteBody").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const id=b.dataset.go;switchChart(id);const p=sitePos(s,activeChart());if(!p)return;
     if(id==="live"){S.lmap.setView(p,15);return}
     const go=()=>centerOn(p[0],p[1],2);img.complete&&img.naturalWidth&&S.imgFor===id?setTimeout(go,0):img.addEventListener("load",()=>setTimeout(go,0),{once:true})});
-  renderCond(s);renderVis(s);renderSiteHero();renderSlackBox(s);shFillBox(s);try{loadHud()}catch(e){}
+  renderCond(s);renderVis(s);renderSiteHero();renderSlackBox(s);shFillBox(s);doFill(s);pubFill(s);try{loadHud()}catch(e){}
   const cp=$("#cp");if(cp)cp.onclick=()=>{navigator.clipboard?.writeText(`${s.lat}, ${s.lon}`).then(()=>{cp.textContent="Copied"},()=>{})};
   const canDel=s.createdBy===S.user.id||(S.me.role==="admin"&&!s._priv);
   const moveLbl=isLive()&&s.lat==null?"Place on the sea chart":"Move on the map";
@@ -5316,15 +5457,25 @@ async function getForecast(lat,lon){
   return FCP[k];
 }
 function windAt(fc,t){if(!fc)return null;let best=null,bd=Infinity;for(const e of fc.series){const d=Math.abs(e[0]-t);if(d<bd){bd=d;best=e}}return bd<=3.5*3600e3?best:null}
+/* v181: your own limits. Careful lowers the wind and wave limits by a quarter, experienced raises them by 30 %.
+   Kept on this device. The forecast colours, "Diveable?" and "Where do we dive" all follow them */
+const LIMS={careful:{w:.75,v:.75,name:"Careful",txt:"New to it, or cold water and a long swim out. Calmer days only."},normal:{w:1,v:1,name:"Normal",txt:"SeaHunter's standard limits."},pro:{w:1.3,v:1.3,name:"Experienced",txt:"You handle chop and some swell. The hard limits (15 m/s wind, 20 m/s gusts) stay."}};
+function myLimKey(){const k=lsGet("dk-lim");return LIMS[k]?k:"normal"}
+function myLim(){return LIMS[myLimKey()]}
+function limHTML(){const k=myLimKey();return `<div class="limbox"><b>Your limits</b><p class="small">How much wind and waves you are happy to dive in. It changes the colours in the forecast, "Diveable?" and "Where do we dive" for you only.</p>
+  <div class="limchips" role="radiogroup" aria-label="Your limits">${Object.entries(LIMS).map(([id,o])=>`<button type="button" class="chip${id===k?" on":""}" role="radio" aria-checked="${id===k}" data-lim="${id}">${esc(o.name)}</button>`).join("")}</div><p class="small limtxt">${esc(LIMS[k].txt)}</p></div>`}
+function wireLim(d){d.querySelectorAll("[data-lim]").forEach(b=>b.onclick=()=>{lsSet("dk-lim",b.dataset.lim);const box=b.closest(".limbox");if(box)box.outerHTML=limHTML();wireLim(d);
+  try{S.bd.res=null;S.bd.at=0;if(typeof renderPins==="function")renderPins();if(S.view==="site"&&S.sel){const s=getSite(S.sel);if(s&&typeof renderSiteHero==="function")renderSiteHero()}}catch(e){}toast(`Limits set to ${LIMS[b.dataset.lim].name.toLowerCase()}.`)})}
 function windStatus(s,w){
   if(!w)return null;const [,dir,sp,gu]=w;const g=gu??sp*1.5;
   /* v141: a hand-set rose, otherwise the shelter calculated from the coastline */
   const sec=DIRS[Math.round(dir/45)%8],sh=shelterAt(s,sec),has=!!sh,lee=!!sh&&sh.cls===0,part=!!sh&&sh.cls===1;
-  let lvl;
+  /* v181: each person's own limits scale the wind limits (f); the hard safety limits below stay the same for everyone */
+  let lvl;const f=myLim().w;
   if(sp<4&&g<8)lvl=0;
-  else if(lee)lvl=sp<10&&g<15?0:sp<14?1:2;
-  else if(part)lvl=sp<6&&g<10?0:sp<11?1:2;
-  else lvl=sp<7?1:2;
+  else if(lee)lvl=sp<10*f&&g<15*f?0:sp<14*f?1:2;
+  else if(part)lvl=sp<6*f&&g<10*f?0:sp<11*f?1:2;
+  else lvl=sp<7*f?1:2;
   if(sp>=15||g>=20)lvl=2;
   return{lvl,sec,sp,g,lee,part,auto:!!sh&&!sh.own,fetch:sh?sh.m:null,has,dir};
 }
@@ -5611,6 +5762,8 @@ LYR.splice(LYR.findIndex(d=>d.id==="seamark"),0,{id:"dcont",g:"Charts",name:"Dep
   desc:"Depth curves on top of any map, best on Satellite, so you can see drop-offs and shoals together with the bottom. In Norway they come from Kartverket's detailed depth data from zoom 12 (with depth soundings when you zoom right in). In Danish waters they come from Danmarks Dybdemodel (50 m grid), every 2 m down to 12 m, then every 5–10 m. Elsewhere in Europe, including the Mediterranean and the Azores, they come from EMODnet, which is coarse (about 115 m grid): small shoals and reefs can be missing. Outside Europe, use the sea chart map instead. Not for navigation."});
 LYR.splice(LYR.findIndex(d=>d.id==="seamark"),0,{id:"ddmr",g:"Charts",name:"Seabed relief (Denmark)",src:"Geodatastyrelsen, Danmarks Dybdemodel",
   desc:"The shape of the bottom in Danish waters: depth colours (light is shallow, dark is deep) with exaggerated shading, so reefs, stone ridges, holes, channels and drop-offs stand out. Made from Danmarks Dybdemodel (50 m grid, 2024), so single boulders and small reefs don't show. Turn on Depth contours too for the depths. Not for navigation."});
+LYR.unshift({id:"pub",g:"Other crews",name:"Public spots",src:"Crews using SeaHunter",
+  desc:"Dive sites other crews have chosen to share with everyone who uses SeaHunter. Most show only an area of about 1 km (the dashed circle), not the exact spot. Tap one to see it, save it to your own map, or report it. Your own crew's shared sites are marked in gold."});
 const LYR_NO=new Set(["tare","strom","skjell","alegras","grunt","sed","slope","nat","kamskjell","gyte","oppvekst","vern","forbud"]);
 function lyrList(){const no=crewCC()==="no";return LYR.filter(d=>no?!d.w:!LYR_NO.has(d.id))}
 const LY={};for(const d of LYR)LY[d.id]=d;
@@ -5618,6 +5771,7 @@ function lyrMake(d){if(d.layer)return d.layer;
   if(d.ags){const ls=d.ags.map(([b,ids,defs])=>agsLayer(b,ids,b===MDIR?ATT_M:d.id==="grunt"?'Kartverket, '+ATT_F:ATT_F,null,defs));d.layer=ls.length===1?ls[0]:grp(...ls)}
   else if(d.feat)d.layer=featLayer(d);
   else if(d.ngu)d.layer=nguLayer(d.ngu);
+  else if(d.id==="pub")d.layer=pubLayer();
   else if(d.id==="chl"){if(!S.chlDate){const x=new Date();x.setDate(x.getDate()-1);S.chlDate=isoDay(x)}
     d.layer=grp(...CHL_LAYERS.map(id=>L.tileLayer(chlUrl(id,S.chlDate),{maxNativeZoom:7,maxZoom:19,opacity:.6,attribution:'Chlorophyll: <a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noopener">NASA GIBS</a>'})))}
   else if(d.id==="dcont")d.layer=dcLayer();
@@ -6472,7 +6626,7 @@ function oceanAt(oc,t){if(!oc||!oc.series)return null;let best=null,bd=Infinity;
 function waveStatus(s,o){
   if(!o||o[1]==null)return null;const wh=o[1],dir=o[2];
   const sec=dir!=null?DIRS[Math.round(dir/45)%8]:null,sh=sec?shelterAt(s,sec):null,lee=!!sh&&sh.cls===0,part=!!sh&&sh.cls===1;
-  const [g,r]=lee?[1.2,2.0]:part?[0.9,1.6]:[0.7,1.3];
+  const f=myLim().v,[g,r]=(lee?[1.2,2.0]:part?[0.9,1.6]:[0.7,1.3]).map(x=>x*f);
   return{lvl:wh<g?0:wh<r?1:2,wh,sec,lee,part,auto:!!sh&&!sh.own,temp:o[3],cur:o[4],curTo:o[5]};
 }
 function combinedStatus(s,fc,oc,t){
