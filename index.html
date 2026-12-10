@@ -2524,8 +2524,8 @@ img.av-crown.av-sc-year{width:calc(var(--avs)*1.25);top:calc(var(--avs)*-.64);tr
   100%{transform:perspective(360px) translate(0,calc(var(--avs)*.56)) scale(1) rotateY(360deg);z-index:4;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)) brightness(1)}}
 @media (prefers-reduced-motion:reduce){.av-hali{animation:none}}
 
-.hb{position:relative;display:block;width:100%;height:100%}
-.hb>img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;pointer-events:none}
+.hal-pet .hb,.av-hali .hb{position:relative;display:block;width:100%;height:100%}/* v184: scoped to the halibut, so the stats bars (.hb rows) keep their grid */
+.hal-pet .hb>img,.av-hali .hb>img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;pointer-events:none}
 .hal-pet .hb>img,span.av-hali .hb>img{animation:none!important}
 .hal-pet .hb{animation:halBob 2.6s ease-in-out infinite}
 span.av-hali{display:block;aspect-ratio:160/72;height:auto;animation-name:haliOrbit4}
@@ -2542,7 +2542,7 @@ span.av-hali{display:block;aspect-ratio:160/72;height:auto;animation-name:haliOr
 @media (prefers-reduced-motion:reduce){span.av-hali,.hal-pet .hb{animation:none}}
 
 /* v175: the halibut as a 3D model: live drawing at rest, the rendered frames while it turns */
-.hb .hb-spr{display:none;position:absolute;left:0;top:0;width:100%;height:100%;background:var(--hali-sheet) 0 0/2500% 100% no-repeat;pointer-events:none}
+.hal-pet .hb .hb-spr,.av-hali .hb .hb-spr{display:none;position:absolute;left:0;top:0;width:100%;height:100%;background:var(--hali-sheet) 0 0/2500% 100% no-repeat;pointer-events:none}
 .hal-pet .hb{transform-style:flat}
 .hal-pet .hb>img.hb-svg{display:block;width:100%;height:100%}
 span.av-hali>.hb{animation:none}
@@ -2578,6 +2578,48 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 .pubp-f dt{font-weight:600}.pubp-f dd{margin:0}.pubp-b{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .pubp-msg{margin-top:6px}.pubp-msg select{display:block;width:100%;margin:4px 0 6px}
 
+
+/* ---------- v185: colourful stats. Each group its own colour, each species and person a fixed colour of their own
+   (an 8-hue palette checked for dark backgrounds and colour-blind readers), ranked lists, card-like tiles, and a ring
+   chart for fish by species. Text stays in the normal text colours; the colour sits on the marks ---------- */
+.statdlg .recin,.statdlg .sthero{--c-dykk:#1FB0BA;--c-fisk:#F05A5A;--c-art:#4CB04C;--c-sted:#3A86E0;--c-sett:#C48A12;--c-sikt:#3A86E0;--c-temp:#E07A1F;--c-dyb:#7B6CF0;--c-str:#E0479A;--c-folk:#C48A12;
+  --sp1:#F05A5A;--sp2:#1FB0BA;--sp3:#C48A12;--sp4:#7B6CF0;--sp5:#4CB04C;--sp6:#E0479A;--sp7:#3A86E0;--sp8:#E07A1F;
+  --pp1:#E07A1F;--pp2:#1FB0BA;--pp3:#E0479A;--pp4:#4CB04C;--pp5:#7B6CF0;--pp6:#C48A12;--pp7:#3A86E0;--pp8:#F05A5A}
+.statdlg .stc{--stc-bg:var(--panel);background:linear-gradient(180deg,color-mix(in oklab,var(--ac) 13%,var(--panel)) 0,var(--panel) 140px)!important;
+  border:1px solid color-mix(in oklab,var(--ac) 30%,var(--line))!important;border-top:3px solid var(--ac)!important;border-radius:12px!important;box-shadow:0 8px 22px rgba(0,0,0,.18)!important}
+.statdlg .stc>h3{display:flex;align-items:center;gap:10px}
+.statdlg .stc>h3::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px color-mix(in oklab,var(--ac) 25%,transparent),0 0 12px color-mix(in oklab,var(--ac) 60%,transparent)}
+.statdlg .stc .h4{display:flex;align-items:center;gap:8px;margin-top:18px}
+.statdlg .stc .h4::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--ac)}
+/* the tally as a row of tiles */
+.statdlg .sthero .stk4{gap:10px!important}
+.statdlg .sthero .stk{border:1px solid rgba(128,128,128,.18)!important;border-top:3px solid var(--ac)!important;border-left:1px solid rgba(128,128,128,.18)!important;
+  border-radius:10px!important;background:linear-gradient(180deg,color-mix(in oklab,var(--ac) 16%,transparent),rgba(128,128,128,.04))!important;padding:10px 14px 12px!important}
+.statdlg .sthero .stk4.sm{border-top:0!important;padding-top:0!important}
+/* ranked lists */
+.statdlg .stc .hbars{counter-reset:hbr;display:grid;gap:3px}
+.statdlg .stc .hbars .hb{grid-template-columns:24px minmax(80px,36%) 1fr auto;padding:6px 8px;border-radius:8px}
+.statdlg .stc .hbars .hb::before{counter-increment:hbr;content:counter(hbr);font:600 12px/1 Barlow,sans-serif;opacity:.6;text-align:center}
+.statdlg .stc .hbars .hb:first-child{background:rgba(128,128,128,.09)}
+.statdlg .stc .hbars .hb:first-child .hl{font-weight:600}
+.statdlg .stc .hbars .hb:hover{background:rgba(128,128,128,.13)}
+.statdlg .stc .hbars .hl{color:inherit}
+.statdlg .stc .hbars .ht{height:12px;background:rgba(128,128,128,.16);border-radius:6px}
+.statdlg .stc .hbars .ht i{border-radius:6px}
+.statdlg .stc .hbars .hv{color:inherit;font-weight:600}
+.statdlg .stc .hbars .hb .ht i:not([style*="!important"]){--sh:100%;background:color-mix(in oklab,var(--ac) var(--sh),var(--panel))!important}
+/* gold, silver and bronze for the top three people */
+.statdlg .stc-folk .hbars .hb:nth-child(-n+3)::before{width:20px;height:20px;line-height:20px;border-radius:50%;color:#14272F;font-weight:700;opacity:1}
+.statdlg .stc-folk .hbars .hb:nth-child(1)::before{background:#E3B341;box-shadow:0 0 10px rgba(227,179,65,.5)}
+.statdlg .stc-folk .hbars .hb:nth-child(2)::before{background:#C3CCD2}
+.statdlg .stc-folk .hbars .hb:nth-child(3)::before{background:#C4834F}
+/* the ring chart */
+.stdonut{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:6px 0 4px}
+.stdonut svg{flex:none}.stdonut path,.stdonut circle{transition:opacity .15s}.stdonut svg:hover path:not(:hover){opacity:.55}
+.stdn-v{font:600 26px var(--lb-fell,Georgia),serif;fill:currentColor}.stdn-u{font:500 12px Barlow,sans-serif;fill:currentColor;opacity:.7}
+.stdl{list-style:none;margin:0;padding:0;display:grid;gap:5px;min-width:170px;flex:1}
+.stdl li{display:grid;grid-template-columns:12px 1fr auto 42px;align-items:center;gap:8px;font-size:13.5px}
+.stdl i{width:12px;height:12px;border-radius:3px}.stdl b{font-weight:600;font-variant-numeric:tabular-nums}.stdl em{font-style:normal;opacity:.7;text-align:right;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -2695,7 +2737,7 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v183 (Public map, step 1)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v185 (Colourful stats)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -6356,8 +6398,19 @@ function colChart(vals,labels,{fmt=v=>fnum(v,1),unit="",tip=(i,v)=>"",H=96,aria=
     h+=`<text x="${i*bw+bw/2}" y="${H-3}" text-anchor="middle" class="cl">${esc(labels[i])}</text>`});
   return h+"</svg>";
 }
+/* v185: a ring chart for parts of a whole (fish caught by species). Thin ring, 2px gaps in the card colour, the total in
+   the middle, and a legend with names, counts and shares beside it, so the colours never carry the meaning alone */
+function donutChart(rows,{unit="",aria=""}={}){const T=rows.reduce((a,r)=>a+r.value,0);if(!T)return"";
+  const cx=70,cy=70,R=62,r0=44,pt=(a,rr)=>[(cx+rr*Math.cos(a)).toFixed(2),(cy+rr*Math.sin(a)).toFixed(2)];let a0=-Math.PI/2,g="";
+  for(const r of rows){const f=r.value/T,a1=a0+f*2*Math.PI,tip=`${r.label}: ${r.value} ${unit} (${Math.round(f*100)} %)`;
+    if(f>=.9999)g+=`<circle cx="${cx}" cy="${cy}" r="${(R+r0)/2}" fill="none" stroke="${r.color}" stroke-width="${R-r0}"><title>${esc(tip)}</title></circle>`;
+    else{const [x1,y1]=pt(a0,R),[x2,y2]=pt(a1,R),[x3,y3]=pt(a1,r0),[x4,y4]=pt(a0,r0),L=a1-a0>Math.PI?1:0;
+      g+=`<path d="M${x1} ${y1}A${R} ${R} 0 ${L} 1 ${x2} ${y2}L${x3} ${y3}A${r0} ${r0} 0 ${L} 0 ${x4} ${y4}Z" fill="${r.color}" stroke="var(--stc-bg,var(--panel))" stroke-width="2" stroke-linejoin="round"><title>${esc(tip)}</title></path>`}
+    a0=a1}
+  return `<div class="stdonut"><svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="${esc(aria)}">${g}<text x="${cx}" y="${cy-2}" text-anchor="middle" class="stdn-v">${T}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" class="stdn-u">${esc(unit)}</text></svg>
+    <ul class="stdl">${rows.map(r=>`<li><i style="background:${r.color}"></i><span>${esc(r.label)}</span><b>${r.value}</b><em>${Math.round(r.value/T*100)} %</em></li>`).join("")}</ul></div>`}
 function hbars(rows,{max}={}){const m=max??Math.max(1,...rows.map(r=>r.value));
-  return `<div class="hbars">${rows.map(r=>`<div class="hb" title="${esc(r.tip||"")}"><span class="hl">${esc(r.label)}</span><span class="ht"><i style="width:${Math.max(2,r.value/m*100).toFixed(1)}%${r.color?`;background:${r.color}`:""}"></i></span><span class="hv">${esc(r.text)}</span></div>`).join("")}</div>`}
+  return `<div class="hbars">${rows.map(r=>`<div class="hb" title="${esc(r.tip||"")}"><span class="hl">${esc(r.label)}</span><span class="ht"><i style="width:${Math.max(2,r.value/m*100).toFixed(1)}%${r.color?`;background:${r.color} !important`:""}"></i></span><span class="hv">${esc(r.text)}</span></div>`).join("")}</div>`}
 function lineChart(ys,{H=90,aria="",xl="",yl=""}={}){
   const W=360,pl=22,pb=16,pt=10,n=ys.length,max=Math.max(1,...ys),X=i=>pl+(n>1?i/(n-1):0)*(W-pl-6),Y=v=>H-pb-v/max*(H-pb-pt);
   const d=ys.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("");
@@ -8677,8 +8730,13 @@ function renderStatDlg(){
   if(temps.length)hl.push([C.temp,"Water temperature",`${fnum(cold.temp,1)}–${fnum(warm.temp,1)} °C`,`coldest ${esc(fdate(cold.date))}, warmest ${esc(fdate(warm.date))}`]);
   const hlHTML=hl.map(([c,l,v,s])=>`<div class="sthl" style="--ac:${c}"><span class="sthl-l">${l}</span><b>${v}</b><span class="sthl-s">${s}</span></div>`).join("");
   const card=(col,title,lead,body)=>`<section class="stc" style="--ac:${col}"><h3>${title}</h3>${lead?`<p class="stlead">${lead}</p>`:""}${body}</section>`;
+  /* v185: fish caught by species, top 5 and the rest as "Other", each species in its fixed colour */
+  const byS={};for(const c of caught)if(c.species)byS[c.species]=(byS[c.species]||0)+cnt(c);
+  const sRank=Object.entries(byS).sort((a,b)=>b[1]-a[1]),sTop=sRank.slice(0,5).map(([k,v])=>({label:spn(k),value:v,color:spCol(k)})),sRest=sRank.slice(5).reduce((a,x)=>a+x[1],0);
+  if(sRest)sTop.push({label:"Other",value:sRest,color:"#6E8187"});
+  const spDonut=sTop.length>1?`<h4 class="h4">Fish caught by species</h4>${donutChart(sTop,{unit:"fish",aria:"Fish caught by species"})}`:"";
   const fishCard=card(C.fisk,"Fish",nFish?`<b>${nFish}</b> fish caught in ${esc(yl)}${perDive!=null?`, <b>${fnum(perDive,1)}</b> per dive`:""}${bestM>=0?`. Most in ${FULLM[bestM]}`:""}.`:"",
-    nFish?`<h4 class="h4">Caught per month</h4>${colChart(nz(fishM),MLAB,{fmt:v=>fnum(v,0),tip:()=>" fish",aria:"Fish caught per month",all:true,H:130})}
+    nFish?`<h4 class="h4">Caught per month</h4>${colChart(nz(fishM),MLAB,{fmt:v=>fnum(v,0),tip:()=>" fish",aria:"Fish caught per month",all:true,H:130})}${spDonut}
       ${Y==="alle"&&yAsc.length>1?`<h4 class="h4">Caught per year</h4>${colChart(yAsc.map(y=>fishY[y]),yAsc,{fmt:v=>fnum(v,0),tip:()=>" fish",aria:"Fish caught per year",all:true,H:130})}`:""}
       <h4 class="h4">Caught per species</h4>${hbars(spRows)}`:none(`No catch recorded in ${esc(yl)}.`));
   const sizeCard=card(C.str,"Size",sized.length?`Weight and length of the catches. Choose a species to see it alone.`:"",
@@ -8699,7 +8757,7 @@ function renderStatDlg(){
       ${nh>=3?`<h4 class="h4">Start time of dives (${nh} dives)</h4>${colChart(hrs.slice(h0,h1+1).map(v=>v||null),hrs.map((_,i)=>String(i)).slice(h0,h1+1),{fmt:v=>fnum(v,0),tip:()=>" dives",aria:"Dives by time of day",H:110})}`:""}`:none(`No dives logged in ${esc(yl)}.`));
   const spCard=card(C.art,"Species",spDiveRows.length?`<b>${dv.S}</b> species recorded. Diversity (Shannon H′) <b>${fnum(dv.H,2)}</b>.`:"",
     spDiveRows.length?`<h4 class="h4">Number of dives the species is recorded on</h4>${hbars(spDiveRows)}${rich.length?`<h4 class="h4">Most species-rich sites</h4>${hbars(rich.map(x=>({label:x.s.name,value:x.d.S,text:`${x.d.S} species`,tip:`${x.s.name}: ${x.d.S} species, H′ ${fnum(x.d.H,2)}`})))}`:""}`:none(`No species recorded in ${esc(yl)}.`));
-  const folkCard=pRows.length?card(C.folk,"People","",`<h4 class="h4">Most active divers</h4>${hbars(pRows)}${fRows.length?`<h4 class="h4">Most fish caught</h4>${hbars(fRows)}`:""}${sRowsP.length?`<h4 class="h4">Most species caught</h4>${hbars(sRowsP)}`:""}`):"";
+  const folkCard=pRows.length?card(C.folk,"People","",`<h4 class="h4">Most active divers</h4>${hbars(pRows)}${fRows.length?`<h4 class="h4">Most fish caught</h4>${hbars(fRows)}`:""}${sRowsP.length?`<h4 class="h4">Most species caught</h4>${hbars(sRowsP)}`:""}`).replace('class="stc"','class="stc stc-folk"'):"";
   W.innerHTML=`${statHead()}
     <div class="chips" id="stY">${[...years.slice(0,6),"alle"].map(y=>`<button class="chip ${Y===y?"on":""}" data-y="${y}">${y==="alle"?"All years":y}</button>`).join("")}</div>
     <div class="sthero"><div class="sthero-h"><b>The tally</b><em>${esc(yl)}</em></div>
