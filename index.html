@@ -2689,6 +2689,13 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 .cslack{display:flex;align-items:center;gap:8px;margin:6px 0 2px;padding:6px 10px;border-radius:8px;background:rgba(95,200,218,.12);border-left:3px solid #5FC8DA;font-size:14px}
 .cslack svg{flex:none;width:18px;height:18px}.cslack small{opacity:.75}
 .sl-more{margin-top:6px}.sl-more summary{cursor:pointer;font-size:13px;opacity:.85}
+
+/* v193: wind and current flow */
+.flowcv{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .2s}
+.flowleg{position:absolute;left:10px;bottom:34px;z-index:800;display:flex;flex-direction:column;gap:3px;max-width:calc(100% - 20px);
+  background:rgba(13,34,56,.88);color:#e8eef2;border-radius:10px;padding:7px 10px;font:500 12.5px/1.35 Barlow,system-ui,sans-serif;pointer-events:none}
+.flowleg[hidden]{display:none}.flowleg span{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.flowleg b{color:#F3E3B5;font-weight:600}
+.flowleg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-left:4px}.flowleg small{opacity:.6;font-size:11px}
 </style>
 </head>
 <body>
@@ -2807,7 +2814,7 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v192 (Saltstraumen slack covers Tuv)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v193 (Wind and current flow)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -5902,11 +5909,108 @@ LYR.splice(LYR.findIndex(d=>d.id==="seamark"),0,{id:"dcont",g:"Charts",name:"Dep
   desc:"Depth curves on top of any map, best on Satellite, so you can see drop-offs and shoals together with the bottom. In Norway they come from Kartverket's detailed depth data from zoom 12 (with depth soundings when you zoom right in). In Danish waters they come from Danmarks Dybdemodel (50 m grid), every 2 m down to 12 m, then every 5–10 m. Elsewhere in Europe, including the Mediterranean and the Azores, they come from EMODnet, which is coarse (about 115 m grid): small shoals and reefs can be missing. Outside Europe, use the sea chart map instead. Not for navigation."});
 LYR.splice(LYR.findIndex(d=>d.id==="seamark"),0,{id:"ddmr",g:"Charts",name:"Seabed relief (Denmark)",src:"Geodatastyrelsen, Danmarks Dybdemodel",
   desc:"The shape of the bottom in Danish waters: depth colours (light is shallow, dark is deep) with exaggerated shading, so reefs, stone ridges, holes, channels and drop-offs stand out. Made from Danmarks Dybdemodel (50 m grid, 2024), so single boulders and small reefs don't show. Turn on Depth contours too for the depths. Not for navigation."});
+LYR.unshift({id:"wflow",g:"Wind and current",name:"Wind flow",src:"MET Norway (locationforecast)",
+  desc:"Moving lines that show where the wind blows at the dive time you pick, coloured by strength: blue calm (under 5 m/s), green 5–8, yellow 8–12, red over 12. Fetched for the part of the map you look at. If Current flow is on too, the current is shown as arrows."},
+  {id:"cflow",g:"Wind and current",name:"Current flow",src:"MET Norway (oceanforecast, NorKyst 800 m model)",
+  desc:"How the water moves at the dive time you pick: moving purple lines, or arrows when Wind flow is on too (longer arrow = stronger current). From MET's ocean model with 800 m squares, so it shows the big picture: narrow sounds like Saltstraumen and eddies behind points are too small for it. Reaches about 2½ days ahead. Never trust it over what you see in the water."});
 LYR.unshift({id:"pub",g:"Other crews",name:"Public spots",src:"Crews using SeaHunter",
   desc:"Dive sites other crews have chosen to share with everyone who uses SeaHunter. Most show only an area of about 1 km (the dashed circle), not the exact spot. Tap one to see it, save it to your own map, or report it. Your own crew's shared sites are marked in gold."});
 const LYR_NO=new Set(["tare","strom","skjell","alegras","grunt","sed","slope","nat","kamskjell","gyte","oppvekst","vern","forbud"]);
 function lyrList(){const no=crewCC()==="no";return LYR.filter(d=>no?!d.w:!LYR_NO.has(d.id))}
 const LY={};for(const d of LYR)LY[d.id]=d;
+
+/* ---------- v193: wind and current flow on the map, Windy-style ----------
+   For the part of the map in view, a grid of about 7x7 points gets MET's wind forecast (and MET's ocean model for current).
+   The field at the chosen dive time is interpolated between the points, and slow lines drift along it.
+   Wind alone or current alone: moving lines. Both on: wind as lines, current as arrows. */
+const FLOW={on:{w:false,c:false},map:null,cv:null,ax:null,leg:null,pts:[],fld:null,parts:[],raf:0,seq:0,T:0,busy:false,deb:0};
+const FOC={},FOCP={};
+async function flowOc(lat,lon){const k=lat.toFixed(3)+","+lon.toFixed(3);const c=FOC[k]||lsGet("foc:"+k);if(c&&c.exp>Date.now())return FOC[k]=c;
+  if(FOCP[k])return FOCP[k];
+  FOCP[k]=(async()=>{let r;try{r=await fetch(`https://api.met.no/weatherapi/oceanforecast/2.0/complete?lat=${lat.toFixed(3)}&lon=${lon.toFixed(3)}`)}catch(e){return null}
+    let c;if(r.status===422||r.status===400||r.status===404)c={exp:Date.now()+12*3600e3,s:null};
+    else if(!r.ok)return null;
+    else{const j=await r.json().catch(()=>null),ts=j&&j.properties&&j.properties.timeseries;
+      c={exp:Date.now()+90*60e3,s:Array.isArray(ts)?ts.slice(0,72).map(t=>{const d=t.data.instant.details||{};return [Date.parse(t.time),d.sea_water_speed??null,d.sea_water_to_direction??null]}):null}}
+    FOC[k]=c;lsSet("foc:"+k,c);return c})().finally(()=>{delete FOCP[k]});
+  return FOCP[k]}
+const FlowLayer=L.Layer.extend({initialize(kind){this.kind=kind},
+  onAdd(map){FLOW.on[this.kind]=true;flowAttach(map);flowLoad()},
+  onRemove(){FLOW.on[this.kind]=false;if(!FLOW.on.w&&!FLOW.on.c)flowDetach();else flowLoad()}});
+function flowAttach(map){if(FLOW.map)return;FLOW.map=map;
+  if(!map.getPane("flowPane")){const p=map.createPane("flowPane");p.style.zIndex=450;p.style.pointerEvents="none"}
+  const mk=c=>{const e=document.createElement("canvas");e.className=c;map.getPane("flowPane").appendChild(e);return e};
+  FLOW.cv=mk("flowcv");FLOW.ax=mk("flowcv");
+  FLOW.leg=document.createElement("div");FLOW.leg.className="flowleg";map.getContainer().appendChild(FLOW.leg);
+  FLOW.h={movestart:()=>{FLOW.cv.style.opacity=0;FLOW.ax.style.opacity=0},zoomstart:()=>{FLOW.cv.style.opacity=0;FLOW.ax.style.opacity=0},
+    moveend:()=>{clearTimeout(FLOW.deb);FLOW.deb=setTimeout(flowLoad,350)},resize:()=>flowLoad()};
+  for(const k in FLOW.h)map.on(k,FLOW.h[k]);
+  FLOW.vis=()=>{if(document.hidden)cancelAnimationFrame(FLOW.raf);else if(FLOW.fld)flowRun()};document.addEventListener("visibilitychange",FLOW.vis)}
+function flowDetach(){const map=FLOW.map;if(!map)return;cancelAnimationFrame(FLOW.raf);for(const k in FLOW.h)map.off(k,FLOW.h[k]);
+  document.removeEventListener("visibilitychange",FLOW.vis);FLOW.cv.remove();FLOW.ax.remove();FLOW.leg.remove();Object.assign(FLOW,{map:null,cv:null,ax:null,leg:null,fld:null,parts:[]});FLOW.seq++}
+const flowTime=()=>{const t=S.condSel&&S.condSel!=="off"?condTarget(S.condSel):null;return t||Date.now()};
+async function flowLoad(){const map=FLOW.map;if(!map)return;const seq=++FLOW.seq,T=flowTime();FLOW.T=T;
+  const sz=map.getSize();for(const c of [FLOW.cv,FLOW.ax]){c.width=sz.x;c.height=sz.y;c.style.width=sz.x+"px";c.style.height=sz.y+"px";L.DomUtil.setPosition(c,map.containerPointToLayerPoint([0,0]))}
+  cancelAnimationFrame(FLOW.raf);FLOW.cv.getContext("2d").clearRect(0,0,sz.x,sz.y);FLOW.ax.getContext("2d").clearRect(0,0,sz.x,sz.y);
+  if(map.getZoom()<7){FLOW.fld=null;flowLegend("Zoom in to see wind and current.");return}
+  /* a fixed grid (so points are reused when you pan), about 7 points across the view */
+  const b=map.getBounds().pad(.15),span=b.getNorth()-b.getSouth(),steps=[.025,.05,.1,.2,.4,.8,1.6];
+  let st=steps.find(x=>span/x<=7)||1.6,sl=st*2;
+  const la0=Math.floor(b.getSouth()/st)*st,la1=Math.ceil(b.getNorth()/st)*st,lo0=Math.floor(b.getWest()/sl)*sl,lo1=Math.ceil(b.getEast()/sl)*sl;
+  const ny=Math.round((la1-la0)/st)+1,nx=Math.round((lo1-lo0)/sl)+1;if(nx*ny>130){flowLegend("Zoom in a little to see wind and current.");return}
+  flowLegend("Fetching wind and current …");
+  const pts=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)pts.push({la:+(la0+j*st).toFixed(3),lo:+(lo0+i*sl).toFixed(3),w:null,c:null});
+  /* six at a time, to be kind to MET */
+  const jobs=[];for(const p of pts){if(FLOW.on.w)jobs.push(()=>getForecast(p.la,p.lo).then(fc=>{const w=windAt(fc,T);if(w&&w[2]!=null){const d=w[1]*Math.PI/180;p.w=[-w[2]*Math.sin(d),-w[2]*Math.cos(d),w[2]]}}).catch(()=>{}));
+    if(FLOW.on.c)jobs.push(()=>flowOc(p.la,p.lo).then(o=>{if(!o||!o.s)return;let b=null,bd=Infinity;for(const e of o.s){const d=Math.abs(e[0]-T);if(d<bd){bd=d;b=e}}
+      if(b&&bd<=2*3600e3&&b[1]!=null&&b[2]!=null){const d=b[2]*Math.PI/180;p.c=[b[1]*Math.sin(d),b[1]*Math.cos(d),b[1]]}}).catch(()=>{}))}
+  let ji=0;await Promise.all(Array.from({length:6},async()=>{while(ji<jobs.length){const f=jobs[ji++];await f();if(seq!==FLOW.seq)return}}));
+  if(seq!==FLOW.seq||!FLOW.map)return;
+  FLOW.grid={la0,lo0,st,sl,nx,ny,pts};flowField();flowRun()}
+/* field on screen: every 12 px, wind and current interpolated from the 4 grid points around (missing points skipped) */
+function flowField(){const map=FLOW.map,G=FLOW.grid,sz=map.getSize(),cs=12,W=Math.ceil(sz.x/cs)+1,H=Math.ceil(sz.y/cs)+1;
+  const wu=new Float32Array(W*H).fill(NaN),wv=new Float32Array(W*H).fill(NaN),cu=new Float32Array(W*H).fill(NaN),cv=new Float32Array(W*H).fill(NaN);
+  const at=(i,j)=>i>=0&&j>=0&&i<G.nx&&j<G.ny?G.pts[j*G.nx+i]:null;let nW=0,nC=0,maxC=0,maxW=0;
+  for(const p of G.pts){if(p.w){nW++;maxW=Math.max(maxW,p.w[2])}if(p.c){nC++;maxC=Math.max(maxC,p.c[2])}}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ll=map.containerPointToLatLng([x*cs,y*cs]),fy=(ll.lat-G.la0)/G.st,fx=(ll.lng-G.lo0)/G.sl,i=Math.floor(fx),j=Math.floor(fy),tx=fx-i,ty=fy-j;
+    const cn=[[at(i,j),(1-tx)*(1-ty)],[at(i+1,j),tx*(1-ty)],[at(i,j+1),(1-tx)*ty],[at(i+1,j+1),tx*ty]];
+    for(const [k,U,V] of [["w",wu,wv],["c",cu,cv]]){let su=0,sv=0,sw=0;for(const [p,wt] of cn)if(p&&p[k]){su+=p[k][0]*wt;sv+=p[k][1]*wt;sw+=wt}
+      if(sw>=(k==="c"?.45:.2)){U[y*W+x]=su/sw;V[y*W+x]=sv/sw}}}
+  FLOW.fld={cs,W,H,wu,wv,cu,cv,nW,nC,maxC,maxW};flowLegend()}
+function flowGet(x,y,k){const F=FLOW.fld,i=Math.round(x/F.cs),j=Math.round(y/F.cs);if(i<0||j<0||i>=F.W||j>=F.H)return null;
+  const u=(k==="w"?F.wu:F.cu)[j*F.W+i],v=(k==="w"?F.wv:F.cv)[j*F.W+i];return Number.isNaN(u)?null:[u,v]}
+const WCOL=["#1d6f8c","#2f8f4e","#c98a00","#c8402f"],wBucket=sp=>sp<5?0:sp<8?1:sp<12?2:3;
+const CCOL=["#b48be8","#8f55d6","#6a24b8"],cBucket=sp=>sp<.15?0:sp<.4?1:2;
+function flowRun(){const F=FLOW.fld,map=FLOW.map;if(!F||!map)return;cancelAnimationFrame(FLOW.raf);
+  const sz=map.getSize(),ctx=FLOW.cv.getContext("2d"),ax=FLOW.ax.getContext("2d");ctx.clearRect(0,0,sz.x,sz.y);ax.clearRect(0,0,sz.x,sz.y);
+  FLOW.cv.style.opacity=1;FLOW.ax.style.opacity=1;
+  const mode=FLOW.on.w?"w":"c",both=FLOW.on.w&&FLOW.on.c,K=mode==="w"?.11:2.6,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(both||(still&&FLOW.on.c&&!FLOW.on.w))flowArrows(ax,"c");
+  if(still){if(FLOW.on.w)flowArrows(ax,"w");return}
+  const area=sz.x*sz.y,N=Math.min(900,Math.round(area/(mode==="w"?1700:1300)));
+  const seed=()=>{for(let t=0;t<30;t++){const x=Math.random()*sz.x,y=Math.random()*sz.y;if(flowGet(x,y,mode))return {x,y,a:Math.floor(Math.random()*120),m:70+Math.floor(Math.random()*90)}}return {x:-1,y:-1,a:0,m:1}};
+  FLOW.parts=Array.from({length:N},seed);
+  const cols=mode==="w"?WCOL:CCOL,buck=mode==="w"?wBucket:cBucket;let last=0;
+  const frame=ts=>{FLOW.raf=requestAnimationFrame(frame);if(ts-last<30)return;last=ts;
+    ctx.globalCompositeOperation="destination-in";ctx.fillStyle="rgba(0,0,0,.92)";ctx.fillRect(0,0,sz.x,sz.y);ctx.globalCompositeOperation="source-over";
+    const paths=cols.map(()=>new Path2D());
+    for(let n=0;n<FLOW.parts.length;n++){const p=FLOW.parts[n];const v=p.x>=0?flowGet(p.x,p.y,mode):null;
+      if(!v||++p.a>p.m){FLOW.parts[n]=seed();continue}
+      const nx=p.x+v[0]*K,ny=p.y-v[1]*K,sp=Math.hypot(v[0],v[1]);paths[buck(sp)].moveTo(p.x,p.y);paths[buck(sp)].lineTo(nx,ny);p.x=nx;p.y=ny}
+    ctx.lineWidth=mode==="w"?1.8:2;ctx.lineCap="round";paths.forEach((pa,i)=>{ctx.strokeStyle=cols[i];ctx.stroke(pa)})};
+  FLOW.raf=requestAnimationFrame(frame)}
+function flowArrows(ctx,k){const F=FLOW.fld,sz=FLOW.map.getSize(),gap=k==="c"?92:96,mx=k==="c"?Math.max(.2,F.maxC):Math.max(8,F.maxW);
+  for(let y=gap/2;y<sz.y;y+=gap)for(let x=gap/2;x<sz.x;x+=gap){const v=flowGet(x,y,k);if(!v)continue;const sp=Math.hypot(v[0],v[1]);if(k==="c"&&sp<.02)continue;
+    const len=10+24*Math.min(1,sp/mx),a=Math.atan2(-v[1],v[0]),col=k==="c"?CCOL[cBucket(sp)]:WCOL[wBucket(sp)];
+    ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.lineCap="round";ctx.lineJoin="round";
+    for(const [c,w] of [["rgba(255,255,255,.9)",5],[col,2.2]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(-len/2,0);ctx.lineTo(len/2,0);ctx.moveTo(len/2-6,-4.5);ctx.lineTo(len/2,0);ctx.lineTo(len/2-6,4.5);ctx.stroke()}
+    ctx.restore()}}
+function flowLegend(msg){const el=FLOW.leg;if(!el)return;const F=FLOW.fld,T=FLOW.T,when=Math.abs(T-Date.now())<20*60e3?"now":`${dayLbl(T)} ${hm(T)}`;
+  if(msg){el.innerHTML=`<span>${esc(msg)}</span>`;el.hidden=false;return}
+  const sw=(c,t)=>`<i style="background:${c}"></i>${t}`,parts=[];
+  if(FLOW.on.w)parts.push(F.nW?`<b>Wind ${esc(when)}</b> ${sw(WCOL[0],"&lt;5")}${sw(WCOL[1],"5–8")}${sw(WCOL[2],"8–12")}${sw(WCOL[3],"12+ m/s")}`:`<b>Wind</b> no forecast for ${esc(when)}`);
+  if(FLOW.on.c)parts.push(F.nC?`<b>Current ${esc(when)}</b> ${FLOW.on.w?"arrows, longer = stronger":`${sw(CCOL[0],"weak")}${sw(CCOL[1],"")}${sw(CCOL[2],"strong")}`} · up to ${fnum(F.maxC,1)} m/s here`:`<b>Current</b> ${T-Date.now()>60*3600e3?"the ocean forecast reaches about 2½ days ahead":"no ocean forecast here"}`);
+  el.innerHTML=parts.map(p=>`<span>${p}</span>`).join("")+`<small>MET Norway</small>`;el.hidden=false}
 function lyrMake(d){if(d.layer)return d.layer;
   if(d.ags){const ls=d.ags.map(([b,ids,defs])=>agsLayer(b,ids,b===MDIR?ATT_M:d.id==="grunt"?'Kartverket, '+ATT_F:ATT_F,null,defs));d.layer=ls.length===1?ls[0]:grp(...ls)}
   else if(d.feat)d.layer=featLayer(d);
@@ -5917,6 +6021,7 @@ function lyrMake(d){if(d.layer)return d.layer;
   else if(d.id==="dcont")d.layer=dcLayer();
   else if(d.id==="ddmr")d.layer=ddmReliefLayer();
   else if(d.id==="fog")d.layer=makeFog();
+  else if(d.id==="wflow"||d.id==="cflow")d.layer=new FlowLayer(d.id==="wflow"?"w":"c");
   else if(d.id==="seamark")d.layer=L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",{minZoom:9,maxZoom:18,zIndex:5,attribution:'Seamarks: <a href="https://www.openseamap.org" target="_blank" rel="noopener">OpenSeaMap</a> (CC BY-SA)'});
   return d.layer}
 const lyrOn=id=>!!(S.lmap&&LY[id]&&LY[id].layer&&S.lmap.hasLayer(LY[id].layer));
@@ -6263,7 +6368,7 @@ function condNoteHTML(){
 }
 function initCond(){
   const sel=$("#condSel");const saved=lsGet("dk-cond");if(saved&&[...sel.options].some(o=>o.value===saved))sel.value=saved;
-  S.condSel=sel.value;if(S.condSel!=="off")S.siteT=S.condSel;sel.onchange=()=>{if(sel.value==="off")sel.selectedIndex=0;S.condSel=sel.value;lsSet("dk-cond",S.condSel);S.wcOpen=S.condSel!=="off";if(S.wcOpen)whenCard(true);else whenCardHide();refreshCond().then(()=>{if(S.wcOpen)whenCard()});if(S.condSel!=="off"){S.siteT=S.condSel;const s=S.view==="site"&&getSite(S.sel);if(s)renderCond(s)}};
+  S.condSel=sel.value;if(S.condSel!=="off")S.siteT=S.condSel;sel.onchange=()=>{if(sel.value==="off")sel.selectedIndex=0;S.condSel=sel.value;lsSet("dk-cond",S.condSel);S.wcOpen=S.condSel!=="off";if(S.wcOpen)whenCard(true);else whenCardHide();if(FLOW.map)flowLoad();refreshCond().then(()=>{if(S.wcOpen)whenCard()});if(S.condSel!=="off"){S.siteT=S.condSel;const s=S.view==="site"&&getSite(S.sel);if(s)renderCond(s)}};
   if(S.condSel!=="off")refreshCond();
   setInterval(()=>{if(S.condSel!=="off")refreshCond()},30*60e3);
 }
