@@ -2694,7 +2694,7 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 .flowcv{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .2s}
 .flowleg{position:absolute;left:10px;bottom:34px;z-index:800;display:flex;flex-direction:column;gap:3px;max-width:calc(100% - 20px);
   background:rgba(13,34,56,.88);color:#e8eef2;border-radius:10px;padding:7px 10px;font:500 12.5px/1.35 Barlow,system-ui,sans-serif;pointer-events:none}
-.flowleg[hidden]{display:none}.flowleg span{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.flowleg b{color:#F3E3B5;font-weight:600}
+.flowleg[hidden]{display:none}@media (max-width:600px){.flowleg{left:52px;right:52px;bottom:40px;font-size:11px;padding:5px 8px}.flowleg small{display:none}}.flowleg span{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.flowleg b{color:#F3E3B5;font-weight:600}
 .flowleg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-left:4px}.flowleg small{opacity:.6;font-size:11px}
 
 /* v195: current observations */
@@ -2717,6 +2717,18 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 .cd-c{display:flex;align-items:center;justify-content:center;opacity:.5}
 .cd-row{display:flex;gap:10px}.cd-row label,.cd-note{display:flex;flex-direction:column;gap:4px;font-size:13px;flex:1}.cd-note{margin-top:8px}
 .cd-act{display:flex;justify-content:flex-end;margin-top:8px}
+
+/* v196: current and wind buttons */
+.qbtn.flbtn{border-color:#8f55d6!important;color:#5b2aa0!important;background:#F1EAFB!important}
+.qbtn.flbtn.on{background:#8f55d6!important;color:#fff!important}
+.qbtn.flbtn.wf{border-color:#1d6f8c!important;color:#155a72!important;background:#E6F2F6!important}
+.qbtn.flbtn.wf.on{background:#1d6f8c!important;color:#fff!important}
+/* when the bar is too narrow for everything on one line: left and right tools on the first row, the dive-time group centred on its own row */
+@container mapbar (min-width:700px) and (max-width:1560px){body .maptools:not(.drawing) .mt-in{display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px}
+  body .maptools:not(.drawing) .mt-l{order:1}body .maptools:not(.drawing) .mt-r{order:2}
+  body .maptools:not(.drawing) .mt-c{order:3;flex:1 1 100%;flex-wrap:wrap;justify-content:center;gap:6px}
+  body .maptools:not(.drawing) .mt-c .qbtn{margin-left:0}body .maptools:not(.drawing) #hint{order:4;flex:1 1 100%}}
+@media (max-width:600px){.qbtn.flbtn{padding-left:9px;padding-right:9px}}
 </style>
 </head>
 <body>
@@ -2835,7 +2847,7 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v195 (Crew current observations)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v196 (Current and wind buttons)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -4391,7 +4403,10 @@ function weekHere(){const s=S.sel&&getSite(S.sel);if(s){openWeek(s);return}if(!S
     openWeek({id:"",name:`the pin (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)})`,lat:p.lat,lon:p.lng,wind:[]});return}
   const c=S.lmap.getCenter();openWeek({id:"",name:"the middle of the map",lat:c.lat,lon:c.lng,wind:[]})}
 function quickInit(){const cs=$("#condSel");if(cs&&!$("#cmBar")){cs.insertAdjacentHTML("afterend",`<button type="button" id="cmBar" class="btn qbtn" title="Dive conditions on the map: waves and visibility"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg><span>Conditions</span></button><button type="button" id="wkBar" class="btn qbtn" title="The week's weather for the open dive site, or the place you last tapped on the map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg><span>Week</span></button>`);
-    $("#cmBar").onclick=()=>{S.cm?cmOff():cmOn();$("#cmBar").classList.toggle("on",!!S.cm)};$("#wkBar").onclick=weekHere}
+    $("#cmBar").onclick=()=>{S.cm?cmOff():cmOn();$("#cmBar").classList.toggle("on",!!S.cm)};$("#wkBar").onclick=weekHere;
+    /* v196: current and wind flow get their own buttons in the bottom bar (they are also in the layer list) */
+    $("#wkBar").insertAdjacentHTML("afterend",`<button type="button" id="cfBar" class="btn qbtn flbtn" aria-pressed="false" title="Show how the current moves on the map, at the dive time you pick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c3 0 4-2 7-2s4 2 7 2"/><path d="M3 13c3 0 4-2 7-2s4 2 7 2"/><path d="M15 16l3 2-3 2"/><path d="M3 18h15"/></svg><span>Current</span></button><button type="button" id="wfBar" class="btn qbtn flbtn wf" aria-pressed="false" title="Show the wind on the map, at the dive time you pick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg><span>Wind</span></button>`);
+    $("#cfBar").onclick=()=>{lyrSet("cflow",!lyrOn("cflow"));flowBtns()};$("#wfBar").onclick=()=>{lyrSet("wflow",!lyrOn("wflow"));flowBtns()}}
   const dx=$("#dexHdr");if(dx&&!$("#galHdr")){dx.insertAdjacentHTML("afterend",`<button id="galHdr" class="hdrbtn galbtn" type="button" title="Gallery: all the crew's catch photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg><span>Gallery</span></button>`);$("#galHdr").onclick=openGallery}}
 quickInit();
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#mGal");if(!b)return;const m=$("#menuDlg");if(m&&m.open)m.close();openGallery()});
@@ -6136,7 +6151,8 @@ function lyrMake(d){if(d.layer)return d.layer;
   return d.layer}
 const lyrOn=id=>!!(S.lmap&&LY[id]&&LY[id].layer&&S.lmap.hasLayer(LY[id].layer));
 function lyrSet(id,on){const d=LY[id];if(!d||!S.lmap)return;const l=lyrMake(d);if(on&&!S.lmap.hasLayer(l))l.addTo(S.lmap);if(!on&&S.lmap.hasLayer(l))S.lmap.removeLayer(l);
-  lsSet("dk-lyr",LYR.filter(x=>lyrOn(x.id)).map(x=>x.id));renderLyr();syncExpBtn()}
+  lsSet("dk-lyr",LYR.filter(x=>lyrOn(x.id)).map(x=>x.id));renderLyr();syncExpBtn();flowBtns()}
+function flowBtns(){for(const [b,id] of [["#cfBar","cflow"],["#wfBar","wflow"]]){const e=$(b);if(e){const on=lyrOn(id);e.classList.toggle("on",on);e.setAttribute("aria-pressed",on)}}}
 function syncExpBtn(){const b=document.getElementById("expBtn");if(!b)return;const on=lyrOn("fog");b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))}
 function lyrParts(d){const l=d.layer;return l?(l._parts||[l]):[]}
 function lyrStatus(d){if(d.feat)return featStatus(d);const ps=lyrParts(d);if(!ps.length)return "";const ok=ps.some(p=>p._ok>0),bad=ps.some(p=>p._bad>0);
@@ -6251,7 +6267,7 @@ function initLayers(){
   new SpCtl().addTo(S.lmap);
   let saved=lsGet("dk-lyr");if(!saved){const old=lsGet("dk-ovl")||[];saved=old.filter(k=>LY[k])}
   {const ok=new Set(lyrList().map(d=>d.id));for(const id of saved)if(LY[id]&&ok.has(id))lyrMake(LY[id]).addTo(S.lmap)}
-  S.lmap.on("zoomend",()=>{for(const d of LYR)if(d.feat)featZoom(d)});S.lmap.on("moveend",()=>{if(S.lyrOpen)renderLyr()});renderLyr();syncExpBtn()}
+  S.lmap.on("zoomend",()=>{for(const d of LYR)if(d.feat)featZoom(d)});S.lmap.on("moveend",()=>{if(S.lyrOpen)renderLyr()});renderLyr();syncExpBtn();flowBtns()}
 /* tap the map: what is registered here in the active ArcGIS layers */
 const IDF_SKIP=/^(systemnr|status|kommune|objectid|fid|shape|shape[._ ]?(area|length|leng)|globalid|st_area|st_length|se_anno.*|id|lokalid|navnerom|versjonid|oppdateringsdato|datafangstdato|kartid|.*_id)$/i;
 async function identifyAt(ll){const act=LYR.filter(d=>(d.ags||d._fb)&&lyrOn(d.id)),fe=LYR.filter(d=>d.feat&&d._feats&&lyrOn(d.id));if(!act.length&&!fe.length)return false;
