@@ -2674,6 +2674,21 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
   .wk2-r{grid-template-columns:78px 28px minmax(0,1fr) auto;grid-template-areas:"n i s s" "n i w t" "n i r v";row-gap:4px}
   .wk2-n{grid-area:n}.wk2-ic{grid-area:i}.wk2-st{grid-area:s}.wk2-w{grid-area:w}.wk2-t{grid-area:t;text-align:right}.wk2-rn{grid-area:r}.wk2-wv{grid-area:v;text-align:right}
   .wk2-w small{display:inline;margin-left:4px}.wk2-rn::before{content:"rain "}.wk2-wv::before{content:"waves "}}
+
+.wc-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wc-tl{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:9px 10px;min-width:0}
+.wc-tl.wet{border-color:rgba(127,184,240,.45)}.wc-tl.dim{background:rgba(0,0,0,.25)}
+.wc-tk{display:block;font-size:12px;color:#9fb6c4}
+.wc-tl b{display:flex;align-items:center;gap:6px;font-size:20px;color:#fff;margin:3px 0 1px;white-space:nowrap}
+.wc-tl b em{font-style:normal;font-size:13px;font-weight:500;color:#cfdbe3}
+.wc-tl small{display:block;font-size:12px;color:#b8c9d4;line-height:1.3}
+.wc-tl .wc-ic svg{width:26px;height:26px}.wc-ar{flex:none;color:#F3E3B5}
+@media (max-width:600px){.wc-g{grid-template-columns:repeat(2,1fr)}}
+
+/* v191: slack water inside the tide part of the conditions box */
+.cslack{display:flex;align-items:center;gap:8px;margin:6px 0 2px;padding:6px 10px;border-radius:8px;background:rgba(95,200,218,.12);border-left:3px solid #5FC8DA;font-size:14px}
+.cslack svg{flex:none;width:18px;height:18px}.cslack small{opacity:.75}
+.sl-more{margin-top:6px}.sl-more summary{cursor:pointer;font-size:13px;opacity:.85}
 </style>
 </head>
 <body>
@@ -2792,7 +2807,7 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v189 (Calmer dive-year camera)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v191 (Conditions first, slack with tide)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -4722,7 +4737,7 @@ function renderSiteBody(){
   $("#siteBody").innerHTML=`<h2>${esc(s.name)}</h2>
     <div class="tags">${s.access?`<span class="tag">${ACCESS[s.access]}</span>`:""}${s.rating?`<span class="tag">${dots(s.rating)}</span>`:""}${s._priv?'<span class="tag p">Only for you</span>':""}</div>
     ${others.length?`<div class="links" style="margin:-6px 0 12px">Show on: ${others.map(c=>`<button class="btn ghost" style="padding:0 6px" data-go="${esc(c.id)}">${esc(c.name)}</button>`).join("")}</div>`:""}
-    <div id="siteHero"></div><div id="visBox"></div><div id="slackBox"></div><div id="condBox"></div>
+    <div id="siteHero"></div><div id="visBox"></div><div id="condBox"></div><div id="slackBox"></div>
     
     ${facts.length?`<dl class="facts">${facts.map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>`:""}
     ${wind?`<div class="windbox">${rose(s.wind||[],false,96)}<p><strong>Tolerates wind from ${esc(wind)}</strong>Green sectors give shelter at the site.</p></div>`:shWindboxHTML(s)}<div id="doBox"></div><div id="pubBox"></div>
@@ -5731,10 +5746,11 @@ async function renderSlackBox(s){const el=$("#slackBox");if(!el)return;if(!hasSl
   const big=cur?`Slack water now · ${durShort(cur.b-now)} left`:next?`In ${durShort(next.a-now)}`:"No slack water in the forecast";
   const sub=cur?`Until ${hm(cur.b)} · ${hm(cur.ref)} was ${nm(cur)} i ${esc(v.ref.short)}`:next?`${dayLbl(next.a)==="today"?"":esc(dayLbl(next.a))+" "}${hm(next.a)}–${hm(next.b)} · after ${nm(next)} i ${esc(v.ref.short)} at ${hm(next.ref)}`:"";
   el.innerHTML=`<div class="slack${cur?" on":""}"><div class="sl-h">${SLACK_ICON}<b>Slack water</b><span>calculated from the tide in ${esc(v.ref.short)}</span></div>
-    <div class="sl-big">${big}</div><div class="sl-sub">${sub}</div>${slackBar(v,now)}
+    <div class="sl-big">${big}</div><div class="sl-sub">${sub}</div>
+    <details class="sl-more"><summary>All slack times and how they are calculated</summary>${slackBar(v,now)}
     <div class="sl-list">${up.map(e=>`<span${e===cur?' class="on"':""}>${esc(dayLbl(e.a)==="today"?"":dayLbl(e.a)+" ")}${hm(e.a)}–${hm(e.b)} <small>${e.kind==="high"?"high":"low"}</small>${slackDiffHTML(e)}</span>`).join("")}</div>
     <p class="small sl-legend">The number after each time is the difference in water level from the previous high or low tide (cm). A big difference gives strong current before and after slack water.</p>
-    <p class="small" style="margin:6px 0 0">${slackRuleTxt(s)}, lasts ${s.slackLen||30} min. ${s.slackPreset?`Standard for ${esc(s.slackPreset.name)} from the tide table. The duration is an estimate, adjust it under Edit. `:""}Wind and air pressure can shift the current. Always check for yourself before you jump in.</p></div>`}
+    <p class="small" style="margin:6px 0 0">${slackRuleTxt(s)}, lasts ${s.slackLen||30} min. ${s.slackPreset?`Standard for ${esc(s.slackPreset.name)} from the tide table. The duration is an estimate, adjust it under Edit. `:""}Wind and air pressure can shift the current. Always check for yourself before you jump in.</p></details></div>`}
 
 /* ---------- icon strip on the map: weather, tide, moon, sun and slack at a glance ---------- */
 function wxIcon(code){const c=String(code||""),night=/_night/.test(c),b=c.replace(/_(day|night|polartwilight)$/,"");
@@ -6204,27 +6220,40 @@ async function whenCard(loading){const el=$("#whenCard");if(!el)return;const T=S
   const have=sites.filter(s=>S.cond[s.id]);
   if(loading||!have.length){el.innerHTML=head()+`<p class="wc-empty">${loading?"Checking wind and waves at your sites …":"No forecast for this time. MET forecasts reach about 9 days ahead."}</p>`;
     const wasHidden=el.hidden;el.hidden=false;if(wasHidden&&el.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches)el.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:260,easing:"ease-out"});wire();return}
-  const n=[0,0,0];for(const s of have)n[S.cond[s.id].lvl]++;
-  const top=[...have].sort((a,b)=>wcRank(a)-wcRank(b)).slice(0,3);
-  const verdict=n[0]>=Math.max(1,have.length/2)?["Good day to dive",0]:n[0]>0?["Some sites work",0]:n[1]>0?["Doubtful: pick a sheltered spot",1]:["Not a diving day",2];
-  /* the weather then, from the best site's forecast */
-  let wx="";try{const fc=await getForecast(top[0].lat,top[0].lon),w=windAt(fc,T);
-    if(w)wx=`<div class="wc-wx"><span class="wc-ic">${wxIcon(w[5])}</span><b>${w[4]!=null?fnum(w[4],0)+"°":""}</b><span>${fnum(w[2],0)} m/s from ${DIRS[Math.round(w[1]/45)%8]}${w[3]!=null?`, gusts ${fnum(w[3],0)}`:""}</span></div>`}catch(e){}
+  /* v190: the sites are already ranked in "Where do we dive?", so the card is about the weather and the sea at that time,
+     for the dive site nearest the middle of the map. The verdict counts the sites in view (all sites if none are in view) */
+  const mp=S.lmap,inView=mp?have.filter(s=>mp.getBounds().contains([+s.lat,+s.lon])):[],pool=inView.length?inView:have;
+  const n=[0,0,0];for(const s of pool)n[S.cond[s.id].lvl]++;
+  const c0=mp?mp.getCenter():null,ref=c0?[...pool].sort((a,b)=>c0.distanceTo([+a.lat,+a.lon])-c0.distanceTo([+b.lat,+b.lon]))[0]:pool[0];
+  const verdict=n[0]>=Math.max(1,pool.length/2)?["Good day to dive",0]:n[0]>0?["Some sites work",0]:n[1]>0?["Doubtful: pick a sheltered spot",1]:["Not a diving day",2];
+  const arrow=d=>`<svg class="wc-ar" width="26" height="26" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="9" fill="none" stroke="currentColor" stroke-opacity=".35"/><g transform="rotate(${d+180})"><path d="M0 -7 L4 3 L0 1 L-4 3 Z" fill="currentColor"/></g></svg>`;
+  const dirTxt=d=>d==null?"":DIRS[Math.round(d/45)%8];
+  let fc=null,wk=null,oc=null,td=null,vis=null;
+  await Promise.all([
+    getForecast(+ref.lat,+ref.lon).then(x=>fc=x).catch(()=>{}),
+    weekFc(+ref.lat,+ref.lon).then(x=>wk=x).catch(()=>{}),
+    getOcean(+ref.lat,+ref.lon).then(x=>oc=x).catch(()=>{}),
+    getTide(+ref.lat,+ref.lon).then(x=>td=x).catch(()=>{}),
+    Promise.all(pool.slice(0,12).map(s=>visFor(s,T).catch(()=>null))).then(ps=>{const ok=ps.filter(p=>p&&!p.none&&p.lo!=null);if(ok.length)vis={lo:Math.min(...ok.map(p=>p.lo)),hi:Math.max(...ok.map(p=>p.hi)),v:ok.map(p=>p.v).sort((a,b)=>a-b)[Math.floor(ok.length/2)]}})]);
   if(seq!==S.wcSeq)return;
-  const tot=have.length,seg=n.map((k,i)=>k?`<i style="flex:${k};background:${LV[i][1]}" title="${k} ${LV[i][0].toLowerCase()}"></i>`:"").join("");
-  const row=(s,i)=>{const c=S.cond[s.id],tags=[];
-    if(c.sp!=null)tags.push(`${fnum(c.sp,0)} m/s from ${c.sec}${c.lee?" (sheltered)":c.part?" (partly sheltered)":""}`);
-    if(c.wave&&c.wave.wh!=null)tags.push(`waves ${fnum(c.wave.wh,1)} m`);
-    return `<li><button type="button" class="wc-s" data-wcs="${esc(s.id)}"><span class="wc-n">${i+1}</span><span class="wc-m"><b>${esc(s.name)}</b><span class="wc-t">${tags.map(t=>`<i>${esc(t)}</i>`).join("")}<i class="wc-vis" data-wv="${esc(s.id)}">visibility …</i><i class="wc-td" data-wt="${esc(s.id)}" hidden></i></span></span><span class="wc-l" style="--lc:${LV[c.lvl][1]}">${esc(LV[c.lvl][0])}</span></button></li>`};
-  el.innerHTML=head(wx)+`<div class="wc-v"><b style="--lc:${LV[verdict[1]][1]}">${esc(verdict[0])}</b><span>${n[0]} divable · ${n[1]} doubtful · ${n[2]} not divable${tot<sites.length?` · ${sites.length-tot} without forecast`:""}</span><div class="wc-bar">${seg}</div></div>
-    <ol class="wc-list">${top.map(row).join("")}</ol><p class="wc-f">Wind and waves from MET Norway, visibility from your crew's reports. Tap a site to open it.</p>`;
-  el.hidden=false;wire();
-  /* visibility and tide come in a moment later */
-  for(const s of top){
-    visFor(s,T).then(p=>{if(seq!==S.wcSeq)return;const e=el.querySelector(`[data-wv="${CSS.escape(s.id)}"]`);if(!e)return;
-      if(p&&!p.none&&p.lo!=null)e.textContent=`visibility ${visRange(p)}`;else e.remove()}).catch(()=>{const e=el.querySelector(`[data-wv="${CSS.escape(s.id)}"]`);if(e)e.remove()});
-    getTide(+s.lat,+s.lon).then(td=>{if(seq!==S.wcSeq||!td||!td.ext)return;const t=tidePhaseTxt(td,T),e=el.querySelector(`[data-wt="${CSS.escape(s.id)}"]`);if(e&&t){e.textContent=t;e.hidden=false}}).catch(()=>{})}
-}
+  const w=fc?windAt(fc,T):null,o=oc?oceanAt(oc,T):null;
+  let rain=null;if(wk&&wk.rows){let b=null;for(const r of wk.rows)if(r.t<=T+1800e3&&(!b||r.t>b.t))b=r;if(b&&T-b.t<6*3600e3)rain=b.rainH===6?{mm:b.rain,h:6}:{mm:wk.rows.filter(r=>r.t>=b.t&&r.t<b.t+3*3600e3&&r.rainH===1).reduce((a,r)=>a+(r.rain||0),0),h:3}}
+  const sun=sunDay(T,+ref.lat,+ref.lon).sun,dark=sun.never==="up"?false:sun.never==="down"?true:(T<sun.rise||T>sun.set);
+  const sunTxt=sun.never==="down"?"Polar night: no sun":sun.never==="up"?"Midnight sun":`Sun ${hm(sun.rise)}–${hm(sun.set)}`;
+  const tile=(k,v,sub,extra="")=>`<div class="wc-tl${extra}"><span class="wc-tk">${k}</span><b>${v}</b>${sub?`<small>${sub}</small>`:""}</div>`;
+  const tiles=[
+    w?tile("Weather",`<span class="wc-ic">${wxIcon(w[5])}</span>${w[4]!=null?fnum(w[4],0)+"°":""}`,"air"):"",
+    w?tile("Wind",`${arrow(w[1])}${fnum(w[2],0)} <em>m/s</em>`,`from ${dirTxt(w[1])}${w[3]!=null?` · gusts ${fnum(w[3],0)}`:""}`):"",
+    rain?tile("Rain",`${fnum(rain.mm,1)} <em>mm</em>`,`next ${rain.h} hours`,rain.mm>=1?" wet":""):"",
+    o&&o[1]!=null?tile("Waves",`${o[2]!=null?arrow(o[2]):""}${fnum(o[1],1)} <em>m</em>`,o[2]!=null?`from ${dirTxt(o[2])}`:""):"",
+    o&&o[3]!=null?tile("Sea",`${fnum(o[3],1)}°`,o[4]!=null?`current ${fnum(o[4],1)} m/s`:"water temperature"):"",
+    vis?tile("Visibility",`${Math.round(vis.lo)}–${Math.round(vis.hi)} <em>m</em>`,`typical ${fnum(vis.v,0)} m`):"",
+    td&&td.ext&&tidePhaseTxt(td,T)?tile("Tide",tidePhaseTxt(td,T).split(", ")[1].replace(/^./,c=>c.toUpperCase()),tidePhaseTxt(td,T).split(", ")[0]):"",
+    tile("Light",dark?"Dark":"Daylight",sunTxt,dark?" dim":"")].join("");
+  const tot=pool.length,seg=n.map((k,i)=>k?`<i style="flex:${k};background:${LV[i][1]}" title="${k} ${LV[i][0].toLowerCase()}"></i>`:"").join("");
+  el.innerHTML=head()+`<div class="wc-v"><b style="--lc:${LV[verdict[1]][1]}">${esc(verdict[0])}</b><span>${n[0]} divable · ${n[1]} doubtful · ${n[2]} not divable ${inView.length?"in view":"of your sites"}</span><div class="wc-bar">${seg}</div></div>
+    <div class="wc-g">${tiles}</div><p class="wc-f">At ${esc(ref.name)}, the site nearest the middle of the map. Weather and sea: MET Norway. Visibility: your crew's reports for the sites ${inView.length?"in view":"you have"}.</p>`;
+  el.hidden=false;wire()}
 function condNoteHTML(){
   if(S.condSel==="off")return"";
   const t=S.condTime?`${dayLbl(S.condTime)} at ${hm(S.condTime)}`:"";
@@ -6259,7 +6288,7 @@ async function renderCond(s){
     if(S.condSel!=="off"){const sel=$("#condSel");if(sel){sel.value=S.siteT;S.condSel=S.siteT;lsSet("dk-cond",S.condSel);refreshCond()}}renderCond(s)}};
   if(!el.querySelector(".ctimes")){el.innerHTML=`<div class="cond">${chips}<p class="small" style="margin:0">Fetching weather and tide…</p></div>`;wire()}
   else el.querySelectorAll(".ctimes .chip").forEach(c=>{const on=c.dataset.t===S.siteT;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)});
-  const [fr,tr,orr]=await Promise.allSettled([getForecast(s.lat,s.lon),getTide(s.lat,s.lon),getOcean(s.lat,s.lon)]);
+  const [fr,tr,orr,slr]=await Promise.allSettled([getForecast(s.lat,s.lon),getTide(s.lat,s.lon),getOcean(s.lat,s.lon),hasSlack(s)?slackFor(s):Promise.resolve(null)]);
   if(S.sel!==s.id||!$("#condBox")||(condTarget(S.siteT)||Date.now())-T>60e3||T-(condTarget(S.siteT)||Date.now())>60e3)return;
   const oc=orr.status==="fulfilled"?orr.value:null,vT=oc?waveStatus(s,oceanAt(oc,T)):null;
   const hz=Math.max(48*3600e3,T-now+8*3600e3);let h="";
@@ -6281,13 +6310,17 @@ async function renderCond(s){
     const ph=tidePhaseTxt(td,T);
     h+=`<div class="ctide"><strong>Tide</strong> ${next.map(e=>`<span>${e[2]==="high"?"High":"Low"} ${esc(dayLbl(e[0])==="today"?"":dayLbl(e[0])+" ")}${hm(e[0])} <small>${Math.round(e[1])} cm</small></span>`).join("")}</div>`;
     if(ph)h+=`<div class="ctphase">${fut?esc(when[0].toUpperCase()+when.slice(1)):"Now"}: ${esc(ph)}</div>`;
+    /* v191: slack water sits with the tide here; the slack box below keeps the full list */
+    const slv=slr.status==="fulfilled"?slr.value:null;
+    if(slv){const sc=slv.ev.find(e=>e.a<=T&&e.b>T),sn=slv.ev.find(e=>e.a>T);
+      h+=`<div class="cslack">${SLACK_ICON}<span><b>Slack water</b> ${sc?`${fut?"at that time":"now"}, until ${hm(sc.b)}`:sn?`${esc(dayLbl(sn.a)==="today"?"":dayLbl(sn.a)+" ")}${hm(sn.a)}–${hm(sn.b)} <small>(${fut?durShort(sn.a-T)+" after "+esc(hm(T)):"in "+durShort(sn.a-now)})</small>${slackDiffHTML(sn)}`:"none in the forecast"}</span></div>`}
     const wins=tideWindows(s,td),nw=wins.find(x=>x[1]>T);
     let winTxt="";
     if(nw){const mid=(nw[0]+nw[1])/2,fc=fr.status==="fulfilled"?fr.value:null,ws=combinedStatus(s,fc,oc,mid);
       const inW=nw[0]<=T;
       winTxt=`<p class="cwin"><strong>${inW?(fut?`In the dive window (${hm(nw[0])}–${hm(nw[1])})`:`Dive window now, until ${hm(nw[1])}`):`${fut?"First dive window after that":"Next dive window"}: ${dayLbl(nw[0])} ${hm(nw[0])}–${hm(nw[1])}`}</strong>${ws?` <span style="color:${LV[ws.lvl][1]};font-weight:600">· ${LV[ws.lvl][0].toLowerCase()}</span>`:""}${(lt=>lt==="light"?"":` <span class="small">· ${lt}</span>`)(lightAt(mid,s.lat,s.lon))}</p>`}
     else if((s.tideMode||"none")==="none")winTxt=`<p class="small" style="margin:4px 0 0">Set a dive window under Edit to get “next good time”.</p>`;
-    h+=tideCurve(td,wins,now,T,Math.max(36*3600e3,T-now+8*3600e3))+winTxt;
+    h+=tideCurve(td,wins,now,T,Math.max(36*3600e3,T-now+8*3600e3),slv)+winTxt;
   }else h+=`<p class="small" style="margin:6px 0 0">Tide: ${esc(tr.reason?.message||"could not be fetched")}.${ccAt(s.lat,s.lon)==="no"?' <a href="https://kartverket.no/til-sjos/se-havniva" target="_blank" rel="noopener">See sea level at Kartverket</a>':""}</p>`;
   h+=`<p class="small" style="margin:8px 0 0">${ccAt(s.lat,s.lon)==="no"?"Weather and ocean forecast from MET Norway, tide from Kartverket (CC BY 4.0), rainfall for the visibility forecast from Open-Meteo.":"Weather from MET Norway. Waves and sea temperature from MET Norway or Open-Meteo, water level and tide from "+(ccAt(s.lat,s.lon)==="dk"?"DMI (or Open-Meteo where DMI has nothing)":"Open-Meteo's model")+", not for navigation. Rainfall from Open-Meteo."} A forecast, not a guarantee: check the conditions yourself.</p>`;
   el.innerHTML=`<div class="cond">${chips}${h}</div>`;wire();fillVis(s,T);
@@ -6302,14 +6335,15 @@ function windStrip(s,fc,now,T=now,hz=48*3600e3){
     const d=new Date(p[0]);if(d.getMinutes()===0&&d.getHours()%6===0)lbl+=`<line x1="${x0}" x2="${x0}" y1="0" y2="${H}" stroke="var(--line)"/><text x="${x0+2}" y="${H+11}">${d.getHours()===0?esc(d.toLocaleDateString("en-GB",{weekday:"short"})):String(d.getHours()).padStart(2,"0")}</text>`});
   return `<svg class="spark" viewBox="0 -2 ${W} ${H+16}" width="100%" role="img" aria-label="Wind ahead">${lbl}${bars}${tMark(x,T,now,t0,t1,H)}</svg>`;
 }
-function tideCurve(td,wins,now,T=now,hz=36*3600e3){
+function tideCurve(td,wins,now,T=now,hz=36*3600e3,slk=null){
   const pts=td.pts.filter(p=>p[0]>=now-2*3600e3&&p[0]<=now+hz);if(pts.length<4)return"";
   const W=360,H=48,t0=pts[0][0],t1=pts[pts.length-1][0],vs=pts.map(p=>p[1]),lo=Math.min(...vs),hi=Math.max(...vs);
   const x=t=>(t-t0)/(t1-t0)*W,y=v=>H-4-(v-lo)/((hi-lo)||1)*(H-10);
   const path=pts.map((p,i)=>(i?"L":"M")+x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1)).join("");
   const win=wins.filter(w=>w[1]>t0&&w[0]<t1).map(w=>`<rect x="${Math.max(0,x(w[0])).toFixed(1)}" y="0" width="${(Math.min(W,x(w[1]))-Math.max(0,x(w[0]))).toFixed(1)}" height="${H}" fill="var(--kelp)" opacity=".18"/>`).join("");
   const ex=td.ext.filter(e=>e[0]>=t0&&e[0]<=t1).map(e=>`<circle cx="${x(e[0]).toFixed(1)}" cy="${y(e[1]).toFixed(1)}" r="2.5" fill="var(--alpha)"/><text x="${x(e[0]).toFixed(1)}" y="${e[2]==="high"?y(e[1])-5:Math.min(H+11,y(e[1])+12)}" text-anchor="middle">${hm(e[0])}</text>`).join("");
-  return `<svg class="spark" viewBox="0 -12 ${W} ${H+24}" width="100%" role="img" aria-label="Tide ahead">${win}<path d="${path}" fill="none" stroke="var(--alpha)" stroke-width="2"/><line x1="${x(now)}" x2="${x(now)}" y1="-10" y2="${H}" stroke="var(--magenta)" stroke-dasharray="3 3"/>${tMark(x,T,now,t0,t1,H)}${ex}</svg>`;
+  const sl=slk&&slk.ev?slk.ev.filter(e=>e.b>t0&&e.a<t1).map(e=>`<rect x="${Math.max(0,x(e.a)).toFixed(1)}" y="-10" width="${Math.max(3,Math.min(W,x(e.b))-Math.max(0,x(e.a))).toFixed(1)}" height="${H+10}" rx="2" fill="#5FC8DA" opacity=".35"><title>Slack water ${hm(e.a)}–${hm(e.b)}</title></rect>`).join(""):"";
+  return `<svg class="spark" viewBox="0 -12 ${W} ${H+24}" width="100%" role="img" aria-label="Tide ahead${sl?", slack water shaded":""}">${win}${sl}<path d="${path}" fill="none" stroke="var(--alpha)" stroke-width="2"/><line x1="${x(now)}" x2="${x(now)}" y1="-10" y2="${H}" stroke="var(--magenta)" stroke-dasharray="3 3"/>${tMark(x,T,now,t0,t1,H)}${ex}</svg>`;
 }
 async function tideSafe(fn,row){
   let res=await fn(row);
