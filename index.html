@@ -2753,6 +2753,9 @@ body.replaying .logfab,body.measuring .logfab{display:none}
 .limchip{display:inline;border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;opacity:.9}
 .limchip b{font-weight:700}
 .wc-lim{margin:8px 2px 0;font-size:13px}.wc-lim .limchip{color:#F3E3B5}
+
+.flowleg .fl-src{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;opacity:.95}
+.flowleg i.fl-pale{background:#8f55d6;opacity:.42;height:3px}.flowleg i.fl-strong{background:#6a24b8;height:4px}
 </style>
 </head>
 <body>
@@ -2871,7 +2874,7 @@ body.replaying .logfab,body.measuring .logfab{display:none}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v197 (Log dive from anywhere, current only on water)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v199 (Honest current)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -5973,9 +5976,9 @@ LYR.splice(LYR.findIndex(d=>d.id==="seamark"),0,{id:"dcont",g:"Charts",name:"Dep
 LYR.splice(LYR.findIndex(d=>d.id==="seamark"),0,{id:"ddmr",g:"Charts",name:"Seabed relief (Denmark)",src:"Geodatastyrelsen, Danmarks Dybdemodel",
   desc:"The shape of the bottom in Danish waters: depth colours (light is shallow, dark is deep) with exaggerated shading, so reefs, stone ridges, holes, channels and drop-offs stand out. Made from Danmarks Dybdemodel (50 m grid, 2024), so single boulders and small reefs don't show. Turn on Depth contours too for the depths. Not for navigation."});
 LYR.unshift({id:"wflow",g:"Wind and current",name:"Wind flow",src:"MET Norway (locationforecast)",
-  desc:"Moving lines that show where the wind blows at the dive time you pick, coloured by strength: blue calm (under 5 m/s), green 5–8, yellow 8–12, red over 12. Fetched for the part of the map you look at. If Current flow is on too, the wind is shown as arrows coloured the same way."},
+  desc:"Where the wind blows at the dive time you pick: coloured circles with an arrow and the speed in m/s (blue calm under 5, green 5–8, yellow 8–12, red over 12), plus moving lines when Current flow is off. Fetched for the part of the map you look at."},
   {id:"cflow",g:"Wind and current",name:"Current flow",src:"MET Norway (oceanforecast, NorKyst 800 m model)",
-  desc:"How the water moves at the dive time you pick, as moving purple lines (darker = stronger). From MET's ocean model with 800 m squares, so it shows the big picture: narrow sounds like Saltstraumen and eddies behind points are too small for it. Reaches about 2½ days ahead. Never trust it over what you see in the water."});
+  desc:"How the water moves at the dive time you pick, as moving purple lines (darker = stronger). Pale lines are MET's ocean model: surface current in 800 m squares, including wind drift, so it misses the tidal current around islands, skerries and sounds. Strong lines come from the tide table (Saltstraumen, Sveet) or the crew's own current observations. From MET's ocean model with 800 m squares, so it shows the big picture: narrow sounds like Saltstraumen and eddies behind points are too small for it. Reaches about 2½ days ahead. Never trust it over what you see in the water."});
 LYR.unshift({id:"pub",g:"Other crews",name:"Public spots",src:"Crews using SeaHunter",
   desc:"Dive sites other crews have chosen to share with everyone who uses SeaHunter. Most show only an area of about 1 km (the dashed circle), not the exact spot. Tap one to see it, save it to your own map, or report it. Your own crew's shared sites are marked in gold."});
 const LYR_NO=new Set(["tare","strom","skjell","alegras","grunt","sed","slope","nat","kamskjell","gyte","oppvekst","vern","forbud"]);
@@ -6062,8 +6065,9 @@ function flowField(){const map=FLOW.map,G=FLOW.grid,sz=map.getSize(),cs=12,W=Mat
       if(sw>=(k==="c"?.45:.2)){U[y*W+x]=su/sw;V[y*W+x]=sv/sw}}}
   /* v195: around a site with the crew's own observations, their current wins over the model (within about 600 m) */
   const LR=(FLOW.learn||[]).map(l=>{const pt=map.latLngToContainerPoint(l.ll),R=Math.max(l.rm?14:45,map.latLngToContainerPoint(L.latLng(l.ll.lat,l.ll.lng+(l.rm||600)/(111320*Math.cos(l.ll.lat*Math.PI/180)))).x-pt.x);maxC=Math.max(maxC,l.sp);return {...l,x:pt.x,y:pt.y,R}});
+  const LS=new Uint8Array(W*H); /* v199: 1 where the current comes from the tide table or the crew, 0 where it is MET's model */
   if(LR.length)for(let y=0;y<H;y++)for(let x=0;x<W;x++){let su=0,sv=0,sw=0;for(const l of LR){const d2=((x*cs-l.x)**2+(y*cs-l.y)**2)/(l.R*l.R);if(d2>4)continue;const w=Math.exp(-d2);su+=l.u*w;sv+=l.v*w;sw+=w}
-    if(sw<.08)continue;const a=Math.min(.92,sw),i=y*W+x,lu=su/sw,lv=sv/sw;
+    if(sw<.08)continue;const a=Math.min(.92,sw),i=y*W+x,lu=su/sw,lv=sv/sw;if(a>=.45)LS[i]=1;
     if(Number.isNaN(cu[i])){if(sw>=.15){cu[i]=lu;cv[i]=lv}}else{cu[i]=cu[i]*(1-a)+lu*a;cv[i]=cv[i]*(1-a)+lv*a}}
   /* v197: water can't flow into land. Near the shore (from the sea mask), the part of the current pointing at land is removed,
      so it runs along the coast instead */
@@ -6071,7 +6075,7 @@ function flowField(){const map=FLOW.map,G=FLOW.grid,sz=map.getSize(),cs=12,W=Mat
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(Number.isNaN(cu[i]))continue;const px=x*cs,py=y*cs;
       for(const [r,k] of [[14,1],[34,.6]]){const gx=mAt(px+r,py)-mAt(px-r,py),gy=mAt(px,py-r)-mAt(px,py+r),gl=Math.hypot(gx,gy);if(!gl)continue;
         const nx=gx/gl,ny=gy/gl,d=cu[i]*nx+cv[i]*ny;if(d<0){cu[i]-=d*nx*k;cv[i]-=d*ny*k}}}}
-  FLOW.fld={cs,W,H,wu,wv,cu,cv,nW,nC:nC+LR.length,maxC,maxW,nL:new Set(LR.filter(l=>!l.builtin).map(l=>l.ll.lat+","+l.ll.lng)).size,nB:[...new Set(LR.filter(l=>l.builtin).map(l=>l.builtin))]};flowLegend()}
+  FLOW.fld={cs,W,H,wu,wv,cu,cv,LS,nW,nC:nC+LR.length,maxC,maxW,nL:new Set(LR.filter(l=>!l.builtin).map(l=>l.ll.lat+","+l.ll.lng)).size,nB:[...new Set(LR.filter(l=>l.builtin).map(l=>l.builtin))]};flowLegend()}
 function flowGet(x,y,k){const F=FLOW.fld,i=Math.round(x/F.cs),j=Math.round(y/F.cs);if(i<0||j<0||i>=F.W||j>=F.H)return null;
   if(k==="c"&&FLOW.mask){const xi=x|0,yi=y|0;if(xi<0||yi<0||xi>=FLOW.mw||!FLOW.mask[yi*FLOW.mw+xi])return null}
   const u=(k==="w"?F.wu:F.cu)[j*F.W+i],v=(k==="w"?F.wv:F.cv)[j*F.W+i];return Number.isNaN(u)?null:[u,v]}
@@ -6082,7 +6086,7 @@ function flowRun(){const F=FLOW.fld,map=FLOW.map;if(!F||!map)return;cancelAnimat
   FLOW.cv.style.opacity=1;FLOW.ax.style.opacity=1;
   /* v194: the current is the moving lines whenever it is on; the wind turns into arrows when both are on */
   const mode=FLOW.on.c?"c":"w",both=FLOW.on.w&&FLOW.on.c,K=mode==="w"?.11:2.6,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(both||(still&&FLOW.on.w&&!FLOW.on.c))flowArrows(ax,"w");
+  if(FLOW.on.w)flowArrows(ax,"w"); /* v198: the wind badges always show; with the wind alone the moving lines come on top */
   if(still){if(FLOW.on.c)flowArrows(ax,"c");return}
   const area=sz.x*sz.y,N=Math.min(1100,Math.round(area/(mode==="w"?1700:1000)));
   const seed=()=>{for(let t=0;t<30;t++){const x=Math.random()*sz.x,y=Math.random()*sz.y;if(flowGet(x,y,mode))return {x,y,a:Math.floor(Math.random()*120),m:70+Math.floor(Math.random()*90)}}return {x:-1,y:-1,a:0,m:1}};
@@ -6090,13 +6094,27 @@ function flowRun(){const F=FLOW.fld,map=FLOW.map;if(!F||!map)return;cancelAnimat
   const cols=mode==="w"?WCOL:CCOL,buck=mode==="w"?wBucket:cBucket;let last=0;
   const frame=ts=>{FLOW.raf=requestAnimationFrame(frame);if(ts-last<30)return;last=ts;
     ctx.globalCompositeOperation="destination-in";ctx.fillStyle="rgba(0,0,0,.92)";ctx.fillRect(0,0,sz.x,sz.y);ctx.globalCompositeOperation="source-over";
-    const paths=cols.map(()=>new Path2D());
+    const paths=cols.map(()=>new Path2D()),pathsM=cols.map(()=>new Path2D()),F2=FLOW.fld;
     for(let n=0;n<FLOW.parts.length;n++){const p=FLOW.parts[n];const v=p.x>=0?flowGet(p.x,p.y,mode):null;
       if(!v||++p.a>p.m){FLOW.parts[n]=seed();continue}
-      const nx=p.x+v[0]*K,ny=p.y-v[1]*K,sp=Math.hypot(v[0],v[1]);paths[buck(sp)].moveTo(p.x,p.y);paths[buck(sp)].lineTo(nx,ny);p.x=nx;p.y=ny}
-    ctx.lineWidth=mode==="w"?1.8:2.3;ctx.lineCap="round";paths.forEach((pa,i)=>{ctx.strokeStyle=cols[i];ctx.stroke(pa)})};
+      const nx=p.x+v[0]*K,ny=p.y-v[1]*K,sp=Math.hypot(v[0],v[1]),ci=Math.round(p.y/F2.cs)*F2.W+Math.round(p.x/F2.cs),pp=(mode==="c"&&!F2.LS[ci])?pathsM:paths;pp[buck(sp)].moveTo(p.x,p.y);pp[buck(sp)].lineTo(nx,ny);p.x=nx;p.y=ny}
+    ctx.lineCap="round";
+    if(mode==="c"){ctx.globalAlpha=.42;ctx.lineWidth=1.5;pathsM.forEach((pa,i)=>{ctx.strokeStyle=cols[i];ctx.stroke(pa)});ctx.globalAlpha=1}
+    ctx.lineWidth=mode==="w"?1.8:2.6;paths.forEach((pa,i)=>{ctx.strokeStyle=cols[i];ctx.stroke(pa)})};
   FLOW.raf=requestAnimationFrame(frame)}
-function flowArrows(ctx,k){const F=FLOW.fld,sz=FLOW.map.getSize(),gap=k==="c"?92:96,mx=k==="c"?Math.max(.2,F.maxC):Math.max(8,F.maxW);
+/* v198: wind as clear badges: a coloured circle (blue calm, green, yellow, red strong) with a white arrow showing where the wind
+   blows, and the speed in m/s under it. Fewer and bigger, so they read on any map */
+function flowWindBadges(ctx){const sz=FLOW.map.getSize(),gap=sz.x<500?110:150;let row=0;
+  for(let y=gap*.55;y<sz.y-20;y+=gap*.8,row++)for(let x=(row%2?gap*.5:gap*.12)+30;x<sz.x-20;x+=gap){const v=flowGet(x,y,"w");if(!v)continue;
+    const sp=Math.hypot(v[0],v[1]),a=Math.atan2(-v[1],v[0]),col=WCOL[wBucket(sp)];
+    ctx.save();ctx.translate(x,y);ctx.shadowColor="rgba(0,0,0,.35)";ctx.shadowBlur=4;
+    ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=2.5;ctx.strokeStyle="#fff";ctx.stroke();
+    ctx.save();ctx.rotate(a);ctx.strokeStyle="#fff";ctx.lineWidth=2.6;ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(8,0);ctx.moveTo(3,-5);ctx.lineTo(8.5,0);ctx.lineTo(3,5);ctx.stroke();ctx.restore();
+    const t=String(Math.round(sp));ctx.font="700 12px Barlow,system-ui,sans-serif";const tw=ctx.measureText(t).width+10;
+    ctx.fillStyle="rgba(13,34,56,.88)";ctx.beginPath();ctx.roundRect?ctx.roundRect(-tw/2,18,tw,16,8):ctx.rect(-tw/2,18,tw,16);ctx.fill();
+    ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(t,0,26.5);ctx.restore()}}
+function flowArrows(ctx,k){if(k==="w"){flowWindBadges(ctx);return}const F=FLOW.fld,sz=FLOW.map.getSize(),gap=k==="c"?92:96,mx=k==="c"?Math.max(.2,F.maxC):Math.max(8,F.maxW);
   for(let y=gap/2;y<sz.y;y+=gap)for(let x=gap/2;x<sz.x;x+=gap){const v=flowGet(x,y,k);if(!v)continue;const sp=Math.hypot(v[0],v[1]);if(k==="c"&&sp<.02)continue;
     const len=10+24*Math.min(1,sp/mx),a=Math.atan2(-v[1],v[0]),col=k==="c"?CCOL[cBucket(sp)]:WCOL[wBucket(sp)];
     ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.lineCap="round";ctx.lineJoin="round";
@@ -6105,8 +6123,8 @@ function flowArrows(ctx,k){const F=FLOW.fld,sz=FLOW.map.getSize(),gap=k==="c"?92
 function flowLegend(msg){const el=FLOW.leg;if(!el)return;const F=FLOW.fld,T=FLOW.T,when=Math.abs(T-Date.now())<20*60e3?"now":`${dayLbl(T)} ${hm(T)}`;
   if(msg){el.innerHTML=`<span>${esc(msg)}</span>`;el.hidden=false;return}
   const sw=(c,t)=>`<i style="background:${c}"></i>${t}`,parts=[];
-  if(FLOW.on.w)parts.push(F.nW?`<b>Wind ${esc(when)}</b>${FLOW.on.c?" arrows":""} ${sw(WCOL[0],"&lt;5")}${sw(WCOL[1],"5–8")}${sw(WCOL[2],"8–12")}${sw(WCOL[3],"12+ m/s")}`:`<b>Wind</b> no forecast for ${esc(when)}`);
-  if(FLOW.on.c)parts.push(F.nC?`<b>Current ${esc(when)}</b> ${sw(CCOL[0],"weak")}${sw(CCOL[1],"")}${sw(CCOL[2],"strong")} · up to ${fnum(F.maxC,1)} m/s here`:`<b>Current</b> ${T-Date.now()>60*3600e3?"the ocean forecast reaches about 2½ days ahead":"no ocean forecast here"}`);
+  if(FLOW.on.w)parts.push(F.nW?`<b>Wind ${esc(when)}</b> circles, number = m/s ${sw(WCOL[0],"&lt;5")}${sw(WCOL[1],"5–8")}${sw(WCOL[2],"8–12")}${sw(WCOL[3],"12+ m/s")}`:`<b>Wind</b> no forecast for ${esc(when)}`);
+  if(FLOW.on.c)parts.push(F.nC?`<b>Current ${esc(when)}</b> <span class="fl-src"><i class="fl-pale"></i>pale: rough model <i class="fl-strong"></i>bold: tide table or crew</span> ${sw(CCOL[0],"weak")}${sw(CCOL[1],"")}${sw(CCOL[2],"strong")} · up to ${fnum(F.maxC,1)} m/s here`:`<b>Current</b> ${T-Date.now()>60*3600e3?"the ocean forecast reaches about 2½ days ahead":"no ocean forecast here"}`);
   el.innerHTML=parts.map(p=>`<span>${p}</span>`).join("")+`<small>MET Norway${FLOW.on.c&&F.nB&&F.nB.length?` · ${esc(F.nB.join(", "))} from the tide table`:""}${FLOW.on.c&&F.nL?` · your crew's current observations at ${F.nL} site${F.nL===1?"":"s"}`:""}</small>`;el.hidden=false}
 
 /* ---------- v195: the crew's own current observations, and each site's "current clock" ----------
