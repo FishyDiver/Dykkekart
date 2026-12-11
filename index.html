@@ -2729,6 +2729,30 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
   body .maptools:not(.drawing) .mt-c{order:3;flex:1 1 100%;flex-wrap:wrap;justify-content:center;gap:6px}
   body .maptools:not(.drawing) .mt-c .qbtn{margin-left:0}body .maptools:not(.drawing) #hint{order:4;flex:1 1 100%}}
 @media (max-width:600px){.qbtn.flbtn{padding-left:9px;padding-right:9px}}
+
+/* v197: Log dive from anywhere, site action row, limits chip */
+.btn.logbar{display:inline-flex;align-items:center;gap:6px;background:#E3B341!important;border-color:#B8891C!important;color:#2B1D00!important;font-weight:700}
+.btn.logbar:hover{background:#F0C452!important}
+.logfab{display:none;position:absolute;right:14px;bottom:44px;z-index:1050;width:58px;height:58px;border-radius:50%;border:2px solid #fff;background:#E3B341;color:#2B1D00;box-shadow:0 6px 16px rgba(0,0,0,.35);cursor:pointer;align-items:center;justify-content:center}
+.logfab:focus-visible,.lh-a:focus-visible,.limchip:focus-visible{outline:3px solid #1d6f8c;outline-offset:2px}
+
+body.replaying .logfab,body.measuring .logfab{display:none}
+.loghub,.limdlg{max-width:440px;width:calc(100% - 24px);border:none;border-radius:16px;padding:18px}
+.lh-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.lh-h h3{margin:0}
+.lh-site{display:flex;flex-direction:column;gap:4px;font-size:13px;margin:12px 0}.lh-site select{padding:9px 10px;border-radius:10px;border:1px solid var(--line);font:inherit;background:var(--bg);color:inherit}
+.lh-acts{display:grid;gap:8px}
+.lh-a{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.lh-a:hover{background:rgba(127,127,127,.1)}.lh-a b{font-size:16px}.lh-a small{opacity:.75;font-size:13px}
+.lh-a[data-lh="log"]{background:#E3B341;border-color:#B8891C;color:#2B1D00}.lh-a[data-lh="log"]:hover{background:#F0C452}
+.lh-n{margin:10px 0 0;opacity:.7}
+.sact{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}.sact .btn{height:34px;padding:0 12px}
+.sact .btn.primary{background:#E3B341!important;border-color:#B8891C!important;color:#2B1D00!important;font-weight:700}
+.flashit{animation:flashIt 1.2s ease-out}
+@keyframes flashIt{0%{box-shadow:0 0 0 3px #E3B341}100%{box-shadow:0 0 0 3px transparent}}
+@media (prefers-reduced-motion:reduce){.flashit{animation:none}}
+.limchip{display:inline;border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;opacity:.9}
+.limchip b{font-weight:700}
+.wc-lim{margin:8px 2px 0;font-size:13px}.wc-lim .limchip{color:#F3E3B5}
 </style>
 </head>
 <body>
@@ -2847,7 +2871,7 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v196 (Current and wind buttons)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v197 (Log dive from anywhere, current only on water)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -4406,6 +4430,7 @@ function quickInit(){const cs=$("#condSel");if(cs&&!$("#cmBar")){cs.insertAdjace
     $("#cmBar").onclick=()=>{S.cm?cmOff():cmOn();$("#cmBar").classList.toggle("on",!!S.cm)};$("#wkBar").onclick=weekHere;
     /* v196: current and wind flow get their own buttons in the bottom bar (they are also in the layer list) */
     $("#wkBar").insertAdjacentHTML("afterend",`<button type="button" id="cfBar" class="btn qbtn flbtn" aria-pressed="false" title="Show how the current moves on the map, at the dive time you pick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c3 0 4-2 7-2s4 2 7 2"/><path d="M3 13c3 0 4-2 7-2s4 2 7 2"/><path d="M15 16l3 2-3 2"/><path d="M3 18h15"/></svg><span>Current</span></button><button type="button" id="wfBar" class="btn qbtn flbtn wf" aria-pressed="false" title="Show the wind on the map, at the dive time you pick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg><span>Wind</span></button>`);
+    const pb=$("#placeBtn");if(pb&&!$("#logBar")){pb.insertAdjacentHTML("beforebegin",`<button type="button" id="logBar" class="btn logbar" title="Log a dive, report visibility or log the current"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Log dive</span></button>`);$("#logBar").onclick=logHub}
     $("#cfBar").onclick=()=>{lyrSet("cflow",!lyrOn("cflow"));flowBtns()};$("#wfBar").onclick=()=>{lyrSet("wflow",!lyrOn("wflow"));flowBtns()}}
   const dx=$("#dexHdr");if(dx&&!$("#galHdr")){dx.insertAdjacentHTML("afterend",`<button id="galHdr" class="hdrbtn galbtn" type="button" title="Gallery: all the crew's catch photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg><span>Gallery</span></button>`);$("#galHdr").onclick=openGallery}}
 quickInit();
@@ -4647,7 +4672,7 @@ function renderList(){
 }
 function dots(r){if(!r)return"";let h='<span aria-label="Rating '+r+' of 5">';for(let i=1;i<=5;i++)h+=`<svg width="9" height="9" style="margin-left:2px"><circle cx="4.5" cy="4.5" r="3.7" fill="${i<=r?"var(--kelp)":"none"}" stroke="var(--kelp)"/></svg>`;return h+"</span>"}
 
-function openSite(id){S.siteFrom=S.siteFromNext||null;S.siteFromNext=null;setTimeout(mobileReveal,0);cancelShapeEdit();clearDraft();if(S.selArea){S.selArea=null;renderAreas()}S.sel=id;S.view="site";S.draft=null;renderPins();S.logs=[];S.logsFor=id;S.siteReports=[];renderSiteView();loadLogs(id);loadSiteReports(id)}
+function openSite(id){S.lastSite=id;S.siteFrom=S.siteFromNext||null;S.siteFromNext=null;setTimeout(mobileReveal,0);cancelShapeEdit();clearDraft();if(S.selArea){S.selArea=null;renderAreas()}S.sel=id;S.view="site";S.draft=null;renderPins();S.logs=[];S.logsFor=id;S.siteReports=[];renderSiteView();loadLogs(id);loadSiteReports(id)}
 async function loadLogs(id){const {data,error}=await cachedQ("logs:"+id,sb.from("logs").select("*").eq("site_id",id));if(error||S.logsFor!==id)return;
   S.logs=data.sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.created_at||"").localeCompare(a.created_at||""));renderLogs();renderStats();renderSpecies();renderVisStats()}
 /* v182: drop-offs near a site. EMODnet's open depth model (cells about 25–100 m near the Norwegian coast, coarser elsewhere)
@@ -4782,11 +4807,13 @@ function renderSiteBody(){
   $("#siteBody").innerHTML=`<h2>${esc(s.name)}</h2>
     <div class="tags">${s.access?`<span class="tag">${ACCESS[s.access]}</span>`:""}${s.rating?`<span class="tag">${dots(s.rating)}</span>`:""}${s._priv?'<span class="tag p">Only for you</span>':""}</div>
     ${others.length?`<div class="links" style="margin:-6px 0 12px">Show on: ${others.map(c=>`<button class="btn ghost" style="padding:0 6px" data-go="${esc(c.id)}">${esc(c.name)}</button>`).join("")}</div>`:""}
+    <div class="sact" role="group" aria-label="Log at this site"><button type="button" class="btn primary" data-sdo="log">+ Log dive</button><button type="button" class="btn" data-sdo="vis">Visibility</button><button type="button" class="btn" data-sdo="cur">Current</button><button type="button" class="btn ghost" data-sdo="edit">Edit</button></div>
     <div id="siteHero"></div><div id="visBox"></div><div id="condBox"></div><div id="slackBox"></div><div id="curBox"></div>
     
     ${facts.length?`<dl class="facts">${facts.map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>`:""}
     ${wind?`<div class="windbox">${rose(s.wind||[],false,96)}<p><strong>Tolerates wind from ${esc(wind)}</strong>Green sectors give shelter at the site.</p></div>`:shWindboxHTML(s)}<div id="doBox"></div><div id="pubBox"></div>
     ${secs.map(x=>`<div class="sec ${x[2]}"><h3>${x[0]}</h3><p>${esc(x[1])}</p></div>`).join("")}${linkedAreasHTML(s)}${coords}`;
+  $("#siteBody").querySelectorAll("[data-sdo]").forEach(b=>b.onclick=()=>{const w=b.dataset.sdo;if(w==="edit"){const e=$("#edit");if(e)e.click();return}siteDo(s,w)});
   $("#siteBody").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const id=b.dataset.go;switchChart(id);const p=sitePos(s,activeChart());if(!p)return;
     if(id==="live"){S.lmap.setView(p,15);return}
     const go=()=>centerOn(p[0],p[1],2);img.complete&&img.naturalWidth&&S.imgFor===id?setTimeout(go,0):img.addEventListener("load",()=>setTimeout(go,0),{once:true})});
@@ -6005,9 +6032,25 @@ async function flowLoad(){const map=FLOW.map;if(!map)return;const seq=++FLOW.seq
   /* v195: the crew's own current clock at sites in view */
   FLOW.learn=[];if(FLOW.on.c&&sb){await loadCurObs();const bb=map.getBounds().pad(.2);
     const cand=S.sites.filter(s=>s.lat!=null&&bb.contains([+s.lat,+s.lon])&&(S.curObs||[]).some(o=>o.site_id===s.id));
-    for(const s of cand){const p=await curPredict(s,T).catch(()=>null);if(p&&p.sp!=null)FLOW.learn.push({ll:L.latLng(+s.lat,+s.lon),u:p.u,v:p.v,sp:p.sp,n:p.n})}}
+    for(const s of cand){const p=await curPredict(s,T).catch(()=>null);if(p&&p.sp!=null)FLOW.learn.push({ll:L.latLng(+s.lat,+s.lon),u:p.u,v:p.v,sp:p.sp,n:p.n})}
+    /* v197: Saltstraumen is far too narrow for the ocean model, so it gets its own current from the tide table */
+    const tuv=S.sites.find(x=>/^tuv\b/i.test(x.name||"")&&x.lat!=null&&Math.abs(x.lat-67.22)<.03&&Math.abs(x.lon-14.64)<.08);
+    const strs=tuv?[...STRAITS,{...SVEET,pts:[-.022,-.011,0,.011,.022].map(d=>[+tuv.lat,+tuv.lon+d])}]:STRAITS;
+    for(const st of strs)if(bb.contains(st.pts[1])){const q=await straitAt(st,T).catch(()=>null);if(q)for(const pt of st.pts)FLOW.learn.push({ll:L.latLng(pt),u:q.u,v:q.v,sp:q.sp,n:0,rm:st.rm,builtin:st.name})}}
+  /* v197: a sea mask from the same map data the shelter check uses, so current never runs over land */
+  FLOW.mask=null;if(FLOW.on.c){FLOW.mask=await flowMask(map).catch(()=>null)}
   if(seq!==FLOW.seq||!FLOW.map)return;
   FLOW.grid={la0,lo0,st,sl,nx,ny,pts};flowField();flowRun()}
+async function flowMask(map){const sz=map.getSize(),z=map.getZoom(),zt=Math.max(5,Math.min(14,Math.round(z))),sc=2**(zt-z),po=map.getPixelBounds().min,n=2**zt;
+  const tx0=Math.floor(po.x*sc/256),tx1=Math.floor((po.x+sz.x)*sc/256),ty0=Math.floor(po.y*sc/256),ty1=Math.floor((po.y+sz.y)*sc/256);
+  if((tx1-tx0+1)*(ty1-ty0+1)>60)return null;
+  const T={},jobs=[];for(let ty=ty0;ty<=ty1;ty++)for(let tx=tx0;tx<=tx1;tx++){if(ty<0||ty>=n)continue;jobs.push(shTile(zt,((tx%n)+n)%n,ty).then(m=>{T[tx+","+ty]=m}).catch(()=>{}))}
+  await Promise.all(jobs);if(!Object.keys(T).length)return null;
+  const W=sz.x,H=sz.y,mask=new Uint8Array(W*H),cx=new Int32Array(W),ctx=new Int32Array(W);
+  for(let x=0;x<W;x++){const gx=(po.x+x)*sc;ctx[x]=Math.floor(gx/256);cx[x]=Math.min(255,Math.floor(gx-ctx[x]*256))}
+  for(let y=0;y<H;y++){const gy=(po.y+y)*sc,ty=Math.floor(gy/256),ry=Math.min(255,Math.floor(gy-ty*256))*256;let lastT=null,lastK=null;
+    for(let x=0;x<W;x++){const k=ctx[x];if(k!==lastK){lastK=k;lastT=T[k+","+ty]||null}mask[y*W+x]=lastT?lastT[ry+cx[x]]:1}}
+  FLOW.mw=W;return mask}
 /* field on screen: every 12 px, wind and current interpolated from the 4 grid points around (missing points skipped) */
 function flowField(){const map=FLOW.map,G=FLOW.grid,sz=map.getSize(),cs=12,W=Math.ceil(sz.x/cs)+1,H=Math.ceil(sz.y/cs)+1;
   const wu=new Float32Array(W*H).fill(NaN),wv=new Float32Array(W*H).fill(NaN),cu=new Float32Array(W*H).fill(NaN),cv=new Float32Array(W*H).fill(NaN);
@@ -6018,12 +6061,19 @@ function flowField(){const map=FLOW.map,G=FLOW.grid,sz=map.getSize(),cs=12,W=Mat
     for(const [k,U,V] of [["w",wu,wv],["c",cu,cv]]){let su=0,sv=0,sw=0;for(const [p,wt] of cn)if(p&&p[k]){su+=p[k][0]*wt;sv+=p[k][1]*wt;sw+=wt}
       if(sw>=(k==="c"?.45:.2)){U[y*W+x]=su/sw;V[y*W+x]=sv/sw}}}
   /* v195: around a site with the crew's own observations, their current wins over the model (within about 600 m) */
-  const LR=(FLOW.learn||[]).map(l=>{const pt=map.latLngToContainerPoint(l.ll),R=Math.max(45,map.latLngToContainerPoint(L.latLng(l.ll.lat,l.ll.lng+600/(111320*Math.cos(l.ll.lat*Math.PI/180)))).x-pt.x);maxC=Math.max(maxC,l.sp);return {...l,x:pt.x,y:pt.y,R}});
+  const LR=(FLOW.learn||[]).map(l=>{const pt=map.latLngToContainerPoint(l.ll),R=Math.max(l.rm?14:45,map.latLngToContainerPoint(L.latLng(l.ll.lat,l.ll.lng+(l.rm||600)/(111320*Math.cos(l.ll.lat*Math.PI/180)))).x-pt.x);maxC=Math.max(maxC,l.sp);return {...l,x:pt.x,y:pt.y,R}});
   if(LR.length)for(let y=0;y<H;y++)for(let x=0;x<W;x++){let su=0,sv=0,sw=0;for(const l of LR){const d2=((x*cs-l.x)**2+(y*cs-l.y)**2)/(l.R*l.R);if(d2>4)continue;const w=Math.exp(-d2);su+=l.u*w;sv+=l.v*w;sw+=w}
     if(sw<.08)continue;const a=Math.min(.92,sw),i=y*W+x,lu=su/sw,lv=sv/sw;
     if(Number.isNaN(cu[i])){if(sw>=.15){cu[i]=lu;cv[i]=lv}}else{cu[i]=cu[i]*(1-a)+lu*a;cv[i]=cv[i]*(1-a)+lv*a}}
-  FLOW.fld={cs,W,H,wu,wv,cu,cv,nW,nC:nC+LR.length,maxC,maxW,nL:LR.length};flowLegend()}
+  /* v197: water can't flow into land. Near the shore (from the sea mask), the part of the current pointing at land is removed,
+     so it runs along the coast instead */
+  if(FLOW.mask){const M=FLOW.mask,mw=FLOW.mw,mh=M.length/mw,mAt=(x,y)=>{x=Math.round(x);y=Math.round(y);return x<0||y<0||x>=mw||y>=mh?1:M[y*mw+x]};
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(Number.isNaN(cu[i]))continue;const px=x*cs,py=y*cs;
+      for(const [r,k] of [[14,1],[34,.6]]){const gx=mAt(px+r,py)-mAt(px-r,py),gy=mAt(px,py-r)-mAt(px,py+r),gl=Math.hypot(gx,gy);if(!gl)continue;
+        const nx=gx/gl,ny=gy/gl,d=cu[i]*nx+cv[i]*ny;if(d<0){cu[i]-=d*nx*k;cv[i]-=d*ny*k}}}}
+  FLOW.fld={cs,W,H,wu,wv,cu,cv,nW,nC:nC+LR.length,maxC,maxW,nL:new Set(LR.filter(l=>!l.builtin).map(l=>l.ll.lat+","+l.ll.lng)).size,nB:[...new Set(LR.filter(l=>l.builtin).map(l=>l.builtin))]};flowLegend()}
 function flowGet(x,y,k){const F=FLOW.fld,i=Math.round(x/F.cs),j=Math.round(y/F.cs);if(i<0||j<0||i>=F.W||j>=F.H)return null;
+  if(k==="c"&&FLOW.mask){const xi=x|0,yi=y|0;if(xi<0||yi<0||xi>=FLOW.mw||!FLOW.mask[yi*FLOW.mw+xi])return null}
   const u=(k==="w"?F.wu:F.cu)[j*F.W+i],v=(k==="w"?F.wv:F.cv)[j*F.W+i];return Number.isNaN(u)?null:[u,v]}
 const WCOL=["#1d6f8c","#2f8f4e","#c98a00","#c8402f"],wBucket=sp=>sp<5?0:sp<8?1:sp<12?2:3;
 const CCOL=["#b48be8","#8f55d6","#6a24b8"],cBucket=sp=>sp<.15?0:sp<.4?1:2;
@@ -6057,7 +6107,7 @@ function flowLegend(msg){const el=FLOW.leg;if(!el)return;const F=FLOW.fld,T=FLOW
   const sw=(c,t)=>`<i style="background:${c}"></i>${t}`,parts=[];
   if(FLOW.on.w)parts.push(F.nW?`<b>Wind ${esc(when)}</b>${FLOW.on.c?" arrows":""} ${sw(WCOL[0],"&lt;5")}${sw(WCOL[1],"5–8")}${sw(WCOL[2],"8–12")}${sw(WCOL[3],"12+ m/s")}`:`<b>Wind</b> no forecast for ${esc(when)}`);
   if(FLOW.on.c)parts.push(F.nC?`<b>Current ${esc(when)}</b> ${sw(CCOL[0],"weak")}${sw(CCOL[1],"")}${sw(CCOL[2],"strong")} · up to ${fnum(F.maxC,1)} m/s here`:`<b>Current</b> ${T-Date.now()>60*3600e3?"the ocean forecast reaches about 2½ days ahead":"no ocean forecast here"}`);
-  el.innerHTML=parts.map(p=>`<span>${p}</span>`).join("")+`<small>MET Norway${FLOW.on.c&&F.nL?` · your crew's current observations at ${F.nL} site${F.nL===1?"":"s"}`:""}</small>`;el.hidden=false}
+  el.innerHTML=parts.map(p=>`<span>${p}</span>`).join("")+`<small>MET Norway${FLOW.on.c&&F.nB&&F.nB.length?` · ${esc(F.nB.join(", "))} from the tide table`:""}${FLOW.on.c&&F.nL?` · your crew's current observations at ${F.nL} site${F.nL===1?"":"s"}`:""}</small>`;el.hidden=false}
 
 /* ---------- v195: the crew's own current observations, and each site's "current clock" ----------
    Tidal current repeats with the tide: at a given spot the water moves the same way at the same hour of the tide,
@@ -6136,6 +6186,52 @@ function curDialog(s){let d=$("#curDlg");if(!d){d=document.createElement("dialog
     d.close();toast(t?"Current saved. Thanks, the map learns from it.":"Saved, but there was no tide data for that time, so the map can't learn from this one.");
     await loadCurObs(true);renderCurBox(s);if(FLOW.map)flowLoad()};
   d.showModal()}
+
+/* ---------- v197: "Log dive" from anywhere ----------
+   One button in the bottom bar, first in line, for the three things you do after a dive:
+   log the dive, report visibility, log the current. It suggests the open site, the last one you opened, or the one
+   nearest the middle of the map. */
+function logHubSites(){const c=S.lmap?S.lmap.getCenter():null,list=S.sites.filter(x=>x&&x.name);
+  const d=x=>c&&x.lat!=null?c.distanceTo([+x.lat,+x.lon]):1e12;return list.sort((a,b)=>d(a)-d(b))}
+function logHub(){let d=$("#logHubDlg");if(!d){d=document.createElement("dialog");d.id="logHubDlg";d.className="loghub";document.body.appendChild(d)}
+  const list=logHubSites();
+  if(!list.length){d.innerHTML=`<div class="lh-h"><h3>Log a dive</h3><button type="button" class="dlgx" aria-label="Close">×</button></div><p>First add the dive site: tap <b>New dive site</b> and place it on the map.</p>`;d.querySelector(".dlgx").onclick=()=>d.close();d.showModal();return}
+  const pick=(S.view==="site"&&S.sel&&getSite(S.sel))?S.sel:(S.lastSite&&getSite(S.lastSite))?S.lastSite:list[0].id;
+  d.innerHTML=`<div class="lh-h"><h3>Just been in the water?</h3><button type="button" class="dlgx" aria-label="Close">×</button></div>
+    <label class="lh-site">Dive site<select id="lhSite">${list.map(x=>`<option value="${esc(x.id)}"${x.id===pick?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>
+    <div class="lh-acts">
+      <button type="button" class="lh-a" data-lh="log"><b>Log the dive</b><small>Date, visibility, depth, catch, who you dived with</small></button>
+      <button type="button" class="lh-a" data-lh="vis"><b>Report visibility</b><small>Quick: how far could you see</small></button>
+      <button type="button" class="lh-a" data-lh="cur"><b>Log the current</b><small>Which way the water moved, and how strong</small></button>
+    </div><p class="small lh-n">Sites are listed with the nearest to the middle of the map first.</p>`;
+  d.querySelector(".dlgx").onclick=()=>d.close();
+  d.querySelectorAll("[data-lh]").forEach(b=>b.onclick=()=>{const id=$("#lhSite").value,s=getSite(id);d.close();if(!s)return;siteDo(s,b.dataset.lh)});
+  d.showModal()}
+/* open the site (if needed) and go straight to the form */
+function siteDo(s,what){const go=()=>{if(what==="cur"){curDialog(s);return}
+    const target=what==="log"?$("#logForm"):$("#visBox"),focus=what==="log"?$("#lDate"):($("#vVis")||$("#visBox button"));
+    if(!target)return;target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+    target.classList.remove("flashit");void target.offsetWidth;target.classList.add("flashit");if(focus)setTimeout(()=>focus.focus({preventScroll:true}),350)};
+  if(S.view==="site"&&S.sel===s.id)go();else{openSite(s.id);setTimeout(go,250)}}
+/* ---------- v197: your limits, shown where the colours are used ---------- */
+function limChip(){const k=myLimKey();return `<button type="button" class="limchip" data-limopen title="How much wind and waves you are happy to dive in. Changes the colours for you only.">Your limits: <b>${esc(LIMS[k].name)}</b> ›</button>`}
+function limDialog(){let d=$("#limDlg");if(!d){d=document.createElement("dialog");d.id="limDlg";d.className="limdlg";document.body.appendChild(d)}
+  d.innerHTML=`<div class="lh-h"><h3>Your limits</h3><button type="button" class="dlgx" aria-label="Close">×</button></div>${limHTML()}<p class="small">The hard limits (15 m/s wind, 20 m/s gusts) are the same for everyone.</p>`;
+  d.querySelector(".dlgx").onclick=()=>d.close();wireLim(d);d.showModal()}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-limopen]");if(b){e.preventDefault();limDialog()}});
+
+/* v197: narrow tidal straits the ocean model can't see. The current turns at slack water (from the tide table) and is
+   strongest halfway between, inwards while the tide outside is rising. Peak about 3.5 m/s (7 knots) at an average spring tide,
+   scaled by the size of the tide. Points along the channel, each blended in within rm metres */
+/* the run from Saltstraumen east past Tuv (Sveet) into Svefjorden: the same water, same timing, slower as it widens */
+const SVEET={name:"Sveet",ref:[67.2887,14.3909],off:101,peak:1.4,refRange:220,inDir:95,rm:450,pts:[]};
+const STRAITS=[{name:"Saltstraumen",ref:[67.2887,14.3909],off:101,peak:3.5,refRange:220,inDir:160,rm:320,
+  pts:[[67.2367,14.6060],[67.2308,14.6114],[67.2249,14.6168]]}];
+async function straitAt(st,T){const td=await tideAround(st.ref[0],st.ref[1],T);if(!td||!td.ext||td.ext.length<3)return null;
+  const sl=td.ext.map((e,i)=>({t:e[0]+st.off*60e3,kind:e[2],h:e[1],prev:td.ext[i-1]}));let a=null,b=null;
+  for(let i=0;i<sl.length-1;i++)if(sl[i].t<=T&&sl[i+1].t>T){a=sl[i];b=sl[i+1];break}if(!a)return null;
+  const inward=a.kind==="low",rng=Math.abs(b.h-a.h)||st.refRange,f=Math.min(1.5,Math.max(.4,rng/st.refRange)),sp=st.peak*f*Math.sin(Math.PI*(T-a.t)/(b.t-a.t));
+  const d=(inward?st.inDir:(st.inDir+180)%360)*Math.PI/180;return {u:sp*Math.sin(d),v:sp*Math.cos(d),sp}}
 function lyrMake(d){if(d.layer)return d.layer;
   if(d.ags){const ls=d.ags.map(([b,ids,defs])=>agsLayer(b,ids,b===MDIR?ATT_M:d.id==="grunt"?'Kartverket, '+ATT_F:ATT_F,null,defs));d.layer=ls.length===1?ls[0]:grp(...ls)}
   else if(d.feat)d.layer=featLayer(d);
@@ -6485,7 +6581,7 @@ async function whenCard(loading){const el=$("#whenCard");if(!el)return;const T=S
     tile("Light",dark?"Dark":"Daylight",sunTxt,dark?" dim":"")].join("");
   const tot=pool.length,seg=n.map((k,i)=>k?`<i style="flex:${k};background:${LV[i][1]}" title="${k} ${LV[i][0].toLowerCase()}"></i>`:"").join("");
   el.innerHTML=head()+`<div class="wc-v"><b style="--lc:${LV[verdict[1]][1]}">${esc(verdict[0])}</b><span>${n[0]} divable · ${n[1]} doubtful · ${n[2]} not divable ${inView.length?"in view":"of your sites"}</span><div class="wc-bar">${seg}</div></div>
-    <div class="wc-g">${tiles}</div><p class="wc-f">At ${esc(ref.name)}, the site nearest the middle of the map. Weather and sea: MET Norway. Visibility: your crew's reports for the sites ${inView.length?"in view":"you have"}.</p>`;
+    <div class="wc-g">${tiles}</div><p class="wc-lim">${limChip()}</p><p class="wc-f">At ${esc(ref.name)}, the site nearest the middle of the map. Weather and sea: MET Norway. Visibility: your crew's reports for the sites ${inView.length?"in view":"you have"}.</p>`;
   el.hidden=false;wire()}
 function condNoteHTML(){
   if(S.condSel==="off")return"";
@@ -7314,7 +7410,7 @@ function renderBestDive(){const el=$("#bestDive");if(!el)return;const B=S.bd,cm=
     if(err.length)notes.push(`forecast missing for ${err.length} ${err.length===1?"site":"sites"}`);
     if(B.m&&!B.m.ok)notes.push(`the visibility forecast comes when you have ${VIS_MIN} visibility measurements (have ${B.m.n})`);
     body+=`<p class="bd-foot">${notes.length?esc(notes.join(" · "))+". ":""}${crewCC()==="no"?"Wind and waves from MET, tide from Kartverket":"Wind from MET, waves from MET or Open-Meteo, tide from "+(crewCC()==="dk"?"DMI":"Open-Meteo's model")}, daylight, visibility forecast and season. A suggestion, not a guarantee.</p>`}
-  el.innerHTML=`<section class="bd"><div class="bd-h"><div><h3>Where do we dive?</h3><p>Best time at each site</p></div><button type="button" class="bd-re" id="bdRe" title="Recalculate" aria-label="Recalculate"${B.busy?" disabled":""}>↻</button></div>
+  el.innerHTML=`<section class="bd"><div class="bd-h"><div><h3>Where do we dive?</h3><p>Best time at each site · ${limChip()}</p></div><button type="button" class="bd-re" id="bdRe" title="Recalculate" aria-label="Recalculate"${B.busy?" disabled":""}>↻</button></div>
     <div class="bd-q chips" role="group" aria-label="Quick times">${qchips}</div><div class="bd-f"><span class="chips">${chips}</span><select id="bdSp" aria-label="Species you want to hunt"><option value="">All species</option>${sps.map(x=>`<option value="${esc(x)}"${x===B.sp?" selected":""}>${esc(spn(x))}</option>`).join("")}</select></div>${body}</section>`;
   el.querySelectorAll("[data-bw]").forEach(b=>b.onclick=()=>{if(B.when===b.dataset.bw)return;B.when=b.dataset.bw;lsSet("dk-bdw",B.when);B.all=false;renderBestDive();bdCompute()});
   const sel=$("#bdSp");if(sel)sel.onchange=()=>{B.sp=sel.value;lsSet("dk-bdsp",B.sp);B.all=false;renderBestDive();bdCompute()};
