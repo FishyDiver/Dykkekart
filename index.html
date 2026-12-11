@@ -2792,7 +2792,7 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v188 (Dive-time card, clearer week)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v189 (Calmer dive-year camera)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -6095,7 +6095,12 @@ function playYear(logs,Y,label,onlyWho){stopReplay();if(S.ms)msOff();document.bo
     if(p){const g=Math.min(RP.gap,130*Math.log2(1+gap/2));keys.push([t,p.day]);t+=g}keys.push([t,e.day]);
     if(e.hl){steps.push({at:t,k:"fly",e,dur:RP.fly});t+=RP.fly;steps.push({at:t,k:"show",e,life:RP.hold});t+=RP.hold;steps.push({at:t,k:"dock",e});zoomC=e.ll}
     else{steps.push({at:t,k:"show",e,life:2000});t+=p&&gap<1?RP.same:RP.dive}
-    if(zoomC){const n=ev[i+1];if(!n||(!n.hl&&!(near(n.ll,zoomC)&&(n.day-e.day)/864e5<=3))){steps.push({at:t,k:"home",dur:RP.out});t+=RP.out;zoomC=null}}});
+    /* v188: no zooming all the way out between catches. After a highlight the camera stays, flies straight to the next highlight,
+       or moves only as far out as the next few dives need */
+    if(zoomC){const n=ev[i+1];
+      if(!n){steps.push({at:t,k:"home",dur:RP.out});t+=RP.out;zoomC=null}
+      else if(!n.hl&&!(near(n.ll,zoomC)&&(n.day-e.day)/864e5<=3)){const nxt=[];for(let j=i+1;j<ev.length&&!ev[j].hl&&nxt.length<6;j++)nxt.push(ev[j].ll);
+        if(!nxt.every(ll=>near(ll,zoomC))){steps.push({at:t,k:"area",b:L.latLngBounds(nxt),dur:RP.out});t+=RP.out;zoomC=null}}}});
   keys.push([t,ev[ev.length-1].day]);const total=t+300;
   if(!map.getPane("rpPane")){map.createPane("rpPane").style.zIndex=640}
   const layer=L.layerGroup().addTo(map);
@@ -6108,7 +6113,8 @@ function playYear(logs,Y,label,onlyWho){stopReplay();if(S.ms)msOff();document.bo
   const ad=(ms,ni)=>(ni?` class="ni"`:"")+(reduce?"":` style="animation-duration:${Math.round(ms/R.speed)}ms"`);
   /* camera */
   function camGo(c,ms){if(R.manual||!c)return;const s=Math.max(.35,ms/1000/R.speed);
-    try{if(c.k==="spot"){const ctr=SW?map.unproject(map.project(c.ll,zHl).subtract(L.point(SW/2,0)),zHl):c.ll;reduce?map.setView(ctr,zHl,{animate:false}):map.flyTo(ctr,zHl,{duration:s,easeLinearity:.15})}
+    try{if(c.k==="spot"){const ctr=SW?map.unproject(map.project(c.ll,zHl).subtract(L.point(SW/2,0)),zHl):c.ll;reduce?map.setView(ctr,zHl,{animate:false}):(map.getZoom()===zHl&&map.getBounds().pad(.6).contains(ctr))?map.panTo(ctr,{duration:s,easeLinearity:.25}):map.flyTo(ctr,zHl,{duration:s,easeLinearity:.15})}
+      else if(c.k==="area"){const o=Object.assign({},pad,{maxZoom:Math.max(9,zHl-2)});reduce?map.fitBounds(c.b,Object.assign({animate:false},o)):map.flyToBounds(c.b,Object.assign({duration:s,easeLinearity:.15},o))}
       else{reduce?map.fitBounds(home,Object.assign({animate:false},pad)):map.flyToBounds(home,Object.assign({duration:s,easeLinearity:.15},pad))}}catch(e){}}
   const user=()=>{if(R.manual||!S.rp)return;R.manual=true;try{map.stop()}catch(e){}const f=$("#rpFol");if(f)f.hidden=false};
   const onDrag=()=>user();map.on("dragstart",onDrag);R.off.push(()=>map.off("dragstart",onDrag));
@@ -6154,7 +6160,7 @@ function playYear(logs,Y,label,onlyWho){stopReplay();if(S.ms)msOff();document.bo
   function focusHl(e,it){R.manual=false;const f=$("#rpFol");if(f)f.hidden=true;R.cam={k:"spot",ll:e.ll,end:R.clock+1400};camGo(R.cam,1400*R.speed);
     strip.querySelectorAll(".rp-it").forEach(x=>x.classList.toggle("sel",x===it));if(mob)toast(it.title);
     const pm=L.marker(e.ll,{pane:"rpPane",interactive:false,icon:L.divIcon({className:"rp-pulse hl",html:"<i></i>",iconSize:[90,90],iconAnchor:[45,45]})}).addTo(layer);setTimeout(()=>layer.removeLayer(pm),2600)}
-  function run(st){if(st.k==="show")show(st);else if(st.k==="dock")dock(st.e);else{R.cam=st.k==="fly"?{k:"spot",ll:st.e.ll,end:st.at+st.dur}:{k:"home",end:st.at+st.dur};camGo(R.cam,st.dur)}}
+  function run(st){if(st.k==="show")show(st);else if(st.k==="dock")dock(st.e);else{R.cam=st.k==="fly"?{k:"spot",ll:st.e.ll,end:st.at+st.dur}:st.k==="area"?{k:"area",b:st.b,end:st.at+st.dur}:{k:"home",end:st.at+st.dur};camGo(R.cam,st.dur)}}
   const fmtD=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"long"});
   function dateAt(c){let a=keys[0];for(const k of keys){if(k[0]>c){if(k[0]===a[0])return a[1];return a[1]+(k[1]-a[1])*(c-a[0])/(k[0]-a[0])}a=k}return a[1]}
   function tick(now){if(!S.rp||R.paused)return;R.clock+=Math.min(120,Math.max(0,now-R.last))*R.speed;R.last=now;
