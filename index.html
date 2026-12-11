@@ -2737,7 +2737,7 @@ span.av-hali .hb-spr{display:block;animation:haliFrames 16s step-end infinite}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v185 (Colourful stats)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v186 (Own weather archive)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -6721,6 +6721,19 @@ async function omDays(g,fromDate){const k=omKey(g),base=`latitude=${g[0].toFixed
       if(a)for(const [d,v] of Object.entries(a.days))if(!(d in days))days[d]=v}
     return days})().finally(()=>{delete OMP[pk]});
   return OMP[pk]}
+/* v186: the crew's own weather archive (wx_archive.sql): MET Norway weather saved every hour in ~5 km squares.
+   Where the archive has a whole day (20+ hours), it replaces the Open-Meteo numbers for that day. Before wx_archive.sql is run, or for
+   days before it started, nothing changes. */
+const WXA={},wxCellKey=(lat,lon)=>(Math.round(lat*20)/20).toFixed(2)+","+(Math.round(lon*10)/10).toFixed(1);
+async function wxArch(lat,lon,from){if(lat==null||lon==null||!sb)return null;const k=wxCellKey(+lat,+lon)+"|"+(from||"");
+  const c=WXA[k];if(c&&c.exp>Date.now())return c.p;
+  const p=(async()=>{try{const {data,error}=await sb.rpc("wx_days",{p_lat:+lat,p_lon:+lon,p_from:from||isoDay(new Date(Date.now()-100*864e5))});
+    if(error||!Array.isArray(data))return null;const out={};let n=0;
+    for(const r of data)if(r.hours>=20&&r.rain!=null&&r.wmax!=null){out[r.day]=[r.rain,r.wmax,r];n++}
+    return n?out:null}catch(e){return null}})();
+  WXA[k]={exp:Date.now()+30*60e3,p};return p}
+function wxMerge(om,ar){if(!ar)return om;const d=Object.assign({},om||{});for(const k in ar)d[k]=ar[k];return d}
+const wxFromArch=(days,t)=>{if(!days)return false;const d=new Date(t);for(let i=1;i<=3;i++){const x=new Date(d);x.setDate(x.getDate()-i);const v=days[isoDay(x)];if(!v||!v[2])return false}return true};
 function wxFeat(days,t){if(!days)return null;const d=new Date(t),h=d.getHours()+d.getMinutes()/60,at=i=>{const x=new Date(d);x.setDate(x.getDate()+i);return days[isoDay(x)]};
   const p=[at(-3),at(-2),at(-1),at(0)];if(p.slice(0,3).some(v=>!v||v[0]==null))return null;
   const r3=p[0][0]+p[1][0]+p[2][0]+(p[3]&&p[3][0]!=null?p[3][0]*h/24:0),w2=Math.max(p[1][1]??0,p[2][1]??0);
@@ -6757,8 +6770,11 @@ async function visModel(force){
     const grids={};for(const o of obs){const st=getSite(o.site);if(!st||st.lat==null||st.lon==null)continue;const g=omGrid(st.lat,st.lon),k=omKey(g);o.g=k;
       const G=grids[k]||(grids[k]={g,from:"9999"}),d=isoDay(new Date(o.t-4*864e5));if(d<G.from)G.from=d}
     await Promise.all(Object.values(grids).map(G=>omDays(G.g,G.from).then(d=>{G.days=d}).catch(()=>{})));
-    for(const o of obs){const G=o.g&&grids[o.g];o.f=G&&G.days?wxFeat(G.days,o.t):null}
-    const m=fitVis(obs);m.wxOk=Object.values(grids).some(G=>G.days);VM.model=m;VM.at=Date.now();return m})().finally(()=>{VM.busy=null});
+    const AR={};for(const o of obs){const st=getSite(o.site);if(!st||st.lat==null||st.lon==null)continue;const k=wxCellKey(+st.lat,+st.lon),d=isoDay(new Date(o.t-4*864e5));
+      const A=AR[k]||(AR[k]={lat:st.lat,lon:st.lon,from:d});if(d<A.from)A.from=d;o.ak=k}
+    await Promise.all(Object.values(AR).map(A=>wxArch(A.lat,A.lon,A.from).then(d=>{A.days=d})));
+    for(const o of obs){const G=o.g&&grids[o.g],A=o.ak&&AR[o.ak],days=wxMerge(G&&G.days,A&&A.days);o.f=days&&Object.keys(days).length?wxFeat(days,o.t):null;if(o.f&&A&&A.days&&wxFromArch(A.days,o.t))o.fa=true}
+    const m=fitVis(obs);m.wxOk=Object.values(grids).some(G=>G.days)||obs.some(o=>o.fa);m.nArch=obs.filter(o=>o.fa).length;VM.model=m;VM.at=Date.now();return m})().finally(()=>{VM.busy=null});
   return VM.busy}
 function recentVis(m,s,t){const now=Date.now();let best=null;
   for(const o of m.obs){if(o.t>now||o.t>t+36e5||t-o.t>72*3600e3)continue;
@@ -6803,14 +6819,16 @@ async function visFor(s,t){const m=await visModel();let sat=null;try{sat=await s
   /* v180: too few crew reports: the satellite gives the estimate on its own */
   if(!m.ok){const e=satEst(sat);return e?{sat:true,satv:sat,...e,n:m.n}:{none:true,n:m.n,satv:sat}}
   let days=null;try{days=await omDays(omGrid(s.lat,s.lon))}catch(e){}
-  const p=visPredict(m,s,t,days);if(!p)return p;
+  const ar=await wxArch(s.lat,s.lon);days=wxMerge(days,ar);
+  const p=visPredict(m,s,t,days);if(!p)return p;p.arch=!!(ar&&wxFromArch(ar,t));p.nArch=m.nArch||0;
   /* a site the crew has never measured: the model only knows the crew average, so the satellite gets half the say */
   const e=satEst(sat);if(e&&!p.siteN&&!p.rr){p.v=(p.v+e.v)/2;p.lo=Math.min(p.lo,e.lo);p.hi=Math.max(p.hi,e.hi);p.mixed=true}
   p.satv=sat;return p}
 function visRange(p){const lo=Math.round(p.lo),hi=Math.round(p.hi);return lo===hi?`approx. ${lo} m`:`${lo}–${hi} m`}
 function visWhy(p){const bits=[`${{god:"good",middels:"medium",lav:"low"}[p.conf]||p.conf} confidence: ${p.n} visibility measurements${p.siteN?`, ${p.siteN} from here`:", none from here yet"}`];
-  if(p.f)bits.push(`rain last 3 days ${fnum(p.f.r3,0)} mm${Math.abs(p.rain)>=0.5?` (${p.rain<0?"pulls down":"raises"} approx. ${fnum(Math.abs(p.rain),0)} m)`:""}`);
+  if(p.f)bits.push(`rain last 3 days ${fnum(p.f.r3,0)} mm${p.arch?" (own weather archive, MET Norway)":""}${Math.abs(p.rain)>=0.5?` (${p.rain<0?"pulls down":"raises"} approx. ${fnum(Math.abs(p.rain),0)} m)`:""}`);
   if(!p.f&&!p.wx)bits.push("no rainfall data right now");
+  if(p.nArch)bits.push(`${p.nArch} of the measurements matched with the own weather archive`);
   if(p.rr)bits.push(`latest report ${fnum(p.rr.vis,0)} m ${ago(new Date(p.rr.t).toISOString())}`);
   if(p.satv&&!p.satv.none)bits.push(satTxt(p.satv)+(p.mixed?", weighed in since nobody has measured here":""));
   return bits.join(" · ")}
