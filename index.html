@@ -2808,6 +2808,8 @@ body.replaying .logfab,body.measuring .logfab{display:none}
 .tr-note{margin:6px 0 0;font-size:14px}.tr-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
 .tr-act .btn.small{height:32px;padding:0 12px}.tr-act .btn.on{background:#2f8f4e!important;border-color:#2f8f4e!important;color:#fff!important}
 .tp-quick{display:flex;gap:6px;margin:8px 0 4px}.aico.atrip{color:#B8891C}
+
+.flowleg{pointer-events:auto}.fl-mb{font:inherit;font-size:12px;background:rgba(255,255,255,.12);color:#F3E3B5;border:1px solid rgba(243,227,181,.4);border-radius:999px;padding:1px 9px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2926,7 +2928,7 @@ body.replaying .logfab,body.measuring .logfab{display:none}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v203 (Planned dives)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v205 (Saltstraumen draws its water)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -6099,7 +6101,11 @@ async function flowLoad(){const map=FLOW.map;if(!map)return;const seq=++FLOW.seq
     /* v197: Saltstraumen is far too narrow for the ocean model, so it gets its own current from the tide table */
     const tuv=S.sites.find(x=>/^tuv\b/i.test(x.name||"")&&x.lat!=null&&Math.abs(x.lat-67.22)<.03&&Math.abs(x.lon-14.64)<.08);
     const strs=tuv?[...STRAITS,{...SVEET,pts:[-.022,-.011,0,.011,.022].map(d=>[+tuv.lat,+tuv.lon+d])}]:STRAITS;
-    for(const st of strs)if(bb.contains(st.pts[1])){const q=await straitAt(st,T).catch(()=>null);if(q)for(const pt of st.pts)FLOW.learn.push({ll:L.latLng(pt),u:q.u,v:q.v,sp:q.sp,n:0,rm:st.rm,builtin:st.name})}}
+    FLOW.funnel=[];
+    for(const st of strs)if(bb.contains(st.pts[1])){const q=await straitAt(st,T).catch(()=>null);
+      if(q&&st.mouths){const d=st.inDir*Math.PI/180,inward=q.u*Math.sin(d)+q.v*Math.cos(d)>0;
+        for(const [la,lo,role] of st.mouths)FLOW.funnel.push({ll:L.latLng(la,lo),sp:q.sp,toward:(role==="in")===inward,r0:st.r0,reach:st.reach})}
+      if(q)for(const pt of st.pts)FLOW.learn.push({ll:L.latLng(pt),u:q.u,v:q.v,sp:q.sp,n:0,rm:st.rm,builtin:st.name})}}
   /* v197: a sea mask from the same map data the shelter check uses, so current never runs over land */
   FLOW.mask=null;if(FLOW.on.c){FLOW.mask=await flowMask(map).catch(()=>null)}
   if(seq!==FLOW.seq||!FLOW.map)return;
@@ -6147,6 +6153,14 @@ function flowField(){const map=FLOW.map,G=FLOW.grid,sz=map.getSize(),cs=12,W=Mat
     const cn=[[at(i,j),(1-tx)*(1-ty)],[at(i+1,j),tx*(1-ty)],[at(i,j+1),(1-tx)*ty],[at(i+1,j+1),tx*ty]];
     for(const [k,U,V] of [["w",wu,wv],["c",cu,cv]]){let su=0,sv=0,sw=0;for(const [p,wt] of cn)if(p&&p[k]){su+=p[k][0]*wt;sv+=p[k][1]*wt;sw+=wt}
       if(sw>=(k==="c"?.45:.2)){U[y*W+x]=su/sw;V[y*W+x]=sv/sw}}}
+  /* v205: the rough model is off unless asked for: only DMI, the tide table and the crew's observations are drawn by default */
+  if(!S.flowModel&&FLOW.on.c){cu.fill(NaN);cv.fill(NaN);nC=0;maxC=0}
+  const FN=(FLOW.funnel||[]).map(f=>{const pt=map.latLngToContainerPoint(f.ll),px=m=>Math.abs(map.latLngToContainerPoint(L.latLng(f.ll.lat,f.ll.lng+m/(111320*Math.cos(f.ll.lat*Math.PI/180)))).x-pt.x);return {...f,x:pt.x,y:pt.y,r0p:Math.max(4,px(f.r0)),Rp:Math.max(30,px(f.reach))}});
+  const FNU=new Float32Array(W*H).fill(NaN),FNV=new Float32Array(W*H).fill(NaN);
+  if(FN.length)for(let y=0;y<H;y++)for(let x=0;x<W;x++){let u=0,v=0,any=false;
+    for(const f of FN){const dx=f.x-x*cs,dy=f.y-y*cs,d=Math.hypot(dx,dy);if(d>f.Rp||d<1)continue;
+      const sp=Math.min(f.sp,f.sp*f.r0p/d)*(1-d/f.Rp),sg=f.toward?1:-1;u+=sg*sp*dx/d;v+=-sg*sp*dy/d;any=true}
+    if(any&&Math.hypot(u,v)>.03){FNU[y*W+x]=u;FNV[y*W+x]=v}}
   const DK=FLOW.dk;
   if(DK){const at2=(i,j)=>i>=0&&j>=0&&i<DK.nx&&j<DK.ny?DK.pts[j*DK.nx+i]:null;
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ll=map.containerPointToLatLng([x*cs,y*cs]),fy=(ll.lat-DK.la0)/DK.st,fx=(ll.lng-DK.lo0)/DK.sl,i=Math.floor(fx),j=Math.floor(fy),tx=fx-i,ty=fy-j;
@@ -6156,6 +6170,7 @@ function flowField(){const map=FLOW.map,G=FLOW.grid,sz=map.getSize(),cs=12,W=Mat
   /* v195: around a site with the crew's own observations, their current wins over the model (within about 600 m) */
   const LR=(FLOW.learn||[]).map(l=>{const pt=map.latLngToContainerPoint(l.ll),R=Math.max(l.rm?14:45,map.latLngToContainerPoint(L.latLng(l.ll.lat,l.ll.lng+(l.rm||600)/(111320*Math.cos(l.ll.lat*Math.PI/180)))).x-pt.x);maxC=Math.max(maxC,l.sp);return {...l,x:pt.x,y:pt.y,R}});
   const LS=new Uint8Array(W*H); /* v199: 1 where the current comes from the tide table or the crew, 0 where it is MET's model */
+  for(let i=0;i<W*H;i++)if(!Number.isNaN(FNU[i])){if(Number.isNaN(cu[i])||!LS[i]){cu[i]=FNU[i];cv[i]=FNV[i]}LS[i]=1;maxC=Math.max(maxC,Math.hypot(FNU[i],FNV[i]))}
   if(DK)for(let i=0;i<W*H;i++)if(!Number.isNaN(cu[i]))LS[i]=1; /* v201: DMI's current model counts as a real source */
   if(LR.length)for(let y=0;y<H;y++)for(let x=0;x<W;x++){let su=0,sv=0,sw=0;for(const l of LR){const d2=((x*cs-l.x)**2+(y*cs-l.y)**2)/(l.R*l.R);if(d2>4)continue;const w=Math.exp(-d2);su+=l.u*w;sv+=l.v*w;sw+=w}
     if(sw<.08)continue;const a=Math.min(.92,sw),i=y*W+x,lu=su/sw,lv=sv/sw;if(a>=.45)LS[i]=1;
@@ -6166,7 +6181,7 @@ function flowField(){const map=FLOW.map,G=FLOW.grid,sz=map.getSize(),cs=12,W=Mat
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(Number.isNaN(cu[i]))continue;const px=x*cs,py=y*cs;
       for(const [r,k] of [[14,1],[34,.6]]){const gx=mAt(px+r,py)-mAt(px-r,py),gy=mAt(px,py-r)-mAt(px,py+r),gl=Math.hypot(gx,gy);if(!gl)continue;
         const nx=gx/gl,ny=gy/gl,d=cu[i]*nx+cv[i]*ny;if(d<0){cu[i]-=d*nx*k;cv[i]-=d*ny*k}}}}
-  if(maxC<.02&&!LR.length)nC=0; /* v201: nothing worth drawing: say "no current data" instead of drawing still dots */
+  if(maxC<.02&&!LR.length&&!FN.length)nC=0; /* v201: nothing worth drawing: say "no current data" instead of drawing still dots */
   FLOW.fld={cs,W,H,wu,wv,cu,cv,LS,dk:DK?DK.coll:null,nW,nC:nC+LR.length,maxC,maxW,nL:new Set(LR.filter(l=>!l.builtin).map(l=>l.ll.lat+","+l.ll.lng)).size,nB:[...new Set(LR.filter(l=>l.builtin).map(l=>l.builtin))]};flowLegend()}
 function flowGet(x,y,k){const F=FLOW.fld,i=Math.round(x/F.cs),j=Math.round(y/F.cs);if(i<0||j<0||i>=F.W||j>=F.H)return null;
   if(k==="c"&&FLOW.mask){const xi=x|0,yi=y|0;if(xi<0||yi<0||xi>=FLOW.mw||!FLOW.mask[yi*FLOW.mw+xi])return null}
@@ -6216,8 +6231,8 @@ function flowLegend(msg){const el=FLOW.leg;if(!el)return;const F=FLOW.fld,T=FLOW
   if(msg){el.innerHTML=`<span>${esc(msg)}</span>`;el.hidden=false;return}
   const sw=(c,t)=>`<i style="background:${c}"></i>${t}`,parts=[];
   if(FLOW.on.w)parts.push(F.nW?`<b>Wind ${esc(when)}</b> circles, number = m/s ${sw(WCOL[0],"&lt;5")}${sw(WCOL[1],"5–8")}${sw(WCOL[2],"8–12")}${sw(WCOL[3],"12+ m/s")}`:`<b>Wind</b> no forecast for ${esc(when)}`);
-  if(FLOW.on.c)parts.push(F.nC?`<b>Current ${esc(when)}</b> <span class="fl-src"><i class="fl-pale"></i>pale: rough model <i class="fl-strong"></i>bold: ${F.dk?"DMI model, ":""}tide table or crew</span> ${sw(CCOL[0],"weak")}${sw(CCOL[1],"")}${sw(CCOL[2],"strong")} · up to ${fnum(F.maxC,1)} m/s here`:`<b>Current</b> ${T-Date.now()>60*3600e3?"the ocean forecast reaches about 2½ days ahead":"no current data here"}`);
-  el.onclick=()=>el.classList.toggle("open");
+  if(FLOW.on.c)parts.push(F.nC?`<b>Current ${esc(when)}</b> <span class="fl-src">${S.flowModel?`<i class="fl-pale"></i>pale: rough model `:""}<i class="fl-strong"></i>bold: ${F.dk?"DMI model, ":""}tide table or crew</span> <button type="button" class="fl-mb" data-flmodel>${S.flowModel?"Hide":"Show"} the rough model</button> ${sw(CCOL[0],"weak")}${sw(CCOL[1],"")}${sw(CCOL[2],"strong")} · up to ${fnum(F.maxC,1)} m/s here`:`<b>Current</b> ${S.flowModel?(T-Date.now()>60*3600e3?"the ocean forecast reaches about 2½ days ahead":"no current data here"):"no reliable current data here"} ${S.flowModel?"":`<button type="button" class="fl-mb" data-flmodel>Show the rough model</button>`}`);
+  el.onclick=e=>{const b=e.target.closest&&e.target.closest("[data-flmodel]");if(b){e.stopPropagation();S.flowModel=!S.flowModel;lsSet("dk-flowmodel",S.flowModel);flowField();flowRun();return}el.classList.toggle("open")};
   el.innerHTML=`<em class="fl-tap">${FLOW.on.w&&FLOW.on.c?"Wind and current":FLOW.on.w?"Wind":"Current"} ${esc(when)} · tap for key</em>`+parts.map(p=>`<span>${p}</span>`).join("")+`<small>${FLOW.on.c&&F.dk?"DMI storm surge model (current) · ":""}MET Norway${FLOW.on.c&&F.nB&&F.nB.length?` · ${esc(F.nB.join(", "))} from the tide table`:""}${FLOW.on.c&&F.nL?` · your crew's current observations at ${F.nL} site${F.nL===1?"":"s"}`:""}</small>`;el.hidden=false}
 
 /* ---------- v195: the crew's own current observations, and each site's "current clock" ----------
@@ -6338,7 +6353,10 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 /* the run from Saltstraumen east past Tuv (Sveet) into Svefjorden: the same water, same timing, slower as it widens */
 const SVEET={name:"Sveet",ref:[67.2887,14.3909],off:101,peak:1.4,refRange:220,inDir:95,rm:450,pts:[]};
 const STRAITS=[{name:"Saltstraumen",ref:[67.2887,14.3909],off:101,peak:3.5,refRange:220,inDir:160,rm:320,
-  pts:[[67.2367,14.6060],[67.2308,14.6114],[67.2249,14.6168]]}];
+  pts:[[67.2367,14.6060],[67.2308,14.6114],[67.2249,14.6168]],
+  /* v205: the water that goes through the strait has to come from somewhere: on a rising tide it is drawn in from Saltfjorden
+     towards the north mouth, and spreads out from the south mouth towards Sveet and Skjerstadfjorden (the other way when it falls) */
+  mouths:[[67.2372,14.6055,"in"],[67.2244,14.6175,"out"]],r0:160,reach:3200}];
 async function straitAt(st,T){const td=await tideAround(st.ref[0],st.ref[1],T);if(!td||!td.ext||td.ext.length<3)return null;
   const sl=td.ext.map((e,i)=>({t:e[0]+st.off*60e3,kind:e[2],h:e[1],prev:td.ext[i-1]}));let a=null,b=null;
   for(let i=0;i<sl.length-1;i++)if(sl[i].t<=T&&sl[i+1].t>T){a=sl[i];b=sl[i+1];break}if(!a)return null;
@@ -6377,7 +6395,7 @@ function moreMenu(){let d=$("#moreDlg");if(!d){d=document.createElement("dialog"
    Post "I'm diving Saturday 10:00 at Tuv"; the crew sees it here and in the bell, taps I'm in or Maybe,
    and gets an e-mail about it if they want (trips.sql). A trip never points at a private site: it is posted as "a private spot". */
 const TRIP_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg>';
-S.trips=null;S.tripJoins=[];S.tripErr=null;
+S.trips=null;S.tripJoins=[];S.tripErr=null;S.flowModel=lsGet("dk-flowmodel")===true;
 async function loadTrips(){if(!sb||!S.user)return;
   const {data,error}=await sb.from("dive_trips").select("*").eq("cancelled",false).gte("starts_at",new Date(Date.now()-8*3600e3).toISOString()).order("starts_at").limit(40);
   if(error){S.tripErr=/dive_trips|schema cache|does not exist/i.test(errMsg(error))?"setup":errMsg(error);S.trips=[];renderTrips();return}
@@ -6832,7 +6850,7 @@ async function renderCond(s){
   const [fr,tr,orr,slr]=await Promise.allSettled([getForecast(s.lat,s.lon),getTide(s.lat,s.lon),getOcean(s.lat,s.lon),hasSlack(s)?slackFor(s):Promise.resolve(null)]);
   if(S.sel!==s.id||!$("#condBox")||(condTarget(S.siteT)||Date.now())-T>60e3||T-(condTarget(S.siteT)||Date.now())>60e3)return;
   const oc=orr.status==="fulfilled"?orr.value:null,vT=oc?waveStatus(s,oceanAt(oc,T)):null;
-  const hz=Math.max(48*3600e3,T-now+8*3600e3);let h="";
+  const hz=Math.max(48*3600e3,T-now+8*3600e3);let h="",wkb="",rest=""; /* v204: wind, waves and tide first; the week, visibility, sun and moon after */
   if(fr.status==="fulfilled"){
     const fc=fr.value,w=windAt(fc,T),st=w?windStatus(s,w):null;
     if(st){
@@ -6842,10 +6860,9 @@ async function renderCond(s){
       h+=`<div class="cnow">${arrowSVG(st.dir)}<div><strong style="color:${LV[lvl][1]}">${LV[lvl][0]} ${esc(when)}</strong><span>Wind ${fnum(st.sp,0)} m/s${w[3]!=null?` (gusts ${fnum(st.g,0)})`:""} from ${st.sec}${w[4]!=null?`, air ${fnum(w[4],0)} °C`:""}</span>${vT?`<span style="display:block">Sea: ${esc(oceanLine(vT))}</span>`:""}<span class="small" style="display:block;margin:0">${esc(why)}</span></div></div>`;
     }else if(fut)h+=`<p class="small" style="margin:0 0 6px">The wind forecast does not reach ${esc(when)}.</p>`;
     h+=windStrip(s,fc,now,T,hz)+waveStrip(s,oc,now,T,hz);
-    h+=`<button type="button" class="btn ghost wkbtn" data-week="${esc(s.id)}">The week ahead</button>`;
+    wkb=`<button type="button" class="btn ghost wkbtn" data-week="${esc(s.id)}">The week ahead</button>`;
   }else{h+=`<p class="small err" style="margin:0 0 8px">Weather: ${esc(fr.reason?.message||"could not be fetched")}</p>`;if(vT)h+=`<p style="margin:0 0 4px">Sea ${esc(when)}: ${esc(oceanLine(vT))}</p>`+waveStrip(s,oc,now,T,hz)}
-  h+=`<div class="cvis" id="cVis"></div>`;
-  h+=sunLine(s.lat,s.lon,T,fut)+moonLine(T,tr.status==="fulfilled"?tr.value:null);
+  rest=`<div class="cvis" id="cVis"></div>`+sunLine(s.lat,s.lon,T,fut)+moonLine(T,tr.status==="fulfilled"?tr.value:null);
   if(tr.status==="fulfilled"){
     const td=tr.value,from=fut?T-6.5*3600e3:now,next=td.ext.filter(e=>e[0]>from).slice(0,4);
     const ph=tidePhaseTxt(td,T);
@@ -6863,6 +6880,7 @@ async function renderCond(s){
     else if((s.tideMode||"none")==="none")winTxt=`<p class="small" style="margin:4px 0 0">Set a dive window under Edit to get “next good time”.</p>`;
     h+=tideCurve(td,wins,now,T,Math.max(36*3600e3,T-now+8*3600e3),slv)+winTxt;
   }else h+=`<p class="small" style="margin:6px 0 0">Tide: ${esc(tr.reason?.message||"could not be fetched")}.${ccAt(s.lat,s.lon)==="no"?' <a href="https://kartverket.no/til-sjos/se-havniva" target="_blank" rel="noopener">See sea level at Kartverket</a>':""}</p>`;
+  h+=wkb+rest;
   h+=`<p class="small" style="margin:8px 0 0">${ccAt(s.lat,s.lon)==="no"?"Weather and ocean forecast from MET Norway, tide from Kartverket (CC BY 4.0), rainfall for the visibility forecast from Open-Meteo.":"Weather from MET Norway. Waves and sea temperature from MET Norway or Open-Meteo, water level and tide from "+(ccAt(s.lat,s.lon)==="dk"?"DMI (or Open-Meteo where DMI has nothing)":"Open-Meteo's model")+", not for navigation. Rainfall from Open-Meteo."} A forecast, not a guarantee: check the conditions yourself.</p>`;
   el.innerHTML=`<div class="cond">${chips}${h}</div>`;wire();fillVis(s,T);
 }
