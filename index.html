@@ -155,7 +155,7 @@ img{max-width:100%}
 .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
 
 form.f label{display:block;font-size:13.5px;color:var(--muted);margin:12px 0 3px}
-form.f input[type=text],form.f input[type=number],form.f input[type=date],form.f select,form.f textarea{
+form.f input[type=text],form.f input[type=number],form.f input[type=date],form.f input[type=time],form.f select,form.f textarea{
   width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 form.f textarea{min-height:62px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
@@ -2924,6 +2924,111 @@ button.wc-v{display:block;width:100%;text-align:left;font:inherit;color:inherit;
 .wc-site b{font-size:15.5px}.wc-site small{opacity:.75;font-size:12.5px}
 .wc-site em{font-style:normal;opacity:.5;font-size:20px}
 .ph-opt.on{border-color:#6a24b8;box-shadow:inset 0 0 0 2px #6a24b8}
+
+/* ---------- v209 ---------- */
+form.f input[type=time]{min-width:0}
+@media (prefers-color-scheme:dark){input[type=date],input[type=time]{color-scheme:dark}
+  .maptools .qbtn{background:rgba(127,211,200,.10)!important;color:#A9DDD5!important;border-color:rgba(127,211,200,.4)!important}
+  .maptools .qbtn.on{background:#2E9E62!important;color:#fff!important}
+  .maptools #cfBar:not(.on){background:rgba(170,120,240,.13)!important;color:#CDB2F4!important;border-color:rgba(170,120,240,.5)!important}
+  .maptools #wfBar:not(.on){background:rgba(120,180,235,.13)!important;color:#A9D0F0!important;border-color:rgba(120,180,235,.5)!important}}
+/* dive site: the answer first */
+.gl{margin:0 0 10px}
+.gl button{font:inherit;color:inherit;text-align:left;cursor:pointer}
+.gl-v{display:flex;gap:11px;align-items:flex-start;width:100%;padding:11px 13px;border-radius:12px;border:1px solid color-mix(in oklab,var(--b) 55%,transparent);background:color-mix(in oklab,var(--b) 13%,transparent)}
+.gl-v i{flex:none;width:14px;height:14px;margin-top:4px;border-radius:50%;background:var(--b)}
+.gl-v b{display:block;font-size:17px;line-height:1.25}.gl-v small{display:block;font-size:13px;opacity:.82;margin-top:2px;line-height:1.35}
+.gl-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:7px}
+.gl-t{position:relative;display:flex;flex-direction:column;gap:1px;padding:8px 9px 8px 11px;min-width:0;border-radius:11px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.gl-t::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--b,transparent)}
+.gl-t small{font-size:12px;opacity:.75}.gl-t b{font-size:18px;line-height:1.2;white-space:nowrap}.gl-t b em{font-style:normal;font-size:12.5px;font-weight:600;opacity:.8}
+.gl-t span{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gl-ar{vertical-align:-2px}
+.gl .sel{border-color:var(--alpha);box-shadow:inset 0 0 0 1px var(--alpha)}
+.gl-x{margin-top:7px;padding:10px 12px;border-radius:11px;background:var(--panel);border:1px solid var(--alpha);font-size:14px;line-height:1.45}.gl-x p{margin:3px 0 0}
+.vrep>summary{cursor:pointer;font-weight:600;color:var(--alpha);padding:6px 0;list-style:none}.vrep>summary::-webkit-details-marker{display:none}.vrep>summary::before{content:"+ "}.vrep[open]>summary::before{content:"– "}
+.lvq{display:flex;gap:6px;align-items:stretch}.lvq input{flex:1 1 60px;min-width:56px!important}.lvq button{flex:1 1 0;min-width:0;min-height:42px;border-radius:9px;border:1px solid var(--line);background:none;color:inherit;font:600 15px Barlow,sans-serif;cursor:pointer}.lvq button.on{background:#1d6f8c;color:#fff;border-color:#1d6f8c}
+.lmore{margin:12px 0 0}.lmore>summary{cursor:pointer;font-weight:600;color:var(--alpha);padding:8px 0}
+.strip-l{display:flex;align-items:center;gap:5px;margin:8px 0 2px;font-size:12.5px}.strip-l b{margin-right:5px}.strip-l i{width:9px;height:9px;border-radius:50%;background:var(--b);margin-left:5px}
+body.ph #toast{bottom:calc(90px + env(safe-area-inset-bottom))!important}
+.wkbtn{border:1px solid var(--line)!important;border-radius:10px;padding:8px 14px!important}.wkbtn::after{content:" ›"}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bd-sc.l2{color:#fff}}
+body.ph .sppop{position:fixed!important;left:10px!important;right:70px!important;top:calc(env(safe-area-inset-top) + 118px)!important;width:auto!important;max-width:none!important;max-height:52dvh;z-index:1650}
+body.ph form.vform{display:flex;flex-wrap:wrap;gap:7px}body.ph form.vform>*{min-width:0;box-sizing:border-box}body.ph form.vform #vVis{flex:0 0 96px;width:96px}body.ph form.vform #vNote{flex:1 1 120px;width:auto}body.ph form.vform .vwhen,body.ph form.vform #vSave{flex:1 1 100%}
+/* points */
+.bd-sc{flex-direction:column;height:auto!important;min-height:38px;min-width:46px!important;line-height:1.05!important;padding:4px 6px}.bd-sc small{font-size:10.5px;font-weight:600;line-height:1.1}
+.bd-how{margin-top:6px;font-size:12.5px;color:var(--muted)}.bd-how summary{cursor:pointer;font-weight:600;color:var(--alpha)}.bd-how p{margin:4px 0 0;line-height:1.45}
+/* symbols in lists and sheets */
+.ph-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--c);color:#fff}
+.lh-acts .lh-a{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:center;padding:9px 12px}
+.lh-a .ph-ic{grid-row:1/3}.lh-a b{align-self:end;line-height:1.2}.lh-a small{align-self:start;line-height:1.3}.lh-a[data-lh="log"] .ph-ic{background:rgba(43,29,0,.16);color:#2B1D00}
+.ps-t{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:10px;text-align:left}.ps-t span{min-width:0}.ps-t span b,.ps-t span small{display:block}
+.ph-row{flex-direction:row!important;align-items:center!important;gap:12px!important;min-height:54px!important;padding:8px 12px!important}
+.ph-row>span{flex:1;min-width:0}.ph-row b{display:block;font-size:15.5px!important;line-height:1.25}.ph-row small{display:block;font-size:12.5px;line-height:1.35}
+.ph-row.on{border-color:#7fd3c8;box-shadow:inset 0 0 0 1px #7fd3c8}.ph-row em{font-style:normal;font-weight:700;color:#2fa36b;font-size:18px}
+.ph-note{opacity:.75;margin:2px 4px 0!important}
+.ph-tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph-tool{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:10px;align-items:center;min-height:62px;padding:9px 10px;border-radius:13px;border:1px solid var(--line,#e2d6bd);background:var(--panel,#fff);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ph-tool .ph-ic{grid-row:1/3}.ph-tool b{align-self:end;font-size:14.5px;line-height:1.2}.ph-tool small{align-self:start;font-size:12px;line-height:1.25;opacity:.75}
+.ph-tile span small{display:block;font-size:11.5px;font-weight:500;opacity:.9;margin-top:1px}
+.wd{border:1px solid var(--line);border-radius:12px;padding:0 13px}.wd summary{cursor:pointer;font-weight:600;padding:11px 0;font-size:15px}.wd p{margin:0 0 12px;font-size:14px;line-height:1.5}
+/* sheets */
+.plansheet:focus,.loghub:focus{outline:none}
+.plansheet{padding-top:0!important}.plansheet .ps-grab{margin:8px auto 0!important}
+.plansheet .lh-h{position:sticky;top:0;z-index:5;background:inherit;margin:0 -16px 6px;padding:8px 10px 8px 16px;min-height:44px}
+.lh-h .dlgx{float:none!important;position:static!important;margin:0!important;min-width:0!important;min-height:0!important;width:40px!important;height:40px!important;border:0!important;background:rgba(127,140,150,.18)!important;font-size:20px!important}
+@media (max-width:760px){
+  .loghub,.limdlg{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:88dvh;border-radius:18px 18px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom))}
+  .plansheet{max-height:88dvh;padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
+/* phone: search, weather bar and one slim strip of buttons */
+body.ph #gWrap{right:62px}body.ph #gSearch{height:44px;border-radius:22px}
+body.ph .ph-avbtn{width:44px;height:44px;border-width:2px}
+body.ph #hud{top:calc(env(safe-area-inset-top) + 60px)!important}
+body.ph[data-phs="tall"] #hud{visibility:hidden}
+body.ph #hud .hud-row{display:flex;gap:0;padding:4px 3px;border-radius:14px;overflow:hidden;background:rgba(9,28,45,.93)}
+body.ph #hud .hud-i{flex:1 1 0;min-width:0;justify-content:center;gap:0;padding:4px 1px;border-radius:10px;position:relative}
+body.ph #hud .hud-i+.hud-i::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:1px;background:rgba(241,230,200,.16)}
+body.ph #hud .hud-i svg{display:none}
+body.ph #hud .ph-hv{align-items:center;flex-direction:column-reverse;gap:1px;min-width:0}
+body.ph #hud .ph-lb{font-size:11px;opacity:.8}body.ph #hud .ph-v{font-size:14px;letter-spacing:-.1px}
+body.ph .leaflet-top.leaflet-right{top:calc(env(safe-area-inset-top) + 118px)!important}
+body.ph .leaflet-top.leaflet-right>#lyrBtn{display:none!important}
+body.ph .leaflet-top.leaflet-right>.phfabs{gap:0!important;border-radius:14px;overflow:hidden;background:rgba(9,28,45,.93)!important;border:1px solid rgba(241,230,200,.2)!important;box-shadow:0 3px 12px rgba(0,0,0,.35)!important;margin-right:10px!important}
+body.ph .phfabs .phfab,body.ph .phfabs #locBtn{position:relative!important;width:50px!important;height:46px!important;border-radius:0!important;border:0!important;background:none!important;box-shadow:none!important;color:#F1E6C8!important;font-size:10.5px!important;font-weight:600!important;gap:3px!important}
+body.ph .phfabs .phfab+*::before,body.ph .phfabs #locBtn+*::before,body.ph .phfabs #locBtn::before{content:"";position:absolute;left:9px;right:9px;top:0;height:1px;background:rgba(241,230,200,.16)}
+body.ph .phfabs #locBtn{left:0!important;top:0!important;margin:0!important}
+body.ph[data-phs="tall"] .leaflet-bottom{visibility:hidden}
+body.ph .phfabs svg,body.ph .phfabs #locBtn svg{width:18px!important;height:18px!important}
+body.ph .phfabs #phCur.on{background:#6a24b8!important;color:#fff!important}
+body.ph .phfabs #locBtn.on{color:#7DB6FF!important}
+body.ph .phfabs #phLyr.open{background:rgba(241,230,200,.16)!important}
+body.ph #phLyr b{position:absolute;top:3px;right:6px;min-width:15px;height:15px;border-radius:8px;background:#1ea5ae;color:#fff;font:700 10px/15px Barlow,sans-serif;text-align:center}body.ph #phLyr b[hidden]{display:none}
+body.ph .leaflet-control.ph-show.lyrbtn,body.ph .leaflet-control.ph-show .lyrbtn,body.ph .ph-show.msbtn{width:auto!important;min-width:50px;height:46px!important;padding:0 8px!important;border-radius:12px!important}
+body.ph .leaflet-control.ph-show:not(.lyrbtn) .lyrbtn::after{content:none}
+/* phone: the tab bar */
+body.ph #phTabs .ph-log{margin-top:-20px}#phTabs .ph-log i{width:54px!important;height:54px!important}#phTabs .ph-log svg{width:26px;height:26px}#phTabs .ph-log span{margin-top:-1px}
+#phTabs button{padding-top:3px!important}#phTabs button svg{width:22px;height:22px}
+/* phone: the sheet */
+body.ph .panel{padding:2px 14px 90px!important}
+body.ph .panel>.back{position:static;width:auto;margin:0 0 4px -6px;padding:6px;background:none!important;box-shadow:none!important;color:var(--alpha)!important;font-size:14px;transform:none!important;pointer-events:auto!important;text-shadow:none}
+body.ph .panel>.back::before,body.ph .panel>.back::after{display:none!important}
+body.ph .bd,body.ph .trips{margin-top:0}
+.bd-lead{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.bd-lead>span:first-child{flex:1;min-width:0}.bd-lead small{display:block;font-size:12.5px;opacity:.8}.bd-lead b{display:block;font:400 20px/1.2 "Young Serif",Georgia,serif}.bd-lead em{font-style:normal;font-size:14px}.bd-lead .bd-sc small{font-size:10.5px;opacity:1}
+body.ph .sact .btn{flex:1 1 auto;height:42px;justify-content:center}
+body.ph .lyrpanel{position:fixed;top:calc(env(safe-area-inset-top) + 60px)!important;left:8px!important;right:8px!important;bottom:calc(66px + env(safe-area-inset-bottom));max-height:none!important;z-index:1600;background:#081A2E}
+/* PC: names under the buttons on the map */
+@media (min-width:761px){
+  .leaflet-top.leaflet-right .lyrbtn,#maxBtn,#minMap,.msbtn,.leaflet-control-layers-toggle{width:62px!important;height:44px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:9px!important;box-sizing:border-box;font:600 10.5px/1 Barlow,system-ui,sans-serif;color:#0f2a3f}
+  .leaflet-top.leaflet-right .lyrbtn.on{color:#F1E6C8}.leaflet-top.leaflet-right .lyrbtn:is(.expbtn,.spbtn,.stbtn,.arbtn).on{color:#10262E}
+  .leaflet-top.leaflet-right .lyrbtn::before,#maxBtn::before,#minMap::before,.msbtn::before,.leaflet-control-layers-toggle::before{content:attr(data-lb);order:2;white-space:nowrap}
+  .leaflet-top.leaflet-right .lyrbtn svg,#maxBtn svg,#minMap svg,.msbtn svg{width:18px;height:18px}
+  .leaflet-top.leaflet-right .leaflet-control-layers-toggle{width:62px!important;height:44px!important;background-position:center 5px!important;background-size:19px 19px!important;justify-content:flex-end!important;padding-bottom:7px;text-decoration:none;color:#0f2a3f!important}
+  .leaflet-top.leaflet-right .leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none!important}
+  body.mapmax #minMap{display:none!important}body.replaying .msbtn,.mapcol.img .msbtn{display:none!important}
+  .leaflet-top.leaflet-left .leaflet-control-zoom{margin-left:10px}.leaflet-top.leaflet-left .leaflet-bar a{width:58px}
+  #minMap{top:134px}.mapcol.img #minMap{top:60px}
+  .gwrap{left:84px;right:92px}.hud{left:84px;max-width:calc(100% - 176px)}.lyrpanel{right:84px}
+  .top #addChartBtn{display:none!important}}
 </style>
 </head>
 <body>
@@ -3042,7 +3147,7 @@ button.wc-v{display:block;width:100%;text-align:left;font:inherit;color:inherit;
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v208 (Phones: names on buttons, flow modes, site list)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v209 (Plain answers: verdict, symbols, word list)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -3312,6 +3417,7 @@ function whoBtn(name,label){return `<button type="button" class="whob" data-prof
    the rest dimmed. Next, Back, the arrow keys, or a tap on the lit-up part move on; Esc or "Skip tour" ends it. It shows once per person,
    and "Take the tour" in the menu starts it again. Parts that aren't on screen (narrow screens, map not shown) are skipped. */
 function tourSteps(){const admin=S.me&&S.me.role==="admin",crew=(S.crew&&S.crew.name)||"your crew",noSites=!(S.sites||[]).length;
+  if(S.ph){try{phState("peek")}catch(e){}return phTour(admin,crew,noSites)}
   return [
   {t:`Welcome to SeaHunter`,b:`This is ${crew}'s own map and dive log. Only your crew sees what you put in. This short tour shows where everything is.`},
   {el:["#placeBtn"],t:"Add your dive sites",b:"Tap here, then tap the map where the site is. Fill in access, depth and species. A site marked “Only for you” stays secret, also from the crew."},
@@ -3334,7 +3440,7 @@ function startTour(){endTour(true);const steps=tourSteps().filter(s=>!s.el||tour
   $("#tourNext").onclick=()=>tourGo(1);$("#tourBack").onclick=()=>tourGo(-1);$("#tourSkip").onclick=()=>endTour();root.querySelector(".tour-spot").onclick=()=>tourGo(1);
   tourShow();addEventListener("resize",tourShow);addEventListener("keydown",tourKeys,true)}
 function tourKeys(e){if(!S.tour)return;if(e.key==="Escape"){e.preventDefault();e.stopPropagation();endTour()}else if(e.key==="ArrowRight"){e.preventDefault();tourGo(1)}else if(e.key==="ArrowLeft"){e.preventDefault();tourGo(-1)}}
-function tourGo(d){const T=S.tour;if(!T)return;const n=T.i+d;if(n<0)return;if(n>=T.steps.length){const s=T.steps[T.i];endTour();if(s.go)setTimeout(()=>{const b=$("#placeBtn");if(b)b.click()},50);return}T.i=n;tourShow()}
+function tourGo(d){const T=S.tour;if(!T)return;const n=T.i+d;if(n<0)return;if(n>=T.steps.length){const s=T.steps[T.i];endTour();if(s.go)setTimeout(()=>{if(S.ph){phLog();return}const b=$("#placeBtn");if(b)b.click()},50);return}T.i=n;tourShow()}
 function tourShow(){const T=S.tour;if(!T)return;const s=T.steps[T.i],root=T.root,bub=root.querySelector(".tour-bub"),spot=root.querySelector(".tour-spot"),arrow=root.querySelector(".tour-arrow");
   $("#tourN").textContent=`${T.i+1} of ${T.steps.length}`;$("#tourT").textContent=s.t;$("#tourB").textContent=s.b;
   const last=T.i===T.steps.length-1;$("#tourNext").textContent=last?(s.go||"Done"):"Next";$("#tourBack").hidden=T.i===0;$("#tourSkip").hidden=last;
@@ -4295,7 +4401,7 @@ function initLeaflet(){
   /* v132/v133: crews outside Norway get satellite (default) and the world depth map instead of Kartverket's Norwegian maps. Norway is unchanged */
   const CC=crewCC(),emod=CC==="no"?null:emodLayer();
   const chart=seaChartLayer(CC==="no"?sea:null);
-  const BASES=CC==="no"?{"Sjøkart":chart,"Satellite":sat,"Topographic":topo,"Greyscale":grey}:{"Satellite":sat,"Sea chart":chart,"Depth map":emod},BKEY=CC==="no"?"dk-base":"dk-base-w",B0=CC==="no"?chart:sat;
+  const BASES=CC==="no"?{"Sea chart":chart,"Satellite":sat,"Topographic":topo,"Greyscale":grey}:{"Satellite":sat,"Sea chart":chart,"Depth map":emod},BKEY=(lsGet("dk-base")==="Sjøkart"&&lsSet("dk-base","Sea chart"),CC==="no"?"dk-base":"dk-base-w"),B0=CC==="no"?chart:sat;
   S.lmap=L.map(lmapEl,{zoomControl:true,renderer:L.svg({padding:.5})}).setView(...crewView());S.lmap.addLayer(S.lmap.options.renderer);
   S.lmap.createPane("heatPane").style.zIndex=390;S.heatLayer=L.layerGroup().addTo(S.lmap);
   (BASES[lsGet(BKEY)]||B0).addTo(S.lmap);
@@ -4708,7 +4814,7 @@ function renderTabs(){
   fitHdr();
 }
 /* header: hide the least important labels/buttons, step by step, until the active chart tab fits */
-const HK=["hkg","hk1","hka","hk2","hs1","hs2","hs3","hs4","hk3","hk4","hk5","hk6","hk7","hk8","hk9"];
+const HK=["hk1","hka","hkg","hk2","hs1","hs2","hs3","hs4","hk3","hk4","hk5","hk6","hk7","hk8","hk9"];
 function fitHdr(){try{const h=$("header.top"),t=$("#tabs");if(!h||!t)return;HK.forEach(c=>h.classList.remove(c));if(!h.offsetParent)return;
   const a=t.querySelector(".tab.on")||t.querySelector(".tab");const need=()=>Math.min(t.scrollWidth,Math.max(a?a.offsetWidth:0,72));
   for(const c of HK){if(t.clientWidth>=need()&&h.scrollWidth<=h.clientWidth+1)break;h.classList.add(c)}
@@ -4806,7 +4912,7 @@ function renderFrames(){
 /* ---------- panel ---------- */
 function renderPanel(){if(S.view==="list")renderListView();else if(S.view==="site")renderSiteView();else if(S.view==="area")renderAreaView();}
 function renderListView(){
-  panel.innerHTML=`<div id="startCard"></div><div id="tripsCard"></div><div id="yearTeaser"></div><div id="bestDive"></div><div id="highlights"></div><div id="dexTeaser"></div>
+  panel.innerHTML=`<div id="startCard"></div><div id="bdLead"></div><div id="tripsCard"></div><div id="bestDive"></div><div id="tripsLow"></div><div id="yearTeaser"></div><div id="highlights"></div><div id="dexTeaser"></div>
     <div class="lhead"><div class="lhead-t"><h2 id="lTitle"></h2><p class="sub" id="lSub"></p><p class="lvis" id="lVis"></p></div>
 </div>
     <p class="small" id="condNote" style="margin:4px 0 0"></p>
@@ -4987,7 +5093,7 @@ function renderSiteBody(){
     <div class="tags">${s.access?`<span class="tag">${ACCESS[s.access]}</span>`:""}${s.rating?`<span class="tag">${dots(s.rating)}</span>`:""}${s._priv?'<span class="tag p">Only for you</span>':""}</div>
     ${others.length?`<div class="links" style="margin:-6px 0 12px">Show on: ${others.map(c=>`<button class="btn ghost" style="padding:0 6px" data-go="${esc(c.id)}">${esc(c.name)}</button>`).join("")}</div>`:""}
     <div class="sact" role="group" aria-label="Log at this site"><button type="button" class="btn primary" data-sdo="log">+ Log dive</button><button type="button" class="btn" data-sdo="vis">Visibility</button><button type="button" class="btn" data-sdo="cur">Current</button><button type="button" class="btn ghost" data-sdo="edit">Edit</button></div>
-    <div id="siteHero"></div><div id="visBox"></div><div id="condBox"></div><div id="slackBox"></div><div id="curBox"></div>
+    <div id="siteHero"></div><div id="condBox"></div><div id="visBox"></div><div id="slackBox"></div><div id="curBox"></div>
     
     ${facts.length?`<dl class="facts">${facts.map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>`:""}
     ${wind?`<div class="windbox">${rose(s.wind||[],false,96)}<p><strong>Tolerates wind from ${esc(wind)}</strong>Green sectors give shelter at the site.</p></div>`:shWindboxHTML(s)}<div id="doBox"></div><div id="pubBox"></div>
@@ -5015,12 +5121,12 @@ function spark(L){
   return `<svg class="spark" viewBox="0 0 ${W} ${H+14}" width="100%" role="img" aria-label="Visibility per dive">${pts.map((p,i)=>{const h=Math.max(2,p.vis/max*H);return `<rect x="${i*bw+2}" y="${H-h}" width="${Math.max(2,bw-4)}" height="${h}" rx="2" fill="var(--alpha)"><title>${esc(fdate(p.date))}: ${fnum(p.vis)} m</title></rect>`}).join("")}
   <text x="0" y="${H+11}">${esc(fdate(pts[0].date,true))}</text><text x="${W}" y="${H+11}" text-anchor="end">${esc(fdate(pts[pts.length-1].date,true))}</text><text x="${W}" y="9" text-anchor="end">visibility, max ${fnum(max)} m</text></svg>`;
 }
-function logFormHTML(){return `<form class="f logform" id="logForm"><p class="editban" id="lEditBan" hidden></p><div class="three"><div><label for="lDate">Date</label><input type="date" id="lDate" value="${today()}" required></div><div><label for="lTime">Time</label><input type="time" id="lTime" value="${new Date().toTimeString().slice(0,5)}"></div><div><label for="lVis">Visibility (m)</label><input type="number" id="lVis" step="0.5" min="0"></div></div>
-  <div class="two"><div><label for="lTemp">Water temp (°C)</label><input type="number" id="lTemp" step="0.5"></div><div><label for="lDepth">Max depth (m)</label><input type="number" id="lDepth" step="0.5" min="0"></div></div>
-  <label for="lCond">Conditions (current, wind, tide)</label><input type="text" id="lCond" placeholder="E.g. slack, 1 h after low tide">
+function logFormHTML(){return `<form class="f logform" id="logForm"><p class="editban" id="lEditBan" hidden></p><div class="two"><div><label for="lDate">Date</label><input type="date" id="lDate" value="${today()}" required></div><div><label for="lTime">Time</label><input type="time" id="lTime" value="${new Date().toTimeString().slice(0,5)}"></div></div>
+  <label for="lVis">How far could you see? (metres)</label><div class="lvq"><input type="number" id="lVis" step="0.5" min="0" inputmode="decimal" placeholder="m">${[2,4,6,8,10,15].map(v=>`<button type="button" data-lv="${v}">${v}</button>`).join("")}</div>
   <label for="lBuddyNew">Dived with</label><div class="buddies" id="lBuddies"></div>
-  <label for="lNotes">Notes</label><textarea id="lNotes" placeholder="What you saw, what worked"></textarea>
-  ${catchEditorHTML()}<div class="err" id="lErr"></div><div style="margin-top:10px;display:flex;gap:8px"><button class="btn primary" id="lSave">Log the dive</button><button type="button" class="btn ghost" id="lCancel" hidden>Cancel</button></div></form>`}
+  ${catchEditorHTML()}<details class="lmore" id="lMore"><summary>More: depth, temperature, conditions, notes</summary><div class="two"><div><label for="lDepth">Max depth (m)</label><input type="number" id="lDepth" step="0.5" min="0" inputmode="decimal"></div><div><label for="lTemp">Water temp (°C)</label><input type="number" id="lTemp" step="0.5" inputmode="decimal"></div></div>
+  <label for="lCond">Conditions (current, wind, tide)</label><input type="text" id="lCond" placeholder="E.g. slack, 1 h after low tide">
+  <label for="lNotes">Notes</label><textarea id="lNotes" placeholder="What you saw, what worked"></textarea></details><div class="err" id="lErr"></div><div style="margin-top:10px;display:flex;gap:8px"><button class="btn primary" id="lSave">Log the dive</button><button type="button" class="btn ghost" id="lCancel" hidden>Cancel</button></div></form>`}
 function renderLogs(){
   const el=$("#logList");if(!el)return;
   if(!S.logs.length){el.innerHTML=`<p class="emptytxt">No dives logged here yet.</p>`;return}
@@ -5967,7 +6073,7 @@ function minTxt(m){const a=Math.abs(m),h=Math.floor(a/60),mm=a%60;return (h?`${h
 function slackRuleTxt(s){const g=slackRef(s).short;if(s.slackHw!=null&&s.slackHw===s.slackLw)return `Turns ${minTxt(s.slackHw)} high and low tide in ${esc(g)}`;
   return `Turns ${[s.slackHw!=null?minTxt(s.slackHw)+" high tide":"",s.slackLw!=null?minTxt(s.slackLw)+" low tide":""].filter(Boolean).join(" and ")} in ${esc(g)}`}
 function slackStrength(d){if(d==null)return "";const a=Math.abs(d);return a>=160?"sterk":a>=110?"middels":"svak"}
-function slackDiffHTML(e){if(e.diff==null)return "";const st=slackStrength(e.diff);return ` <span class="sldiff s-${st}" title="Difference from the previous ${e.kind==="high"?"low tide":"high tide"}: ${e.diff>0?"+":""}${e.diff} cm (${{sterk:"strong",middels:"moderate",svak:"weak"}[st]||st} current before slack water)">${e.diff>0?"+":"−"}${Math.abs(e.diff)}</span>`}
+function slackDiffHTML(e){if(e.diff==null)return "";const st=slackStrength(e.diff);return ` <span class="sldiff s-${st}" title="Difference from the previous ${e.kind==="high"?"low tide":"high tide"}: ${e.diff>0?"+":""}${e.diff} cm (${{sterk:"strong",middels:"moderate",svak:"weak"}[st]||st} current before slack water)">${{sterk:"strong tide",middels:"medium tide",svak:"weak tide"}[st]}</span>`}
 function slackNow(v,now=Date.now()){if(!v)return{};return{cur:v.ev.find(x=>x.a<=now&&x.b>=now),next:v.ev.find(x=>x.a>now)}}
 function durShort(ms){const m=Math.max(0,Math.round(ms/60e3)),h=Math.floor(m/60),mm=m%60;return h?`${h} h ${mm} min`:`${mm} min`}
 function durTiny(ms){const m=Math.max(0,Math.round(ms/60e3)),h=Math.floor(m/60),mm=m%60;return h?`${h}h ${mm}m`:`${mm}m`}
@@ -6041,21 +6147,21 @@ function hudSlackSite(){const pt=S.hud.at;const sel=S.view==="site"&&getSite(S.s
 function hudItems(){const pt=S.hud.at;if(!pt)return[];const now=Date.now(),out=[];
   const w=S.hud.wx?windAt(S.hud.wx,now):null;
   const sea=S.hud.oc?oceanAt(S.hud.oc,now):null;
-  if(w)out.push({k:"wx",ic:wxIcon(w[5]),tx:`${w[4]!=null?fnum(w[4],0)+"°":""} ${fnum(w[2],0)} m/s`,sx:w[4]!=null?fnum(w[4],0)+"°":`${fnum(w[2],0)} m/s`,ti:`${wxName(w[5])||"Weather"}, ${fnum(w[2],0)} m/s from ${DIRS[Math.round(w[1]/45)%8]}`});
+  if(w)out.push({k:"wx",ic:wxIcon(w[5]),tx:`Wind ${fnum(w[2],0)} m/s${w[4]!=null?` · ${fnum(w[4],0)}°`:""}`,sx:w[4]!=null?fnum(w[4],0)+"°":`${fnum(w[2],0)} m/s`,ti:`${wxName(w[5])||"Weather"}, ${fnum(w[2],0)} m/s from ${DIRS[Math.round(w[1]/45)%8]}`});
   if(sea&&(sea[1]!=null||sea[3]!=null)){const sec=sea[2]!=null?DIRS[Math.round(sea[2]/45)%8]:"";
-    out.push({k:"sea",ic:seaIcon(),tx:[sea[1]!=null?fnum(sea[1],1)+" m":"",sea[3]!=null?fnum(sea[3],0)+"°":""].filter(Boolean).join(" · "),sx:sea[1]!=null?fnum(sea[1],1)+"m":fnum(sea[3],0)+"°",
+    out.push({k:"sea",ic:seaIcon(),tx:[sea[1]!=null?"Waves "+fnum(sea[1],1)+" m":"",sea[3]!=null?"sea "+fnum(sea[3],0)+"°":""].filter(Boolean).join(" · "),sx:sea[1]!=null?fnum(sea[1],1)+"m":fnum(sea[3],0)+"°",
       ti:`Sea: ${[sea[1]!=null?`waves ${fnum(sea[1],1)} m${sec?" from "+sec:""}`:"",sea[3]!=null?`sea ${fnum(sea[3],1)} °C`:""].filter(Boolean).join(", ")}`})}
   const td=S.hud.td;if(td&&td.ext){const prev=td.ext.filter(e=>e[0]<=now).pop(),next=td.ext.find(e=>e[0]>now);
     if(next){const near=prev&&now-prev[0]<25*60e3?prev:next[0]-now<25*60e3?next:null;
-      const dir=near?0:next[2]==="high"?1:-1,lbl=near?(near[2]==="high"?"High tide now":"Low tide now"):`${next[2]==="high"?"High":"Low"} ${hm(next[0])}`;
+      const dir=near?0:next[2]==="high"?1:-1,lbl=near?(near[2]==="high"?"High tide now":"Low tide now"):`${next[2]==="high"?"High tide":"Low tide"} ${hm(next[0])}`;
       out.push({k:"td",ic:tideIcon(dir),tx:lbl,sx:near?"now":hm(next[0]),ti:near?`${near[2]==="high"?"High tide":"Low tide"} now (${hm(near[0])}), the current turns`:`${next[2]==="high"?"Rising":"Falling"} water, ${next[2]==="high"?"high tide":"low tide"} at ${hm(next[0])}`})}}
   const m=moonInfo(now);out.push({k:"moon",ic:moonSVG(m.ph,20),tx:m.tide==="spring"?"Spring tide":m.tide==="nipp"?"Neap tide":MOON_SHORT[m.name]||m.name,sx:m.tide==="spring"?"Spring":"",ti:`${m.name} (${Math.round(m.illum*100)} %)${m.tide==="spring"?" · spring tide: strong current":m.tide==="nipp"?" · neap tide: weak current":""}`,hi:m.name==="Full moon"||m.tide==="spring"});
   const st=sunDay(now,pt.lat,pt.lon),sn=st.sun;
   if(sn.never==="down")out.push({k:"sun",ic:sunIcon(false),tx:"Midnight sun",ti:"The sun doesn't set today"});
   else if(sn.never==="up")out.push({k:"sun",ic:sunIcon(true),tx:"Polar night",ti:"The sun doesn't rise today"});
-  else if(now<sn.rise)out.push({k:"sun",ic:sunIcon(false),tx:`Up ${hm(sn.rise)}`,sx:hm(sn.rise),ti:`Sunrise ${hm(sn.rise)}`});
-  else if(now<sn.set)out.push({k:"sun",ic:sunIcon(true),tx:`Down ${hm(sn.set)}`,sx:hm(sn.set),ti:`Sunset ${hm(sn.set)} (${durShort(sn.set-now)} daylight left)`});
-  else{const tm=sunDay(now+864e5,pt.lat,pt.lon).sun;out.push({k:"sun",ic:sunIcon(false),tx:tm.rise?`Up ${hm(tm.rise)}`:"Dark",sx:tm.rise?hm(tm.rise):"",ti:tm.rise?`Sunrise ${hm(tm.rise)} tomorrow`:"Dark"})}
+  else if(now<sn.rise)out.push({k:"sun",ic:sunIcon(false),tx:`Sunrise ${hm(sn.rise)}`,sx:hm(sn.rise),ti:`Sunrise ${hm(sn.rise)}`});
+  else if(now<sn.set)out.push({k:"sun",ic:sunIcon(true),tx:`Sunset ${hm(sn.set)}`,sx:hm(sn.set),ti:`Sunset ${hm(sn.set)} (${durShort(sn.set-now)} daylight left)`});
+  else{const tm=sunDay(now+864e5,pt.lat,pt.lon).sun;out.push({k:"sun",ic:sunIcon(false),tx:tm.rise?`Sunrise ${hm(tm.rise)}`:"Dark",sx:tm.rise?hm(tm.rise):"",ti:tm.rise?`Sunrise ${hm(tm.rise)} tomorrow`:"Dark"})}
   const ss=hudSlackSite(),sv=ss&&S.slackEv[ss.id];
   if(!sv)out.push({k:"slack",ic:SLACK_ICON,dim:true,tx:ss?"Slack water …":"Slack water",sx:"",ti:ss?(S.slackErr[ss.id]?`${ss.name}: tide data could not be fetched`:`${ss.name}: fetching tide data`):"Slack water isn't set up for any sites yet. Tap to see how."});
   if(sv){const {cur,next}=slackNow(sv,now);out.push({k:"slack",site:ss,ic:SLACK_ICON,on:!!cur,tx:cur?"Slack now":next?`Slack in ${durTiny(next.a-now)}`:"–",sx:cur?"now":next?durTiny(next.a-now).replace(" ",""):"",ti:`${ss.name}: ${cur?`slack water now, until ${hm(cur.b)}`:next?`slack water ${hm(next.a)}–${hm(next.b)}`:"no slack water in the forecast"}`})}
@@ -6075,7 +6181,7 @@ function hudDetail(k){const pt=S.hud.at,now=Date.now();if(!pt)return"";
     return `<b>Slack water · ${esc(ss.name)}</b>${up.map(e=>`<div class="hd-row${e.a<=now?" on":""}"><span>${esc(dayLbl(e.a)==="today"?"":dayLbl(e.a)+" ")}${hm(e.a)}–${hm(e.b)}</span><span>${e.kind==="high"?"high":"low"}</span><span>${slackDiffHTML(e)}</span></div>`).join("")}<button type="button" class="linkbtn" data-hsite="${esc(ss.id)}">Open ${esc(ss.name)} ›</button>`}
   return ""}
 function renderHud(){queueMicrotask(hudPlace);const el=$("#hud");if(!el)return;if(!isLive()||!S.hud.at){el.hidden=true;return}
-  const items=hudItems();if(!items.length){el.hidden=true;return}el.hidden=false;
+  const items=S.ph?phHud(hudItems()):hudItems();if(!items.length){el.hidden=true;return}el.hidden=false;
   el.innerHTML=`<div class="hud-row">${items.map(it=>`<button type="button" class="hud-i${it.on?" on":""}${it.hi?" hi":""}${it.dim?" dim":""}${S.hud.open===it.k?" open":""}" data-k="${it.k}" title="${esc(it.ti)}" aria-label="${esc(it.ti)}">${it.ic}<span class="ph-hv"><span class="ph-v">${esc(hudPhV(it))}</span><span class="ph-lb">${esc(hudPhL(it))}</span></span><span class="lg">${esc(it.tx)}</span>${it.sx!=null?`<span class="sm">${esc(it.sx)}</span>`:`<span class="sm">${esc(it.tx)}</span>`}</button>`).join("")}</div>
     ${S.hud.open&&items.some(it=>it.k===S.hud.open)?`<div class="hud-pop">${hudDetail(S.hud.open)}</div>`:""}`;
   el.querySelectorAll("[data-k]").forEach(b=>b.onclick=e=>{e.stopPropagation();S.hud.open=S.hud.open===b.dataset.k?null:b.dataset.k;renderHud()});
@@ -6433,17 +6539,17 @@ function curDialog(s){let d=$("#curDlg");if(!d){d=document.createElement("dialog
    nearest the middle of the map. */
 function logHubSites(){const c=S.lmap?S.lmap.getCenter():null,list=S.sites.filter(x=>x&&x.name);
   const d=x=>c&&x.lat!=null?c.distanceTo([+x.lat,+x.lon]):1e12;return list.sort((a,b)=>d(a)-d(b))}
-function logHub(){let d=$("#logHubDlg");if(!d){d=document.createElement("dialog");d.id="logHubDlg";d.className="loghub";document.body.appendChild(d)}
+function logHub(){let d=$("#logHubDlg");if(!d){d=document.createElement("dialog");d.id="logHubDlg";d.tabIndex=-1;d.setAttribute("autofocus","");d.className="loghub";document.body.appendChild(d)}
   const list=logHubSites();
   if(!list.length){d.innerHTML=`<div class="lh-h"><h3>Log a dive</h3><button type="button" class="dlgx" aria-label="Close">×</button></div><p>First add the dive site: tap <b>New dive site</b> and place it on the map.</p>`;d.querySelector(".dlgx").onclick=()=>d.close();d.showModal();return}
   const pick=(S.view==="site"&&S.sel&&getSite(S.sel))?S.sel:(S.lastSite&&getSite(S.lastSite))?S.lastSite:list[0].id;
   d.innerHTML=`<div class="lh-h"><h3>Just been in the water?</h3><button type="button" class="dlgx" aria-label="Close">×</button></div>
     <label class="lh-site">Dive site<select id="lhSite">${list.map(x=>`<option value="${esc(x.id)}"${x.id===pick?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>
     <div class="lh-acts">
-      <button type="button" class="lh-a" data-lh="log"><b>Log the dive</b><small>Date, visibility, depth, catch, who you dived with</small></button>
-      <button type="button" class="lh-a" data-lh="vis"><b>Report visibility</b><small>Quick: how far could you see</small></button>
-      <button type="button" class="lh-a" data-lh="cur"><b>Log the current</b><small>Which way the water moved, and how strong</small></button>
-      <button type="button" class="lh-a" data-lh="trip"><b>Plan a dive</b><small>Going out soon? Let the crew know and join</small></button>
+      <button type="button" class="lh-a" data-lh="log">${phIc("book","gold")}<b>Log the dive</b><small>Date, visibility, depth, catch, who you dived with</small></button>
+      <button type="button" class="lh-a" data-lh="vis">${phIc("eye","sea")}<b>Report visibility</b><small>Quick: how far could you see</small></button>
+      <button type="button" class="lh-a" data-lh="cur">${phIc("cur","flow")}<b>Log the current</b><small>Which way the water moved, and how strong</small></button>
+      <button type="button" class="lh-a" data-lh="trip">${phIc("cal","kelp")}<b>Plan a dive</b><small>Going out soon? Let the crew know and join</small></button>
     </div><p class="small lh-n">Sites are listed with the nearest to the middle of the map first.</p>`;
   d.querySelector(".dlgx").onclick=()=>d.close();
   d.querySelectorAll("[data-lh]").forEach(b=>b.onclick=()=>{const id=$("#lhSite").value,s=getSite(id);d.close();if(b.dataset.lh==="trip"){if(s)S.lastSite=s.id;tripDialog();return}if(!s)return;siteDo(s,b.dataset.lh)});
@@ -6451,8 +6557,8 @@ function logHub(){let d=$("#logHubDlg");if(!d){d=document.createElement("dialog"
 /* open the site (if needed) and go straight to the form */
 function siteDo(s,what){const go=()=>{if(what==="cur"){curDialog(s);return}
     const target=what==="log"?$("#logForm"):$("#visBox"),focus=what==="log"?$("#lDate"):($("#vVis")||$("#visBox button"));
-    if(!target)return;target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
-    target.classList.remove("flashit");void target.offsetWidth;target.classList.add("flashit");if(focus)setTimeout(()=>focus.focus({preventScroll:true}),350)};
+    if(!target)return;{const dt=target.querySelector("details.vrep");if(dt)dt.open=true;if(what==="vis")S.visOpen=s.id}target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+    target.classList.remove("flashit");void target.offsetWidth;target.classList.add("flashit");if(focus&&!S.ph)setTimeout(()=>focus.focus({preventScroll:true}),350)};
   if(S.view==="site"&&S.sel===s.id)go();else{openSite(s.id);setTimeout(go,250)}}
 /* ---------- v197: your limits, shown where the colours are used ---------- */
 function limChip(){const k=myLimKey();return `<button type="button" class="limchip" data-limopen title="How much wind and waves you are happy to dive in. Changes the colours for you only.">Your limits: <b>${esc(LIMS[k].name)}</b> ›</button>`}
@@ -6482,12 +6588,13 @@ async function straitAt(st,T){const td=await tideAround(st.ref[0],st.ref[1],T);i
    "+" holds New dive site and Draw. The usual buttons stay on bigger screens. */
 function planLabel(){const l=$("#planLbl");if(!l)return;const sel=$("#condSel"),o=sel&&sel.selectedOptions[0];
   l.textContent=!S.condSel||S.condSel==="off"?"Plan dive":(o?o.textContent:"Plan dive").replace(/^Diving\s*/i,"").replace(/^./,c=>c.toUpperCase())}
-function planSheet(){let d=$("#planDlg");if(!d){d=document.createElement("dialog");d.id="planDlg";d.className="plansheet";document.body.appendChild(d);
+function planSheet(){let d=$("#planDlg");if(!d){d=document.createElement("dialog");d.id="planDlg";d.tabIndex=-1;d.setAttribute("autofocus","");d.className="plansheet";document.body.appendChild(d);
     d.addEventListener("click",e=>{if(e.target===d)d.close()})}
   const sel=$("#condSel"),opts=sel?[...sel.options].filter(o=>o.value!=="off"&&!o.disabled):[];
-  const tog=(id,lbl,on,sub)=>`<button type="button" class="ps-t${on?" on":""}" data-ps="${id}" aria-pressed="${!!on}"><b>${lbl}</b><small>${sub}</small></button>`;
+  const PSI={cm:["gauge","kelp"],cf:["cur","flow"],wf:["wind","wind"],wk:["cal","gold"]};
+  const tog=(id,lbl,on,sub)=>`<button type="button" class="ps-t${on?" on":""}" data-ps="${id}" aria-pressed="${!!on}">${phIc(PSI[id][0],PSI[id][1])}<span><b>${lbl}</b><small>${sub}</small></span></button>`;
   d.innerHTML=`<div class="ps-grab" aria-hidden="true"></div><div class="lh-h"><h3>Plan the dive</h3><button type="button" class="dlgx" aria-label="Close">×</button></div>
-    <p class="ps-k">When do you want to dive?</p>
+    <p class="ps-k">Pick a time. You get the weather, the sea and your sites ranked, best first.</p>
     <div class="ps-times" role="radiogroup" aria-label="Dive time">${opts.map(o=>`<button type="button" class="chip${o.value===S.condSel?" on":""}" role="radio" aria-checked="${o.value===S.condSel}" data-pt="${esc(o.value)}">${esc(o.textContent.replace(/^Diving\s*/i,"").replace(/^./,c=>c.toUpperCase()))}</button>`).join("")}</div>
     <p class="ps-k">Show on the map</p>
     <div class="ps-grid">${tog("cm","Conditions",!!S.cm,"Waves and visibility")}${tog("cf","Current",lyrOn("cflow"),"How the water moves")}${tog("wf","Wind",lyrOn("wflow"),"Strength and direction")}${tog("wk","Week",false,"The week ahead here")}</div>
@@ -6498,9 +6605,9 @@ function planSheet(){let d=$("#planDlg");if(!d){d=document.createElement("dialog
     if(w==="cm"){$("#cmBar").click()}else if(w==="cf"){$("#cfBar").click()}else if(w==="wf"){$("#wfBar").click()}else if(w==="wk"){d.close();$("#wkBar").click();return}else if(w==="fit"){d.close();$("#zfit").click();return}
     setTimeout(()=>{if(d.open)planSheet()},50)});
   if(!d.open)d.showModal()}
-function moreMenu(){let d=$("#moreDlg");if(!d){d=document.createElement("dialog");d.id="moreDlg";d.className="plansheet";document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}
+function moreMenu(){let d=$("#moreDlg");if(!d){d=document.createElement("dialog");d.id="moreDlg";d.tabIndex=-1;d.setAttribute("autofocus","");d.className="plansheet";document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}
   d.innerHTML=`<div class="ps-grab" aria-hidden="true"></div><div class="lh-h"><h3>Add to the map</h3><button type="button" class="dlgx" aria-label="Close">×</button></div>
-    <div class="lh-acts"><button type="button" class="lh-a" data-mm="here"><b>New dive site where I am</b><small>Uses the phone's GPS</small></button><button type="button" class="lh-a" data-mm="site"><b>New dive site</b><small>Tap the map where it is</small></button><button type="button" class="lh-a" data-mm="draw"><b>Draw</b><small>An area, a line or a route</small></button><button type="button" class="lh-a" data-mm="trip"><b>Plan a dive</b><small>Let the crew know and join</small></button></div>`;
+    <div class="lh-acts"><button type="button" class="lh-a" data-mm="here">${phIc("here","wind")}<b>New dive site where I am</b><small>Uses the phone's GPS</small></button><button type="button" class="lh-a" data-mm="site">${phIc("pin","flow")}<b>New dive site</b><small>Tap the map where it is</small></button><button type="button" class="lh-a" data-mm="draw">${phIc("draw","red")}<b>Draw</b><small>An area, a line or a route</small></button><button type="button" class="lh-a" data-mm="trip"><b>Plan a dive</b><small>Let the crew know and join</small></button></div>`;
   d.querySelector(".dlgx").onclick=()=>d.close();
   d.querySelectorAll("[data-mm]").forEach(b=>b.onclick=()=>{d.close();if(b.dataset.mm==="trip"){tripDialog();return}if(b.dataset.mm==="here"){locHere();return}$(b.dataset.mm==="site"?"#placeBtn":"#drawBtn").click()});
   d.showModal()}
@@ -6519,7 +6626,8 @@ async function loadTrips(){if(!sb||!S.user)return;
 const tripWhen=ts=>{const d=new Date(ts),t0=new Date();t0.setHours(0,0,0,0);const dd=Math.round((new Date(d).setHours(0,0,0,0)-t0)/864e5);
   const day=dd===0?"Today":dd===1?"Tomorrow":d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"});return `${day} ${hm(d.getTime())}`};
 function tripWhere(t){const s=t.site_id&&getSite(t.site_id);return t.place||(s?s.name:"a dive spot")}
-function renderTrips(){const el=$("#tripsCard");if(!el)return;if(S.trips==null){el.innerHTML="";return}
+function renderTrips(){const el=$("#tripsCard");if(!el)return;
+  {const low=$("#tripsLow"),bd=$("#bestDive");if(low&&bd){if((S.trips||[]).length)bd.parentNode.insertBefore(el,bd);else low.parentNode.insertBefore(el,low)}}if(S.trips==null){el.innerHTML="";return}
   const mine=t=>t.author===S.user.id,J=t=>S.tripJoins.filter(j=>j.trip_id===t.id),my=t=>S.tripJoins.find(j=>j.trip_id===t.id&&j.user_id===S.user.id);
   let h=`<section class="trips"><div class="tr-h"><div><h3>Who's diving?</h3><p class="small">Plan a dive and the crew can join</p></div><button type="button" class="btn tr-new" id="trNew">+ Plan a dive</button></div>`;
   if(S.tripErr==="setup")h+=`<p class="small err">Run trips.sql in Supabase to turn on planned dives.</p>`;
@@ -6889,7 +6997,7 @@ async function whenCard(loading){const el=$("#whenCard");if(!el)return;const T=S
   const head=(sub)=>`<div class="wc-h"><div><span class="wc-k">When do you wanna dive?</span><h3>${esc(when)}</h3>${sub||""}</div><button type="button" class="wc-x" aria-label="Close" title="Close">×</button></div>`;
   const wire=()=>{el.querySelector(".wc-x").onclick=whenCardHide;el.querySelectorAll("[data-wcs]").forEach(b=>b.onclick=()=>{if(S.ph)whenCardHide();openSite(b.dataset.wcs);try{focusSite(b.dataset.wcs)}catch(e){}});
     const v=el.querySelector("button.wc-v"),l=el.querySelector(".wc-list");if(v&&l)v.onclick=()=>{S.wcList=!S.wcList;l.hidden=!S.wcList;v.setAttribute("aria-expanded",S.wcList);
-      const m=v.querySelector(".wc-more");if(m)m.innerHTML=S.wcList?`Hide the list <em aria-hidden="true">▴</em>`:`Show the ${l.children.length} sites, best first <em aria-hidden="true">▾</em>`;if(S.wcList)l.scrollIntoView({behavior:"smooth",block:"nearest"})}};
+      const m=v.querySelector(".wc-more");if(m)m.innerHTML=S.wcList?`Hide the list <em aria-hidden="true">▴</em>`:`Show the ${l.children.length} sites, best first <em aria-hidden="true">▾</em>`;if(S.wcList&&!S.ph)l.scrollIntoView({behavior:"smooth",block:"nearest"})}};
   const sites=S.sites.filter(s=>s.lat!=null&&s.lon!=null);
   if(!sites.length){el.innerHTML=head()+`<p class="wc-empty">Add a dive site with a position on the map, and this shows the conditions there.</p>`;el.hidden=false;wire();return}
   const have=sites.filter(s=>S.cond[s.id]);
@@ -6976,7 +7084,7 @@ async function renderCond(s){
       const lvl=Math.max(st.lvl,vT?vT.lvl:0);
       let why=!st.has?"Shelter unknown, judged only by strength.":st.auto?(st.lee?`Sheltered from ${st.sec}: only ${shKm(st.fetch)} of open water that way.`:st.part?`Partly sheltered from ${st.sec}: ${shKm(st.fetch)} of open water that way.`:`Open to ${st.sec}: ${shKm(st.fetch)} of open water that way.`):st.lee?`The site tolerates wind from ${st.sec}.`:`The site is not registered as sheltered from ${st.sec}.`;
       if(vT&&vT.lvl>st.lvl)why=`The waves decide: ${fnum(vT.wh,1)} m${vT.sec?" from "+vT.sec:""}${vT.lee?" (the site is sheltered from that direction)":""}.`;
-      h+=`<div class="cnow">${arrowSVG(st.dir)}<div><strong style="color:${LV[lvl][1]}">${LV[lvl][0]} ${esc(when)}</strong><span>Wind ${fnum(st.sp,0)} m/s${w[3]!=null?` (gusts ${fnum(st.g,0)})`:""} from ${st.sec}${w[4]!=null?`, air ${fnum(w[4],0)} °C`:""}</span>${vT?`<span style="display:block">Sea: ${esc(oceanLine(vT))}</span>`:""}<span class="small" style="display:block;margin:0">${esc(why)}</span></div></div>`;
+      h+=glanceHTML(s,{lvl,when,why,st,w,vT,T,now,fut,td:tr.status==="fulfilled"?tr.value:null,sl:slr.status==="fulfilled"?slr.value:null});
     }else if(fut)h+=`<p class="small" style="margin:0 0 6px">The wind forecast does not reach ${esc(when)}.</p>`;
     h+=windStrip(s,fc,now,T,hz)+waveStrip(s,oc,now,T,hz);
     wkb=`<button type="button" class="btn ghost wkbtn" data-week="${esc(s.id)}">The week ahead</button>`;
@@ -7011,7 +7119,7 @@ function windStrip(s,fc,now,T=now,hz=48*3600e3){
   pts.forEach((p,i)=>{const st=windStatus(s,p),x0=x(p[0]),x1=i<pts.length-1?x(pts[i+1][0]):W,h=Math.max(3,p[2]/maxS*H);
     bars+=`<rect x="${x0.toFixed(1)}" y="${(H-h).toFixed(1)}" width="${Math.max(1,x1-x0-1).toFixed(1)}" height="${h.toFixed(1)}" fill="${LV[st.lvl][1]}"><title>${esc(dayLbl(p[0]))} ${hm(p[0])}: ${fnum(p[2],0)} m/s from ${st.sec}</title></rect>`;
     const d=new Date(p[0]);if(d.getMinutes()===0&&d.getHours()%6===0)lbl+=`<line x1="${x0}" x2="${x0}" y1="0" y2="${H}" stroke="var(--line)"/><text x="${x0+2}" y="${H+11}">${d.getHours()===0?esc(d.toLocaleDateString("en-GB",{weekday:"short"})):String(d.getHours()).padStart(2,"0")}</text>`});
-  return `<svg class="spark" viewBox="0 -2 ${W} ${H+16}" width="100%" role="img" aria-label="Wind ahead">${lbl}${bars}${tMark(x,T,now,t0,t1,H)}</svg>`;
+  return `<p class="strip-l"><b>Wind ahead</b> <i style="--b:${LV[0][1]}"></i>good <i style="--b:${LV[1][1]}"></i>doubtful <i style="--b:${LV[2][1]}"></i>too much</p><svg class="spark" viewBox="0 -2 ${W} ${H+16}" width="100%" role="img" aria-label="Wind ahead">${lbl}${bars}${tMark(x,T,now,t0,t1,H)}</svg>`;
 }
 function tideCurve(td,wins,now,T=now,hz=36*3600e3,slk=null){
   const pts=td.pts.filter(p=>p[0]>=now-2*3600e3&&p[0]<=now+hz);if(pts.length<4)return"";
@@ -7114,9 +7222,9 @@ function renderVis(s){
   el.innerHTML=`<div class="visq">${r0?`<p style="margin:0 0 6px"><strong class="vbig${fresh?"":" old"}">Visibility ${fnum(r0.vis,1)} m</strong> <span class="small">${esc(ago(r0.created_at))}, ${mine(r0)?"you":esc(r0.author_name||"a member")}${noteTxt(r0)}</span>${editBtn(r0)}</p>`:`<p class="small" style="margin:0 0 6px">No visibility report in the last 14 days.</p>`}
     ${R.length>1?`<p class="small" style="margin:0 0 6px">Before: ${R.slice(1).map(r=>`${fnum(r.vis,1)} m ${esc(ago(r.created_at))}${mine(r)?"":", "+esc(r.author_name||"")}${editBtn(r)}`).join(" · ")}</p>`:""}
     ${ed?`<p class="vedhead">Editing your report from ${esc(visWhen(ed.created_at))}</p>`:""}
-    ${ed?"":`<div class="vquick" role="group" aria-label="Visibility now"><span>Visibility now:</span>${[2,4,6,8,10,15,20].map(v=>`<button type="button" data-qv="${v}">${v} m</button>`).join("")}</div>`}<form class="f vform" id="vForm"><input type="number" id="vVis" min="0" step="0.5" placeholder="Visibility (m)" aria-label="Visibility in metres" required value="${ed?esc(String(ed.vis)):""}"><input type="text" id="vNote" placeholder="${ed&&ed.note==="Fra dykkelogg"?"Comment (from the dive log)":"Comment (optional)"}" aria-label="Comment" value="${ed&&ed.note!=="Fra dykkelogg"?esc(ed.note||""):""}"><button class="btn primary" id="vSave">${ed?"Save changes":"Report visibility"}</button>
+    <details class="vrep"${ed||S.visOpen===s.id?" open":""}><summary>${ed?"Edit your report":"Report visibility"}</summary>${ed?"":`<div class="vquick" role="group" aria-label="Visibility now"><span>Visibility now:</span>${[2,4,6,8,10,15,20].map(v=>`<button type="button" data-qv="${v}">${v} m</button>`).join("")}</div>`}<form class="f vform" id="vForm"><input type="number" id="vVis" min="0" step="0.5" placeholder="Visibility (m)" aria-label="Visibility in metres" required value="${ed?esc(String(ed.vis)):""}"><input type="text" id="vNote" placeholder="${ed&&ed.note==="Fra dykkelogg"?"Comment (from the dive log)":"Comment (optional)"}" aria-label="Comment" value="${ed&&ed.note!=="Fra dykkelogg"?esc(ed.note||""):""}"><button class="btn primary" id="vSave">${ed?"Save changes":"Report visibility"}</button>
       <div class="vwhen"><span>When</span><input type="date" id="vDate" value="${d0}" max="${today()}" aria-label="Date of the dive" required><input type="time" id="vTime" value="${t0}" aria-label="Time" required>${ed?"":`<button type="button" class="linkbtn" id="vNow"${" hidden"}>Now</button>`}</div>
-      ${ed?`<div class="vedbtns"><button type="button" class="btn ghost danger" id="vDel">Delete</button><button type="button" class="btn ghost" id="vCancel">Cancel</button></div>`:""}</form>
+      ${ed?`<div class="vedbtns"><button type="button" class="btn ghost danger" id="vDel">Delete</button><button type="button" class="btn ghost" id="vCancel">Cancel</button></div>`:""}</form></details>
     ${S.visErr?`<p class="small err">${esc(S.visErr)}</p>`:""}<div class="err" id="vErr"></div></div>`;
   let touched=!!ed;
   el.querySelectorAll("[data-qv]").forEach(b=>b.onclick=()=>{$("#vVis").value=b.dataset.qv;$("#vForm").requestSubmit()});
@@ -7449,7 +7557,7 @@ S.editLog=null;
 function startEditLog(id){
   const l=S.logs.find(x=>x.id===id);if(!l)return;S.editLog=id;
   const v=(k,val)=>{const el=$("#"+k);if(el)el.value=val??""};
-  v("lDate",l.date);v("lTime",l.time_of_day||"");v("lVis",l.vis);v("lTemp",l.temp);v("lDepth",l.depth);v("lCond",l.cond);v("lNotes",l.notes);S.buddySel=[...(l.buddies||[])];renderBuddyPicker();
+  v("lDate",l.date);v("lTime",l.time_of_day||"");v("lVis",l.vis);v("lTemp",l.temp);v("lDepth",l.depth);v("lCond",l.cond);v("lNotes",l.notes);{const m=$("#lMore");if(m)m.open=true}S.buddySel=[...(l.buddies||[])];renderBuddyPicker();
   $("#cRows").innerHTML="";for(const c of S.catches.filter(c=>c.log_id===id))addCatchRow(c);
   const ban=$("#lEditBan");ban.hidden=false;ban.textContent=`Editing the dive ${fdate(l.date)}${l.author!==S.user.id&&l.author_name?" (logged by "+l.author_name+")":""}. If you remove a species from the list, it is deleted from the dive.`;
   $("#lSave").textContent="Save changes";$("#lCancel").hidden=false;$("#lErr").textContent="";
@@ -7546,7 +7654,7 @@ function waveStrip(s,oc,now,T=now,hz=48*3600e3){
   const W=360,H=28,t0=pts[0][0],t1=pts[pts.length-1][0],x=t=>(t-t0)/(t1-t0)*W,mx=Math.max(1.5,...pts.map(p=>p[1]));
   let bars="";pts.forEach((p,i)=>{const st=waveStatus(s,p),x0=x(p[0]),x1=i<pts.length-1?x(pts[i+1][0]):W,h=Math.max(3,p[1]/mx*H);
     bars+=`<rect x="${x0.toFixed(1)}" y="${(H-h).toFixed(1)}" width="${Math.max(1,x1-x0-1).toFixed(1)}" height="${h.toFixed(1)}" fill="${LV[st.lvl][1]}"><title>${esc(dayLbl(p[0]))} ${hm(p[0])}: waves ${fnum(p[1],1)} m${st.sec?" from "+st.sec:""}</title></rect>`});
-  return `<p class="small" style="margin:6px 0 2px">Waves ahead</p><svg class="spark" viewBox="0 -2 ${W} ${H+4}" width="100%" role="img" aria-label="Wave height ahead">${bars}${tMark(x,T,now,t0,t1,H)}</svg>`;
+  return `<p class="strip-l"><b>Waves ahead</b></p><svg class="spark" viewBox="0 -2 ${W} ${H+4}" width="100%" role="img" aria-label="Wave height ahead">${bars}${tMark(x,T,now,t0,t1,H)}</svg>`;
 }
 
 /* ---------- visibility forecast: learns from the group's own visibility reports ----------
@@ -7784,6 +7892,7 @@ async function bdCompute(force){const key=S.bd.when+"|"+S.bd.sp;if(S.bd.busy)ret
   out.sort((x,y)=>(y.best?y.best.sc:-1)-(x.best?x.best.sc:-1)||(x.best&&y.best?x.a-y.a:0)||x.s.name.localeCompare(y.s.name,"nb"));
   S.bd.res=out;S.bd.m=m;S.bd.at=Date.now();S.bd.busy=false;renderBestDive();
   if(S.bd.key!==S.bd.when+"|"+S.bd.sp)bdCompute()}
+const BD_W=["","Poor","Fair","Good","Great"];
 function bdLvl(sc){return sc>=80?4:sc>=62?3:sc>=40?2:1}
 function bdWhen(r){const d=dayLbl(r.a);return `${d[0].toUpperCase()+d.slice(1)} ${hm(r.a)}–${hm(r.b)}`}
 function bdTags(r){const x=r.best,st=x.st,t=[];
@@ -7802,15 +7911,19 @@ function renderBestDive(){const el=$("#bestDive");if(!el)return;const B=S.bd,cm=
   let body="";
   if(!B.res)body=`<p class="bd-wait">Calculating${B.busy&&B.prog[1]?` … ${B.prog[0]} of ${B.prog[1]} sites`:" …"}</p>`;
   else{const ok=B.res.filter(r=>r.best),none=B.res.filter(r=>r.none),err=B.res.filter(r=>r.err),skip=B.res.filter(r=>r.skip),show=B.all?ok:ok.slice(0,3),spl=B.sp?spn(B.sp).toLocaleLowerCase("nb"):"";
-    body=ok.length?`${B.all&&ok.length>3?`<div class="bd-topbar"><span>All ${ok.length} sites</span><button type="button" class="linkbtn" data-bdmore>Show fewer</button></div>`:""}<ol class="bd-l">${show.map((r,i)=>`<li><button type="button" class="bd-r" data-bs="${esc(r.s.id)}" data-bt="${r.best.t}"><span class="bd-n">${i+1}</span><span class="bd-m"><b>${esc(r.s.name)}</b><span class="bd-when">${esc(bdWhen(r))}</span><span class="bd-tags">${bdTags(r).map(t=>`<i>${esc(t)}</i>`).join("")}</span></span><span class="bd-sc l${bdLvl(r.best.sc)}" title="Points out of 100">${r.best.sc}</span></button></li>`).join("")}</ol>${ok.length>3?`<button type="button" class="linkbtn bd-more" id="bdMore" data-bdmore>${B.all?"Show fewer":`Show all ${ok.length}`}</button>`:""}`
+    body=ok.length?`${B.all&&ok.length>3?`<div class="bd-topbar"><span>All ${ok.length} sites</span><button type="button" class="linkbtn" data-bdmore>Show fewer</button></div>`:""}<ol class="bd-l">${show.map((r,i)=>`<li><button type="button" class="bd-r" data-bs="${esc(r.s.id)}" data-bt="${r.best.t}"><span class="bd-n">${i+1}</span><span class="bd-m"><b>${esc(r.s.name)}</b><span class="bd-when">${esc(bdWhen(r))}</span><span class="bd-tags">${bdTags(r).map(t=>`<i>${esc(t)}</i>`).join("")}</span></span><span class="bd-sc l${bdLvl(r.best.sc)}" title="${r.best.sc} points out of 100">${r.best.sc}<small>${BD_W[bdLvl(r.best.sc)]}</small></span></button></li>`).join("")}</ol>${ok.length>3?`<button type="button" class="linkbtn bd-more" id="bdMore" data-bdmore>${B.all?"Show fewer":`Show all ${ok.length}`}</button>`:""}`
       :`<p class="bd-none">${B.sp&&skip.length===B.res.length?`No sites have recorded ${esc(spl)} yet. Log the catch, or write the species under “Species” at the site.`:`No sites look divable ${B.when==="h0"?"right now":/^h\d/.test(B.when)?"around "+hm(Date.now()+ +B.when.slice(1)*3600e3):B.when==="idag"?"for the rest of the day":B.when==="imorgen"?"tomorrow":"in the next 48 hours"}${B.sp?` for ${esc(spl)}`:""}.`}</p>`;
     const notes=[];
     if(none.length)notes.push(`${none.length} ${none.length===1?"site is":"sites are"} not divable in the period`);
     if(B.sp&&skip.length&&ok.length)notes.push(`${skip.length} sites without recorded ${spl} are hidden`);
     if(B.res.some(r=>r.closed))notes.push(`${spn(B.sp)} is protected for part of the period`);
     if(err.length)notes.push(`forecast missing for ${err.length} ${err.length===1?"site":"sites"}`);
-    if(B.m&&!B.m.ok)notes.push(`the visibility forecast comes when you have ${VIS_MIN} visibility measurements (have ${B.m.n})`);
-    body+=`<p class="bd-foot">${notes.length?esc(notes.join(" · "))+". ":""}${crewCC()==="no"?"Wind and waves from MET, tide from Kartverket":"Wind from MET, waves from MET or Open-Meteo, tide from "+(crewCC()==="dk"?"DMI":"Open-Meteo's model")}, daylight, visibility forecast and season. A suggestion, not a guarantee.</p>`}
+    if(B.m&&!B.m.ok)notes.push(`The visibility forecast comes when you have ${VIS_MIN} visibility measurements (have ${B.m.n})`);
+    body+=`<p class="bd-foot">${notes.length?esc(notes.join(" · "))+". ":""}${crewCC()==="no"?"Wind and waves from MET, tide from Kartverket":"Wind from MET, waves from MET or Open-Meteo, tide from "+(crewCC()==="dk"?"DMI":"Open-Meteo's model")}, daylight, visibility forecast and season. A suggestion, not a guarantee.</p>`;
+    body+=`<details class="bd-how"><summary>What do the points mean?</summary><p>Each site gets 0–100 points for its best hour: wind and shelter, waves, tide or slack water, daylight, expected visibility and the season. <b>80+</b> great, <b>62+</b> good, <b>40+</b> fair, below that poor. The points help you choose between sites. They don't tell you that a dive is safe.</p></details>`}
+  const top=B.res&&B.res.find(r=>r.best);
+  const lead=top?`<button type="button" class="bd-lead" data-bs="${esc(top.s.id)}" data-bt="${top.best.t}"><span><small>Best dive ${({"48":"in the next 48 hours",idag:"today",imorgen:"tomorrow",h0:"right now"})[B.when]||"around "+hm(Date.now()+ +String(B.when).slice(1)*3600e3)}${B.sp?`, ${esc(spn(B.sp).toLocaleLowerCase("nb"))}`:""}</small><b>${esc(top.s.name)}</b><em>${esc(bdWhen(top))}</em></span><span class="bd-sc l${bdLvl(top.best.sc)}">${top.best.sc}<small>${BD_W[bdLvl(top.best.sc)]}</small></span></button>`:"";
+  {const lb=$("#bdLead");if(lb){lb.innerHTML=lead;const q=lb.querySelector("[data-bs]");if(q)q.onclick=()=>{S.siteT="t"+q.dataset.bt;openSite(q.dataset.bs);focusSite(q.dataset.bs)}}}
   el.innerHTML=`<section class="bd"><div class="bd-h"><div><h3>Where do we dive?</h3><p>Best time at each site · ${limChip()}</p></div><button type="button" class="bd-re" id="bdRe" title="Recalculate" aria-label="Recalculate"${B.busy?" disabled":""}>↻</button></div>
     <div class="bd-q chips" role="group" aria-label="Quick times">${qchips}</div><div class="bd-f"><span class="chips">${chips}</span><select id="bdSp" aria-label="Species you want to hunt"><option value="">All species</option>${sps.map(x=>`<option value="${esc(x)}"${x===B.sp?" selected":""}>${esc(spn(x))}</option>`).join("")}</select></div>${body}</section>`;
   el.querySelectorAll("[data-bw]").forEach(b=>b.onclick=()=>{if(B.when===b.dataset.bw)return;B.when=b.dataset.bw;lsSet("dk-bdw",B.when);B.all=false;renderBestDive();bdCompute()});
@@ -10183,12 +10296,13 @@ for(const fn of ["renderPanel","renderListView","renderSiteView","renderAreaView
    1) The phone's back button (and the iPhone's swipe back) closes what is open, one thing at a time, instead of leaving the app.
    2) "Where am I?": a GPS button on the map, and "New dive site where I am". */
 function backOpen(){if($("#auth")&&$("#auth").offsetParent)return false;
-  if(S.ph)return !!document.querySelector("dialog[open]")||(S.mode&&S.mode!=="view")||!!(S.wkPin&&S.lmap&&S.lmap.hasLayer(S.wkPin))||(S.view&&S.view!=="list")||S.phState==="tall"||!!document.querySelector(".ph-show");
+  if(S.ph)return !!document.querySelector("dialog[open]")||(S.mode&&S.mode!=="view")||!!(S.wkPin&&S.lmap&&S.lmap.hasLayer(S.wkPin))||(S.view&&S.view!=="list")||S.phState==="tall"||!!S.lyrOpen||!!document.querySelector(".ph-show");
   return !!document.querySelector("dialog[open]")||(S.mode&&S.mode!=="view")||!!(S.wkPin&&S.lmap&&S.lmap.hasLayer(S.wkPin))||(S.view&&S.view!=="list")||document.body.classList.contains("sheet")||!!S.max}
 function backClose(){const ds=[...document.querySelectorAll("dialog[open]")];
   if(ds.length){const d=ds[ds.length-1],x=d.querySelector(".dlgx,[data-close],.dex-x");if(x)x.click();else d.close();return}
   if(S.mode&&S.mode!=="view"){setMode("view");return}
   if(S.wkPin&&S.lmap&&S.lmap.hasLayer(S.wkPin)&&typeof pinOff==="function"){pinOff();return}
+  if(S.ph&&S.lyrOpen){S.lyrOpen=false;renderLyr();return}
   if(S.ph&&document.querySelector(".ph-show")){phToolsClear();return}
   if(S.ph&&S.phState==="tall"&&S.view==="list"){phState("peek");return}
   if(S.view&&S.view!=="list"){const b=$("#back")||$("#arCancel")||$("#fCancel");if(b)b.click();else{S.view="list";renderPanel()}updateSheet();return}
@@ -10247,12 +10361,13 @@ function phBuild(){if($("#phTabs"))return;
     <button type="button" data-t="crew">${phSvg("crew")}<span>Crew</span><b class="ph-badge" hidden></b></button><button type="button" data-t="me"><span class="ph-av">${phSvg("me")}</span><span>Me</span></button>`;
   document.body.appendChild(n);
   n.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;const t=b.dataset.t;
-    document.querySelectorAll("dialog[open]").forEach(d=>{if(d.id!=="logHubDlg"||t!=="log")d.close()});document.body.classList.remove("ph-tools");
+    document.querySelectorAll("dialog[open]").forEach(d=>{if(d.id!=="logHubDlg"||t!=="log")d.close()});document.body.classList.remove("ph-tools");if(S.lyrOpen){S.lyrOpen=false;renderLyr()}
     if(t==="map"){if(S.view!=="list")closeSheet();phState("peek");S.lmap&&S.lmap.invalidateSize()}
     else if(t==="plan")planSheet();else if(t==="log")phLog();else if(t==="crew")phCrew();else if(t==="me")phMe()});
   /* the map's own buttons: layers stay, current and GPS join them, and "More" holds the rest */
   const rc=document.querySelector(".leaflet-top.leaflet-right");if(rc){const box=document.createElement("div");box.className="leaflet-control phfabs";
-    box.innerHTML=`<button type="button" class="phfab" id="phCur" aria-label="Current and wind">${phSvg("cur",22)}<span class="fl">Flow</span></button><span id="phLocSlot"></span><button type="button" class="phfab" id="phMore" aria-label="Map tools">${phSvg("more",22)}<span class="fl">Tools</span></button>`;
+    box.innerHTML=`<button type="button" class="phfab" id="phLyr" aria-label="Map layers">${phSvg("layers",19)}<span class="fl">Layers</span><b hidden></b></button><button type="button" class="phfab" id="phCur" aria-label="Current and wind">${phSvg("cur",19)}<span class="fl">Flow</span></button><span id="phLocSlot"></span><button type="button" class="phfab" id="phMore" aria-label="Map tools">${phSvg("more",19)}<span class="fl">Tools</span></button>`;
+    box.querySelector("#phLyr").onclick=()=>$("#lyrBtn").click();
     rc.appendChild(box);L.DomEvent.disableClickPropagation(box);
     box.querySelector("#phCur").onclick=phFlow;
     box.querySelector("#phMore").onclick=phTools}
@@ -10270,7 +10385,7 @@ function phBuild(){if($("#phTabs"))return;
     $("#sheetTall").onclick=e=>{if(!S.ph)$("#side").classList.toggle("tall")}}
   $("#sheetClose").onclick=()=>{closeSheet();if(S.ph){S.sheetList=true;updateSheet();phState("peek")}}}
 function phH(k){const H=innerHeight,tab=$("#phTabs")?$("#phTabs").offsetHeight:70;
-  return k==="tall"?Math.max(300,H-tab-96):k==="half"?Math.round(H*.52):Math.min(200,Math.round(H*.24))}
+  return k==="tall"?Math.max(300,H-tab-68):k==="half"?Math.round(H*.52):Math.min(200,Math.round(H*.24))}
 function phState(k){S.phState=k;if(!S.ph)return;document.body.style.setProperty("--phH",phH(k)+"px");document.body.dataset.phs=k}
 function phSet(on){S.ph=on;document.body.classList.toggle("ph",on);if(on){phBuild();
     if(!S.max){S.max=true;document.body.classList.add("mapmax")}S.sheetList=true;updateSheet();phState(S.view!=="list"?"half":"peek");
@@ -10280,36 +10395,38 @@ function phSet(on){S.ph=on;document.body.classList.toggle("ph",on);if(on){phBuil
 function phSync(){if(!S.ph)return;const b=document.body;
   if(!S.max){S.max=true;b.classList.add("mapmax")}if(!b.classList.contains("sheet")){S.sheetList=true;updateSheet()}
   $("#side").classList.remove("tall");b.classList.toggle("ph-site",S.view!=="list");
-  if(S.view!==S.phView){const was=S.phView;S.phView=S.view;if(was!==null)phState(S.view==="list"?"peek":(S.view==="edit"||S.view==="log"?"tall":"half"))}
+  if(S.view!==S.phView||S.sel!==S.phSel){const was=S.phView;S.phView=S.view;S.phSel=S.sel;if(S.lyrOpen&&was!==null){S.lyrOpen=false;renderLyr()}
+    if(S.view==="site"&&S.sel){const q=getSite(S.sel);if(q&&q.lat!=null&&S.lmap)setTimeout(()=>{try{if(S.sel!==q.id)return;const p=S.lmap.latLngToContainerPoint([+q.lat,+q.lon]),ty=112+Math.max(40,(innerHeight-64-phH(S.phState)-112)/2);if(Math.hypot(p.x-innerWidth/2,p.y-ty)>30)S.lmap.panBy([p.x-innerWidth/2,p.y-ty])}catch(e){}},420)}if(was!==null)phState(S.view==="list"?"peek":(S.view==="edit"||S.view==="log"?"tall":"half"))}
   const l=$("#locBtn"),sl=$("#phLocSlot");if(l&&sl&&l.parentNode!==sl.parentNode)sl.parentNode.insertBefore(l,sl);
-  const c=$("#phCur");if(c){const m=phFlowMode();c.classList.toggle("on",m!=="off");const f=c.querySelector(".fl"),t={off:"Flow",cur:"Current",wind:"Wind",both:"Both"}[m];if(f&&f.textContent!==t)f.textContent=t}
+  {const y=$("#phLyr"),z=$("#lyrBtn b");if(y&&z){const q=y.querySelector("b");q.textContent=z.textContent;q.hidden=z.hidden||!z.textContent;y.classList.toggle("open",!!S.lyrOpen)}}
+  const c=$("#phCur");if(c){const m=phFlowMode();c.classList.toggle("on",m!=="off");const f=c.querySelector(".fl"),t={off:"Flow",cur:"Current",wind:"Wind",both:"Both on"}[m];if(f&&f.textContent!==t)f.textContent=t}
   const n=$("#actCnt"),bd=document.querySelector("#phTabs .ph-badge");if(bd){const t=n&&!n.hidden&&n.offsetParent!==null?n.textContent.trim():(n&&n.textContent.trim()&&getComputedStyle(n).display!=="none"?n.textContent.trim():"");bd.textContent=t;bd.hidden=!t||t==="0"}
   const pf=$("#profBtn"),av=$("#phAv");if(pf&&av){const im=pf.querySelector("img");const src=im?im.src:"";if(av.dataset.src!==src){av.dataset.src=src;av.innerHTML=im?`<img src="${src}" alt="">`:phSvg("me",22)}
     const ta=document.querySelector("#phTabs .ph-av");if(ta&&im&&ta.dataset.src!==src){ta.dataset.src=src;ta.innerHTML=`<img src="${src}" alt="">`}}
   const open=[...document.querySelectorAll("dialog[open]")].map(d=>d.id);const t=open.includes("phCrewDlg")?"crew":open.includes("phMeDlg")?"me":open.includes("planDlg")?"plan":open.includes("logHubDlg")?"log":"map";
   document.querySelectorAll("#phTabs [data-t]").forEach(x=>x.classList.toggle("on",x.dataset.t===t))}
 function phSheet(id,title){let d=$("#"+id);if(!d){d=document.createElement("dialog");d.id=id;d.className="plansheet phsheet";document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}
+  d.tabIndex=-1;d.setAttribute("autofocus","");d.setAttribute("aria-label",title);
   d.innerHTML=`<div class="ps-grab" aria-hidden="true"></div><div class="lh-h"><h3>${esc(title)}</h3><button type="button" class="dlgx" aria-label="Close">×</button></div><div class="ph-body"></div>`;
   d.querySelector(".dlgx").onclick=()=>d.close();return d}
-const PH_CREW=[["recHdr","Records","#8a6a12"],["statHdr","Stats","#1d6f8c"],["dexHdr","Dex","#2e7d6b"],["seaHdr","Season","#3f6e3a"],["mndHdr","Monthly","#9a4b2b"],["gameHdr","Harpooned","#7a3b6e"]];
+const PH_CREW=[["recHdr","Records","#8a6a12","Biggest fish"],["statHdr","Stats","#1d6f8c","Dives and trends"],["dexHdr","Dex","#2e7d6b","Species found"],["seaHdr","Season","#3f6e3a","What's in season"],["mndHdr","Monthly","#9a4b2b","Vote for a catch"],["gameHdr","Harpooned","#7a3b6e","The game"]];
 function phCrew(){const d=phSheet("phCrewDlg","The crew"),b=d.querySelector(".ph-body");
   const tr=(S.trips||[]).filter(t=>new Date(t.starts_at).getTime()>Date.now()-3*3600e3);
   const n=$("#actCnt"),cnt=n&&n.textContent.trim();
-  b.innerHTML=`<button type="button" class="ph-row" data-go="trips"><b>Who's diving?</b><small>${tr.length?`${tr.length} planned dive${tr.length>1?"s":""} coming up`:"No planned dives yet. Plan one and the crew can join"}</small></button>
-    <button type="button" class="ph-row" data-go="act"><b>What's new${cnt&&cnt!=="0"?` <span class="ph-pill">${esc(cnt)}</span>`:""}</b><small>Dives, catches and comments from the crew</small></button>
-    <div class="ph-grid">${PH_CREW.filter(([id])=>$("#"+id)).map(([id,l,c])=>{const sv=$("#"+id).querySelector("svg");return `<button type="button" class="ph-tile" style="background:${c}" data-hdr="${id}">${sv?sv.outerHTML:""}<span>${l}</span></button>`}).join("")}</div>`;
+  b.innerHTML=`${phRow('data-go="trips"',"cal","gold","Who's diving?",tr.length?`${tr.length} planned dive${tr.length>1?"s":""} coming up`:"No planned dives yet. Plan one and the crew can join")}
+    ${phRow('data-go="act"',"bell","red",`What's new${cnt&&cnt!=="0"?` <span class="ph-pill">${esc(cnt)}</span>`:""}`,"Dives, catches and votes from the crew")}
+    <div class="ph-grid">${PH_CREW.filter(([id])=>$("#"+id)).map(([id,l,c,x])=>{const sv=$("#"+id).querySelector("svg");return `<button type="button" class="ph-tile" style="background:${c}" data-hdr="${id}">${sv?sv.outerHTML:""}<span>${l}<small>${x}</small></span></button>`}).join("")}</div>`;
   b.onclick=e=>{const x=e.target.closest("[data-hdr],[data-go]");if(!x)return;d.close();
     if(x.dataset.hdr){setTimeout(()=>$("#"+x.dataset.hdr).click(),30);return}
     if(x.dataset.go==="act"){setTimeout(()=>$("#actBtn").click(),30);return}
     if(S.view!=="list")closeSheet();phState("tall");setTimeout(()=>{const t=$("#tripsCard");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},300)};
   d.showModal()}
 function phMe(){const d=phSheet("phMeDlg","Me"),b=d.querySelector(".ph-body");
-  b.innerHTML=`<button type="button" class="ph-row" data-c="profBtn"><b>My profile</b><small>Picture, name, e-mail settings</small></button>
-    <button type="button" class="ph-row" data-c="menuBtn"><b>Settings and more</b><small>Crew, help, sign out</small></button>`;
-  b.onclick=e=>{const x=e.target.closest("[data-c]");if(!x)return;d.close();setTimeout(()=>$("#"+x.dataset.c).click(),30)};d.showModal()}
+  b.innerHTML=phRow('data-c="profBtn"',"me","sea","My profile","Picture, your numbers, e-mail settings")+phRow('data-c="lim"',"gauge","kelp","My limits",`How much wind and waves you dive in. Now: ${esc(LIMS[myLimKey()].name)}`)+phRow('data-c="menuBtn"',"gear","grey","Settings and crew","Invite people, gallery, feedback, log out")+phRow('data-c="words"',"book","plum","What do the words mean?","Slack water, fetch, spring tide and more")+phRow('data-c="tour"',"help","gold","Show me around","A one-minute tour of the app");
+  b.onclick=e=>{const x=e.target.closest("[data-c]");if(!x)return;d.close();if(x.dataset.c==="tour"){setTimeout(startTour,200);return}if(x.dataset.c==="words"){setTimeout(openWords,40);return}if(x.dataset.c==="lim"){setTimeout(limDialog,40);return}setTimeout(()=>$("#"+x.dataset.c).click(),30)};d.showModal()}
 function phLog(){logHub();const d=$("#logHubDlg");if(!d||d.querySelector(".ph-add"))return;
   const sec=document.createElement("div");sec.className="ph-add";
-  sec.innerHTML=`<h4>Add to the map</h4><div class="lh-acts"><button type="button" class="lh-a" data-pa="here"><b>New dive site where I am</b><small>Uses the phone's GPS</small></button><button type="button" class="lh-a" data-pa="site"><b>New dive site</b><small>Tap the map where it is</small></button><button type="button" class="lh-a" data-pa="draw"><b>Draw</b><small>An area, a line or a route</small></button></div>`;
+  sec.innerHTML=`<h4>Add to the map</h4><div class="lh-acts"><button type="button" class="lh-a" data-pa="here">${phIc("here","wind")}<b>New dive site where I am</b><small>Uses the phone's GPS</small></button><button type="button" class="lh-a" data-pa="site">${phIc("pin","flow")}<b>New dive site</b><small>Tap the map where it is</small></button><button type="button" class="lh-a" data-pa="draw">${phIc("draw","red")}<b>Draw</b><small>An area, a line or a route</small></button></div>`;
   sec.onclick=e=>{const x=e.target.closest("[data-pa]");if(!x)return;d.close();if(x.dataset.pa==="here")locHere();else $(x.dataset.pa==="site"?"#placeBtn":"#drawBtn").click()};
   d.appendChild(sec)}
 setInterval(phSync,300);
@@ -10317,35 +10434,136 @@ addEventListener("resize",()=>{if(S.ph)phState(S.phState)});
 {let k=0;const t=setInterval(()=>{if(S.lmap&&$("#sheetBar")){clearInterval(t);phSet(PH_MQ.matches);PH_MQ.addEventListener&&PH_MQ.addEventListener("change",e=>phSet(e.matches))}else if(++k>200)clearInterval(t)},150)}
 
 /* ---------- v208: phones, clearer ---------- */
-function hudPhV(it){if(it.k==="wx")return it.tx.trim();if(it.k==="moon")return it.hi&&/Spring/.test(it.tx)?"Strong":/Neap/.test(it.tx)?"Weak":"";return (it.sx||it.tx||"").trim()}
+/* v209: the five things a diver asks, in that order, all on one line without swiping */
+function phHud(a){return ["wx","sea","td","slack","sun"].map(k=>a.find(x=>x.k===k)).filter(Boolean)}
+function hudPhV(it){
+  if(it.k==="wx"){const w=S.hud.wx?windAt(S.hud.wx,Date.now()):null;return w?`${fnum(w[2],0)} m/s ${DIRS[Math.round(w[1]/45)%8]}`:it.tx}
+  if(it.k==="sea")return (it.sx||"").replace(/m$/," m");
+  if(it.k==="slack"&&/now/.test(it.tx))return "Now";
+  if(it.k==="slack"&&it.dim)return "–";
+  return (it.sx||it.tx||"").trim().replace(/^now$/,"Now")}
 function hudPhL(it){const t=it.tx||"";
-  if(it.k==="wx")return "Air · wind";if(it.k==="sea")return "Waves";
-  if(it.k==="td")return /^High tide now|^Low tide now/.test(t)?t.replace(" now",""):/^High/.test(t)?"High tide":/^Low/.test(t)?"Low tide":"Tide";
-  if(it.k==="moon")return /Spring/.test(t)?"Spring tide":/Neap/.test(t)?"Neap tide":"Moon";
-  if(it.k==="sun")return /^Up/.test(t)?"Sunrise":/^Down/.test(t)?"Sunset":t;
-  if(it.k==="slack")return /now/.test(t)?"Slack now":"Slack in";return ""}
+  if(it.k==="wx")return "Wind";if(it.k==="sea")return "Waves";
+  if(it.k==="td")return /^High/.test(t)?"High tide":/^Low/.test(t)?"Low tide":"Tide";
+  if(it.k==="sun")return /^Sunrise/.test(t)?"Sunrise":/^Sunset/.test(t)?"Sunset":"Light";
+  if(it.k==="slack")return /now/.test(t)?"Slack water":it.dim?"Slack":"Slack in";return ""}
 /* current and wind: off, current, wind or both */
 function phFlowMode(){const c=typeof lyrOn==="function"&&lyrOn("cflow"),w=typeof lyrOn==="function"&&lyrOn("wflow");return c&&w?"both":c?"cur":w?"wind":"off"}
 const PH_FLOW=[["off","Off","Nothing moving on the map"],["cur","Current","Lines that move the way the water moves. Bright: the tide table and your crew. Pale: the rough model"],["wind","Wind","Arrows with the wind's direction and speed in m/s"],["both","Current and wind","Moving lines for the water, arrows for the wind"]];
-function phFlow(){const d=phSheet("phFlowDlg","Show on the map"),b=d.querySelector(".ph-body"),m=phFlowMode();
-  b.innerHTML=PH_FLOW.map(([k,t,x])=>`<button type="button" class="ph-row ph-opt${k===m?" on":""}" data-fm="${k}" aria-pressed="${k===m}"><b>${t}</b><small>${x}</small></button>`).join("")+`<p class="small" style="opacity:.75;margin:2px 4px 0">Time: the one picked under Plan, otherwise now.</p>`;
+/* v209: one symbol per thing, the same everywhere in the app */
+Object.assign(PH_I,{
+  layers:'<path d="M12 3 3 8l9 5 9-5z"/><path d="M3 12.5 12 17.5l9-5"/><path d="M3 17 12 22l9-5"/>',
+  off:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+  wind:'<path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/>',
+  both:'<path d="M3 6h9a2.4 2.4 0 1 0-2.4-2.4"/><path d="M3 10h14a2.4 2.4 0 1 1-2.4 2.4"/><path d="M3 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 21c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+  areas:'<path d="M5 8l7-4 7 5-2 9-9 2-4-6z"/>',areaso:'<path d="M5 8l7-4 7 5-2 9-9 2-4-6z" stroke-dasharray="3 3"/>',
+  explore:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  fish:'<path d="M3 12c3-5 9-6 13-1l5-3v8l-5-3c-4 5-10 4-13-1z"/><circle cx="8" cy="11.4" r=".9" fill="currentColor"/>',
+  sat:'<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4h4"/><path d="M12 8v4.5l3 2"/>',
+  ruler:'<path d="M3 16 16 3l5 5L8 21z"/><path d="M7 12l2 2M10 9l2 2M13 6l2 2"/>',
+  draw:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+  pin:'<path d="M12 21c5-6 7-9 7-12a7 7 0 0 0-14 0c0 3 2 6 7 12z"/><path d="M12 6.5v5M9.5 9h5"/>',
+  here:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5"/>',
+  book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/>',
+  eye:'<path d="M2 12c3-5 6.5-7 10-7s7 2 10 7c-3 5-6.5 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.5V7M16 2.5V7"/>',
+  bell:'<path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  gauge:'<path d="M4 17a8.5 8.5 0 1 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/>',
+  chart:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M7 12c1.5-1.5 3-1.5 4.5 0"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  mount:'<path d="M2 19l7-12 4 7 2-3 7 8z"/>',grey:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.600 2.600 0 1 1 3.600 2.400c-.8.4-1.100.9-1.100 1.900"/><circle cx="12" cy="17" r=".8" fill="currentColor"/>'});
+PH_I.chart='<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M6.500 12.500c1.800-1.700 3.700-1.700 5.500 0s3.700 1.700 5.500 0"/>';
+const PH_C={sea:"#1d6f8c",wind:"#3E7CB1",flow:"#6a24b8",land:"#3f6e3a",gold:"#9A7415",red:"#A6462B",plum:"#7a3b6e",grey:"#51636f",kelp:"#2e7d6b"};
+const phIc=(k,c)=>`<i class="ph-ic" style="--c:${PH_C[c]||c||PH_C.sea}">${phSvg(k,20)}</i>`;
+const phRow=(attr,ic,c,t,x,on)=>`<button type="button" class="ph-row${on?" on":""}" ${attr}${on!=null?` aria-pressed="${!!on}"`:""}>${phIc(ic,c)}<span><b>${t}</b><small>${x}</small></span>${on?`<em aria-hidden="true">✓</em>`:""}</button>`;
+function phFlow(){const d=phSheet("phFlowDlg","Current and wind"),b=d.querySelector(".ph-body"),m=phFlowMode(),I={off:["off","grey"],cur:["cur","flow"],wind:["wind","wind"],both:["both","sea"]};
+  b.innerHTML=PH_FLOW.map(([k,t,x])=>phRow(`data-fm="${k}"`,I[k][0],I[k][1],t,x,k===m)).join("")+`<p class="small ph-note">${S.condSel&&S.condSel!=="off"&&S.condTime?`Shown for ${esc(whenTxt(S.condTime))}, the time you picked under Plan.`:"Shown for right now. Pick another time under Plan."}</p>`;
   b.onclick=e=>{const x=e.target.closest("[data-fm]");if(!x)return;const k=x.dataset.fm;lyrSet("cflow",k==="cur"||k==="both");lyrSet("wflow",k==="wind"||k==="both");d.close();phSync()};d.showModal()}
-/* the other map tools, with names and what they do */
+const PH_BASE={"Sea chart":["chart","sea","Depths, skerries and marks"],"Satellite":["globe","land","See sand, kelp and rock in the shallows"],"Topographic":["mount","gold","Land, roads and paths to the water"],"Greyscale":["grey","grey","Quiet background, so your own things stand out"],"Depth map":["chart","sea","Rough depths in colour"]};
+function phBase(){const d=phSheet("phBaseDlg","Map type"),b=d.querySelector(".ph-body");
+  const L0=[...document.querySelectorAll(".leaflet-control-layers-base label")].map(l=>({n:l.textContent.trim(),i:l.querySelector("input")})).filter(x=>x.i);
+  b.innerHTML=L0.map((x,k)=>{const q=PH_BASE[x.n]||["map","grey",""];return phRow(`data-bm="${k}"`,q[0],q[1],esc(x.n),q[2],x.i.checked)}).join("");
+  b.onclick=e=>{const x=e.target.closest("[data-bm]");if(!x)return;L0[+x.dataset.bm].i.click();d.close()};d.showModal()}
+function phAreas(){const d=phSheet("phAreaDlg","The crew's areas"),b=d.querySelector(".ph-body");
+  b.innerHTML=[["fill","areas","kelp","Filled","Coloured areas: kelp, hazards, protected and your own"],["line","areaso","sea","Outlines only","So you can see the bottom under them"],["off","off","grey","Hidden","A clean map"]].map(([k,i,c,t,x])=>phRow(`data-ar="${k}"`,i,c,t,x,S.amode===k)).join("");
+  b.onclick=e=>{const x=e.target.closest("[data-ar]");if(!x)return;setAmode(x.dataset.ar);d.close()};d.showModal()}
+/* the map tools: symbol, name and what it does. All eight fit on one screen */
 const PH_TOOLS=[
-  ["base","Base map","Satellite, sea chart or plain map",()=>document.querySelector(".leaflet-top.leaflet-right>.leaflet-control-layers"),el=>el.classList.add("leaflet-control-layers-expanded")],
-  ["areas","Areas","The crew's drawn areas: filled, outlines only or hidden. Each tap changes it",()=>$("#arBtn"),el=>el.click()],
-  ["explore","Exploration mode","Shades the sea you have already dived, so you see where nobody has been",()=>$("#expBtn"),el=>el.click()],
-  ["species","Species on the map","Where the crew and others have found a species",()=>$("#spMapBtn")&&$("#spMapBtn").closest(".leaflet-control"),()=>$("#spMapBtn").click()],
-  ["sat","Satellite timeline","Older satellite pictures, to see the sea floor and kelp better",()=>$("#stBtn")&&$("#stBtn").closest(".leaflet-control"),()=>$("#stBtn").click()],
-  ["measure","Measure distance","Tap points on the map to measure",()=>$("#msBtn"),el=>el.click()]];
+  ["base","Map type","Sea chart, satellite …","chart","sea",()=>document.querySelector(".leaflet-control-layers-base"),null,phBase],
+  ["areas","Areas","Fill, outline or hide","areas","kelp",()=>$("#arBtn"),null,phAreas],
+  ["species","Find a species","Where it has been seen","fish","gold",()=>$("#spMapBtn")&&$("#spMapBtn").closest(".leaflet-control"),()=>$("#spMapBtn").click()],
+  ["explore","Unexplored sea","Where nobody has dived","explore","plum",()=>$("#expBtn"),el=>el.click()],
+  ["sat","Older satellite","Go back in time","sat","wind",()=>$("#stBtn")&&$("#stBtn").closest(".leaflet-control"),()=>$("#stBtn").click()],
+  ["measure","Measure","Distance on the map","ruler","grey",()=>$("#msBtn"),el=>el.click()]];
 function phTools(){phToolsClear();const d=phSheet("phToolsDlg","Map tools"),b=d.querySelector(".ph-body");
-  b.innerHTML=PH_TOOLS.filter(t=>t[3]()).map(([k,t,x])=>`<button type="button" class="ph-row" data-tool="${k}"><b>${t}</b><small>${x}</small></button>`).join("")+
-    `<button type="button" class="ph-row" data-tool="draw"><b>Draw</b><small>An area, a line or a route</small></button><button type="button" class="ph-row" data-tool="site"><b>New dive site</b><small>Tap the map where it is</small></button>`;
+  const T=(k,t,x,i,c)=>`<button type="button" class="ph-tool" data-tool="${k}">${phIc(i,c)}<b>${t}</b><small>${x}</small></button>`;
+  b.innerHTML=`<div class="ph-tgrid">${PH_TOOLS.filter(t=>t[5]()).map(t=>T(t[0],t[1],t[2],t[3],t[4])).join("")}${T("draw","Draw","Area, line or marker","draw","red")}${T("site","New dive site","Tap where it is","pin","flow")}</div>`;
   b.onclick=e=>{const x=e.target.closest("[data-tool]");if(!x)return;d.close();const k=x.dataset.tool;
     if(k==="draw"){$("#drawBtn").click();return}if(k==="site"){$("#placeBtn").click();return}
-    const t=PH_TOOLS.find(y=>y[0]===k),el=t&&t[3]();if(!el)return;el.classList.add("ph-show");el.dataset.ph=t[1];setTimeout(()=>{try{t[4](el)}catch(e){}},40)};
+    const t=PH_TOOLS.find(y=>y[0]===k);if(!t)return;if(t[7]){setTimeout(t[7],40);return}
+    const el=t[5]();if(!el)return;el.classList.add("ph-show");el.dataset.ph=t[1];setTimeout(()=>{try{t[6](el)}catch(e){}},40)};
   d.showModal()}
 function phToolsClear(){document.querySelectorAll(".ph-show").forEach(e=>e.classList.remove("ph-show","leaflet-control-layers-expanded"))}
+
+/* ---------- v209: plain answers ---------- */
+function phTour(admin,crew,noSites){return [
+  {t:"Welcome to SeaHunter",b:`This is ${crew}'s own map and dive log. Only your crew sees what you put in. One minute, and you know your way around.`},
+  {el:["#hud .hud-row"],t:"Right now at sea",b:"Wind, waves, tide, slack water and daylight for the middle of the map. Tap one to see the hours ahead."},
+  {el:[".side .panel"],t:"Where should we dive?",b:"The sheet shows the best dive, and who is going out. Drag the handle up for more, or tap a flag on the map to open that dive site."},
+  {el:['#phTabs [data-t="plan"]'],t:"Plan",b:"Pick a day and time. Every dive site turns green, yellow or red, and you get them in a list, best first."},
+  {el:['#phTabs [data-t="log"]'],t:"Log dive",b:"The gold button logs a dive, the visibility or the current. New dive sites are added here too, also where you're standing."},
+  {el:[".phfabs"],t:"On the map",b:"Layers: kelp, bottom type, protected areas. Flow: moving current and wind. GPS: where you are. Tools: map type, measure and more."},
+  {el:['#phTabs [data-t="crew"]'],t:"The crew",b:"Planned dives, news, records, stats, the species you've found and the catch of the month."},
+  {el:['#phTabs [data-t="me"]'],t:"Me",b:admin?"Your profile, your own limits for wind and waves, and Settings, where you invite the crew. The word list and this tour are here too.":"Your profile and your own limits for wind and waves. The word list and this tour are here too."},
+  {t:"You're ready",b:noSites?"Start with your crew's first dive site.":"Tap a flag on the map and see how it looks there today.",go:noSites?"Add the first dive site":""}]}
+
+/* one line that answers "can I dive here?", and six tiles that say why. Tap a tile for what it means */
+const WORDS={
+  verdict:["Divable, doubtful, not divable","Green: wind and waves are inside your limits. Yellow: close to them, look at the water before you go in. Red: outside them. You set your limits yourself under “Your limits”. The colours know nothing about current, boats or your form that day."],
+  wind:["Wind","The average speed in metres per second, and where it comes from. Gusts are the short peaks. Wind from the land is usually fine, because the waves have no room to build. Wind from the open sea makes waves and stirs up the bottom."],
+  waves:["Waves","The significant wave height: the average of the highest third of the waves. Single waves can be almost twice as high. Even half a metre makes it hard to get in and out over rocks."],
+  vis:["Visibility","How far you can see under water. The range is worked out from what your crew has reported, and from the wind, rain, tide and time of year. More reports make it better."],
+  tide:["Tide","The water rises for about six hours, then falls for about six. Rising water often brings clearer sea water in. The difference between high and low is biggest around new and full moon (spring tide), and so is the current."],
+  slack:["Slack water","The short pause when the tide turns and the current almost stops. In narrow sounds it is the only safe time to dive. It rarely comes at exactly high or low tide, so each site can have its own delay. Always check the water yourself."],
+  light:["Light","Sunrise and sunset. Twilight gives about half an hour more. After dark, check the rules for hunting with a torch where you are."],
+  water:["Water","The temperature at the surface, and the current from the weather service's ocean model. The model is rough and misses narrow sounds."],
+  spring:["Spring tide and neap tide","Around new and full moon the tide is at its strongest: spring tide, with strong current and short slack. A week later it is at its weakest: neap tide, with calmer water and often better visibility."],
+  fetch:["Shelter and open water","How many kilometres of open water the wind crosses before it reaches the site. A short distance means shelter. SeaHunter works it out from the coastline."],
+  layer:["Halocline and thermocline","A border between water with different salt or temperature. It can look blurry, and the visibility can be quite different above and below it."],
+  points:["Points out of 100","Used in “Where do we dive?” to rank the sites: wind and shelter, waves, tide or slack, daylight, visibility and season together."],
+  bg:["Bold and pale current lines","Bold lines come from the tide table, from your crew's own notes or from a detailed model. Pale lines come from a rough model, and can be wrong close to land."]};
+function glanceHTML(s,g){const {lvl,when,why,st,w,vT,T,now,fut,td,sl}=g,ar=d=>`<svg class="gl-ar" width="15" height="15" viewBox="-10 -10 20 20" aria-hidden="true"><g transform="rotate(${d+180})"><path d="M0 -9 L6 6 L0 2 L-6 6 Z" fill="currentColor"/></g></svg>`;
+  const tile=(k,t,v,x,l)=>`<button type="button" class="gl-t" data-word="${k}"${l!=null?` style="--b:${LV[l][1]}"`:""}><small>${t}</small><b${k==="vis"?' id="glVis"':""}>${v}</b><span${k==="vis"?' id="glVisX"':""}>${x||""}</span></button>`;
+  const T0=[];
+  T0.push(tile("wind","Wind",`${fnum(st.sp,0)} <em>m/s</em>`,`${ar(st.dir)} ${st.sec}${w[3]!=null?` · gusts ${fnum(st.g,0)}`:""}`,st.lvl));
+  if(vT&&vT.wh!=null)T0.push(tile("waves","Waves",`${fnum(vT.wh,1)} <em>m</em>`,vT.sec?`from ${vT.sec}`:"",vT.lvl));
+  T0.push(tile("vis","Visibility","…",""));
+  if(td&&td.ext){const nx=td.ext.find(e=>e[0]>T);if(nx)T0.push(tile("tide","Tide",nx[2]==="high"?"Rising":"Falling",`${nx[2]==="high"?"high":"low"} ${hm(nx[0])}`))}
+  const sc=sl&&sl.ev.find(e=>e.a<=T&&e.b>T),sn=sl&&sl.ev.find(e=>e.a>T);
+  if(sc)T0.push(tile("slack","Slack water",fut?"Yes":"Now",`until ${hm(sc.b)}`,0));else if(sn)T0.push(tile("slack","Slack water",hm(sn.a),fut?`${durTiny(sn.a-T)} later`:`in ${durTiny(sn.a-now)}`));
+  if(T0.length<6){try{const u=sunDay(T,s.lat,s.lon).sun;const li=lightAt(T,s.lat,s.lon),lw=li==="light"?"Daylight":li==="dusk"?"Twilight":"Dark";T0.push(u.never==="up"?tile("light","Light",lw,"polar night"):u.never==="down"?tile("light","Light","All day","midnight sun"):tile("light","Light",lw,`${hm(u.rise)}–${hm(u.set)}`))}catch(e){}}
+  if(T0.length<6&&vT&&vT.temp!=null)T0.push(tile("water","Water",`${fnum(vT.temp,1)}°`,vT.cur!=null?`current ${fnum(vT.cur,1)} m/s`:"at the surface"));
+  setTimeout(()=>glVis(s,T),0);
+  return `<div class="gl"><button type="button" class="gl-v" data-word="verdict" style="--b:${LV[lvl][1]}"><i></i><span><b>${LV[lvl][0]} ${esc(when)}</b><small>${esc(why)}</small></span></button><div class="gl-g">${T0.slice(0,6).join("")}</div><div class="gl-x" hidden></div></div>`}
+async function glVis(s,T){let p=null;try{p=await visFor(s,T)}catch(e){}const v=$("#glVis"),x=$("#glVisX");if(!v||S.sel!==s.id)return;
+  if(!p||p.none||p.lo==null){v.textContent="?";x.textContent="report it";return}
+  const lo=Math.round(p.lo),hi=Math.round(p.hi);v.innerHTML=`${lo===hi?lo:lo+"–"+hi} <em>m</em>`;x.textContent=p.sat?"from satellite":`${{god:"sure",middels:"fairly sure",lav:"a rough guess"}[p.conf]||"expected"}`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(!b)return;const i=$("#lVis");if(i){i.value=b.dataset.lv;i.dispatchEvent(new Event("input",{bubbles:true}))}});
+setInterval(()=>{const i=$("#lVis");if(i)document.querySelectorAll("[data-lv]").forEach(b=>b.classList.toggle("on",b.dataset.lv===i.value))},600);
+document.addEventListener("input",e=>{if(e.target.id==="lVis")document.querySelectorAll("[data-lv]").forEach(b=>b.classList.toggle("on",b.dataset.lv===e.target.value))});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-word]");if(!b)return;const box=b.closest(".gl"),x=box&&box.querySelector(".gl-x"),w=WORDS[b.dataset.word];if(!x||!w)return;
+  const same=!x.hidden&&x.dataset.k===b.dataset.word;box.querySelectorAll(".sel").forEach(n=>n.classList.remove("sel"));if(same){x.hidden=true;return}
+  b.classList.add("sel");x.dataset.k=b.dataset.word;x.hidden=false;x.innerHTML=`<b>${w[0]}</b><p>${w[1]}</p>`});
+function openWords(){const d=phSheet("phWordsDlg","What do the words mean?"),b=d.querySelector(".ph-body");
+  b.innerHTML=Object.values(WORDS).map(w=>`<details class="wd"><summary>${w[0]}</summary><p>${w[1]}</p></details>`).join("");d.showModal()}
+/* a sheet opens calmly: no focus ring on the cross. Tab still reaches it */
+{const f=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){f.call(this);if(this.matches(".plansheet,.loghub,.limdlg")){this.tabIndex=-1;this.focus({preventScroll:true});this.scrollTop=0}}}
+/* PC: every button on the map says what it is */
+const PC_LB=[["#maxBtn","Full screen"],["#minMap","Hide map"],["#msBtn","Measure"],["#locBtn","Find me"],["#lyrBtn","Layers"],["#arBtn","Areas"],["#expBtn","Unexplored"],["#spMapBtn","Species"],["#stBtn","Older sat."],[".leaflet-control-layers-toggle","Map type"]];
+function pcLabels(){for(const [q,t] of PC_LB){const e=document.querySelector(q);if(e&&e.dataset.lb!==t)e.dataset.lb=t}}
+{let k=0;const t=setInterval(()=>{pcLabels();if(++k>40)clearInterval(t)},500)}
 </script>
 </body>
 </html>
