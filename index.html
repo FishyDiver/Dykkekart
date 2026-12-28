@@ -2887,6 +2887,43 @@ body.ph.ph-drag .leaflet-bottom{transition:none}
 .ph-tile{min-height:86px;border-radius:14px;border:0;color:#fff;font:inherit;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px 10px;cursor:pointer;text-align:left}
 .ph-tile svg{width:22px;height:22px}
 .ph-add h4{margin:14px 0 8px;font-size:14px}
+
+/* ---------- v208 ---------- */
+.ph-hv{display:none}
+body.ph #hud .hud-row{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+body.ph #hud .hud-row::-webkit-scrollbar{display:none}
+body.ph #hud .hud-i{flex:none;align-items:center;gap:6px;padding:5px 9px}
+body.ph #hud .hud-i .lg,body.ph #hud .hud-i .sm{display:none!important}
+body.ph #hud .ph-hv{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+body.ph #hud .ph-v{font-weight:700;font-size:14px;white-space:nowrap}
+body.ph #hud .ph-v:empty{display:none}
+body.ph #hud .ph-lb{font-size:10.5px;font-weight:600;opacity:.75;white-space:nowrap}
+/* map buttons: smaller, with a name */
+body.ph .lyrbtn,body.ph .phfab,body.ph #locBtn,body.ph .leaflet-control.ph-show>a,body.ph .ph-show.msbtn{width:56px!important;height:54px!important;border-radius:14px!important}
+body.ph .phfab,body.ph #locBtn,body.ph .leaflet-top.leaflet-right>.lyrbtn:not(.arbtn):not(.expbtn),body.ph .leaflet-top.leaflet-right>.lyrbtn.ph-show{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 10.5px/1 Barlow,system-ui,sans-serif;color:#0F2A3F}
+body.ph .phfab svg,body.ph #locBtn svg,body.ph .lyrbtn svg{width:20px;height:20px}
+body.ph .phfab .fl{display:block}
+body.ph #locBtn::after{content:"GPS"}
+body.ph .leaflet-top.leaflet-right>.lyrbtn:not(.arbtn):not(.expbtn)::after{content:"Layers"}
+body.ph .phfab.on{background:#6a24b8;color:#fff}
+body.ph .msbtn.locbtn.on{color:#1a73e8}
+body.ph #phMore{background:#fff;color:#0F2A3F}
+/* a tool picked under Tools shows with its name until you press back or open Tools again */
+body.ph .leaflet-top.leaflet-right>.leaflet-control.ph-show{display:flex!important;order:4;flex-direction:column;align-items:center}
+body.ph .leaflet-top.leaflet-right>.leaflet-control-layers.ph-show{display:block!important}
+body.ph .leaflet-control.ph-show.lyrbtn::after,body.ph .ph-show.msbtn::after{content:attr(data-ph);font:700 10px/1 Barlow,system-ui,sans-serif}
+body.ph .ph-show.msbtn{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;top:calc(env(safe-area-inset-top) + 110px)!important;left:12px!important}
+.phfabs .fl{display:none}
+/* planner list */
+button.wc-v{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.wc-more{display:block;margin-top:8px;font-weight:700;font-size:14px;color:#7fd3c8}
+.wc-list{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}
+.wc-site{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.wc-site>i{flex:none;width:12px;height:12px;border-radius:50%}
+.wc-site>span{display:flex;flex-direction:column;min-width:0;flex:1}
+.wc-site b{font-size:15.5px}.wc-site small{opacity:.75;font-size:12.5px}
+.wc-site em{font-style:normal;opacity:.5;font-size:20px}
+.ph-opt.on{border-color:#6a24b8;box-shadow:inset 0 0 0 2px #6a24b8}
 </style>
 </head>
 <body>
@@ -3005,7 +3042,7 @@ body.ph.ph-drag .leaflet-bottom{transition:none}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v207 (New phone layout)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v208 (Phones: names on buttons, flow modes, site list)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -6039,7 +6076,7 @@ function hudDetail(k){const pt=S.hud.at,now=Date.now();if(!pt)return"";
   return ""}
 function renderHud(){queueMicrotask(hudPlace);const el=$("#hud");if(!el)return;if(!isLive()||!S.hud.at){el.hidden=true;return}
   const items=hudItems();if(!items.length){el.hidden=true;return}el.hidden=false;
-  el.innerHTML=`<div class="hud-row">${items.map(it=>`<button type="button" class="hud-i${it.on?" on":""}${it.hi?" hi":""}${it.dim?" dim":""}${S.hud.open===it.k?" open":""}" data-k="${it.k}" title="${esc(it.ti)}" aria-label="${esc(it.ti)}">${it.ic}<span class="lg">${esc(it.tx)}</span>${it.sx!=null?`<span class="sm">${esc(it.sx)}</span>`:`<span class="sm">${esc(it.tx)}</span>`}</button>`).join("")}</div>
+  el.innerHTML=`<div class="hud-row">${items.map(it=>`<button type="button" class="hud-i${it.on?" on":""}${it.hi?" hi":""}${it.dim?" dim":""}${S.hud.open===it.k?" open":""}" data-k="${it.k}" title="${esc(it.ti)}" aria-label="${esc(it.ti)}">${it.ic}<span class="ph-hv"><span class="ph-v">${esc(hudPhV(it))}</span><span class="ph-lb">${esc(hudPhL(it))}</span></span><span class="lg">${esc(it.tx)}</span>${it.sx!=null?`<span class="sm">${esc(it.sx)}</span>`:`<span class="sm">${esc(it.tx)}</span>`}</button>`).join("")}</div>
     ${S.hud.open&&items.some(it=>it.k===S.hud.open)?`<div class="hud-pop">${hudDetail(S.hud.open)}</div>`:""}`;
   el.querySelectorAll("[data-k]").forEach(b=>b.onclick=e=>{e.stopPropagation();S.hud.open=S.hud.open===b.dataset.k?null:b.dataset.k;renderHud()});
   const hq=el.querySelector("[data-hslack]");if(hq)hq.onclick=e=>{e.stopPropagation();S.hud.open=null;renderHud();const st=getSite(hq.dataset.hslack);if(!st)return;S.view="edit";renderEdit(st);setTimeout(()=>{const d=document.querySelector(".slackset");if(d){d.open=true;d.scrollIntoView({block:"center",behavior:"smooth"});const i=$("#fSlH");if(i)i.focus()}},80)};
@@ -6850,7 +6887,9 @@ function wcRank(s){const c=S.cond[s.id];if(!c)return 1e9;return c.lvl*1000+(c.sp
 async function whenCard(loading){const el=$("#whenCard");if(!el)return;const T=S.condTime||condTarget(S.condSel);if(T==null){whenCardHide();return}
   const seq=++S.wcSeq,when=Math.abs(T-Date.now())<20*60e3?"Now":`${dayLbl(T)} at ${hm(T)}`.replace(/^./,c=>c.toUpperCase());
   const head=(sub)=>`<div class="wc-h"><div><span class="wc-k">When do you wanna dive?</span><h3>${esc(when)}</h3>${sub||""}</div><button type="button" class="wc-x" aria-label="Close" title="Close">×</button></div>`;
-  const wire=()=>{el.querySelector(".wc-x").onclick=whenCardHide;el.querySelectorAll("[data-wcs]").forEach(b=>b.onclick=()=>{openSite(b.dataset.wcs)})};
+  const wire=()=>{el.querySelector(".wc-x").onclick=whenCardHide;el.querySelectorAll("[data-wcs]").forEach(b=>b.onclick=()=>{if(S.ph)whenCardHide();openSite(b.dataset.wcs);try{focusSite(b.dataset.wcs)}catch(e){}});
+    const v=el.querySelector("button.wc-v"),l=el.querySelector(".wc-list");if(v&&l)v.onclick=()=>{S.wcList=!S.wcList;l.hidden=!S.wcList;v.setAttribute("aria-expanded",S.wcList);
+      const m=v.querySelector(".wc-more");if(m)m.innerHTML=S.wcList?`Hide the list <em aria-hidden="true">▴</em>`:`Show the ${l.children.length} sites, best first <em aria-hidden="true">▾</em>`;if(S.wcList)l.scrollIntoView({behavior:"smooth",block:"nearest"})}};
   const sites=S.sites.filter(s=>s.lat!=null&&s.lon!=null);
   if(!sites.length){el.innerHTML=head()+`<p class="wc-empty">Add a dive site with a position on the map, and this shows the conditions there.</p>`;el.hidden=false;wire();return}
   const have=sites.filter(s=>S.cond[s.id]);
@@ -6887,7 +6926,10 @@ async function whenCard(loading){const el=$("#whenCard");if(!el)return;const T=S
     td&&td.ext&&tidePhaseTxt(td,T)?tile("Tide",tidePhaseTxt(td,T).split(", ")[1].replace(/^./,c=>c.toUpperCase()),tidePhaseTxt(td,T).split(", ")[0]):"",
     tile("Light",dark?"Dark":"Daylight",sunTxt,dark?" dim":"")].join("");
   const tot=pool.length,seg=n.map((k,i)=>k?`<i style="flex:${k};background:${LV[i][1]}" title="${k} ${LV[i][0].toLowerCase()}"></i>`:"").join("");
-  el.innerHTML=head()+`<div class="wc-v"><b style="--lc:${LV[verdict[1]][1]}">${esc(verdict[0])}</b><span>${n[0]} divable · ${n[1]} doubtful · ${n[2]} not divable ${inView.length?"in view":"of your sites"}</span><div class="wc-bar">${seg}</div></div>
+  const rk=[...pool].sort((a,b)=>S.cond[a.id].lvl-S.cond[b.id].lvl||(S.cond[a.id].sp??99)-(S.cond[b.id].sp??99));
+  const why=c=>[c.sp!=null?`${fnum(c.sp,0)} m/s from ${c.sec||""}`.trim():"",c.lee?"in lee":c.part?"partly sheltered":"",c.wave&&c.wave.wh!=null?`waves ${fnum(c.wave.wh,1)} m`:""].filter(Boolean).join(" · ");
+  const lst=`<div class="wc-list"${S.wcList?"":" hidden"}>${rk.map(x=>{const c=S.cond[x.id];return `<button type="button" class="wc-site" data-wcs="${esc(x.id)}"><i style="background:${LV[c.lvl][1]}"></i><span><b>${esc(x.name)}</b><small>${esc(LV[c.lvl][0])}${why(c)?" · "+esc(why(c)):""}</small></span><em aria-hidden="true">›</em></button>`}).join("")}</div>`;
+  el.innerHTML=head()+`<button type="button" class="wc-v" aria-expanded="${!!S.wcList}"><b style="--lc:${LV[verdict[1]][1]}">${esc(verdict[0])}</b><span>${n[0]} divable · ${n[1]} doubtful · ${n[2]} not divable ${inView.length?"in view":"of your sites"}</span><div class="wc-bar">${seg}</div><span class="wc-more">${S.wcList?"Hide the list":`Show the ${tot} sites, best first`} <em aria-hidden="true">${S.wcList?"▴":"▾"}</em></span></button>${lst}
     <div class="wc-g">${tiles}</div><p class="wc-lim">${limChip()}</p><p class="wc-f">At ${esc(ref.name)}, the site nearest the middle of the map. Weather and sea: MET Norway. Visibility: your crew's reports for the sites ${inView.length?"in view":"you have"}.</p>`;
   el.hidden=false;wire()}
 function condNoteHTML(){
@@ -10141,13 +10183,13 @@ for(const fn of ["renderPanel","renderListView","renderSiteView","renderAreaView
    1) The phone's back button (and the iPhone's swipe back) closes what is open, one thing at a time, instead of leaving the app.
    2) "Where am I?": a GPS button on the map, and "New dive site where I am". */
 function backOpen(){if($("#auth")&&$("#auth").offsetParent)return false;
-  if(S.ph)return !!document.querySelector("dialog[open]")||(S.mode&&S.mode!=="view")||!!(S.wkPin&&S.lmap&&S.lmap.hasLayer(S.wkPin))||(S.view&&S.view!=="list")||S.phState==="tall"||document.body.classList.contains("ph-tools");
+  if(S.ph)return !!document.querySelector("dialog[open]")||(S.mode&&S.mode!=="view")||!!(S.wkPin&&S.lmap&&S.lmap.hasLayer(S.wkPin))||(S.view&&S.view!=="list")||S.phState==="tall"||!!document.querySelector(".ph-show");
   return !!document.querySelector("dialog[open]")||(S.mode&&S.mode!=="view")||!!(S.wkPin&&S.lmap&&S.lmap.hasLayer(S.wkPin))||(S.view&&S.view!=="list")||document.body.classList.contains("sheet")||!!S.max}
 function backClose(){const ds=[...document.querySelectorAll("dialog[open]")];
   if(ds.length){const d=ds[ds.length-1],x=d.querySelector(".dlgx,[data-close],.dex-x");if(x)x.click();else d.close();return}
   if(S.mode&&S.mode!=="view"){setMode("view");return}
   if(S.wkPin&&S.lmap&&S.lmap.hasLayer(S.wkPin)&&typeof pinOff==="function"){pinOff();return}
-  if(S.ph&&document.body.classList.contains("ph-tools")){document.body.classList.remove("ph-tools");return}
+  if(S.ph&&document.querySelector(".ph-show")){phToolsClear();return}
   if(S.ph&&S.phState==="tall"&&S.view==="list"){phState("peek");return}
   if(S.view&&S.view!=="list"){const b=$("#back")||$("#arCancel")||$("#fCancel");if(b)b.click();else{S.view="list";renderPanel()}updateSheet();return}
   if(S.ph)return;
@@ -10210,10 +10252,10 @@ function phBuild(){if($("#phTabs"))return;
     else if(t==="plan")planSheet();else if(t==="log")phLog();else if(t==="crew")phCrew();else if(t==="me")phMe()});
   /* the map's own buttons: layers stay, current and GPS join them, and "More" holds the rest */
   const rc=document.querySelector(".leaflet-top.leaflet-right");if(rc){const box=document.createElement("div");box.className="leaflet-control phfabs";
-    box.innerHTML=`<button type="button" class="phfab" id="phCur" aria-label="Show the current">${phSvg("cur",22)}</button><span id="phLocSlot"></span><button type="button" class="phfab" id="phMore" aria-label="More map tools">${phSvg("more",22)}</button>`;
+    box.innerHTML=`<button type="button" class="phfab" id="phCur" aria-label="Current and wind">${phSvg("cur",22)}<span class="fl">Flow</span></button><span id="phLocSlot"></span><button type="button" class="phfab" id="phMore" aria-label="Map tools">${phSvg("more",22)}<span class="fl">Tools</span></button>`;
     rc.appendChild(box);L.DomEvent.disableClickPropagation(box);
-    box.querySelector("#phCur").onclick=()=>{const on=!(typeof lyrOn==="function"&&lyrOn("cflow"));lyrSet("cflow",on)};
-    box.querySelector("#phMore").onclick=()=>{if(document.body.classList.toggle("ph-tools")&&S.phState!=="peek")phState("peek");setTimeout(()=>typeof msBtnPlace==="function"&&msBtnPlace(),30)}}
+    box.querySelector("#phCur").onclick=phFlow;
+    box.querySelector("#phMore").onclick=phTools}
   /* your picture beside the search field */
   const g=$("#gWrap");if(g&&!$("#phAv")){const a=document.createElement("button");a.type="button";a.id="phAv";a.className="ph-avbtn";a.setAttribute("aria-label","Me");a.onclick=phMe;g.parentNode.insertBefore(a,g.nextSibling)}
   /* the sheet's handle: drag it up or down, or tap it */
@@ -10240,7 +10282,7 @@ function phSync(){if(!S.ph)return;const b=document.body;
   $("#side").classList.remove("tall");b.classList.toggle("ph-site",S.view!=="list");
   if(S.view!==S.phView){const was=S.phView;S.phView=S.view;if(was!==null)phState(S.view==="list"?"peek":(S.view==="edit"||S.view==="log"?"tall":"half"))}
   const l=$("#locBtn"),sl=$("#phLocSlot");if(l&&sl&&l.parentNode!==sl.parentNode)sl.parentNode.insertBefore(l,sl);
-  const c=$("#phCur");if(c)c.classList.toggle("on",typeof lyrOn==="function"&&lyrOn("cflow"));
+  const c=$("#phCur");if(c){const m=phFlowMode();c.classList.toggle("on",m!=="off");const f=c.querySelector(".fl"),t={off:"Flow",cur:"Current",wind:"Wind",both:"Both"}[m];if(f&&f.textContent!==t)f.textContent=t}
   const n=$("#actCnt"),bd=document.querySelector("#phTabs .ph-badge");if(bd){const t=n&&!n.hidden&&n.offsetParent!==null?n.textContent.trim():(n&&n.textContent.trim()&&getComputedStyle(n).display!=="none"?n.textContent.trim():"");bd.textContent=t;bd.hidden=!t||t==="0"}
   const pf=$("#profBtn"),av=$("#phAv");if(pf&&av){const im=pf.querySelector("img");const src=im?im.src:"";if(av.dataset.src!==src){av.dataset.src=src;av.innerHTML=im?`<img src="${src}" alt="">`:phSvg("me",22)}
     const ta=document.querySelector("#phTabs .ph-av");if(ta&&im&&ta.dataset.src!==src){ta.dataset.src=src;ta.innerHTML=`<img src="${src}" alt="">`}}
@@ -10273,6 +10315,37 @@ function phLog(){logHub();const d=$("#logHubDlg");if(!d||d.querySelector(".ph-ad
 setInterval(phSync,300);
 addEventListener("resize",()=>{if(S.ph)phState(S.phState)});
 {let k=0;const t=setInterval(()=>{if(S.lmap&&$("#sheetBar")){clearInterval(t);phSet(PH_MQ.matches);PH_MQ.addEventListener&&PH_MQ.addEventListener("change",e=>phSet(e.matches))}else if(++k>200)clearInterval(t)},150)}
+
+/* ---------- v208: phones, clearer ---------- */
+function hudPhV(it){if(it.k==="wx")return it.tx.trim();if(it.k==="moon")return it.hi&&/Spring/.test(it.tx)?"Strong":/Neap/.test(it.tx)?"Weak":"";return (it.sx||it.tx||"").trim()}
+function hudPhL(it){const t=it.tx||"";
+  if(it.k==="wx")return "Air · wind";if(it.k==="sea")return "Waves";
+  if(it.k==="td")return /^High tide now|^Low tide now/.test(t)?t.replace(" now",""):/^High/.test(t)?"High tide":/^Low/.test(t)?"Low tide":"Tide";
+  if(it.k==="moon")return /Spring/.test(t)?"Spring tide":/Neap/.test(t)?"Neap tide":"Moon";
+  if(it.k==="sun")return /^Up/.test(t)?"Sunrise":/^Down/.test(t)?"Sunset":t;
+  if(it.k==="slack")return /now/.test(t)?"Slack now":"Slack in";return ""}
+/* current and wind: off, current, wind or both */
+function phFlowMode(){const c=typeof lyrOn==="function"&&lyrOn("cflow"),w=typeof lyrOn==="function"&&lyrOn("wflow");return c&&w?"both":c?"cur":w?"wind":"off"}
+const PH_FLOW=[["off","Off","Nothing moving on the map"],["cur","Current","Lines that move the way the water moves. Bright: the tide table and your crew. Pale: the rough model"],["wind","Wind","Arrows with the wind's direction and speed in m/s"],["both","Current and wind","Moving lines for the water, arrows for the wind"]];
+function phFlow(){const d=phSheet("phFlowDlg","Show on the map"),b=d.querySelector(".ph-body"),m=phFlowMode();
+  b.innerHTML=PH_FLOW.map(([k,t,x])=>`<button type="button" class="ph-row ph-opt${k===m?" on":""}" data-fm="${k}" aria-pressed="${k===m}"><b>${t}</b><small>${x}</small></button>`).join("")+`<p class="small" style="opacity:.75;margin:2px 4px 0">Time: the one picked under Plan, otherwise now.</p>`;
+  b.onclick=e=>{const x=e.target.closest("[data-fm]");if(!x)return;const k=x.dataset.fm;lyrSet("cflow",k==="cur"||k==="both");lyrSet("wflow",k==="wind"||k==="both");d.close();phSync()};d.showModal()}
+/* the other map tools, with names and what they do */
+const PH_TOOLS=[
+  ["base","Base map","Satellite, sea chart or plain map",()=>document.querySelector(".leaflet-top.leaflet-right>.leaflet-control-layers"),el=>el.classList.add("leaflet-control-layers-expanded")],
+  ["areas","Areas","The crew's drawn areas: filled, outlines only or hidden. Each tap changes it",()=>$("#arBtn"),el=>el.click()],
+  ["explore","Exploration mode","Shades the sea you have already dived, so you see where nobody has been",()=>$("#expBtn"),el=>el.click()],
+  ["species","Species on the map","Where the crew and others have found a species",()=>$("#spMapBtn")&&$("#spMapBtn").closest(".leaflet-control"),()=>$("#spMapBtn").click()],
+  ["sat","Satellite timeline","Older satellite pictures, to see the sea floor and kelp better",()=>$("#stBtn")&&$("#stBtn").closest(".leaflet-control"),()=>$("#stBtn").click()],
+  ["measure","Measure distance","Tap points on the map to measure",()=>$("#msBtn"),el=>el.click()]];
+function phTools(){phToolsClear();const d=phSheet("phToolsDlg","Map tools"),b=d.querySelector(".ph-body");
+  b.innerHTML=PH_TOOLS.filter(t=>t[3]()).map(([k,t,x])=>`<button type="button" class="ph-row" data-tool="${k}"><b>${t}</b><small>${x}</small></button>`).join("")+
+    `<button type="button" class="ph-row" data-tool="draw"><b>Draw</b><small>An area, a line or a route</small></button><button type="button" class="ph-row" data-tool="site"><b>New dive site</b><small>Tap the map where it is</small></button>`;
+  b.onclick=e=>{const x=e.target.closest("[data-tool]");if(!x)return;d.close();const k=x.dataset.tool;
+    if(k==="draw"){$("#drawBtn").click();return}if(k==="site"){$("#placeBtn").click();return}
+    const t=PH_TOOLS.find(y=>y[0]===k),el=t&&t[3]();if(!el)return;el.classList.add("ph-show");el.dataset.ph=t[1];setTimeout(()=>{try{t[4](el)}catch(e){}},40)};
+  d.showModal()}
+function phToolsClear(){document.querySelectorAll(".ph-show").forEach(e=>e.classList.remove("ph-show","leaflet-control-layers-expanded"))}
 </script>
 </body>
 </html>
