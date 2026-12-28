@@ -2829,6 +2829,64 @@ body.replaying .logfab,body.measuring .logfab{display:none}
   .dlgx{min-width:44px;min-height:44px}
   button,a,[role=button],summary{-webkit-tap-highlight-color:transparent}
 }
+
+/* ---------- v207: phone layout ---------- */
+#phTabs{display:none}
+body.ph #phTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1700;height:calc(64px + env(safe-area-inset-bottom));padding:6px 4px env(safe-area-inset-bottom);background:#0F2A3F;border-top:1px solid rgba(255,255,255,.08);justify-content:space-around;align-items:flex-start}
+#phTabs button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#8fa6b6;font:inherit;font-size:11.5px;font-weight:600;padding:4px 0;cursor:pointer;position:relative}
+#phTabs button.on{color:#F3E3B5}
+#phTabs .ph-log{margin-top:-24px;color:#F3E3B5}
+#phTabs .ph-log i{width:60px;height:60px;border-radius:50%;background:#E3B341;color:#2B1D00;display:grid;place-items:center;border:4px solid #0F2A3F;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#phTabs .ph-log:active i{transform:scale(.94)}
+#phTabs .ph-badge{position:absolute;top:0;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#c8402f;color:#fff;font-size:11px;line-height:18px;padding:0 5px}
+#phTabs .ph-av,#phTabs .ph-av img{width:24px;height:24px;border-radius:50%;object-fit:cover;display:block}
+body.ph .layout{padding:0!important}
+body.ph .mapcol{border-radius:0!important}
+body.ph .maptools:not(.drawing){display:none!important}
+body.ph .maptools.drawing{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:1650}
+body.ph .leaflet-top.leaflet-left,body.ph #maxBtn,body.ph .minbtn{display:none!important}
+body.ph #gWrap{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:68px;z-index:1100;max-width:none;width:auto}
+body.ph #gSearch{height:48px;border-radius:24px;padding-left:18px;box-shadow:0 2px 10px rgba(0,0,0,.25);border:0;width:100%}
+body.ph .ph-avbtn{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:12px;z-index:1100;width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:#0F2A3F;color:#F3E3B5;display:grid;place-items:center;padding:0;box-shadow:0 2px 10px rgba(0,0,0,.3);overflow:hidden}
+.ph-avbtn{display:none}.ph-avbtn img{width:100%;height:100%;object-fit:cover}
+body.ph #hud{top:calc(env(safe-area-inset-top) + 66px)!important;left:12px!important;right:12px;max-width:calc(100% - 24px);z-index:1050}
+body.ph .leaflet-top.leaflet-right{top:calc(env(safe-area-inset-top) + 110px);right:0!important;display:flex;flex-direction:column;flex-wrap:wrap-reverse;align-content:flex-start;align-items:flex-end;max-height:calc(100dvh - var(--phH,200px) - 64px - 130px - env(safe-area-inset-top))}
+body.ph .leaflet-top.leaflet-right>.leaflet-control{margin:0 12px 10px 0}
+body.ph .leaflet-top.leaflet-right>.leaflet-control:not(.phfabs):not(.lyrbtn:not(.arbtn):not(.expbtn)){display:none}
+body.ph .leaflet-top.leaflet-right>.leaflet-control{order:3}body.ph .leaflet-top.leaflet-right>.lyrbtn:not(.arbtn):not(.expbtn){order:1!important}
+body.ph .leaflet-top.leaflet-right>.phfabs{order:2!important;display:flex;flex-direction:column;gap:10px;background:none;border:0;box-shadow:none}
+body.ph.ph-tools .leaflet-top.leaflet-right>.leaflet-control{display:flex!important}
+body.ph.ph-tools .leaflet-top.leaflet-right>.leaflet-control-layers{display:block!important}
+body.ph.ph-tools .leaflet-top.leaflet-right>.phfabs~.leaflet-control,body.ph.ph-tools .leaflet-top.leaflet-right>.leaflet-control:not(.phfabs):not(.lyrbtn){order:3}
+body.ph .lyrbtn,body.ph .phfab,body.ph #locBtn{width:48px!important;height:48px!important;border-radius:14px!important;border:0!important;box-shadow:0 2px 10px rgba(0,0,0,.3)!important}
+body.ph .leaflet-control-layers-toggle{width:48px!important;height:48px!important;background-size:24px}
+.phfab{display:grid;place-items:center;background:#fff;color:#0F2A3F;padding:0;cursor:pointer}
+.phfab.on{background:#6a24b8;color:#fff}
+body.ph.ph-tools #phMore{background:#0F2A3F;color:#F3E3B5}
+body.ph #locBtn{position:static!important;display:grid!important;place-items:center}
+body.ph .msbtn:not(.locbtn){display:none}
+body.ph.ph-tools .msbtn:not(.locbtn){display:flex;top:calc(env(safe-area-inset-top) + 110px)!important;left:12px!important;width:48px;height:48px;border-radius:14px}
+/* the sheet */
+body.ph .side{display:flex!important;position:fixed!important;left:0!important;right:0!important;top:auto!important;width:auto!important;max-width:none!important;bottom:calc(64px + env(safe-area-inset-bottom))!important;height:var(--phH,200px)!important;max-height:none!important;border-radius:20px 20px 0 0!important;box-shadow:0 -6px 24px rgba(0,0,0,.3)!important;transition:height .25s ease;z-index:1500}
+body.ph.ph-drag .side{transition:none}
+body.ph .sheetbar{position:relative;justify-content:center!important;padding:4px 10px!important;border-bottom:0!important;touch-action:none;min-height:30px;cursor:grab}
+body.ph #sheetTall{flex:1;display:flex;justify-content:center;padding:8px 0!important;background:none;border:0}
+body.ph #sheetTall .grab{width:44px;height:5px;border-radius:3px;background:#c9bfa9;display:block}
+body.ph #sheetClose{position:absolute;right:10px;top:4px;min-height:36px}
+body.ph[data-phs] .side .panel{padding-top:2px!important}
+body.ph #sheetClose{display:none!important}
+body.ph .leaflet-bottom{bottom:calc(var(--phH,200px) + 64px + env(safe-area-inset-bottom));transition:bottom .25s ease}
+body.ph.ph-drag .leaflet-bottom{transition:none}
+@media (prefers-reduced-motion:reduce){body.ph .side,body.ph .leaflet-bottom{transition:none}}
+/* Crew and Me sheets */
+.phsheet .ph-body{display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
+.ph-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;min-height:56px;padding:12px 14px;border-radius:14px;border:1px solid var(--line,#e2d6bd);background:var(--panel,#fff);color:inherit;font:inherit;cursor:pointer}
+.ph-row b{font-size:16px}.ph-row small{opacity:.75}
+.ph-pill{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:#c8402f;color:#fff;font-size:12px;text-align:center;vertical-align:middle}
+.ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ph-tile{min-height:86px;border-radius:14px;border:0;color:#fff;font:inherit;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px 10px;cursor:pointer;text-align:left}
+.ph-tile svg{width:22px;height:22px}
+.ph-add h4{margin:14px 0 8px;font-size:14px}
 </style>
 </head>
 <body>
@@ -2947,7 +3005,7 @@ body.replaying .logfab,body.measuring .logfab{display:none}
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v206 (Phones: back button, GPS, bigger buttons)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v207 (New phone layout)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -10083,12 +10141,16 @@ for(const fn of ["renderPanel","renderListView","renderSiteView","renderAreaView
    1) The phone's back button (and the iPhone's swipe back) closes what is open, one thing at a time, instead of leaving the app.
    2) "Where am I?": a GPS button on the map, and "New dive site where I am". */
 function backOpen(){if($("#auth")&&$("#auth").offsetParent)return false;
+  if(S.ph)return !!document.querySelector("dialog[open]")||(S.mode&&S.mode!=="view")||!!(S.wkPin&&S.lmap&&S.lmap.hasLayer(S.wkPin))||(S.view&&S.view!=="list")||S.phState==="tall"||document.body.classList.contains("ph-tools");
   return !!document.querySelector("dialog[open]")||(S.mode&&S.mode!=="view")||!!(S.wkPin&&S.lmap&&S.lmap.hasLayer(S.wkPin))||(S.view&&S.view!=="list")||document.body.classList.contains("sheet")||!!S.max}
 function backClose(){const ds=[...document.querySelectorAll("dialog[open]")];
   if(ds.length){const d=ds[ds.length-1],x=d.querySelector(".dlgx,[data-close],.dex-x");if(x)x.click();else d.close();return}
   if(S.mode&&S.mode!=="view"){setMode("view");return}
   if(S.wkPin&&S.lmap&&S.lmap.hasLayer(S.wkPin)&&typeof pinOff==="function"){pinOff();return}
+  if(S.ph&&document.body.classList.contains("ph-tools")){document.body.classList.remove("ph-tools");return}
+  if(S.ph&&S.phState==="tall"&&S.view==="list"){phState("peek");return}
   if(S.view&&S.view!=="list"){const b=$("#back")||$("#arCancel")||$("#fCancel");if(b)b.click();else{S.view="list";renderPanel()}updateSheet();return}
+  if(S.ph)return;
   if(document.body.classList.contains("sheet")){closeSheet();return}
   if(S.max)exitMax(true)}
 S.backIgnore=false;
@@ -10122,6 +10184,95 @@ function locDraw(){const l=S.loc;if(!l||!S.lmap)return;
 function locHere(){if(!navigator.geolocation){toast("This browser can't share your position");return}toast("Finding where you are…");
   locOn(ll=>{S.lmap.setView(ll,Math.max(S.lmap.getZoom(),15));pinAt(ll);
     if(S.loc&&S.loc.acc>40)toast(`GPS is only accurate to about ${Math.round(S.loc.acc)} m here. Check the pin before you save.`)})}
+
+/* ---------- v207: the phone layout ----------
+   On a phone the map fills the screen; everything else lives in a sheet you pull up from the bottom
+   (peek: today's best and who is diving · half: a dive site · tall: everything), and a tab bar:
+   Map · Plan · + Log dive · Crew · Me. Records, Stats, Dex, Season, Monthly and Harpooned live under Crew.
+   The map keeps three buttons (layers, current, GPS) and "More" for the rest. Computers keep the old layout. */
+const PH_MQ=matchMedia("(max-width:760px)");S.ph=false;S.phState="peek";S.phView=null;
+const PH_I={map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  plan:'<path d="M3 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M3 18c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M3 6c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>',
+  crew:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/>',
+  me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+  more:'<circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/>',
+  cur:'<path d="M3 8c3-3 6 3 9 0s6-3 9 0"/><path d="M3 14c3-3 6 3 9 0s6-3 9 0"/><path d="M15 18l3 2-3 2" />'};
+const phSvg=(k,sz=24)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PH_I[k]}</svg>`;
+function phBuild(){if($("#phTabs"))return;
+  const n=document.createElement("nav");n.id="phTabs";n.setAttribute("aria-label","Main");
+  n.innerHTML=`<button type="button" data-t="map" class="on">${phSvg("map")}<span>Map</span></button><button type="button" data-t="plan">${phSvg("plan")}<span>Plan</span></button>
+    <button type="button" data-t="log" class="ph-log" aria-label="Log a dive"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span>Log dive</span></button>
+    <button type="button" data-t="crew">${phSvg("crew")}<span>Crew</span><b class="ph-badge" hidden></b></button><button type="button" data-t="me"><span class="ph-av">${phSvg("me")}</span><span>Me</span></button>`;
+  document.body.appendChild(n);
+  n.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;const t=b.dataset.t;
+    document.querySelectorAll("dialog[open]").forEach(d=>{if(d.id!=="logHubDlg"||t!=="log")d.close()});document.body.classList.remove("ph-tools");
+    if(t==="map"){if(S.view!=="list")closeSheet();phState("peek");S.lmap&&S.lmap.invalidateSize()}
+    else if(t==="plan")planSheet();else if(t==="log")phLog();else if(t==="crew")phCrew();else if(t==="me")phMe()});
+  /* the map's own buttons: layers stay, current and GPS join them, and "More" holds the rest */
+  const rc=document.querySelector(".leaflet-top.leaflet-right");if(rc){const box=document.createElement("div");box.className="leaflet-control phfabs";
+    box.innerHTML=`<button type="button" class="phfab" id="phCur" aria-label="Show the current">${phSvg("cur",22)}</button><span id="phLocSlot"></span><button type="button" class="phfab" id="phMore" aria-label="More map tools">${phSvg("more",22)}</button>`;
+    rc.appendChild(box);L.DomEvent.disableClickPropagation(box);
+    box.querySelector("#phCur").onclick=()=>{const on=!(typeof lyrOn==="function"&&lyrOn("cflow"));lyrSet("cflow",on)};
+    box.querySelector("#phMore").onclick=()=>{if(document.body.classList.toggle("ph-tools")&&S.phState!=="peek")phState("peek");setTimeout(()=>typeof msBtnPlace==="function"&&msBtnPlace(),30)}}
+  /* your picture beside the search field */
+  const g=$("#gWrap");if(g&&!$("#phAv")){const a=document.createElement("button");a.type="button";a.id="phAv";a.className="ph-avbtn";a.setAttribute("aria-label","Me");a.onclick=phMe;g.parentNode.insertBefore(a,g.nextSibling)}
+  /* the sheet's handle: drag it up or down, or tap it */
+  const bar=$("#sheetBar");if(bar&&!bar.dataset.ph){bar.dataset.ph=1;let y0=null,h0=0,moved=false;
+    bar.addEventListener("pointerdown",e=>{if(!S.ph||e.target.closest("#sheetClose"))return;y0=e.clientY;h0=$("#side").getBoundingClientRect().height;moved=false;document.body.classList.add("ph-drag");bar.setPointerCapture&&bar.setPointerCapture(e.pointerId)});
+    bar.addEventListener("pointermove",e=>{if(y0==null)return;const dy=e.clientY-y0;if(Math.abs(dy)>6)moved=true;if(moved)document.body.style.setProperty("--phH",Math.max(90,Math.min(phH("tall"),h0-dy))+"px")});
+    const end=e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;document.body.classList.remove("ph-drag");
+      if(!moved){const order=["peek","half","tall"],i=order.indexOf(S.phState);phState(order[(i+1)%3]);return}
+      const h=h0-dy;if(S.view!=="list"&&h<phH("peek")+20){closeSheet();phState("peek");return}
+      let best="peek",bd=1e9;for(const k of ["peek","half","tall"]){const d=Math.abs(phH(k)-h);if(d<bd){bd=d;best=k}}phState(best)};
+    bar.addEventListener("pointerup",end);bar.addEventListener("pointercancel",end);
+    $("#sheetTall").onclick=e=>{if(!S.ph)$("#side").classList.toggle("tall")}}
+  $("#sheetClose").onclick=()=>{closeSheet();if(S.ph){S.sheetList=true;updateSheet();phState("peek")}}}
+function phH(k){const H=innerHeight,tab=$("#phTabs")?$("#phTabs").offsetHeight:70;
+  return k==="tall"?Math.max(300,H-tab-96):k==="half"?Math.round(H*.52):Math.min(200,Math.round(H*.24))}
+function phState(k){S.phState=k;if(!S.ph)return;document.body.style.setProperty("--phH",phH(k)+"px");document.body.dataset.phs=k}
+function phSet(on){S.ph=on;document.body.classList.toggle("ph",on);if(on){phBuild();
+    if(!S.max){S.max=true;document.body.classList.add("mapmax")}S.sheetList=true;updateSheet();phState(S.view!=="list"?"half":"peek");
+    const l=$("#locBtn"),sl=$("#phLocSlot");if(l&&sl&&l.parentNode!==sl.parentNode)sl.parentNode.insertBefore(l,sl)}
+  else{document.body.classList.remove("ph-tools");const l=$("#locBtn"),m=$("#msBtn");if(l&&m&&l.parentNode!==m.parentNode)m.parentNode.appendChild(l);exitMax(true)}
+  afterResize()}
+function phSync(){if(!S.ph)return;const b=document.body;
+  if(!S.max){S.max=true;b.classList.add("mapmax")}if(!b.classList.contains("sheet")){S.sheetList=true;updateSheet()}
+  $("#side").classList.remove("tall");b.classList.toggle("ph-site",S.view!=="list");
+  if(S.view!==S.phView){const was=S.phView;S.phView=S.view;if(was!==null)phState(S.view==="list"?"peek":(S.view==="edit"||S.view==="log"?"tall":"half"))}
+  const l=$("#locBtn"),sl=$("#phLocSlot");if(l&&sl&&l.parentNode!==sl.parentNode)sl.parentNode.insertBefore(l,sl);
+  const c=$("#phCur");if(c)c.classList.toggle("on",typeof lyrOn==="function"&&lyrOn("cflow"));
+  const n=$("#actCnt"),bd=document.querySelector("#phTabs .ph-badge");if(bd){const t=n&&!n.hidden&&n.offsetParent!==null?n.textContent.trim():(n&&n.textContent.trim()&&getComputedStyle(n).display!=="none"?n.textContent.trim():"");bd.textContent=t;bd.hidden=!t||t==="0"}
+  const pf=$("#profBtn"),av=$("#phAv");if(pf&&av){const im=pf.querySelector("img");const src=im?im.src:"";if(av.dataset.src!==src){av.dataset.src=src;av.innerHTML=im?`<img src="${src}" alt="">`:phSvg("me",22)}
+    const ta=document.querySelector("#phTabs .ph-av");if(ta&&im&&ta.dataset.src!==src){ta.dataset.src=src;ta.innerHTML=`<img src="${src}" alt="">`}}
+  const open=[...document.querySelectorAll("dialog[open]")].map(d=>d.id);const t=open.includes("phCrewDlg")?"crew":open.includes("phMeDlg")?"me":open.includes("planDlg")?"plan":open.includes("logHubDlg")?"log":"map";
+  document.querySelectorAll("#phTabs [data-t]").forEach(x=>x.classList.toggle("on",x.dataset.t===t))}
+function phSheet(id,title){let d=$("#"+id);if(!d){d=document.createElement("dialog");d.id=id;d.className="plansheet phsheet";document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}
+  d.innerHTML=`<div class="ps-grab" aria-hidden="true"></div><div class="lh-h"><h3>${esc(title)}</h3><button type="button" class="dlgx" aria-label="Close">×</button></div><div class="ph-body"></div>`;
+  d.querySelector(".dlgx").onclick=()=>d.close();return d}
+const PH_CREW=[["recHdr","Records","#8a6a12"],["statHdr","Stats","#1d6f8c"],["dexHdr","Dex","#2e7d6b"],["seaHdr","Season","#3f6e3a"],["mndHdr","Monthly","#9a4b2b"],["gameHdr","Harpooned","#7a3b6e"]];
+function phCrew(){const d=phSheet("phCrewDlg","The crew"),b=d.querySelector(".ph-body");
+  const tr=(S.trips||[]).filter(t=>new Date(t.starts_at).getTime()>Date.now()-3*3600e3);
+  const n=$("#actCnt"),cnt=n&&n.textContent.trim();
+  b.innerHTML=`<button type="button" class="ph-row" data-go="trips"><b>Who's diving?</b><small>${tr.length?`${tr.length} planned dive${tr.length>1?"s":""} coming up`:"No planned dives yet. Plan one and the crew can join"}</small></button>
+    <button type="button" class="ph-row" data-go="act"><b>What's new${cnt&&cnt!=="0"?` <span class="ph-pill">${esc(cnt)}</span>`:""}</b><small>Dives, catches and comments from the crew</small></button>
+    <div class="ph-grid">${PH_CREW.filter(([id])=>$("#"+id)).map(([id,l,c])=>{const sv=$("#"+id).querySelector("svg");return `<button type="button" class="ph-tile" style="background:${c}" data-hdr="${id}">${sv?sv.outerHTML:""}<span>${l}</span></button>`}).join("")}</div>`;
+  b.onclick=e=>{const x=e.target.closest("[data-hdr],[data-go]");if(!x)return;d.close();
+    if(x.dataset.hdr){setTimeout(()=>$("#"+x.dataset.hdr).click(),30);return}
+    if(x.dataset.go==="act"){setTimeout(()=>$("#actBtn").click(),30);return}
+    if(S.view!=="list")closeSheet();phState("tall");setTimeout(()=>{const t=$("#tripsCard");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},300)};
+  d.showModal()}
+function phMe(){const d=phSheet("phMeDlg","Me"),b=d.querySelector(".ph-body");
+  b.innerHTML=`<button type="button" class="ph-row" data-c="profBtn"><b>My profile</b><small>Picture, name, e-mail settings</small></button>
+    <button type="button" class="ph-row" data-c="menuBtn"><b>Settings and more</b><small>Crew, help, sign out</small></button>`;
+  b.onclick=e=>{const x=e.target.closest("[data-c]");if(!x)return;d.close();setTimeout(()=>$("#"+x.dataset.c).click(),30)};d.showModal()}
+function phLog(){logHub();const d=$("#logHubDlg");if(!d||d.querySelector(".ph-add"))return;
+  const sec=document.createElement("div");sec.className="ph-add";
+  sec.innerHTML=`<h4>Add to the map</h4><div class="lh-acts"><button type="button" class="lh-a" data-pa="here"><b>New dive site where I am</b><small>Uses the phone's GPS</small></button><button type="button" class="lh-a" data-pa="site"><b>New dive site</b><small>Tap the map where it is</small></button><button type="button" class="lh-a" data-pa="draw"><b>Draw</b><small>An area, a line or a route</small></button></div>`;
+  sec.onclick=e=>{const x=e.target.closest("[data-pa]");if(!x)return;d.close();if(x.dataset.pa==="here")locHere();else $(x.dataset.pa==="site"?"#placeBtn":"#drawBtn").click()};
+  d.appendChild(sec)}
+setInterval(phSync,300);
+addEventListener("resize",()=>{if(S.ph)phState(S.phState)});
+{let k=0;const t=setInterval(()=>{if(S.lmap&&$("#sheetBar")){clearInterval(t);phSet(PH_MQ.matches);PH_MQ.addEventListener&&PH_MQ.addEventListener("change",e=>phSet(e.matches))}else if(++k>200)clearInterval(t)},150)}
 </script>
 </body>
 </html>
