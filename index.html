@@ -3047,6 +3047,23 @@ body.ph .lyrpanel{position:fixed;top:calc(env(safe-area-inset-top) + 60px)!impor
 .flowleg i.fl-mid{background:#8f55d6;opacity:.85;height:3px}
 body.ph .flowleg{left:10px;right:auto;max-width:calc(100% - 84px);bottom:calc(var(--phH,200px) + 64px + 40px + env(safe-area-inset-bottom));transition:bottom .25s ease;font-size:12.5px;border-radius:12px}
 body.ph.ph-drag .flowleg{transition:none}body.ph[data-phs="tall"] .flowleg{visibility:hidden}
+
+/* ---------- v212: one clock ---------- */
+.hud-h{display:flex;align-items:center;gap:7px;width:max-content;max-width:100%;box-sizing:border-box;margin:0 0 4px;padding:3px 11px;border-radius:999px;background:rgba(9,28,45,.93);border:1px solid rgba(241,230,200,.2);color:#F1E6C8;font:500 13px/1.45 Barlow,system-ui,sans-serif}
+.hud-h i{flex:none;width:8px;height:8px;border-radius:50%;background:#3DBE74}.hud-h b{white-space:nowrap}.hud-h span{opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.hud-h.fut{background:#E3B341;border-color:#E3B341;color:#2B1D00}.hud-h.fut i{background:#2B1D00}.hud-h.fut span{opacity:.85}
+.hud-h button{margin-left:auto;flex:none;font:600 12.5px Barlow,sans-serif;color:#F3E3B5;background:#2B1D00;border:0;border-radius:999px;padding:4px 11px;cursor:pointer}
+.hud-pop{background:#0A1C2E!important;width:min(350px,calc(100vw - 24px))!important;box-sizing:border-box}
+.tstrip{display:block;margin:4px 0 0}.tstrip text{font:600 11.5px Barlow,sans-serif;fill:currentColor;paint-order:stroke;stroke:var(--tsbg,#0A1C2E);stroke-width:4px;stroke-linejoin:round}.tstrip rect+text{stroke:none}.tstrip text[fill]{fill:#fff}.tstrip-n{font-size:12.5px;opacity:.85;margin:2px 0 6px!important}.tstrip-n b{display:inline!important;color:inherit!important;font-size:inherit!important;margin:0!important}
+.cond .tstrip{color:var(--ink);--tsbg:var(--soft)}.cond .tstrip path{stroke:#2F9DB5}.cond .tstrip circle{fill:var(--ink)}
+body.hud-open .flowleg{visibility:hidden}
+body.ph .hud-h{width:100%;margin:0;padding:4px 7px 3px 12px;border-radius:14px 14px 0 0;border-bottom:0;min-height:30px}
+body.ph #hud .hud-row{border-radius:0 0 14px 14px;border-top:0}
+body.ph .hud-h.fut+.hud-row{border-color:#E3B341}
+body.ph #hud .hud-i[data-k="td"]{flex-grow:1.3}body.ph #hud .ph-v{font-size:13.5px}
+body.ph #hud .hud-i.on{background:#2f9e5b}
+body.ph .leaflet-top.leaflet-right{top:calc(env(safe-area-inset-top) + 150px)!important}
+body.ph .sppop{top:calc(env(safe-area-inset-top) + 150px)!important}
 </style>
 </head>
 <body>
@@ -3165,7 +3182,7 @@ body.ph.ph-drag .flowleg{transition:none}body.ph[data-phs="tall"] .flowleg{visib
 <script src="config.js"></script>
 <script>
 /* ================= SeaHunter (formerly Jaktkart and Dykkekart), Supabase version ================= */
-const APP_VERSION="v211 (The fjords follow the tide)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_VERSION="v212 (One clock for the whole app)";/* v161: the service worker (sw.js, next to index.html) for fast reopening and the map with poor coverage */if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 /* Species are stored under their Norwegian names in the database. spn() gives the English name for display; spKey() turns a typed English name back into the stored key. */
 const SP_EN={"Hornfisk":"Garfish","Multe":"Grey mullet","Havabbor":"European sea bass","Slettvar":"Brill","Tunge":"Sole","Knurr":"Grey gurnard","Fjesing":"Greater weever","Ål":"European eel","Torsk":"Cod","Sei":"Saithe","Lyr":"Pollock","Hyse":"Haddock","Hvitting":"Whiting","Sypike":"Poor cod","Lysing":"Hake","Lange":"Ling","Brosme":"Tusk","Steinbit":"Wolffish","Flekksteinbit":"Spotted wolffish","Breiflabb":"Monkfish","Kveite":"Halibut","Rødspette":"Plaice","Skrubbe":"Flounder","Sandflyndre":"Dab","Lomre":"Lemon sole","Piggvar":"Turbot","Uer":"Redfish","Lusuer":"Norway redfish","Berggylt":"Ballan wrasse","Grønngylt":"Corkwing wrasse","Bergnebb":"Goldsinny wrasse","Rødnebb/blåstål":"Cuckoo wrasse","Makrell":"Mackerel","Sild":"Herring","Ulke":"Shorthorn sculpin","Rognkjeks":"Lumpsucker","Ålekvabbe":"Eelpout","Tangsprell":"Butterfish","Pigghå":"Spurdog","Laks":"Salmon","Sjøørret":"Sea trout","Kamskjell":"Great scallop","Harpeskjell":"Iceland scallop","Blåskjell":"Blue mussel","O-skjell":"Flat oyster","Hestskjell":"Horse mussel","Kuskjell":"Ocean quahog","Hjerteskjell":"Cockle","Sandskjell":"Softshell clam","Kongsnegl":"Whelk","Strandsnegl":"Periwinkle","Kongekrabbe":"King crab","Taskekrabbe":"Brown crab","Strandkrabbe":"Shore crab","Pyntekrabbe":"Spider crab","Hummer":"Lobster","Sjøkreps":"Norway lobster","Kråkebolle":"Green sea urchin","Rød kråkebolle":"Edible sea urchin","Sjøpølse":"Sea cucumber","Sjøstjerne":"Starfish","Akkar":"Flying squid","Sukkertare":"Sugar kelp","Fingertare":"Oarweed","Stortare":"Tangle kelp","Butare":"Winged kelp","Søl":"Dulse","Krusflik":"Irish moss","Havsalat":"Sea lettuce","Blæretang":"Bladder wrack","Grisetang":"Knotted wrack","Sel":"Harbour seal","Havert":"Grey seal","Oter":"Otter","Nise":"Harbour porpoise","Spekkhogger":"Orca","Kolmule":"Blue whiting","Sanktpetersfisk":"John Dory","Klumpfisk":"Ocean sunfish","Brugde":"Basking shark","Håbrann":"Porbeagle","Vågehval":"Minke whale","Knølhval":"Humpback whale","Kvitnos":"White-beaked dolphin"};
 const SP_NO={};for(const k in SP_EN){SP_NO[SP_EN[k].toLowerCase()]=k;SP_NO[k.toLowerCase()]=k}
@@ -6121,9 +6138,9 @@ function slackDiffHTML(e){if(e.diff==null)return "";const st=slackStrength(e.dif
 function slackNow(v,now=Date.now()){if(!v)return{};return{cur:v.ev.find(x=>x.a<=now&&x.b>=now),next:v.ev.find(x=>x.a>now)}}
 function durShort(ms){const m=Math.max(0,Math.round(ms/60e3)),h=Math.floor(m/60),mm=m%60;return h?`${h} h ${mm} min`:`${mm} min`}
 function durTiny(ms){const m=Math.max(0,Math.round(ms/60e3)),h=Math.floor(m/60),mm=m%60;return h?`${h}h ${mm}m`:`${mm}m`}
-function slackBadge(s){const v=S.slackEv[s.id];if(!v)return"";const {cur,next}=slackNow(v);
+function slackBadge(s){const v=S.slackEv[s.id];if(!v)return"";const T=appT(),{cur,next}=slackNow(v,T);
   if(cur)return `<span class="slbadge on" title="Slack water now, until ${hm(cur.b)}">slack</span>`;
-  if(next&&next.a-Date.now()<=90*60e3)return `<span class="slbadge" title="Slack water ${hm(next.a)}–${hm(next.b)}">${durTiny(next.a-Date.now())}</span>`;return ""}
+  if(next&&next.a-T<=90*60e3)return `<span class="slbadge" title="Slack water ${hm(next.a)}–${hm(next.b)}">slack ${hm(next.a)}</span>`;return ""}
 async function refreshSlack(){const list=allSites().filter(hasSlack);if(!list.length){S.slackEv={};return}
   await Promise.all(list.map(s=>slackFor(s).then(()=>{delete S.slackErr[s.id]}).catch(e=>{S.slackErr[s.id]=e&&e.message||"Tide data could not be fetched"})));
   slackTick(true)}
@@ -6181,14 +6198,22 @@ function hudPoint(){if(S.view==="site"){const st=getSite(S.sel);if(st&&st.lat!=n
   /* v160: a dropped pin wins over the middle of the map */
   if(S.lastLL&&S.wkPin&&S.lmap&&S.lmap.hasLayer(S.wkPin))return{lat:+S.lastLL.lat.toFixed(4),lon:+S.lastLL.lng.toFixed(4),label:S.pinLabel||"the pin"};
   if(!S.lmap)return null;const c=S.lmap.getCenter();return{lat:Math.round(c.lat*10)/10,lon:Math.round(c.lng*5)/5,label:"the centre of the map"}}
-async function loadHud(){const pt=hudPoint();if(!pt)return;const seq=++S.hud.seq;S.hud.at=pt;
-  const [fr,tr,orr]=await Promise.allSettled([getForecast(pt.lat,pt.lon),getTide(pt.lat,pt.lon),getOcean(pt.lat,pt.lon)]);if(seq!==S.hud.seq)return;
-  S.hud.wx=fr.status==="fulfilled"?fr.value:null;S.hud.td=tr.status==="fulfilled"?tr.value:null;S.hud.oc=orr.status==="fulfilled"?orr.value:null;renderHud()}
+/* v212: when the place changes, the old numbers go away at once ("…") and each one appears as it arrives. Before, one slow
+   answer kept the previous place's numbers standing on the screen */
+async function loadHud(){const pt=hudPoint();if(!pt)return;const o=S.hud.at,seq=++S.hud.seq,far=!o||Math.abs(o.lat-pt.lat)>.12||Math.abs(o.lon-pt.lon)>.25;S.hud.at=pt;
+  if(far){S.hud.wx=S.hud.td=S.hud.oc=null;S.hud.open=null}S.hud.busy=3;renderHud();
+  const get=(k,p)=>withTimeout(p.catch(()=>null),15000).then(v=>{if(seq!==S.hud.seq)return;S.hud[k]=v||(far?null:S.hud[k]);S.hud.busy--;renderHud()});
+  await Promise.all([get("wx",getForecast(pt.lat,pt.lon)),get("td",getTide(pt.lat,pt.lon)),get("oc",getOcean(pt.lat,pt.lon))])}
+/* what to call the place the bar is about */
+function hudPlaceName(){const pt=S.hud.at;if(!pt)return "";if(pt.site)return pt.label;if(pt.label!=="the centre of the map")return pt.label;
+  let best=null,bd=1e9;for(const st of S.sites){if(st.lat==null||st.lon==null)continue;const d=Math.hypot((st.lat-pt.lat)*111.2,(st.lon-pt.lon)*111.2*Math.cos(pt.lat*Math.PI/180));if(d<bd){bd=d;best=st}}
+  return best&&bd<12?`around ${best.name}`:"middle of the map"}
+function hudHead(){const T=appT(),n=isNow();return `<div class="hud-h${n?"":" fut"}"><i></i><b>${n?"Now "+hm(Date.now()):esc((d=>d[0].toUpperCase()+d.slice(1))(dayLbl(T)))+" "+hm(T)}</b><span>${esc(hudPlaceName())}</span>${n?"":`<button type="button" data-hnow>Back to now</button>`}</div>`}
 let hudT=null;function hudSoon(){clearTimeout(hudT);hudT=setTimeout(()=>{loadHud().catch(()=>{})},700)}
 function hudSlackSite(){const pt=S.hud.at;const sel=S.view==="site"&&getSite(S.sel);if(sel&&hasSlack(sel))return sel;
   const list=allSites().filter(hasSlack);if(!list.length||!pt)return null;let best=null,bd=1e9;
   for(const st of list){const dy=st.lat-pt.lat,dx=(st.lon-pt.lon)*Math.cos(pt.lat*Math.PI/180),d=dx*dx+dy*dy;if(d<bd){bd=d;best=st}}return Math.sqrt(bd)<1.2?best:null}
-function hudItems(){const pt=S.hud.at;if(!pt)return[];const now=Date.now(),out=[];
+function hudItems(){const pt=S.hud.at;if(!pt)return[];const now=appT(),out=[];
   const w=S.hud.wx?windAt(S.hud.wx,now):null;
   const sea=S.hud.oc?oceanAt(S.hud.oc,now):null;
   if(w)out.push({k:"wx",ic:wxIcon(w[5]),tx:`Wind ${fnum(w[2],0)} m/s${w[4]!=null?` · ${fnum(w[4],0)}°`:""}`,sx:w[4]!=null?fnum(w[4],0)+"°":`${fnum(w[2],0)} m/s`,ti:`${wxName(w[5])||"Weather"}, ${fnum(w[2],0)} m/s from ${DIRS[Math.round(w[1]/45)%8]}`});
@@ -6197,8 +6222,8 @@ function hudItems(){const pt=S.hud.at;if(!pt)return[];const now=Date.now(),out=[
       ti:`Sea: ${[sea[1]!=null?`waves ${fnum(sea[1],1)} m${sec?" from "+sec:""}`:"",sea[3]!=null?`sea ${fnum(sea[3],1)} °C`:""].filter(Boolean).join(", ")}`})}
   const td=S.hud.td;if(td&&td.ext){const prev=td.ext.filter(e=>e[0]<=now).pop(),next=td.ext.find(e=>e[0]>now);
     if(next){const near=prev&&now-prev[0]<25*60e3?prev:next[0]-now<25*60e3?next:null;
-      const dir=near?0:next[2]==="high"?1:-1,lbl=near?(near[2]==="high"?"High tide now":"Low tide now"):`${next[2]==="high"?"High tide":"Low tide"} ${hm(next[0])}`;
-      out.push({k:"td",ic:tideIcon(dir),tx:lbl,sx:near?"now":hm(next[0]),ti:near?`${near[2]==="high"?"High tide":"Low tide"} now (${hm(near[0])}), the current turns`:`${next[2]==="high"?"Rising":"Falling"} water, ${next[2]==="high"?"high tide":"low tide"} at ${hm(next[0])}`})}}
+      const dir=near?0:next[2]==="high"?1:-1,lbl=near?`${near[2]==="high"?"High tide":"Low tide"} ${hm(near[0])}, turning`:`Tide ${next[2]==="high"?"rising, high":"falling, low"} ${hm(next[0])}`;
+      out.push({k:"td",ic:tideIcon(dir),tx:lbl,sx:near?hm(near[0]):hm(next[0]),dir,ev:near||next,ti:near?`${near[2]==="high"?"High tide":"Low tide"} at ${hm(near[0])}`:`${next[2]==="high"?"Rising":"Falling"} water, ${next[2]==="high"?"high tide":"low tide"} at ${hm(next[0])}`})}}
   const m=moonInfo(now);out.push({k:"moon",ic:moonSVG(m.ph,20),tx:m.tide==="spring"?"Spring tide":m.tide==="nipp"?"Neap tide":MOON_SHORT[m.name]||m.name,sx:m.tide==="spring"?"Spring":"",ti:`${m.name} (${Math.round(m.illum*100)} %)${m.tide==="spring"?" · spring tide: strong current":m.tide==="nipp"?" · neap tide: weak current":""}`,hi:m.name==="Full moon"||m.tide==="spring"});
   const st=sunDay(now,pt.lat,pt.lon),sn=st.sun;
   if(sn.never==="down")out.push({k:"sun",ic:sunIcon(false),tx:"Midnight sun",ti:"The sun doesn't set today"});
@@ -6208,26 +6233,27 @@ function hudItems(){const pt=S.hud.at;if(!pt)return[];const now=Date.now(),out=[
   else{const tm=sunDay(now+864e5,pt.lat,pt.lon).sun;out.push({k:"sun",ic:sunIcon(false),tx:tm.rise?`Sunrise ${hm(tm.rise)}`:"Dark",sx:tm.rise?hm(tm.rise):"",ti:tm.rise?`Sunrise ${hm(tm.rise)} tomorrow`:"Dark"})}
   const ss=hudSlackSite(),sv=ss&&S.slackEv[ss.id];
   if(!sv)out.push({k:"slack",ic:SLACK_ICON,dim:true,tx:ss?"Slack water …":"Slack water",sx:"",ti:ss?(S.slackErr[ss.id]?`${ss.name}: tide data could not be fetched`:`${ss.name}: fetching tide data`):"Slack water isn't set up for any sites yet. Tap to see how."});
-  if(sv){const {cur,next}=slackNow(sv,now);out.push({k:"slack",site:ss,ic:SLACK_ICON,on:!!cur,tx:cur?"Slack now":next?`Slack in ${durTiny(next.a-now)}`:"–",sx:cur?"now":next?durTiny(next.a-now).replace(" ",""):"",ti:`${ss.name}: ${cur?`slack water now, until ${hm(cur.b)}`:next?`slack water ${hm(next.a)}–${hm(next.b)}`:"no slack water in the forecast"}`})}
+  if(sv){const {cur,next}=slackNow(sv,now);out.push({k:"slack",site:ss,ic:SLACK_ICON,on:!!cur,cur,next,tx:(cur?`Slack until ${hm(cur.b)}`:next?`Slack from ${hm(next.a)}`:"No slack soon")+(S.view==="site"&&S.sel===ss.id?"":` at ${ss.name.length>16?ss.name.slice(0,15)+"…":ss.name}`),sx:cur?"now":next?durTiny(next.a-now).replace(" ",""):"",ti:`${ss.name}: ${cur?`slack water now, until ${hm(cur.b)}`:next?`slack water ${hm(next.a)}–${hm(next.b)}`:"no slack water in the forecast"}`})}
   return out}
-function hudDetail(k){const pt=S.hud.at,now=Date.now();if(!pt)return"";
+function hudDetail(k){const pt=S.hud.at,now=appT();if(!pt)return"";
   if(k==="wx"&&S.hud.wx){const rows=S.hud.wx.series.filter(e=>e[0]>=now-1800e3).filter((e,i)=>i%3===0).slice(0,6);
     return `<b>Weather at ${esc(pt.label)}</b>${rows.map(e=>`<div class="hd-row"><span>${hm(e[0])}</span>${wxIcon(e[5])}<span>${e[4]!=null?fnum(e[4],0)+"°":""}</span><span class="hd-w">${arrowSVG(e[1],14)}${fnum(e[2],0)} m/s ${DIRS[Math.round(e[1]/45)%8]}</span></div>`).join("")}<p class="hd-src">MET Norway</p>`}
   if(k==="sea"&&S.hud.oc&&S.hud.oc.series){const rows=S.hud.oc.series.filter(e=>e[0]>=now-1800e3).filter((e,i)=>i%3===0).slice(0,6);
     return `<b>Sea at ${esc(pt.label)}</b>${rows.map(e=>`<div class="hd-row"><span>${hm(e[0])}</span><span>${e[1]!=null?fnum(e[1],1)+" m":"–"}${e[2]!=null?" "+DIRS[Math.round(e[2]/45)%8]:""}</span><span>${e[3]!=null?fnum(e[3],1)+" °C":""}</span></div>`).join("")}<p class="hd-src">Waves and sea temperature · ${S.hud.oc.src==="om"?"Open-Meteo":"MET Norway"}</p>`}
-  if(k==="td"&&S.hud.td){const nx=S.hud.td.ext.filter(e=>e[0]>now-3600e3).slice(0,4);return `<b>Tide at ${esc(pt.label)}</b>${nx.map(e=>`<div class="hd-row"><span>${e[2]==="high"?"High":"Low"}</span><span>${esc(dayLbl(e[0])==="today"?"":dayLbl(e[0])+" ")}${hm(e[0])}</span><span>${Math.round(e[1])} cm</span></div>`).join("")}<p class="hd-src">${S.hud.td.src==="dmi"?"DMI water level forecast, cm above or below mean sea level. Not for navigation.":S.hud.td.src==="om"?"Model (Open-Meteo), cm above or below mean sea level. Not for navigation.":"Kartverket"+(S.hud.td.station?" · "+esc(S.hud.td.station):"")}</p>`}
+  if(k==="td"&&S.hud.td){const nx=S.hud.td.ext.filter(e=>e[0]>now-3600e3).slice(0,4);return `<b>Tide ${esc((n=>n==="middle of the map"?"in the "+n:/^around /.test(n)?n:"at "+n)(hudPlaceName()))}</b>${tideStrip(S.hud.td,pt,now)}${nx.map(e=>`<div class="hd-row"><span>${e[2]==="high"?"High":"Low"}</span><span>${esc(dayLbl(e[0])==="today"?"":dayLbl(e[0])+" ")}${hm(e[0])}</span><span>${Math.round(e[1])} cm</span></div>`).join("")}<p class="hd-src">${S.hud.td.src==="dmi"?"DMI water level forecast, cm above or below mean sea level. Not for navigation.":S.hud.td.src==="om"?"Model (Open-Meteo), cm above or below mean sea level. Not for navigation.":"Kartverket"+(S.hud.td.station?" · "+esc(S.hud.td.station):"")}</p>`}
   if(k==="moon"){const m=moonInfo(now),d=x=>dayLbl(x)==="today"?"today":dayLbl(x);return `<b>${m.name} · ${Math.round(m.illum*100)} %</b><p>${m.tide==="spring"?"Spring tide now: strong current and a big difference between high and low tide.":m.tide==="nipp"?"Neap tide now: weak current and a small difference between high and low tide.":m.nextSpring<m.nextNeap?`Towards spring tide (${esc(d(m.nextSpring))}).`:`Towards neap tide (${esc(d(m.nextNeap))}).`}</p>`}
   if(k==="sun"){const st=sunDay(now,pt.lat,pt.lon).sun;return `<b>Sun at ${esc(pt.label)}</b><p>${st.never==="down"?"Midnight sun today.":st.never==="up"?"Polar night: the sun doesn't rise today.":`Up ${hm(st.rise)}, down ${hm(st.set)} · ${durShort(st.set-st.rise)} daylight.`}</p>`}
   if(k==="slack"){const ss=hudSlackSite(),v=ss&&S.slackEv[ss.id];
     if(!v){if(ss)return `<b>Slack water · ${esc(ss.name)}</b><p>${S.slackErr[ss.id]?esc(S.slackErr[ss.id]):"Fetching tide data…"}</p>`;
       const cur=S.view==="site"&&getSite(S.sel);
       return `<b>Slack water</b><p>No current sites are set up yet. Open a current site, for example Saltstraumen, tap <b style="display:inline;color:inherit;font-size:inherit">Edit</b> and fill in “Slack water”: how many minutes after high and low water in ${esc((cur&&cur.lat!=null?regionOf(cur.lat,cur.lon):REG(curRegion())).short)} the current stands still, and for how long.</p><p class="hd-src">Needs slack.sql to have been run in Supabase.</p>${cur?`<button type="button" class="linkbtn" data-hslack="${esc(cur.id)}">Set up for ${esc(cur.name)} ›</button>`:""}`}const up=v.ev.filter(e=>e.b>now).slice(0,4);
-    return `<b>Slack water · ${esc(ss.name)}</b>${up.map(e=>`<div class="hd-row${e.a<=now?" on":""}"><span>${esc(dayLbl(e.a)==="today"?"":dayLbl(e.a)+" ")}${hm(e.a)}–${hm(e.b)}</span><span>${e.kind==="high"?"high":"low"}</span><span>${slackDiffHTML(e)}</span></div>`).join("")}<button type="button" class="linkbtn" data-hsite="${esc(ss.id)}">Open ${esc(ss.name)} ›</button>`}
+    return `<b>Slack water · ${esc(ss.name)}</b><p>When the current stands still at this spot. Other places turn at other times.</p>${up.map(e=>`<div class="hd-row${e.a<=now?" on":""}"><span>${esc(dayLbl(e.a)==="today"?"":dayLbl(e.a)+" ")}${hm(e.a)}–${hm(e.b)}</span><span>${e.kind==="high"?"high":"low"}</span><span>${slackDiffHTML(e)}</span></div>`).join("")}<button type="button" class="linkbtn" data-hsite="${esc(ss.id)}">Open ${esc(ss.name)} ›</button>`}
   return ""}
 function renderHud(){queueMicrotask(hudPlace);const el=$("#hud");if(!el)return;if(!isLive()||!S.hud.at){el.hidden=true;return}
   const items=S.ph?phHud(hudItems()):hudItems();if(!items.length){el.hidden=true;return}el.hidden=false;
-  el.innerHTML=`<div class="hud-row">${items.map(it=>`<button type="button" class="hud-i${it.on?" on":""}${it.hi?" hi":""}${it.dim?" dim":""}${S.hud.open===it.k?" open":""}" data-k="${it.k}" title="${esc(it.ti)}" aria-label="${esc(it.ti)}">${it.ic}<span class="ph-hv"><span class="ph-v">${esc(hudPhV(it))}</span><span class="ph-lb">${esc(hudPhL(it))}</span></span><span class="lg">${esc(it.tx)}</span>${it.sx!=null?`<span class="sm">${esc(it.sx)}</span>`:`<span class="sm">${esc(it.tx)}</span>`}</button>`).join("")}</div>
+  el.innerHTML=`${hudHead()}<div class="hud-row">${items.map(it=>`<button type="button" class="hud-i${it.on?" on":""}${it.hi?" hi":""}${it.dim?" dim":""}${S.hud.open===it.k?" open":""}" data-k="${it.k}" title="${esc(it.ti)}" aria-label="${esc(it.ti)}">${it.ic}<span class="ph-hv"><span class="ph-v">${esc(hudPhV(it))}</span><span class="ph-lb">${esc(hudPhL(it))}</span></span><span class="lg">${esc(it.tx)}</span>${it.sx!=null?`<span class="sm">${esc(it.sx)}</span>`:`<span class="sm">${esc(it.tx)}</span>`}</button>`).join("")}</div>
     ${S.hud.open&&items.some(it=>it.k===S.hud.open)?`<div class="hud-pop">${hudDetail(S.hud.open)}</div>`:""}`;
+  const hn=el.querySelector("[data-hnow]");if(hn)hn.onclick=e=>{e.stopPropagation();setTime("now")};document.body.classList.toggle("hud-open",!!S.hud.open);
   el.querySelectorAll("[data-k]").forEach(b=>b.onclick=e=>{e.stopPropagation();S.hud.open=S.hud.open===b.dataset.k?null:b.dataset.k;renderHud()});
   const hq=el.querySelector("[data-hslack]");if(hq)hq.onclick=e=>{e.stopPropagation();S.hud.open=null;renderHud();const st=getSite(hq.dataset.hslack);if(!st)return;S.view="edit";renderEdit(st);setTimeout(()=>{const d=document.querySelector(".slackset");if(d){d.open=true;d.scrollIntoView({block:"center",behavior:"smooth"});const i=$("#fSlH");if(i)i.focus()}},80)};
   const hs=el.querySelector("[data-hsite]");if(hs)hs.onclick=e=>{e.stopPropagation();S.hud.open=null;openSite(hs.dataset.hsite);focusSite(hs.dataset.hsite)}}
@@ -6340,7 +6366,7 @@ function flowAttach(map){if(FLOW.map)return;FLOW.map=map;
   FLOW.vis=()=>{if(document.hidden)cancelAnimationFrame(FLOW.raf);else if(FLOW.fld)flowRun()};document.addEventListener("visibilitychange",FLOW.vis)}
 function flowDetach(){const map=FLOW.map;if(!map)return;cancelAnimationFrame(FLOW.raf);for(const k in FLOW.h)map.off(k,FLOW.h[k]);
   document.removeEventListener("visibilitychange",FLOW.vis);FLOW.cv.remove();FLOW.ax.remove();FLOW.leg.remove();Object.assign(FLOW,{map:null,cv:null,ax:null,leg:null,fld:null,parts:[]});FLOW.seq++}
-const flowTime=()=>{const t=S.condSel&&S.condSel!=="off"?condTarget(S.condSel):null;return t||Date.now()};
+const flowTime=()=>appT();
 /* ---------- v211: the tide in Saltfjorden and Skjerstadfjorden, worked out from the water balance ----------
    MET's ocean model (800 m, surface only) can't see Saltstraumen and kept running against it. So here the current is calculated:
    when the tide rises, Saltfjorden has to fill, and about 400 million m³ has to get into Skjerstadfjorden through the straits.
@@ -6363,9 +6389,9 @@ function tfDecode(){if(TFD)return TFD;const bin=t=>Uint8Array.from(atob(t),c=>c.
 const TF_IN=(la,lo)=>lo>TF.w&&lo<TF.w+TF.nx*TF.dlo&&la<TF.n&&la>TF.n-TF.ny*TF.dla;
 /* how fast Saltfjorden rises (m/s) and how much runs into Skjerstadfjorden (m³/s, minus = out) at time T */
 async function tfTide(T){const td=await tideAround(67.2887,14.3909,T);if(!td||!td.ext)return null;
-  const part=off=>{const e=td.ext;for(let i=0;i<e.length-1;i++){const a=e[i][0]+off,b=e[i+1][0]+off;if(a<=T&&b>T)return {r:e[i+1][1]-e[i][1],s:Math.sin(Math.PI*(T-a)/(b-a)),dt:(b-a)/1000}}return null};
+  const part=off=>{const e=td.ext;for(let i=0;i<e.length-1;i++){const a=e[i][0]+off,b=e[i+1][0]+off;if(a<=T&&b>T)return {r:e[i+1][1]-e[i][1],s:Math.sin(Math.PI*(T-a)/(b-a)),dt:(b-a)/1000,a,b}}return null};
   const o=part(0),i=part(101*60e3);if(!o||!i)return null;
-  return {rate:o.r/100*Math.PI/2/o.dt*o.s,Q:28100*i.r/280*i.s}}
+  return {rate:o.r/100*Math.PI/2/o.dt*o.s,Q:28100*i.r/280*i.s,a:o.a,b:o.b,sa:i.a,sb:i.b}}
 function tfAt(tt,la,lo){if(!tt||!TF_IN(la,lo))return null;const {A,B}=tfDecode(),fx=(lo-TF.w)/TF.dlo,fy=(TF.n-la)/TF.dla,x=Math.floor(fx),y=Math.floor(fy),tx=fx-x,ty=fy-y;let u=0,v=0,w=0;
   for(const [X,Y,q] of [[x,y,(1-tx)*(1-ty)],[x+1,y,tx*(1-ty)],[x,y+1,(1-tx)*ty],[x+1,y+1,tx*ty]]){if(X<0||Y<0||X>=TF.nx||Y>=TF.ny)continue;const i=Y*TF.nx+X;if(Number.isNaN(A[0][i]))continue;u+=q*(A[0][i]*tt.rate+B[0][i]*tt.Q);v+=q*(A[1][i]*tt.rate+B[1][i]*tt.Q);w+=q}
   if(w<.2)return null;u/=w*30;v/=w*30;const sp=Math.hypot(u,v),c=sp>2.5?2.5/sp:1;return {u:u*c,v:v*c,a:Math.min(1,Math.max(0,(lo-14.22)/.1))}}
@@ -6400,6 +6426,8 @@ async function flowLoad(){const map=FLOW.map;if(!map)return;const seq=++FLOW.seq
       if(q&&st.mouths&&!FLOW.tide){const d=st.inDir*Math.PI/180,inward=q.u*Math.sin(d)+q.v*Math.cos(d)>0;
         for(const [la,lo,role] of st.mouths)FLOW.funnel.push({ll:L.latLng(la,lo),sp:q.sp,toward:(role==="in")===inward,r0:st.r0,reach:st.reach})}
       if(q)for(const pt of st.pts)FLOW.learn.push({ll:L.latLng(pt),u:q.u,v:q.v,sp:q.sp,n:0,rm:st.rm,builtin:st.name})}}
+  if(FLOW.on.c&&FLOW.tide)for(const st of allSites()){if(!hasSlack(st)||slackPreset(+st.lat,+st.lon)||!TF_NEAR(+st.lat,+st.lon)||!map.getBounds().contains([+st.lat,+st.lon]))continue;
+    const v=S.slackEv[st.id]||await slackFor(st).catch(()=>null);if(v&&slackNow(v,T).cur)FLOW.learn.push({ll:L.latLng(+st.lat,+st.lon),u:0,v:0,sp:0,n:0,rm:700,builtin:`${st.name} (slack set by the crew)`})}
   /* v197: a sea mask from the same map data the shelter check uses, so current never runs over land */
   FLOW.mask=null;if(FLOW.on.c){FLOW.mask=await flowMask(map).catch(()=>null)}
   if(seq!==FLOW.seq||!FLOW.map)return;
@@ -6527,16 +6555,17 @@ function flowArrows(ctx,k){if(k==="w"){flowWindBadges(ctx);return}const F=FLOW.f
     for(const [c,w] of [["rgba(255,255,255,.9)",5],[col,2.2]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(-len/2,0);ctx.lineTo(len/2,0);ctx.moveTo(len/2-6,-4.5);ctx.lineTo(len/2,0);ctx.lineTo(len/2-6,4.5);ctx.stroke()}
     ctx.restore()}}
 /* one plain sentence about what the fjords are doing */
-function flowTideTxt(short){const t=FLOW.tide;if(!t)return "";const up=t.rate>0,inn=t.Q>0;
-  if(short)return up===inn?(up?"rising, runs in":"falling, runs out"):(inn?"Saltstraumen still runs in":"Saltstraumen still runs out");
-  return up===inn?(up?"The tide rises: water runs in from the sea, through Saltstraumen and into Skjerstadfjorden.":"The tide falls: water runs out of Skjerstadfjorden, through Saltstraumen and out to sea."):`The tide has turned in Bodø, but Saltstraumen still runs ${inn?"in":"out"} for a while.`}
+function flowTideTxt(short){const t=FLOW.tide;if(!t)return "";const up=t.rate>0,inn=t.Q>0,T=FLOW.T,near=T-t.sa<15*60e3?t.sa:t.sb-T<15*60e3?t.sb:0;
+  const st=near?`Saltstraumen turns ${hm(near)}`:`Saltstraumen runs ${inn?"in":"out"} until ${hm(t.sb)}`;if(short)return st;
+  return up===inn?`The tide is ${up?"rising":"falling"} until ${hm(t.b)}. ${st}, and all the water ${up?"comes in from":"goes out to"} the sea.`
+    :`It was ${up?"low":"high"} tide at ${hm(t.a)}, but Skjerstadfjorden is still ${inn?"filling":"emptying"}. ${st}. That's why the current doesn't turn when the tide does.`}
 function flowLegend(msg){const el=FLOW.leg;if(!el)return;const F=FLOW.fld,T=FLOW.T,when=Math.abs(T-Date.now())<20*60e3?"now":`${dayLbl(T)} ${hm(T)}`;
   if(msg){el.innerHTML=`<span>${esc(msg)}</span>`;el.hidden=false;return}
   const sw=(c,t)=>`<i style="background:${c}"></i>${t}`,parts=[];
   if(FLOW.on.w)parts.push(F.nW?`<b>Wind ${esc(when)}</b> circles, number = m/s ${sw(WCOL[0],"&lt;5")}${sw(WCOL[1],"5–8")}${sw(WCOL[2],"8–12")}${sw(WCOL[3],"12+ m/s")}`:`<b>Wind</b> no forecast for ${esc(when)}`);
   if(FLOW.on.c)parts.push(F.nC?`<b>Current ${esc(when)}</b> ${F.nT?`${esc(flowTideTxt())} `:""}<span class="fl-src"><i class="fl-strong"></i>bold: ${F.dk?"DMI model, ":""}tide table or crew${F.nT?` <i class="fl-mid"></i>medium: calculated from the tide (direction good, speed a guess)`:""}${S.flowModel?` <i class="fl-pale"></i>pale: rough model`:""}</span> <button type="button" class="fl-mb" data-flmodel>${S.flowModel?"Hide":"Show"} the rough model</button> ${sw(CCOL[0],"weak")}${sw(CCOL[1],"")}${sw(CCOL[2],"strong")} · up to ${fnum(F.maxC,1)} m/s here`:`<b>Current</b> ${S.flowModel?(T-Date.now()>60*3600e3?"the ocean forecast reaches about 2½ days ahead":"no current data here"):"no reliable current data here"} ${S.flowModel?"":`<button type="button" class="fl-mb" data-flmodel>Show the rough model</button>`}`);
   el.onclick=e=>{const b=e.target.closest&&e.target.closest("[data-flmodel]");if(b){e.stopPropagation();S.flowModel=!S.flowModel;lsSet("dk-flowmodel",S.flowModel);flowField();flowRun();return}el.classList.toggle("open")};
-  el.innerHTML=`<em class="fl-tap">${FLOW.on.w&&FLOW.on.c?"Wind and current":FLOW.on.w?"Wind":"Current"} ${esc(when)}${FLOW.on.c&&F.nT?` · ${esc(flowTideTxt(1))}`:""} · key</em>`+parts.map(p=>`<span>${p}</span>`).join("")+`<small>${FLOW.on.c&&F.dk?"DMI storm surge model (current) · ":""}MET Norway${FLOW.on.c&&F.nB&&F.nB.length?` · ${esc(F.nB.join(", "))} from the tide table`:""}${FLOW.on.c&&F.nT?" · coastline: Kartverket (CC BY 4.0)":""}${FLOW.on.c&&F.nL?` · your crew's current observations at ${F.nL} site${F.nL===1?"":"s"}`:""}</small>`;el.hidden=false}
+  el.innerHTML=`<em class="fl-tap">${FLOW.on.w&&FLOW.on.c?"Wind and current":FLOW.on.w?"Wind":FLOW.on.c&&F.nT?"":"Current"} ${esc(when==="now"?(FLOW.on.c&&F.nT&&!FLOW.on.w?"Now":"now"):FLOW.on.c&&F.nT&&!FLOW.on.w?when[0].toUpperCase()+when.slice(1):when)}${FLOW.on.c&&F.nT?` · ${esc(flowTideTxt(1))}`:""} ⓘ</em>`+parts.map(p=>`<span>${p}</span>`).join("")+`<small>${FLOW.on.c&&F.dk?"DMI storm surge model (current) · ":""}MET Norway${FLOW.on.c&&F.nB&&F.nB.length?` · ${esc(F.nB.join(", "))} from the tide table`:""}${FLOW.on.c&&F.nT?" · coastline: Kartverket (CC BY 4.0)":""}${FLOW.on.c&&F.nL?` · your crew's current observations at ${F.nL} site${F.nL===1?"":"s"}`:""}</small>`;el.hidden=false}
 
 /* ---------- v195: the crew's own current observations, and each site's "current clock" ----------
    Tidal current repeats with the tide: at a given spot the water moves the same way at the same hour of the tide,
@@ -6670,7 +6699,7 @@ async function straitAt(st,T){const td=await tideAround(st.ref[0],st.ref[1],T);i
    "Plan" opens a sheet with everything about when and what to show: the dive time, Conditions, Week, Current, Wind, whole map.
    "+" holds New dive site and Draw. The usual buttons stay on bigger screens. */
 function planLabel(){const l=$("#planLbl");if(!l)return;const sel=$("#condSel"),o=sel&&sel.selectedOptions[0];
-  l.textContent=!S.condSel||S.condSel==="off"?"Plan dive":(o?o.textContent:"Plan dive").replace(/^Diving\s*/i,"").replace(/^./,c=>c.toUpperCase())}
+  l.textContent=!S.condSel||S.condSel==="off"||S.condSel==="now"?"Plan dive":(o?o.textContent:"Plan dive").replace(/^Diving\s*/i,"").replace(/^./,c=>c.toUpperCase())}
 function planSheet(){let d=$("#planDlg");if(!d){d=document.createElement("dialog");d.id="planDlg";d.tabIndex=-1;d.setAttribute("autofocus","");d.className="plansheet";document.body.appendChild(d);
     d.addEventListener("click",e=>{if(e.target===d)d.close()})}
   const sel=$("#condSel"),opts=sel?[...sel.options].filter(o=>o.value!=="off"&&!o.disabled):[];
@@ -6734,7 +6763,7 @@ function renderTrips(){const el=$("#tripsCard");if(!el)return;
   el.querySelectorAll("[data-tj]").forEach(b=>b.onclick=()=>tripJoin(b.dataset.tid,b.dataset.tj));
   el.querySelectorAll("[data-tcancel]").forEach(b=>b.onclick=async()=>{if(!confirm("Cancel this trip? The crew will no longer see it."))return;
     const {error}=await sb.from("dive_trips").update({cancelled:true}).eq("id",b.dataset.tcancel);if(error){toast("Could not cancel: "+errMsg(error));return}toast("Trip cancelled.");loadTrips()});
-  el.querySelectorAll("[data-tcond]").forEach(b=>b.onclick=()=>{const t=S.trips.find(x=>x.id===b.dataset.tcond);if(!t)return;openSite(t.site_id);setTimeout(()=>{S.siteT="t"+Date.parse(t.starts_at);try{renderSiteView()}catch(e){}},250)})}
+  el.querySelectorAll("[data-tcond]").forEach(b=>b.onclick=()=>{const t=S.trips.find(x=>x.id===b.dataset.tcond);if(!t)return;setTimeFor(t.site_id,"t"+Date.parse(t.starts_at));openSite(t.site_id)})}
 async function tripJoin(id,st){const t=(S.trips||[]).find(x=>x.id===id);if(!t)return;
   let r;if(st==="no")r=await sb.from("trip_joins").delete().eq("trip_id",id).eq("user_id",S.user.id);
   else r=await sb.from("trip_joins").upsert({trip_id:id,user_id:S.user.id,name:S.me?.name||"",status:st},{onConflict:"trip_id,user_id"});
@@ -7128,11 +7157,35 @@ function condNoteHTML(){
   const t=S.condTime?`${dayLbl(S.condTime)} at ${hm(S.condTime)}`:"";
   return `Wind and waves ${esc(t)}: <i class="sw" style="background:var(--kelp)"></i> divable <i class="sw" style="background:#E0B020"></i> doubtful <i class="sw" style="background:#D0452F"></i> not divable.${S.condFailed?` The forecast could not be fetched for ${S.condFailed} site(s).`:""}`;
 }
-function initCond(){
-  const sel=$("#condSel");const saved=lsGet("dk-cond");if(saved&&[...sel.options].some(o=>o.value===saved))sel.value=saved;
-  S.condSel=sel.value;if(S.condSel!=="off")S.siteT=S.condSel;sel.onchange=()=>{if(sel.value==="off")sel.selectedIndex=0;S.condSel=sel.value;lsSet("dk-cond",S.condSel);S.wcOpen=S.condSel!=="off";if(S.wcOpen)whenCard(true);else whenCardHide();if(FLOW.map)flowLoad();if(S.cm){S.cm.tk=S.condSel!=="off"&&S.condSel!=="now"?"sel":"now";try{cmCompute()}catch(e){}}planLabel();refreshCond().then(()=>{if(S.wcOpen)whenCard()});if(S.condSel!=="off"){S.siteT=S.condSel;const s=S.view==="site"&&getSite(S.sel);if(s)renderCond(s)}};
-  if(S.condSel!=="off")refreshCond();
+/* v212: ONE time for the whole app. The bar, the map (current, wind, colours on the flags) and the open dive site all show appT().
+   setTime() is the only place that changes it. It always starts at "now": the last choice is no longer remembered, because a
+   "tomorrow 10:00" picked days ago silently kept moving the map to another time than the bar. */
+const appT=()=>{const t=S.condSel&&S.condSel!=="off"?condTarget(S.condSel):null;return t||Date.now()};
+const isNow=()=>Math.abs(appT()-Date.now())<20*60e3;
+S.timeTmp=null;S.timeDay=new Date().toDateString();
+function setTime(v,o={}){const sel=$("#condSel");
+  S.condSel=v;S.siteT=v==="off"?"now":v;S.timeDay=new Date().toDateString();if(!o.tmp)S.timeTmp=null;
+  if(sel){sel.querySelectorAll("[data-dyn]").forEach(x=>x.remove());
+    if(v==="now"&&!o.card)sel.selectedIndex=0;
+    else if(v==="off")sel.selectedIndex=sel.options.length-1;
+    else{if(![...sel.options].some(x=>x.value===v)){const x=document.createElement("option");x.value=v;x.dataset.dyn=1;x.textContent="Diving "+whenTxt(condTarget(v));sel.insertBefore(x,sel.options[1])}sel.value=v}}
+  S.wcOpen=!!o.card&&v!=="off";if(S.wcOpen)whenCard(true);else whenCardHide();
+  if(FLOW.map)flowLoad();
+  if(S.cm){S.cm.tk=v!=="off"&&v!=="now"?"sel":"now";try{cmCompute()}catch(e){}}
+  planLabel();renderHud();refreshCond().then(()=>{if(S.wcOpen)whenCard()});
+  const st=S.view==="site"&&getSite(S.sel);if(st&&!o.quiet)renderCond(st)}
+/* a time that came with a link (best dive, a planned dive) goes back when you leave that site */
+function setTimeFor(id,v){const back=S.timeTmp?S.timeTmp.back:S.condSel;setTime(v,{tmp:true,quiet:true});S.timeTmp={id,back,armed:false}}
+function initCond(){const sel=$("#condSel");try{localStorage.removeItem("dk-cond")}catch(e){}
+  sel.selectedIndex=0;S.condSel="now";S.siteT="now";
+  sel.onchange=()=>{const v=sel.value==="off"?(sel.selectedIndex===0?"now":"off"):sel.value;setTime(v,{card:v!=="off"&&sel.selectedIndex!==0})};
+  refreshCond();
   setInterval(()=>{if(S.condSel!=="off")refreshCond()},30*60e3);
+  setInterval(()=>{const t=S.timeTmp;if(!t)return;const on=S.sel===t.id&&S.view!=="list";if(on)t.armed=true;else if(t.armed){S.timeTmp=null;setTime(t.back==="off"?"off":t.back||"now")}},400);
+  /* the clock ticks: the bar every minute, and a time that has passed (or "tomorrow" after midnight) falls back to now */
+  setInterval(()=>{if(S.condSel!=="off"&&S.condSel!=="now"&&(appT()<Date.now()-90*60e3||(/^d/.test(S.condSel)&&S.timeDay!==new Date().toDateString())))setTime("now");
+    if(!document.hidden&&!S.hud.open){renderHud();if(FLOW.map&&FLOW.T&&Math.abs(appT()-FLOW.T)>10*60e3)flowLoad()}},60e3);
+  let away=0;document.addEventListener("visibilitychange",()=>{if(document.hidden){away=Date.now();return}if(away&&Date.now()-away>2*3600e3&&S.condSel!=="off"&&S.condSel!=="now")setTime("now");if(away&&Date.now()-away>5*60e3){hudSoon();refreshSlack().catch(()=>{});if(FLOW.map)flowLoad()}});
 }
 
 /* site panel box */
@@ -7153,8 +7206,7 @@ async function renderCond(s){
   const now=Date.now(),T=condTarget(S.siteT)||now,fut=T-now>20*60e3,when=whenTxt(T);
   const ctl=/^t\d+$/.test(S.siteT)?[[S.siteT,(d=>d[0].toUpperCase()+d.slice(1))(dayLbl(T))+" "+hm(T)]]:[];
   const chips=`<div class="ctimes" role="group" aria-label="Show conditions for">${[...ctl,...CTIMES].map(([v,l])=>`<button type="button" class="chip${S.siteT===v?" on":""}" data-t="${v}" aria-pressed="${S.siteT===v}">${l}</button>`).join("")}</div>`;
-  const wire=()=>{const c=el.querySelector(".ctimes");if(c)c.onclick=e=>{const b=e.target.closest("[data-t]");if(!b||b.dataset.t===S.siteT)return;S.siteT=b.dataset.t;
-    if(S.condSel!=="off"){const sel=$("#condSel");if(sel){sel.value=S.siteT;S.condSel=S.siteT;lsSet("dk-cond",S.condSel);refreshCond()}}renderCond(s)}};
+  const wire=()=>{const c=el.querySelector(".ctimes");if(c)c.onclick=e=>{const b=e.target.closest("[data-t]");if(!b||b.dataset.t===S.siteT)return;setTime(b.dataset.t)}};
   if(!el.querySelector(".ctimes")){el.innerHTML=`<div class="cond">${chips}<p class="small" style="margin:0">Fetching weather and tide…</p></div>`;wire()}
   else el.querySelectorAll(".ctimes .chip").forEach(c=>{const on=c.dataset.t===S.siteT;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)});
   const [fr,tr,orr,slr]=await Promise.allSettled([getForecast(s.lat,s.lon),getTide(s.lat,s.lon),getOcean(s.lat,s.lon),hasSlack(s)?slackFor(s):Promise.resolve(null)]);
@@ -7188,7 +7240,7 @@ async function renderCond(s){
       const inW=nw[0]<=T;
       winTxt=`<p class="cwin"><strong>${inW?(fut?`In the dive window (${hm(nw[0])}–${hm(nw[1])})`:`Dive window now, until ${hm(nw[1])}`):`${fut?"First dive window after that":"Next dive window"}: ${dayLbl(nw[0])} ${hm(nw[0])}–${hm(nw[1])}`}</strong>${ws?` <span style="color:${LV[ws.lvl][1]};font-weight:600">· ${LV[ws.lvl][0].toLowerCase()}</span>`:""}${(lt=>lt==="light"?"":` <span class="small">· ${lt}</span>`)(lightAt(mid,s.lat,s.lon))}</p>`}
     else if((s.tideMode||"none")==="none")winTxt=`<p class="small" style="margin:4px 0 0">Set a dive window under Edit to get “next good time”.</p>`;
-    h+=tideCurve(td,wins,now,T,Math.max(36*3600e3,T-now+8*3600e3),slv)+winTxt;
+    h+=(TF_NEAR(+s.lat,+s.lon)?tideStrip(td,s,T):tideCurve(td,wins,now,T,Math.max(36*3600e3,T-now+8*3600e3),slv))+winTxt;
   }else h+=`<p class="small" style="margin:6px 0 0">Tide: ${esc(tr.reason?.message||"could not be fetched")}.${ccAt(s.lat,s.lon)==="no"?' <a href="https://kartverket.no/til-sjos/se-havniva" target="_blank" rel="noopener">See sea level at Kartverket</a>':""}</p>`;
   h+=wkb+rest;
   h+=`<p class="small" style="margin:8px 0 0">${ccAt(s.lat,s.lon)==="no"?"Weather and ocean forecast from MET Norway, tide from Kartverket (CC BY 4.0), rainfall for the visibility forecast from Open-Meteo.":"Weather from MET Norway. Waves and sea temperature from MET Norway or Open-Meteo, water level and tide from "+(ccAt(s.lat,s.lon)==="dk"?"DMI (or Open-Meteo where DMI has nothing)":"Open-Meteo's model")+", not for navigation. Rainfall from Open-Meteo."} A forecast, not a guarantee: check the conditions yourself.</p>`;
@@ -8006,14 +8058,14 @@ function renderBestDive(){const el=$("#bestDive");if(!el)return;const B=S.bd,cm=
     body+=`<details class="bd-how"><summary>What do the points mean?</summary><p>Each site gets 0–100 points for its best hour: wind and shelter, waves, tide or slack water, daylight, expected visibility and the season. <b>80+</b> great, <b>62+</b> good, <b>40+</b> fair, below that poor. The points help you choose between sites. They don't tell you that a dive is safe.</p></details>`}
   const top=B.res&&B.res.find(r=>r.best);
   const lead=top?`<button type="button" class="bd-lead" data-bs="${esc(top.s.id)}" data-bt="${top.best.t}"><span><small>Best dive ${({"48":"in the next 48 hours",idag:"today",imorgen:"tomorrow",h0:"right now"})[B.when]||"around "+hm(Date.now()+ +String(B.when).slice(1)*3600e3)}${B.sp?`, ${esc(spn(B.sp).toLocaleLowerCase("nb"))}`:""}</small><b>${esc(top.s.name)}</b><em>${esc(bdWhen(top))}</em></span><span class="bd-sc l${bdLvl(top.best.sc)}">${top.best.sc}<small>${BD_W[bdLvl(top.best.sc)]}</small></span></button>`:"";
-  {const lb=$("#bdLead");if(lb){lb.innerHTML=lead;const q=lb.querySelector("[data-bs]");if(q)q.onclick=()=>{S.siteT="t"+q.dataset.bt;openSite(q.dataset.bs);focusSite(q.dataset.bs)}}}
+  {const lb=$("#bdLead");if(lb){lb.innerHTML=lead;const q=lb.querySelector("[data-bs]");if(q)q.onclick=()=>{setTimeFor(q.dataset.bs,"t"+q.dataset.bt);openSite(q.dataset.bs);focusSite(q.dataset.bs)}}}
   el.innerHTML=`<section class="bd"><div class="bd-h"><div><h3>Where do we dive?</h3><p>Best time at each site · ${limChip()}</p></div><button type="button" class="bd-re" id="bdRe" title="Recalculate" aria-label="Recalculate"${B.busy?" disabled":""}>↻</button></div>
     <div class="bd-q chips" role="group" aria-label="Quick times">${qchips}</div><div class="bd-f"><span class="chips">${chips}</span><select id="bdSp" aria-label="Species you want to hunt"><option value="">All species</option>${sps.map(x=>`<option value="${esc(x)}"${x===B.sp?" selected":""}>${esc(spn(x))}</option>`).join("")}</select></div>${body}</section>`;
   el.querySelectorAll("[data-bw]").forEach(b=>b.onclick=()=>{if(B.when===b.dataset.bw)return;B.when=b.dataset.bw;lsSet("dk-bdw",B.when);B.all=false;renderBestDive();bdCompute()});
   const sel=$("#bdSp");if(sel)sel.onchange=()=>{B.sp=sel.value;lsSet("dk-bdsp",B.sp);B.all=false;renderBestDive();bdCompute()};
   const re=$("#bdRe");if(re)re.onclick=()=>{VM.at=0;bdCompute(true)};
   el.querySelectorAll("[data-bdmore]").forEach(b=>b.onclick=()=>{B.all=!B.all;renderBestDive();if(!B.all){const c=el.getBoundingClientRect();if(c.top<0)el.scrollIntoView({block:"start"})}});
-  el.querySelectorAll("[data-bs]").forEach(b=>b.onclick=()=>{S.siteT="t"+b.dataset.bt;openSite(b.dataset.bs);focusSite(b.dataset.bs)})}
+  el.querySelectorAll("[data-bs]").forEach(b=>b.onclick=()=>{setTimeFor(b.dataset.bs,"t"+b.dataset.bt);openSite(b.dataset.bs);focusSite(b.dataset.bs)})}
 
 /* ---------- Fiskejakt: a small freediving and spearfishing game ----------
    A side-on underwater world from a shallow kelp forest to deep sand. Swim with WASD (or the thumb stick on phones),
@@ -10394,7 +10446,7 @@ function backClose(){const ds=[...document.querySelectorAll("dialog[open]")];
   if(S.max)exitMax(true)}
 S.backIgnore=false;
 setInterval(()=>{if(S.backIgnore)return;let o=false;try{o=backOpen()}catch(e){}const g=!!(history.state&&history.state.shg);
-  try{if(o&&!g)history.pushState({shg:1},"");else if(!o&&g){S.backIgnore=true;history.back();setTimeout(()=>{S.backIgnore=false},1200)}}catch(e){}},300);
+  try{if(o&&!g){const bare=location.pathname+location.search,h=location.hash;if(h)history.replaceState(history.state,"",bare);history.pushState({shg:1},"",bare+h)}else if(!o&&g){S.backIgnore=true;history.back();setTimeout(()=>{S.backIgnore=false},1200)}}catch(e){}},300);
 addEventListener("popstate",()=>{if(S.backIgnore){S.backIgnore=false;return}try{backClose()}catch(e){}});
 
 const LOC_SVG='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>';
@@ -10479,7 +10531,7 @@ function phSync(){if(!S.ph)return;const b=document.body;
   if(!S.max){S.max=true;b.classList.add("mapmax")}if(!b.classList.contains("sheet")){S.sheetList=true;updateSheet()}
   $("#side").classList.remove("tall");b.classList.toggle("ph-site",S.view!=="list");
   if(S.view!==S.phView||S.sel!==S.phSel){const was=S.phView;S.phView=S.view;S.phSel=S.sel;if(S.lyrOpen&&was!==null){S.lyrOpen=false;renderLyr()}
-    if(S.view==="site"&&S.sel){const q=getSite(S.sel);if(q&&q.lat!=null&&S.lmap)setTimeout(()=>{try{if(S.sel!==q.id)return;const p=S.lmap.latLngToContainerPoint([+q.lat,+q.lon]),ty=112+Math.max(40,(innerHeight-64-phH(S.phState)-112)/2);if(Math.hypot(p.x-innerWidth/2,p.y-ty)>30)S.lmap.panBy([p.x-innerWidth/2,p.y-ty])}catch(e){}},420)}if(was!==null)phState(S.view==="list"?"peek":(S.view==="edit"||S.view==="log"?"tall":"half"))}
+    if(S.view==="site"&&S.sel){const q=getSite(S.sel);if(q&&q.lat!=null&&S.lmap)setTimeout(()=>{try{if(S.sel!==q.id)return;const p=S.lmap.latLngToContainerPoint([+q.lat,+q.lon]),ty=142+Math.max(30,(innerHeight-64-phH(S.phState)-142)/2);if(Math.hypot(p.x-innerWidth/2,p.y-ty)>30)S.lmap.panBy([p.x-innerWidth/2,p.y-ty])}catch(e){}},420)}if(was!==null)phState(S.view==="list"?"peek":(S.view==="edit"||S.view==="log"?"tall":"half"))}
   const l=$("#locBtn"),sl=$("#phLocSlot");if(l&&sl&&l.parentNode!==sl.parentNode)sl.parentNode.insertBefore(l,sl);
   {const y=$("#phLyr"),z=$("#lyrBtn b");if(y&&z){const q=y.querySelector("b");q.textContent=z.textContent;q.hidden=z.hidden||!z.textContent;y.classList.toggle("open",!!S.lyrOpen)}}
   const c=$("#phCur");if(c){const m=phFlowMode();c.classList.toggle("on",m!=="off");const f=c.querySelector(".fl"),t={off:"Flow",cur:"Current",wind:"Wind",both:"Both on"}[m];if(f&&f.textContent!==t)f.textContent=t}
@@ -10518,19 +10570,35 @@ addEventListener("resize",()=>{if(S.ph)phState(S.phState)});
 {let k=0;const t=setInterval(()=>{if(S.lmap&&$("#sheetBar")){clearInterval(t);phSet(PH_MQ.matches);PH_MQ.addEventListener&&PH_MQ.addEventListener("change",e=>phSet(e.matches))}else if(++k>200)clearInterval(t)},150)}
 
 /* ---------- v208: phones, clearer ---------- */
-/* v209: the five things a diver asks, in that order, all on one line without swiping */
-function phHud(a){return ["wx","sea","td","slack","sun"].map(k=>a.find(x=>x.k===k)).filter(Boolean)}
-function hudPhV(it){
-  if(it.k==="wx"){const w=S.hud.wx?windAt(S.hud.wx,Date.now()):null;return w?`${fnum(w[2],0)} m/s ${DIRS[Math.round(w[1]/45)%8]}`:it.tx}
+/* v209: the five things a diver asks, in that order, all on one line without swiping.
+   v212: slack water belongs to one spot, so it only shows when that spot is open. On the map the flags say it. */
+function phHud(a){const st=S.view==="site"&&getSite(S.sel),sl=st&&hasSlack(st);const w=k=>a.find(x=>x.k===k)||(S.hud.busy>0?{k,ic:"",tx:"…",ti:"Fetching …",wait:1}:null);
+  const temp=a.find(x=>x.k==="sea"),t=S.hud.oc?oceanAt(S.hud.oc,appT()):null;
+  return [w("wx"),w("sea"),w("td"),sl?w("slack"):t&&t[3]!=null?{k:"sea",ic:"",tx:"",ti:"Sea temperature at the surface",deg:t[3]}:null,w("sun")].filter(Boolean)}
+function hudPhV(it){if(it.wait)return "…";if(it.deg!=null)return fnum(it.deg,1)+"°";
+  if(it.k==="wx"){const w=S.hud.wx?windAt(S.hud.wx,appT()):null;return w?`${fnum(w[2],0)} m/s ${DIRS[Math.round(w[1]/45)%8]}`:it.tx}
   if(it.k==="sea")return (it.sx||"").replace(/m$/," m");
-  if(it.k==="slack"&&/now/.test(it.tx))return "Now";
-  if(it.k==="slack"&&it.dim)return "–";
-  return (it.sx||it.tx||"").trim().replace(/^now$/,"Now")}
-function hudPhL(it){const t=it.tx||"";
+  if(it.k==="td"&&it.ev)return `${it.ev[2]} ${hm(it.ev[0])}`;
+  if(it.k==="slack")return it.cur?`to ${hm(it.cur.b)}`:it.next?hm(it.next.a):"–";
+  return (it.sx||it.tx||"").trim()}
+function hudPhL(it){const t=it.tx||"";if(it.deg!=null)return "Water";
   if(it.k==="wx")return "Wind";if(it.k==="sea")return "Waves";
-  if(it.k==="td")return /^High/.test(t)?"High tide":/^Low/.test(t)?"Low tide":"Tide";
+  if(it.k==="td")return it.wait?"Tide":it.dir>0?"Tide rising":it.dir<0?"Tide falling":"Tide turning";
   if(it.k==="sun")return /^Sunrise/.test(t)?"Sunrise":/^Sunset/.test(t)?"Sunset":"Light";
-  if(it.k==="slack")return /now/.test(t)?"Slack water":it.dim?"Slack":"Slack in";return ""}
+  if(it.k==="slack")return it.cur?"Slack water":"Next slack";return ""}
+/* the tide as a picture, and under it which way Saltstraumen runs. That is what is easy to mix up: the tide turns at one time,
+   the water in the strait 1 h 41 min later, because Skjerstadfjorden is still filling or emptying */
+const TF_NEAR=(la,lo)=>TF_IN(la,lo)&&lo>14.22;
+function tideStrip(td,at,T){if(!td||!td.pts||!td.ext)return "";const t0=T-4*3600e3,t1=T+14*3600e3,p=td.pts.filter(e=>e[0]>=t0&&e[0]<=t1);if(p.length<6)return "";
+  const W=360,H=58,st=TF_NEAR(+at.lat,+at.lon),vs=p.map(e=>e[1]),lo=Math.min(...vs),hi=Math.max(...vs),x=t=>(t-t0)/(t1-t0)*W,y=v=>H-6-(v-lo)/((hi-lo)||1)*(H-26);
+  let o=`<line x1="${x(T)}" x2="${x(T)}" y1="0" y2="${st?H+26:H}" stroke="#E3B341" stroke-width="2"/><path d="${p.map((e,i)=>(i?"L":"M")+x(e[0]).toFixed(1)+" "+y(e[1]).toFixed(1)).join("")}" fill="none" stroke="#5FC8DA" stroke-width="2.5"/>`;
+  for(const e of td.ext)if(e[0]>t0+3e6&&e[0]<t1-3e6)o+=`<circle cx="${x(e[0]).toFixed(1)}" cy="${y(e[1]).toFixed(1)}" r="3" fill="#F1E6C8"/><text x="${x(e[0]).toFixed(1)}" y="${e[2]==="high"?y(e[1])-6:y(e[1])-7}" text-anchor="middle">${e[2]==="high"?"High":"Low"} ${hm(e[0])}</text>`;
+  if(st){const f0=td.ext[0],tn=[[f0[0]-6.21*3600e3,0,f0[2]==="high"?"low":"high"],...td.ext].map(e=>[e[0]+101*60e3,e[2]]),y0=H+4;
+    for(let i=0;i<tn.length-1;i++){const a=Math.max(t0,tn[i][0]),b=Math.min(t1,tn[i+1][0]);if(b<=a)continue;const inn=tn[i][1]==="low",w=x(b)-x(a);
+      o+=`<rect x="${(x(a)+1.5).toFixed(1)}" y="${y0}" width="${Math.max(0,w-3).toFixed(1)}" height="20" rx="5" fill="${inn?"#2E7DB0":"#7A3FC0"}"/>${w>58?`<text x="${((x(a)+x(b))/2).toFixed(1)}" y="${y0+14}" text-anchor="middle" fill="#fff" font-weight="700">${inn?"runs in":"runs out"}</text>`:""}`;
+      if(tn[i][0]>t0+18e5&&tn[i][0]<t1-18e5)o+=`<text x="${x(tn[i][0]).toFixed(1)}" y="${y0+33}" text-anchor="middle">${hm(tn[i][0])}</text>`}}
+  const h=st?H+40:H+4;
+  return `<svg class="tstrip" viewBox="0 -4 ${W} ${h+4}" width="100%" role="img" aria-label="Tide${st?" and Saltstraumen":""}">${o}</svg>${st?`<p class="tstrip-n">Purple and blue: <b>Saltstraumen</b>. It turns 1 h 41 min after the tide, because Skjerstadfjorden needs time to empty and fill.</p>`:""}`}
 /* current and wind: off, current, wind or both */
 function phFlowMode(){const c=typeof lyrOn==="function"&&lyrOn("cflow"),w=typeof lyrOn==="function"&&lyrOn("wflow");return c&&w?"both":c?"cur":w?"wind":"off"}
 const PH_FLOW=[["off","Off","Nothing moving on the map"],["cur","Current","Lines that move the way the water moves, each with a bright dot in front. The bolder the line, the surer we are"],["wind","Wind","Arrows with the wind's direction and speed in m/s"],["both","Current and wind","Moving lines for the water, arrows for the wind"]];
@@ -10563,7 +10631,7 @@ const PH_C={sea:"#1d6f8c",wind:"#3E7CB1",flow:"#6a24b8",land:"#3f6e3a",gold:"#9A
 const phIc=(k,c)=>`<i class="ph-ic" style="--c:${PH_C[c]||c||PH_C.sea}">${phSvg(k,20)}</i>`;
 const phRow=(attr,ic,c,t,x,on)=>`<button type="button" class="ph-row${on?" on":""}" ${attr}${on!=null?` aria-pressed="${!!on}"`:""}>${phIc(ic,c)}<span><b>${t}</b><small>${x}</small></span>${on?`<em aria-hidden="true">✓</em>`:""}</button>`;
 function phFlow(){const d=phSheet("phFlowDlg","Current and wind"),b=d.querySelector(".ph-body"),m=phFlowMode(),I={off:["off","grey"],cur:["cur","flow"],wind:["wind","wind"],both:["both","sea"]};
-  b.innerHTML=PH_FLOW.map(([k,t,x])=>phRow(`data-fm="${k}"`,I[k][0],I[k][1],t,x,k===m)).join("")+`<p class="small ph-note">${S.condSel&&S.condSel!=="off"&&S.condTime?`Shown for ${esc(whenTxt(S.condTime))}, the time you picked under Plan.`:"Shown for right now. Pick another time under Plan."}</p>`;
+  b.innerHTML=PH_FLOW.map(([k,t,x])=>phRow(`data-fm="${k}"`,I[k][0],I[k][1],t,x,k===m)).join("")+`<p class="small ph-note">${isNow()?"Shown for right now. Pick another time under Plan.":`Shown for ${esc(whenTxt(appT()))}, like everything else on the screen.`}</p>`;
   b.onclick=e=>{const x=e.target.closest("[data-fm]");if(!x)return;const k=x.dataset.fm;lyrSet("cflow",k==="cur"||k==="both");lyrSet("wflow",k==="wind"||k==="both");d.close();phSync()};d.showModal()}
 const PH_BASE={"Sea chart":["chart","sea","Depths, skerries and marks"],"Satellite":["globe","land","See sand, kelp and rock in the shallows"],"Topographic":["mount","gold","Land, roads and paths to the water"],"Greyscale":["grey","grey","Quiet background, so your own things stand out"],"Depth map":["chart","sea","Rough depths in colour"]};
 function phBase(){const d=phSheet("phBaseDlg","Map type"),b=d.querySelector(".ph-body");
@@ -10610,7 +10678,7 @@ const WORDS={
   waves:["Waves","The significant wave height: the average of the highest third of the waves. Single waves can be almost twice as high. Even half a metre makes it hard to get in and out over rocks."],
   vis:["Visibility","How far you can see under water. The range is worked out from what your crew has reported, and from the wind, rain, tide and time of year. More reports make it better."],
   tide:["Tide","The water rises for about six hours, then falls for about six. Rising water often brings clearer sea water in. The difference between high and low is biggest around new and full moon (spring tide), and so is the current."],
-  slack:["Slack water","The short pause when the tide turns and the current almost stops. In narrow sounds it is the only safe time to dive. It rarely comes at exactly high or low tide, so each site can have its own delay. Always check the water yourself."],
+  slack:["Slack water","The short pause when the current almost stops before it turns. It belongs to one spot: Saltstraumen turns 1 h 41 min after high and low tide in Bodø, other places at other times. In narrow sounds it is the only safe time to dive. It rarely comes at exactly high or low tide, so each site can have its own delay. Always check the water yourself."],
   light:["Light","Sunrise and sunset. Twilight gives about half an hour more. After dark, check the rules for hunting with a torch where you are."],
   water:["Water","The temperature at the surface, and the current from the weather service's ocean model. The model is rough and misses narrow sounds."],
   spring:["Spring tide and neap tide","Around new and full moon the tide is at its strongest: spring tide, with strong current and short slack. A week later it is at its weakest: neap tide, with calmer water and often better visibility."],
